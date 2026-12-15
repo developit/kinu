@@ -35,6 +35,13 @@ export function Demo() {
           <Item onClick={() => logText('Edit clicked')}>Edit</Item>
           <Item onClick={() => logText('Copy clicked')}>Copy</Item>
           <Item onClick={() => logText('Delete clicked')}>Delete</Item>
+          <DropdownMenu>
+            <DropdownMenuTrigger><Item>Share</Item></DropdownMenuTrigger>
+            <DropdownMenuContent aria-label="Share">
+              <Item onClick={logText}>Copy link</Item>
+              <Item onClick={logText}>Email</Item>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </DropdownMenuContent>
       </DropdownMenu>
 

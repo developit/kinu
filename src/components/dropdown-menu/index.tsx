@@ -63,7 +63,12 @@ export const DropdownMenuContent = /*#__PURE__*/ forwardRef(function DropdownMen
       command={command}
       commandFor={commandFor ?? resolvedId}
       {...props}
-    />
+    >
+      {props['aria-label'] && (
+        <button type="button" k="menu-back">{props['aria-label']}</button>
+      )}
+      {props.children}
+    </dialog>
   );
 });
 

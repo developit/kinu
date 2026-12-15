@@ -22,9 +22,36 @@ function commandClickHandler(e: MouseEvent) {
   const commandFor = trigger.getAttribute('commandfor');
   const target = commandFor ? document.getElementById(commandFor) : el;
   if (!target) return;
-  e.preventDefault();
-
   const command = trigger.getAttribute('command') || 'toggle-popover';
+  // A modal child stays in the top layer above its scrollable parent.
+  const menus = 'dialog[k="dropdown-content"],dialog[k="context-menu"]';
+  if (target.matches('dialog[k="dropdown-content"]:not([mobile="drawer"])')) {
+    const menu = target as HTMLDialogElement;
+    if (command === 'show' && window.matchMedia?.('(max-width: 640px)').matches) {
+      e.preventDefault();
+      const rect = trigger.getBoundingClientRect();
+      const nested = trigger.closest(menus);
+      const right = nested || menu.getAttribute('to') === 'left' || rect.left > innerWidth / 2;
+      menu.style.setProperty('--menu-x', (right ? rect.right : rect.left) + 'px');
+      menu.style.setProperty('--menu-y', (nested ? rect.top : rect.bottom + 4) + 'px');
+      menu.style.setProperty('--menu-align', right ? '-100%' : '0%');
+      menu.showModal();
+      return;
+    }
+    let parent = menu.parentElement?.closest<HTMLDialogElement>(menus);
+    if (command === 'close' && trigger === menu && parent) {
+      e.preventDefault();
+      menu.close();
+      if (!el.closest('[k="menu-back"]')) {
+        while (parent) {
+          parent.close();
+          parent = parent.parentElement?.closest<HTMLDialogElement>(menus);
+        }
+      }
+      return;
+    }
+  }
+  e.preventDefault();
   if (command[0] === '-') {
     const event = Object.defineProperties(
       new Event('command', {bubbles: true, cancelable: true}),
