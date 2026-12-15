@@ -30,11 +30,16 @@ function commandClickHandler(e: MouseEvent) {
     if (command === 'show' && window.matchMedia?.('(max-width: 640px)').matches) {
       e.preventDefault();
       const rect = trigger.getBoundingClientRect();
-      const nested = trigger.closest(menus);
-      const right = nested || menu.getAttribute('to') === 'left' || rect.left > innerWidth / 2;
-      menu.style.setProperty('--menu-x', (right ? rect.right : rect.left) + 'px');
-      menu.style.setProperty('--menu-y', (nested ? rect.top : rect.bottom + 4) + 'px');
+      const parent = trigger.closest(menus)?.getBoundingClientRect();
+      // Keep the tapped row under the submenu header. Wider children
+      // grow inward from the same edge as the parent.
+      const bounds = parent || rect;
+      const right = menu.getAttribute('to') === 'left' ||
+        bounds.left + bounds.right > innerWidth;
+      menu.style.setProperty('--menu-x', (right ? bounds.right : bounds.left) + 'px');
+      menu.style.setProperty('--menu-y', (rect.top + rect.bottom) / 2 + 'px');
       menu.style.setProperty('--menu-align', right ? '-100%' : '0%');
+      menu.style.setProperty('--menu-offset', parent ? '28px' : '50%');
       menu.showModal();
       return;
     }

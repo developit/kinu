@@ -64,3 +64,7 @@ Nest a `DropdownMenu` inside the menu content and use an `Item` as its trigger.
 Give the nested `DropdownMenuContent` an `aria-label` matching the trigger.
 On mobile, tapping that header or the area outside the submenu returns to the
 previous menu. Choosing an action closes the stack.
+
+For a two-line mobile row, put the label and a `<small>` description inside
+a single span. An item with `aria-checked="true"` gets a trailing checkmark.
+The Share example uses both to show the current link access setting.
