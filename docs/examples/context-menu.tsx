@@ -1,5 +1,8 @@
 import {
   Item,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
   ContextMenu,
   ContextMenuContent,
   ContextMenuTrigger,
@@ -36,6 +39,13 @@ export function Demo() {
           <Item onClick={() => logText('Cut')}>Cut</Item>
           <Item onClick={() => logText('Copy')}>Copy</Item>
           <Item onClick={() => logText('Paste')}>Paste</Item>
+          <DropdownMenu>
+            <DropdownMenuTrigger><Item>Share</Item></DropdownMenuTrigger>
+            <DropdownMenuContent aria-label="Share">
+              <Item onClick={logText}>Copy link</Item>
+              <Item onClick={logText}>Email</Item>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </ContextMenuContent>
       </ContextMenu>
 

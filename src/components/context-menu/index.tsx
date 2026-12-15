@@ -54,7 +54,7 @@ export function ContextMenu({id: idProp, children}: ContextMenuOwnProps) {
 }
 
 function click(e: MouseEvent) {
-  if (e.defaultPrevented) return;
+  if (e.defaultPrevented || (e.target as Element).closest('[k="dropdown"]')) return;
   e.preventDefault();
   (e.currentTarget as HTMLDialogElement).close();
 }

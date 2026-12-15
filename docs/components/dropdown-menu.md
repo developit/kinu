@@ -2,6 +2,8 @@
 
 Command-driven dropdown built on top of `<dialog>`.
 
+Menus stay anchored on mobile by default; use `mobile="drawer"` for a bottom sheet instead.
+
 ## Usage
 
 ```tsx
@@ -45,6 +47,9 @@ while keeping menu behavior on larger screens. |
 
 ## Notes
 
+- On mobile (≤640px), menus default to larger, rounded floating panels with touch-friendly action rows. Colors and elevation follow the active theme, including claw.
+- An explicit `data-kinu-density` setting continues to control row density.
+
 - Menu items render as `<button>` elements by default.
 - Automatically closes when an item dispatches the close command.
 - Set `mobile="drawer"` on `DropdownMenuContent` to adapt to a bottom-sheet on narrow viewports (≤640px).
@@ -52,3 +57,14 @@ while keeping menu behavior on larger screens. |
 ---
 
 _Source: `src/components/dropdown-menu/index.tsx`
+
+### Submenus
+
+Nest a `DropdownMenu` inside the menu content and use an `Item` as its trigger.
+Give the nested `DropdownMenuContent` an `aria-label` matching the trigger.
+On mobile, tapping that header or the area outside the submenu returns to the
+previous menu. Choosing an action closes the stack.
+
+For a two-line mobile row, put the label and a `<small>` description inside
+a single span. An item with `aria-checked="true"` gets a trailing checkmark.
+The Share example uses both to show the current link access setting.
