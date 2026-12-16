@@ -29,6 +29,12 @@
   touch-action: inherit;
 }
 
+/* Deep links: start on the deepest open view, with no JS. Browsers without
+   scroll-initial-target start on the first view. */
+[k="view-stack-view"][open]:not(:has(~ [open])) {
+  scroll-initial-target: nearest;
+}
+
 [k="view-stack-content"] {
   width: 100%;
   height: 100%;
@@ -54,12 +60,20 @@
       animation-timeline: --kinu-stack-view, --kinu-stack-view;
       animation-range: exit 0% exit 100%, entry 0% exit 100%;
     }
+
+    /* RTL mirrors navigation, as on iOS and Android. Chromium places view
+       timelines by physical offset in an RTL scroller, so they animate the
+       wrong views (and their transforms widen the scroll area). Until that is
+       fixed, RTL keeps snapping and swipes without the effects. */
+    [k="view-stack-view"]:dir(rtl) > [k="view-stack-content"] {
+      animation: none;
+    }
   }
 }
 
 @keyframes kinu-stack-parallax {
   to {
-    transform: translateX(calc(75% * var(--kinu-stack-direction, 1)));
+    transform: translateX(75%);
     filter: brightness(0.8);
   }
 }
@@ -67,10 +81,6 @@
 @keyframes kinu-stack-shadow {
   0%, 100% { box-shadow: 0 0 1.5rem #0000; }
   25%, 75% { box-shadow: 0 0 1.5rem #0004; }
-}
-
-[k="view-stack-content"]:dir(rtl) {
-  --kinu-stack-direction: -1;
 }
 
 /* Directional touch-action gates native panning, not pointer events or scroll

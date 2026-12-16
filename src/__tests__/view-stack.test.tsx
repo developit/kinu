@@ -55,15 +55,48 @@ function mount() {
 }
 
 describe('ViewStack', () => {
-  it('renders plain children eagerly and function children lazily, including during SSR', () => {
+  it('renders only the first view up front, including during SSR', () => {
     const lazy = vi.fn(() => <p>Lazy</p>);
-    const html = renderToString(<ViewStack><ViewStack.View>Root</ViewStack.View><ViewStack.View>{lazy}</ViewStack.View></ViewStack>);
+    const html = renderToString(<ViewStack><ViewStack.View>Root</ViewStack.View><ViewStack.View>{lazy}</ViewStack.View><ViewStack.View><p>Plain</p></ViewStack.View></ViewStack>);
     expect(html).toContain('Root');
+    expect(html).not.toContain('Plain');
     expect(lazy).not.toHaveBeenCalled();
     const root = mount();
-    expect(root.children).toHaveLength(3);
-    expect(root.children[1].textContent).toBe('');
-    expect(root.children[2].textContent).toBe('Last');
+    expect(Array.from(root.children, v => v.textContent)).toEqual(['Open', '', '']);
+  });
+
+  it('renders the first view on the first client render, with no frame of empty content', () => {
+    // No observer callbacks: the first view must not depend on them.
+    act(() => render(<ViewStack><ViewStack.View>{() => 'Root'}</ViewStack.View><ViewStack.View>Next</ViewStack.View></ViewStack>, host));
+    expect(host.textContent).toBe('Root');
+  });
+
+  it('renders the first view of nested stacks without leaking to later views', () => {
+    const app = (
+      <ViewStack>
+        <ViewStack.View>{() => <ViewStack><ViewStack.View>inner1</ViewStack.View><ViewStack.View>inner2</ViewStack.View></ViewStack>}</ViewStack.View>
+        <ViewStack.View>outer2</ViewStack.View>
+      </ViewStack>
+    );
+    expect(renderToString(app)).toMatch(/inner1(?!.*inner2)(?!.*outer2)/);
+    act(() => render(app, host));
+    expect(host.textContent).toBe('inner1');
+  });
+
+  it('renders open views up front and forwards the attribute for CSS', () => {
+    const lazy = vi.fn(() => 'Deep');
+    const app = (
+      <ViewStack>
+        <ViewStack.View>Root</ViewStack.View>
+        <ViewStack.View>Middle</ViewStack.View>
+        <ViewStack.View open>{lazy}</ViewStack.View>
+      </ViewStack>
+    );
+    expect(renderToString(app)).toContain('Deep');
+    act(() => render(app, host));
+    const root = host.firstElementChild!;
+    expect(Array.from(root.children, v => v.textContent)).toEqual(['Root', '', 'Deep']);
+    expect(root.children[2].hasAttribute('open')).toBe(true);
   });
 
   it('makes only the majority-visible view interactive', () => {

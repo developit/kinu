@@ -208,7 +208,7 @@ export default [
     notes: [
       'Supply direct ViewStack.View children in stable drill-down order.',
       'Navigation is focus: focusing a view (or any command targeting it) scrolls to it natively, without browser history.',
-      'Function children render on first visit and then stay mounted; plain children render eagerly.',
+      'Only the first view renders up front; others render on first visit (or immediately with `open`) and then stay mounted.',
       'Content of inactive views is inert; the view shells stay focusable.',
       'CSS controls snapping, parallax and reduced-motion behavior.',
       'Touch swipes default to back-only; swipe="both" permits forward touch swipes too.'

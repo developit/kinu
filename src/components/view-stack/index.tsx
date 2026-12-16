@@ -12,13 +12,20 @@ declare global {
   }
 }
 
+/** Set by a stack's render, claimed by the next view to render. */
+let first: unknown;
+
 const View = /*#__PURE__*/ createSimpleComponent<'div', ViewStackViewOwnProps>(
   'view-stack-view',
   function (props) {
     const c = props.children;
-    // Function children wait for the first visit. The visit's re-render reuses
-    // any other VNodes from the caller, which Preact skips by identity.
-    props.children = h('div', {k: 'view-stack-content'}, typeof c === 'function' ? this.$_v && c() : c);
+    // Content waits for the first visit, unless the view is `open` or is the
+    // first view rendered since its stack rendered (its first child: Preact
+    // renders children synchronously, in order, on the client and in SSR).
+    // The visit's re-render reuses the caller's VNodes; Preact skips them.
+    if (first || props.open) this.$_v = 1;
+    first = 0;
+    props.children = h('div', {k: 'view-stack-content'}, this.$_v && (typeof c === 'function' ? c() : c));
     return 'div';
   },
   // Navigation is focus: focusing a view scrolls it into its snap position
@@ -44,6 +51,9 @@ const View = /*#__PURE__*/ createSimpleComponent<'div', ViewStackViewOwnProps>(
   },
 );
 
-const Stack = /*#__PURE__*/ createSimpleComponent<'div', ViewStackOwnProps>('view-stack');
+const Stack = /*#__PURE__*/ createSimpleComponent<'div', ViewStackOwnProps>('view-stack', () => {
+  first = 1;
+  return 'div';
+});
 
 export const ViewStack = /*#__PURE__*/ Object.assign(Stack, {View});

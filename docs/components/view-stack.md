@@ -62,16 +62,40 @@ This is a native scroll-snap guarantee, not a JavaScript gesture lock. A continu
 
 ## Lazy rendering and accessibility
 
-Plain children render immediately, including on the server. A **function child** is deferred until the view's first visit: it renders as soon as the view is focused — before the scroll animation starts — or, for views reached by swiping, when the view becomes the majority-visible one. Afterwards it is a normal render function (it re-runs when the application re-renders), so put hooks in child components, not in the function itself.
+Only the **first view** renders up front, on the server and on the first client render, so the stack never shows an empty first screen. Every other view's content waits for its first visit: it renders as soon as the view is focused — before the scroll animation starts — or, for views reached by swiping, when the view becomes the majority-visible one.
+
+Plain JSX children and function children are both lazy. A function child additionally defers *creating* the content; afterwards it is a normal render function (it re-runs when the application re-renders), so put hooks in child components, not in the function itself.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| open | `boolean` | – | `ViewStack.View`: render this view's content up front. The deepest open view is also the initial scroll position. |
 
 Visited content stays mounted, retaining form values, scroll position and component state; remove a view from the application tree to dispose of it. Rendering a view for its first visit doesn't touch other views: their VNodes are unchanged, so Preact skips them.
 
 Whichever view is majority-visible is active; every other view's content wrapper is `inert`, preventing off-screen interaction and accessibility-tree leakage. The view shells themselves stay focusable, since focusing one is how you navigate to it.
 
+## Deep links
+
+To restore a deeply nested screen (e.g. on reload), render the whole path and mark the views that should be ready as `open`:
+
+```tsx
+<ViewStack>
+  {path.map((segment, i) => (
+    <ViewStack.View key={segment} id={segment} open={i >= path.length - 2}>
+      {() => <Screen segment={segment} parents={path.slice(0, i)} />}
+    </ViewStack.View>
+  ))}
+</ViewStack>
+```
+
+The stack starts on the deepest `open` view with no JavaScript, via CSS `scroll-initial-target`; browsers without it start on the first view. Opening the view behind it as well means the first back swipe reveals rendered content. Adding or removing views keeps the current view on screen: the browser re-snaps to the same snap target after layout changes.
+
 ## Styling and browser support
 
 Override the stack's height to embed it in a page. Each view's internal `[k="view-stack-content"]` wrapper fills the viewport and scrolls vertically. Customize that wrapper for padding/background; transforms never touch the snap targets.
 
-An `IntersectionObserver` per view determines the active view; views added or removed later need no coordination. Scroll-driven effects are gated behind `@supports`; unsupported browsers retain functional scroll-snap navigation. Reduced-motion preferences disable smooth scrolling and parallax. No JavaScript gesture or animation loop is used.
+An `IntersectionObserver` per view determines the active view; views added or removed later need no coordination. Scroll-driven effects are gated behind `@supports`; unsupported browsers retain functional scroll-snap navigation. Reduced-motion preferences disable smooth scrolling and parallax.
+
+In right-to-left documents the stack mirrors, as native navigation does on iOS and Android: deeper views come in from the left and swiping back moves to the right. The parallax, dimming and shadows are currently disabled in RTL, because Chromium positions view timelines incorrectly inside RTL scrollers. No JavaScript gesture or animation loop is used.
 
 Inspired by the [Stack Drill Down guide](https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/guides/ui-components/stack-drill-down/guide.md), without its router/history coupling.
