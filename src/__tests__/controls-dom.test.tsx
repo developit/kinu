@@ -62,30 +62,23 @@ describe('attribute-driven controls (DOM)', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('TagsInput seeds, adds, dedupes, removes, and mirrors to the form field', () => {
+  it('TagsInput.Field is detached from the enclosing form', () => {
     const el = root();
-    const changes = vi.fn();
-    el.addEventListener('change', changes);
-    render(<TagsInput name="tags" value={['a', 'b']} />, el);
-    const [field, hidden] = el.querySelectorAll('input');
-    const chips = () => [...el.querySelectorAll('[k="chip"]')].map((c) => c.firstChild!.textContent);
-    const key = (key: string) =>
-      field.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}));
-
-    expect(chips()).toEqual(['a', 'b']);
-    expect(changes).not.toHaveBeenCalled(); // no spurious event on mount
-
-    field.value = 'c';
-    key('Enter');
-    field.value = 'a';
-    key('Enter'); // duplicate: ignored
-    expect(chips()).toEqual(['a', 'b', 'c']);
-    expect(hidden.value).toBe('a,b,c');
-
-    (el.querySelector('[k="chip-button"][data-i="0"]') as HTMLElement).click();
-    key('Backspace');
-    expect(chips()).toEqual(['b']);
-    expect(hidden.value).toBe('b');
-    expect(changes).toHaveBeenCalledTimes(3);
+    render(
+      <form>
+        <input name="x" defaultValue="1" />
+        <TagsInput>
+          <input type="hidden" name="tags" value="a" />
+          <TagsInput.Field name="draft" defaultValue="typed" />
+        </TagsInput>
+      </form>,
+      el,
+    );
+    const form = el.querySelector('form')!;
+    const field = el.querySelector('[k="tags-input-field"]') as HTMLInputElement;
+    expect(field.getAttribute('form')).toBe('');
+    expect(field.form).toBeNull();
+    expect([...new FormData(form).keys()]).toEqual(['x', 'tags']);
   });
+
 });

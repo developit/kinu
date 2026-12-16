@@ -1256,12 +1256,15 @@ export default [
     category: 'Data Input',
     order: 16,
     folder: 'tags-input',
-    description: 'Token / tags input that submits natively via a hidden field.',
-    usage: `<TagsInput name="tags" value={['design', 'frontend']} placeholder="Add a tag…" />`,
+    description: 'Composable token field: the app renders the tags, TagsInput makes them look and act like one input.',
+    usage: `<TagsInput>
+  {tags.map((t) => <Chip key={t}>{t}<Chip.Button onClick={() => remove(t)}>×</Chip.Button></Chip>)}
+  <TagsInput.Field onChange={(e) => { add(e.currentTarget.value); e.currentTarget.value = ''; }} />
+</TagsInput>`,
     notes: [
-      'Type and press Enter (or the `separator`) to add a tag; Backspace on an empty field removes the last; click a chip’s × to remove it. Each change rewrites a hidden `<input name>` and fires `input`/`change`, so it submits with a normal form.',
-      'A single per-instance ref manages the chips imperatively — no framework state store. SSR-safe: tags render on mount.',
-      'The submitted value is the tags joined by `separator` (default `,`). API: `name`, `value` (string[]), `separator`, `max`, `duplicates`.'
+      'Composable and state-free: you own the tag array and render each tag (usually a `Chip` with a `Chip.Button` to remove it). Dedupe, max, validation and Backspace-to-remove are a line of app code each, so the library ships no state machine.',
+      '`TagsInput.Field` renders `<input form="">`, which detaches it from any enclosing form: Enter never submits the form and the draft text is never submitted, while the browser still fires a native `change` on Enter (and on blur). Treat `onChange` as "commit a tag".',
+      'To submit tags with a form, render `<input type="hidden" name="tags" value={t}>` per tag and read them with `formData.getAll("tags")`. The field stretches over the box’s empty space, so clicking anywhere after the last tag focuses it.'
     ]
   },
   {

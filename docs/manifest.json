@@ -816,7 +816,7 @@
     "category": "Data Input",
     "order": 16,
     "file": "components/tags-input.md",
-    "description": "Token / tags input that submits natively via a hidden field."
+    "description": "Composable token field: the app renders the tags, TagsInput makes them look and act like one input."
   },
   {
     "slug": "password-input",

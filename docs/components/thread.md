@@ -16,7 +16,7 @@ import {Thread} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Thread | Component | — |
+| Thread | Component | `<div k="thread">` |
 
 ## Props
 

@@ -1,6 +1,6 @@
 # Kinu size benchmarks
 
-Generated at: 2026-12-16T12:55:57.625Z
+Generated at: 2026-12-16T14:17:47.816Z
 
 ## Aggregate scenarios
 
@@ -8,7 +8,7 @@ Generated at: 2026-12-16T12:55:57.625Z
 | --- | ---: | ---: | ---: | ---: | ---: |
 | One component (Button) | 0.49 | 0.3 | 2.76 | 0.76 | 1.06 |
 | A few components (Button + Input + Dialog + Popover + Tabs) | 0.98 | 0.49 | 13.92 | 2.81 | 3.31 |
-| Nearly all components (namespace import) | 20.86 | 6.16 | 87.22 | 15.12 | 21.28 |
+| Nearly all components (namespace import) | 19.51 | 5.77 | 87.37 | 15.16 | 20.93 |
 
 ## Per-component (isolated import)
 
@@ -25,7 +25,6 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | drawer | 4.45 | 1.66 | 2.87 | 0.89 | 2.56 |
 | number-field | 3.11 | 1.26 | 5.25 | 1.19 | 2.45 |
 | sheet | 4.51 | 1.68 | 2.04 | 0.68 | 2.36 |
-| tags-input | 2.71 | 1.2 | 2.53 | 0.77 | 1.97 |
 | password-input | 2.87 | 1.21 | 2.51 | 0.62 | 1.83 |
 | listbox | 3.17 | 1.28 | 1.14 | 0.53 | 1.82 |
 | dialog | 3.53 | 1.43 | 0.94 | 0.38 | 1.81 |
@@ -34,6 +33,7 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | spinner | 0.3 | 0.21 | 7.39 | 1.47 | 1.68 |
 | list | 2.39 | 1.05 | 1.11 | 0.48 | 1.53 |
 | hotkey | 2.52 | 1.17 | 0.02 | 0.04 | 1.21 |
+| tags-input | 0.51 | 0.31 | 2.68 | 0.83 | 1.15 |
 | code | 1.37 | 0.67 | 1.09 | 0.46 | 1.12 |
 | chip | 1.01 | 0.51 | 1.93 | 0.6 | 1.11 |
 | button | 0.52 | 0.32 | 2.76 | 0.76 | 1.08 |
@@ -75,7 +75,6 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | stat | 0.44 | 0.28 | 0.48 | 0.23 | 0.51 |
 | cluster | 0.29 | 0.21 | 0.92 | 0.27 | 0.47 |
 | row | 0.28 | 0.2 | 0.86 | 0.27 | 0.47 |
-| thread | 0.52 | 0.32 | 0.26 | 0.16 | 0.47 |
 | grid | 0.28 | 0.2 | 0.89 | 0.26 | 0.46 |
 | stack | 0.29 | 0.2 | 0.82 | 0.25 | 0.46 |
 | meter | 0.29 | 0.2 | 0.76 | 0.25 | 0.45 |
@@ -93,6 +92,7 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | empty | 0.29 | 0.2 | 0.25 | 0.19 | 0.39 |
 | kbd | 0.28 | 0.2 | 0.27 | 0.19 | 0.39 |
 | calendar | 0.45 | 0.29 | 0.1 | 0.1 | 0.39 |
+| thread | 0.29 | 0.2 | 0.25 | 0.17 | 0.37 |
 | card | 0.28 | 0.2 | 0.29 | 0.17 | 0.37 |
 | resizable | 0.3 | 0.21 | 0.15 | 0.13 | 0.34 |
 | label | 0.29 | 0.2 | 0.13 | 0.13 | 0.33 |
