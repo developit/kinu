@@ -69,9 +69,8 @@ describe('form controls ssr', () => {
   it('renders TagsInput without a DOM', () => {
     expect(() =>
       renderToString(
-        <TagsInput>
+        <TagsInput placeholder="Add…">
           <TagsInput.Tag name="tags" value="a" />
-          <TagsInput.Field placeholder="Add…" />
         </TagsInput>,
       ),
     ).not.toThrow();
