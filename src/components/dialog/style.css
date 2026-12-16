@@ -43,8 +43,8 @@
 }
 
 [k="dialog-content"]::backdrop {
-  background-color: hsl(var(--k-background) / 0.96);
-  backdrop-filter: blur(3px);
+  background-color: hsl(var(--k-background) / 0.4);
+  backdrop-filter: blur(1px);
   overscroll-behavior: contain;
   overflow: auto;
   scrollbar-width: none;
