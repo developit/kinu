@@ -1064,11 +1064,11 @@ export default [
     order: 13,
     folder: 'rating',
     description: 'Star rating built from a native radio group — form-associated, zero JavaScript.',
-    usage: '<Rating name="score" value={3} />',
+    usage: '<Rating name="score" defaultValue={3} />',
     notes: [
       'Zero JavaScript: a styled native `<input type="range">`. The fill follows the live value entirely in CSS — a thumb `box-shadow` paints the filled stars on WebKit and `::-moz-range-progress` on Firefox, masked into a star row; the star count reads from `max` via typed `attr()`.',
-      'Keyboard-accessible and form-submittable natively: set `name` and an initial `value`, arrow keys adjust, and the value submits with the form.',
-      'Pass `count` to change the number of stars (Baseline-2025 typed `attr()`; older engines fall back to 5), `readOnly` for a non-interactive display, and `size` (`sm`/`md`/`lg`) to scale.'
+      'Keyboard-accessible and form-submittable natively: set `name` and a `defaultValue`, arrow keys adjust, and the value submits with the form.',
+      'Its API is the native range: `max` sets the number of stars (default 5; read by CSS via Baseline-2025 typed `attr()`, older engines show 5), `defaultValue` / `value` the rating, `readOnly` a non-interactive display. `size` (`sm`/`md`/`lg`) scales the stars.'
     ]
   },
   {
@@ -1245,7 +1245,7 @@ export default [
     usage: '<Hotkey keys="mod+k" command="show-modal" commandfor="cmdk" />',
     notes: [
       'Renders nothing visible. One global keydown listener matches the pressed chord against `[data-hotkey]` and fires the element’s `command` on its `commandfor` target — reusing the command bus, with no per-app key handlers.',
-      'Chord syntax: `mod` (⌘ on Apple, Ctrl elsewhere), `alt`, `shift`, plus a key, joined with `+` — e.g. `mod+k`, `mod+shift+p`, `/`. Bare-key chords are ignored while typing in a field.',
+      'Write `keys` canonically — lowercase, modifiers in the order `mod` (⌘ on Apple, Ctrl elsewhere), `alt`, `shift`, then the key, joined with `+` — e.g. `mod+k`, `mod+shift+p`, `/`. Bare-key chords are ignored while typing in a field.',
       'Pairs with `Command` (open a palette on ⌘K) and `Kbd` (display the shortcut). SSR-safe.'
     ]
   },

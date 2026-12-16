@@ -6,28 +6,12 @@ import type {BaseProps} from '../../types/component-props';
  */
 export type RatingSize = 'sm' | 'md' | 'lg';
 
+/**
+ * Rating is a native `<input type="range">`, so every native input attribute
+ * is its API: `name`, `value` / `defaultValue` (the rating, default 0),
+ * `max` (the number of stars, default 5) and `readOnly`.
+ */
 export interface RatingOwnProps extends BaseProps {
-  /**
-   * Form field name. The rating submits its value under this name.
-   */
-  name?: string | null;
-
-  /**
-   * Initial rating (0 through `count`).
-   */
-  value?: number | null;
-
-  /**
-   * Number of stars.
-   * @default 5
-   */
-  count?: number | null;
-
-  /**
-   * Render a non-interactive display of `value`.
-   */
-  readOnly?: boolean | null;
-
   /**
    * Star size.
    * @default 'md'
@@ -36,6 +20,4 @@ export interface RatingOwnProps extends BaseProps {
 }
 
 export type RatingProps = RatingOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof RatingOwnProps | 'k' | 'ref'>;
-
-export interface RatingInputOwnProps extends BaseProps {}
+  Omit<JSX.IntrinsicElements['input'], keyof RatingOwnProps>;

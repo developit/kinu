@@ -26,4 +26,4 @@ export interface CopyButtonOwnProps extends BaseProps {
 }
 
 export type CopyButtonProps = CopyButtonOwnProps &
-  Omit<JSX.IntrinsicElements['button'], keyof CopyButtonOwnProps | 'k' | 'ref'>;
+  Omit<JSX.IntrinsicElements['button'], keyof CopyButtonOwnProps>;

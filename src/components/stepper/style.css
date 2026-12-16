@@ -32,16 +32,16 @@
   color: hsl(var(--k-foreground));
 }
 
-[k="step"][data-state="current"] {
+[k="step"][state="current"] {
   color: hsl(var(--k-foreground));
 }
 
-[k="step"][data-state="current"]::before {
+[k="step"][state="current"]::before {
   border-color: hsl(var(--k-primary));
   color: hsl(var(--k-primary));
 }
 
-[k="step"][data-state="complete"]::before {
+[k="step"][state="complete"]::before {
   content: "✓";
   background: hsl(var(--k-primary));
   color: hsl(var(--k-primary-foreground));
@@ -60,7 +60,7 @@
   z-index: -1;
 }
 
-[k="step"][data-state="complete"]:not(:first-child)::after,
-[k="step"][data-state="current"]:not(:first-child)::after {
+[k="step"][state="complete"]:not(:first-child)::after,
+[k="step"][state="current"]:not(:first-child)::after {
   background: hsl(var(--k-primary));
 }

@@ -60,9 +60,9 @@
   pointer-events: none;
 }
 
-[k="rating"][data-size="sm"] {
+[k="rating"][size="sm"] {
   --k-rating-star: 1.125rem;
 }
-[k="rating"][data-size="lg"] {
+[k="rating"][size="lg"] {
   --k-rating-star: 2rem;
 }
