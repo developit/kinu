@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T14:36:35.197Z",
+  "generatedAt": "2026-12-16T22:46:22.776Z",
   "results": [
     {
       "id": "one-component",
@@ -43,19 +43,19 @@
       "id": "nearly-all-components",
       "label": "Nearly all components (namespace import)",
       "js": {
-        "raw": 20402,
-        "gzip": 6039,
-        "brotli": 5323
+        "raw": 20558,
+        "gzip": 6085,
+        "brotli": 5367
       },
       "css": {
-        "raw": 89551,
-        "gzip": 15548,
-        "brotli": 13239
+        "raw": 89264,
+        "gzip": 15509,
+        "brotli": 13181
       },
       "total": {
-        "raw": 109953,
-        "gzip": 21587,
-        "brotli": 18562
+        "raw": 109822,
+        "gzip": 21594,
+        "brotli": 18548
       }
     }
   ],
@@ -368,19 +368,19 @@
       "id": "tags-input",
       "label": "tags-input",
       "js": {
-        "raw": 938,
-        "gzip": 526,
-        "brotli": 471
+        "raw": 1096,
+        "gzip": 637,
+        "brotli": 546
       },
       "css": {
-        "raw": 2830,
-        "gzip": 882,
-        "brotli": 724
+        "raw": 2543,
+        "gzip": 795,
+        "brotli": 643
       },
       "total": {
-        "raw": 3768,
-        "gzip": 1408,
-        "brotli": 1195
+        "raw": 3639,
+        "gzip": 1432,
+        "brotli": 1189
       }
     },
     {

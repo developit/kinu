@@ -6,6 +6,11 @@ export interface TagsInputOwnProps extends BaseProps {
    * Show the invalid (destructive) border.
    */
   invalid?: boolean | null;
+
+  /**
+   * Shown while the box has no tags and no typed text.
+   */
+  placeholder?: string;
 }
 
 export type TagsInputProps = TagsInputOwnProps &

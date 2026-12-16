@@ -1,54 +1,35 @@
 [k="tags-input"] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem;
   min-height: 2.5rem;
-  padding: 0.3125rem 0.5rem;
+  padding: 0.3125rem 0.75rem;
   border: 1px solid hsl(var(--k-input));
   border-radius: var(--k-radius);
   background: hsl(var(--k-background));
+  font-size: 0.875rem;
+  line-height: 1.75rem;
+  outline: none;
 }
 
-[k="tags-input"]:focus-within {
-  outline: none;
+[k="tags-input"]:focus {
   box-shadow: 0 0 0 2px hsl(var(--k-ring));
 }
 
-[k="tags-input"]:has(:user-invalid),
 [k="tags-input"][invalid] {
   border-color: hsl(var(--k-destructive));
 }
 
-[k="tags-input-field"] {
-  flex: 1;
-  min-width: 6rem;
-  border: none;
-  outline: none;
-  background: transparent;
-  font: inherit;
-  font-size: 0.875rem;
-  /* Stretch to the box's edges so the empty area after the last tag is all
-     field: clicking it focuses the input with no click-forwarding JS. */
-  align-self: stretch;
-  margin: -0.3125rem -0.5rem -0.3125rem 0;
-  padding: 0.5625rem 0.75rem 0.5625rem 0.25rem;
-}
-
-[k="tags-input"]:has([k="tags-input-field"]:disabled) {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-[k="tags-input-field"]::placeholder {
+[k="tags-input"]:empty::before {
+  content: attr(placeholder);
   color: hsl(var(--k-muted-foreground));
 }
 
-/* A Tag is a readonly input with k="chip": size it to its text and hide the
-   caret; everything else comes from Chip. */
-input[k="chip"] {
-  field-sizing: content;
-  min-width: 0;
-  caret-color: transparent;
-  cursor: default;
+/* A Tag is a checked checkbox with k="chip": an atom to the editor, drawn as
+   a chip whose label is its value. Clicks pass through to place the caret. */
+[k="tags-input"] > [k="chip"] {
+  margin: 0 0.375rem 0 0;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+[k="tags-input"] > [k="chip"]::after {
+  content: attr(value);
 }

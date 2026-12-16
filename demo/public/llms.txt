@@ -1067,19 +1067,18 @@ Form wrapper that runs native validation before your submit handler.
 - Bring your own submit in `onValid` (e.g. `e.preventDefault()` then POST).
 
 #### TagsInput
-Composable token field: the app renders the tags, TagsInput makes them look and act like one input.
+Editable token box: a plaintext contenteditable whose tags are native checkboxes, so editing and form submission are the browser’s.
 
 ```tsx
-<TagsInput>
-  {tags.map((t) => <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />)}
-  <TagsInput.Field onChange={(e) => { add(e.currentTarget.value); e.currentTarget.value = ''; }} />
+<TagsInput aria-label="Tags" placeholder="Add a tag…">
+  {tags.map((t) => <TagsInput.Tag key={t} name="tags" value={t} />)}
 </TagsInput>
 ```
 
-- State-free: you own the tag array. Dedupe, max and validation are app code, so the library ships no state machine.
-- `TagsInput.Tag` is a `readonly` `<input>` styled as a chip, so `name`/`value` submit natively — give every tag the same `name` and read `formData.getAll(name)`. Backspace/Delete on a focused tag moves focus to its neighbour, empties it and fires a native `change`: a Tag’s `onChange` means "remove me".
-- `TagsInput.Field` is `<input form="">`, detached from any enclosing form: Enter never submits and the draft text is never sent, while the browser still fires `change` on Enter (and on blur) — treat it as "add a tag". Backspace in the empty field focuses the last tag.
-- The keyboard behaviour is a default `onKeyDown`; passing your own `onKeyDown` replaces it. The field stretches over the box’s empty space, so clicking after the last tag focuses it.
+- The box is `contenteditable="plaintext-only"` and each `TagsInput.Tag` is a checked `<input type="checkbox" name value>` drawn as a Chip. The editor treats tags as atoms, so typing, caret movement over tags, and Backspace/Delete (or deleting a selection) are all native.
+- Tags submit with the form natively: read them with `formData.getAll(name)`. A deleted tag is simply gone from the DOM and the form, and the box fires a native, bubbling `input`; sync your state from FormData there.
+- Enter fires `change` on the box with the typed text as its `textContent`, then clears it and puts the caret at the end. Undo/redo are blocked so they cannot resurrect tags your state already dropped.
+- The library ships one `beforeinput` handler; there is no separate text field. Give the box an `aria-label`; each tag is labelled by its value.
 
 #### PasswordInput
 Native password input with a Show/Hide reveal toggle.

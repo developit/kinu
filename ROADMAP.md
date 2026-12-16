@@ -325,19 +325,21 @@ rides `--custom` commands exactly like `Carousel`'s `--prev`/`--next`.
 old-Safari fallback.
 
 ### CTL-3 — `TagsInput`
-**Status:** DONE (redesigned) · **Priority:** P2 · **Mechanism:** composition, zero
-state, every part a native `<input>`. **Renders:** `<div k="tags-input">` around
-app-rendered `TagsInput.Tag`s (`<input readonly k="chip" name value>`, so tags submit
-natively and take Chip's styles, sized by `field-sizing: content`) and
-`TagsInput.Field` (`<input form="">`, detached from the enclosing form, so Enter
-never submits and the native `change` on Enter/blur is "add a tag"). One shared
-default `onKeyDown`: Backspace in the empty field focuses the last tag;
-Backspace/Delete on a tag focuses its neighbour and fires `change` on it, so a
-Tag's `onChange` is "remove me". No × button, no hidden inputs.
-**Rejected:** folding the keydown handling into the global hotkey listener —
-measured +20 B gzipped, and it would drag the hotkey code into TagsInput.
-**Decision:** the first cut (a ref-managed chip list with `separator`/`max`/
-`duplicates` props) cost ~500 B gzipped; those props are one line of app code each.
+**Status:** DONE (redesigned) · **Priority:** P2 · **Mechanism:** a plaintext
+editor with native atoms. **Renders:** `<div k="tags-input" contenteditable=
+"plaintext-only" role="textbox">` holding app-rendered `TagsInput.Tag`s, each a
+checked `<input type="checkbox" k="chip" name value>` drawn as a Chip
+(`::after { content: attr(value) }`). The editor treats the checkboxes as atoms,
+so typing, caret movement over tags and Backspace/Delete are native, and tags
+submit natively (`formData.getAll`). The only JS is one `beforeinput` handler:
+Enter fires `change` (typed text = the box's `textContent`), clears the text and
+restores the caret; undo/redo are blocked so they cannot resurrect dropped tags.
+**Decision:** read-only text inputs, `<select>` and `<textarea>` break caret
+movement inside contenteditable; checkboxes and `<span contenteditable=false>`
+do not, and only the checkbox is also a form control. Earlier cuts (a ref-managed
+chip list, ~500 B; then read-only input tags + a `form=""` field) are superseded.
+**Rejected:** folding key handling into the global hotkey listener (+20 B);
+customizable `<select multiple>` (Chromium-only, classic-listbox fallback).
 
 ### CTL-4 — `PasswordInput`
 **Status:** READY · **Priority:** P2 · **Mechanism:** native input + a reveal toggle
