@@ -1,16 +1,13 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {forwardRef} from '../../lib/forwardref';
 import type {AvatarGroupOwnProps, AvatarProps} from './types';
 import './style.css';
 
-const AvatarBase = /*#__PURE__*/ forwardRef(function AvatarBase({
-  children,
-  alt,
-  ...props
-}: AvatarProps) {
+function AvatarBase({children, alt, ...props}: AvatarProps) {
   const fallback = children ?? alt ?? '';
-  return <img k="avatar" alt={String(fallback)} {...props} />;
-});
+  // Preact 11 types <img> as a union keyed on `alt`/`role`; `AvatarProps`
+  // flattens it via `Omit`, widening `role` past what TS will accept here.
+  return <img k="avatar" alt={String(fallback)} {...(props as Omit<typeof props, 'role'>)} />;
+}
 
 const AvatarGroup = createSimpleComponent<'div', AvatarGroupOwnProps>(
   'avatar-group',

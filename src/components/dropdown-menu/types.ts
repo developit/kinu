@@ -1,5 +1,5 @@
 import type {JSX} from 'preact';
-import type {BaseProps, RequiredChildrenProps} from '../../types/component-props';
+import type {BaseProps, RequiredChildrenProps, HTMLProps} from '../../types/component-props';
 
 export interface DropdownMenuOwnProps extends RequiredChildrenProps {
   /**
@@ -42,7 +42,7 @@ export interface DropdownMenuContentOwnProps {
 }
 
 export type DropdownMenuTriggerProps = DropdownMenuTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;
 
 export type DropdownMenuContentProps = DropdownMenuContentOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof DropdownMenuContentOwnProps>;

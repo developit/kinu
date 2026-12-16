@@ -9,5 +9,5 @@ export const Switch = createSimpleComponent<'input', SwitchOwnProps>(
   {
     role: 'switch',
     type: 'checkbox',
-  } as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  } as Partial<JSX.IntrinsicElements['input']>,
 );

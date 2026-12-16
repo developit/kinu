@@ -6,5 +6,5 @@ import './style.css';
 export const TimePicker = createSimpleComponent<'input', TimePickerOwnProps>(
   'time-picker',
   'input',
-  {type: 'time'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'time'} as Partial<JSX.IntrinsicElements['input']>,
 );

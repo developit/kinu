@@ -1,8 +1,7 @@
-import {forwardRef} from '../../lib/forwardref';
 import type {AspectRatioProps} from './types';
 import './style.css';
 
-export const AspectRatio = /*#__PURE__*/ forwardRef(function AspectRatio({
+export function AspectRatio({
   ratio,
   style,
   ...props
@@ -20,4 +19,4 @@ export const AspectRatio = /*#__PURE__*/ forwardRef(function AspectRatio({
       style={mergedStyle}
     />
   );
-});
+}

@@ -1,5 +1,5 @@
 import type {JSX} from 'preact';
-import type {BaseProps, RequiredChildrenProps} from '../../types/component-props';
+import type {BaseProps, RequiredChildrenProps, HTMLProps} from '../../types/component-props';
 
 export interface DrawerOwnProps extends RequiredChildrenProps {
   /**
@@ -25,10 +25,10 @@ export interface DrawerCloseOwnProps extends BaseProps {
 }
 
 export type DrawerTriggerProps = DrawerTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;
 
 export type DrawerContentProps = DrawerContentOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof DrawerContentOwnProps>;
 
 export type DrawerCloseProps = DrawerCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;

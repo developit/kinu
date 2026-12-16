@@ -6,5 +6,5 @@ import './style.css';
 export const FileUpload = createSimpleComponent<'input', FileUploadOwnProps>(
   'file-upload',
   'input',
-  {type: 'file'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'file'} as Partial<JSX.IntrinsicElements['input']>,
 );

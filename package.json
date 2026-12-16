@@ -38,17 +38,16 @@
     "release": "changeset publish"
   },
   "peerDependencies": {
-    "preact": "^10.26.8"
+    "preact": "^10.26.8 || ^11.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
     "@changesets/cli": "^2.29.8",
-    "@preact/preset-vite": "^2.10.1",
+    "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.15.30",
     "jsdom": "^30.0.1",
-    "preact": "^10.26.9",
-    "preact-forwardref": "^0.2.0",
-    "preact-render-to-string": "^6.5.11",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.0.6"

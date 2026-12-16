@@ -1,5 +1,5 @@
 import type {JSX} from 'preact';
-import type {BaseProps, RequiredChildrenProps} from '../../types/component-props';
+import type {BaseProps, RequiredChildrenProps, HTMLProps} from '../../types/component-props';
 
 export interface SheetOwnProps extends RequiredChildrenProps {
   /**
@@ -25,10 +25,10 @@ export interface SheetCloseOwnProps extends BaseProps {
 }
 
 export type SheetTriggerProps = SheetTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;
 
 export type SheetContentProps = SheetContentOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof SheetContentOwnProps>;
 
 export type SheetCloseProps = SheetCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;

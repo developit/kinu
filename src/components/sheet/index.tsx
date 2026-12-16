@@ -1,7 +1,7 @@
+import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {forwardRef} from '../../lib/forwardref';
 import {installCommands, installDialogsDropdowns, installSwipe} from '../../lib/commands';
 import type {
   SheetOwnProps,
@@ -26,20 +26,20 @@ export function Sheet({id: idProp, children}: SheetOwnProps) {
   );
 }
 
-export const SheetTrigger = /*#__PURE__*/ forwardRef(function SheetTrigger({
+export function SheetTrigger({
   children,
   ...props
 }: SheetTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'show-modal',
   });
-});
+}
 
-export const SheetContent = /*#__PURE__*/ forwardRef(function SheetContent({
+export function SheetContent({
   id,
   children,
   ...props
@@ -52,20 +52,20 @@ export const SheetContent = /*#__PURE__*/ forwardRef(function SheetContent({
       <div k="sheet-panel">{children}</div>
     </dialog>
   );
-});
+}
 
-export const SheetClose = /*#__PURE__*/ forwardRef(function SheetClose({
+export function SheetClose({
   children,
   ...props
 }: SheetCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'close',
   });
-});
+}
 
 Sheet.Trigger = SheetTrigger;
 Sheet.Content = SheetContent;

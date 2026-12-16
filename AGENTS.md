@@ -25,17 +25,15 @@ export const Button = createSimpleComponent('button', 'button');
 
 ### Ref Forwarding
 
-Every component that renders a DOM element forwards `ref` to it. The mechanism lives in `src/lib/forwardref.ts`: a component
-function is tagged with `_pf`, and an `options._diff` hook moves `vnode.ref` back into `vnode.props` for tagged components. So
-`ref` arrives as an ordinary prop and reaches the element via the same `{...props}` spread as everything else — there is no
-second `ref` argument, and no wrapper component.
+Every component that renders a DOM element forwards `ref` to it. Kinu adds no machinery for this: Preact 11 passes `ref` to
+function components as an ordinary prop, so it reaches the element via the same `{...props}` spread as everything else. Write
+components as plain functions — no `forwardRef()` wrapper, no second `ref` argument.
 
-Two rules keep this from regressing:
+On Preact 10, `ref` on a function component still resolves to the component instance, so refs don't reach the DOM there.
 
-- Hand-written components wrap their function in `forwardRef()`, prefixed with `/*#__PURE__*/`. `forwardRef` tags the function
-  it is given, which bundlers read as a side effect; without the annotation the component can no longer be tree-shaken.
-- `createSimpleComponent` tags its own local (`Wrap._pf = Wrap`) rather than calling `forwardRef`, for the same reason — a call
-  there would make every component the factory builds unshakeable.
+When typing props, don't reference `JSX.HTMLAttributes`: Preact 11 moved it to the module top level. Use
+`JSX.IntrinsicElements[tag]` (or `HTMLProps` from `src/types/component-props.ts` for element-agnostic Triggers/Closes), which
+resolve on both majors.
 
 `createSimpleComponent`'s fourth argument is a component-internal ref callback. It is only ever handed an element, never `null`;
 whatever it returns is run as its cleanup on detach.

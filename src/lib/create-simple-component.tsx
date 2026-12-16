@@ -1,5 +1,4 @@
 import {h, type JSX, type Component} from 'preact';
-import type {RefForwardingComponent} from './forwardref';
 import type {Ref, SimpleComponentProps} from '../types/component-props';
 
 /** Whatever a ref callback returned — only honored when it's a function. */
@@ -69,7 +68,7 @@ export function createSimpleComponent<
   P extends object = Record<string, never>,
 >(
   name: string,
-  tag: T | ((props: P & JSX.IntrinsicElements[T]) => T) = 'div' as T,
+  tag: T | ((props: SimpleComponentProps<T, P>) => T) = 'div' as T,
   defaultProps?: Partial<JSX.IntrinsicElements[T]>,
   ref?: RefCallbackWithCleanup<HTMLElementTagNameMap[T]>,
 ) {
@@ -77,10 +76,7 @@ export function createSimpleComponent<
 
   const defaultDescriptors = Object.getOwnPropertyDescriptors(defaultProps || {});
 
-  const Wrap: RefForwardingComponent<Props> = function Wrap(
-    this: ComponentInstance,
-    props: Props,
-  ) {
+  function Wrap(this: ComponentInstance, props: Props) {
     let normalizedProps = props;
     if (defaultProps || ref) {
       // `Object.create` leaves the caller's props on the prototype chain so
@@ -100,17 +96,13 @@ export function createSimpleComponent<
       (normalizedProps as Props).ref = this.$_ref;
     }
     // Without defaults or a ref callback `normalizedProps` is still the
-    // caller's props bag; `ref` is already on it (forwardRef put it back), so
+    // caller's props bag; `ref` is already on it (Preact 11 passes it as a prop), so
     // it reaches the DOM element the same way `k` does. Cheaper than cloning.
     (normalizedProps as {k?: string}).k = name;
     const resolvedTag = typeof tag === 'function' ? tag(props) : tag;
     return h(resolvedTag, normalizedProps);
-  };
+  }
 
-  // Equivalent to wrapping in `forwardRef()`, but tagging a local keeps this
-  // whole factory analyzable as side-effect free, so bundlers can drop the
-  // components an app doesn't use.
-  Wrap._pf = Wrap;
   Wrap.displayName = name;
   return Wrap;
 }

@@ -1,7 +1,6 @@
 import {createContext, type ComponentProps} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {forwardRef} from '../../lib/forwardref';
 import {installCommands} from '../../lib/commands';
 import type {
   CarouselOwnProps,
@@ -43,42 +42,42 @@ const CarouselContentRoot = createSimpleComponent<'div', CarouselContentOwnProps
   },
 );
 
-export const CarouselContent = /*#__PURE__*/ forwardRef(function CarouselContent(
+export function CarouselContent(
   props: ComponentProps<typeof CarouselContentRoot>,
 ) {
   const id = useContext(IdCtx);
   return <CarouselContentRoot {...props} id={id} />;
-});
+}
 
 export const CarouselItem = createSimpleComponent<'div', CarouselItemOwnProps>(
   'carousel-item',
   'div',
 );
 
-export const CarouselPrevious = /*#__PURE__*/ forwardRef(function CarouselPrevious({
+export function CarouselPrevious({
   children,
   commandFor: _commandFor,
   command: _command,
   ...props
-}: CarouselPreviousOwnProps & JSX.HTMLAttributes<HTMLButtonElement>) {
+}: CarouselPreviousOwnProps & JSX.IntrinsicElements['button']) {
   const id = useContext(IdCtx);
   return (
     <button type="button" {...props} k="carousel-previous" command="--prev" commandfor={id ?? undefined}>
       {children}
     </button>
   );
-});
+}
 
-export const CarouselNext = /*#__PURE__*/ forwardRef(function CarouselNext({
+export function CarouselNext({
   children,
   commandFor: _commandFor,
   command: _command,
   ...props
-}: CarouselNextOwnProps & JSX.HTMLAttributes<HTMLButtonElement>) {
+}: CarouselNextOwnProps & JSX.IntrinsicElements['button']) {
   const id = useContext(IdCtx);
   return (
     <button type="button" {...props} k="carousel-next" command="--next" commandfor={id ?? undefined}>
       {children}
     </button>
   );
-});
+}

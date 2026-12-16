@@ -1,5 +1,5 @@
 import type {JSX} from 'preact';
-import type {RequiredChildrenProps} from '../../types/component-props';
+import type {RequiredChildrenProps, HTMLProps} from '../../types/component-props';
 
 export interface AlertDialogOwnProps extends RequiredChildrenProps {
   /**
@@ -20,4 +20,4 @@ export type AlertDialogContentProps = JSX.IntrinsicElements['dialog'];
  * Props for AlertDialog.Trigger and AlertDialog.Close.
  */
 export type AlertDialogTriggerProps =
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;

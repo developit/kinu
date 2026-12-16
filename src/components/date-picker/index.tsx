@@ -6,5 +6,5 @@ import './style.css';
 export const DatePicker = createSimpleComponent<'input', DatePickerOwnProps>(
   'date-picker',
   'input',
-  {type: 'date'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'date'} as Partial<JSX.IntrinsicElements['input']>,
 );

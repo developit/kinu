@@ -1,4 +1,4 @@
-import type {ComponentChildren, JSX, RefObject} from 'preact';
+import type {ComponentChildren, JSX} from 'preact';
 
 /**
  * A ref callback. May return a cleanup function, which is run in place of the
@@ -13,6 +13,12 @@ import type {ComponentChildren, JSX, RefObject} from 'preact';
 export type RefCallback<T> = {
   ref(el: T | null): void;
 }['ref'];
+
+/**
+ * An object ref. Spelled out rather than taken from preact: Preact 10's
+ * `RefObject<T>` is `{current: T | null}`, Preact 11's is `{current: T}`.
+ */
+export type RefObject<T> = {current: T | null};
 
 /** Either shape of ref a component accepts. */
 export type Ref<T> = RefObject<T> | RefCallback<T>;
@@ -86,3 +92,12 @@ export interface RequiredChildrenProps extends BaseProps {
    */
   children: ComponentChildren;
 }
+
+/**
+ * Props for a component that may end up on any HTML element (Triggers and
+ * Closes, which apply their props to their child). Spelled via
+ * `IntrinsicElements` because Preact 11 moved `HTMLAttributes` out of `JSX`.
+ */
+export type HTMLProps = Omit<JSX.IntrinsicElements['div'], 'ref'> & {
+  ref?: Ref<HTMLElement>;
+};
