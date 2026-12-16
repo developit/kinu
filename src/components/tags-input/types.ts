@@ -10,3 +10,16 @@ export interface TagsInputOwnProps extends BaseProps {
 
 export type TagsInputProps = TagsInputOwnProps &
   Omit<JSX.IntrinsicElements['div'], keyof TagsInputOwnProps | 'k' | 'ref'>;
+
+export interface TagsInputTagOwnProps extends BaseProps {
+  /**
+   * Form field name; give every tag the same one and read them with
+   * `formData.getAll(name)`.
+   */
+  name?: string;
+
+  /**
+   * The tag's text, also its submitted value.
+   */
+  value: string;
+}

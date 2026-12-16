@@ -43,3 +43,12 @@
 [k="tags-input-field"]::placeholder {
   color: hsl(var(--k-muted-foreground));
 }
+
+/* A Tag is a readonly input with k="chip": size it to its text and hide the
+   caret; everything else comes from Chip. */
+input[k="chip"] {
+  field-sizing: content;
+  min-width: 0;
+  caret-color: transparent;
+  cursor: default;
+}
