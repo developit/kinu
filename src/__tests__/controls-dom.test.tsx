@@ -105,5 +105,29 @@ describe('attribute-driven controls (DOM)', () => {
     expect(removed).toHaveBeenCalledTimes(2);
   });
 
+  it('TagsInput.values reads adds and removals from the DOM', () => {
+    const el = root();
+    const seen: string[][] = [];
+    render(
+      <TagsInput onChange={(e) => seen.push(TagsInput.values(e))}>
+        <TagsInput.Tag name="tags" value="a" />
+        <TagsInput.Tag name="tags" value="b" />
+        <TagsInput.Field />
+      </TagsInput>,
+      el,
+    );
+    const [a, , field] = el.querySelectorAll('input');
+    const change = (t: HTMLElement) => t.dispatchEvent(new Event('change', {bubbles: true}));
+    field.value = ' c ';
+    change(field);
+    expect(seen.at(-1)).toEqual(['a', 'b', 'c']);
+    expect(field.value).toBe('');
+    field.value = 'a';
+    change(field);
+    expect(seen.at(-1)).toEqual(['a', 'b']); // deduped
+    a.dispatchEvent(new KeyboardEvent('keydown', {key: 'Delete', bubbles: true}));
+    expect(seen.at(-1)).toEqual(['b']);
+  });
+
 
 });

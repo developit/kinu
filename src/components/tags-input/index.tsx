@@ -40,7 +40,24 @@ const Field = createSimpleComponent<'input', object>('tags-input-field', 'input'
   onKeyDown,
 });
 
+/**
+ * Read the tags from a TagsInput `change` event: every non-empty value in DOM
+ * order, trimmed and deduped. Field and Tag `change` events both bubble to the
+ * root, and the DOM already holds the answer (a removed Tag has been emptied,
+ * a committed draft is still in the Field), so one root handler covers adding
+ * and removing. Clears the Field.
+ */
+function values(e: Event) {
+  const tags = new Set<string>();
+  for (const input of (e.currentTarget as Element).querySelectorAll('input')) {
+    const v = input.value.trim();
+    if (v) tags.add(v);
+    if (!input.readOnly) input.value = '';
+  }
+  return [...tags];
+}
+
 export const TagsInput = Object.assign(
   createSimpleComponent<'div', TagsInputOwnProps>('tags-input', 'div'),
-  {Tag, Field},
+  {Tag, Field, values},
 );
