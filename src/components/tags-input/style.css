@@ -1,16 +1,21 @@
+/* Same control tokens as Input. Each line box is the control height minus
+   2px padding and the border, so typed text centres exactly as in Input, and
+   wrapped rows of 26px chips get a 4px gap. */
 [k="tags-input"] {
-  min-height: 2.5rem;
-  padding: 0.3125rem 0.75rem;
+  min-height: var(--k-control-h, 2.5rem);
+  padding: 2px var(--k-control-px, 0.75rem);
   border: 1px solid hsl(var(--k-input));
   border-radius: var(--k-radius);
   background: hsl(var(--k-background));
-  font-size: 0.875rem;
-  line-height: 1.75rem;
+  font: inherit;
+  font-size: var(--k-control-font, 0.875rem);
+  line-height: calc(var(--k-control-h, 2.5rem) - 6px);
   outline: none;
 }
 
-[k="tags-input"]:focus {
-  box-shadow: 0 0 0 2px hsl(var(--k-ring));
+[k="tags-input"]:focus-visible {
+  border-color: var(--k-focus-border);
+  box-shadow: var(--k-focus-ring);
 }
 
 [k="tags-input"][invalid] {

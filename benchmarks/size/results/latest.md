@@ -1,6 +1,6 @@
 # Kinu size benchmarks
 
-Generated at: 2026-12-16T22:46:22.776Z
+Generated at: 2026-12-16T23:07:24.744Z
 
 ## Aggregate scenarios
 
@@ -8,7 +8,7 @@ Generated at: 2026-12-16T22:46:22.776Z
 | --- | ---: | ---: | ---: | ---: | ---: |
 | One component (Button) | 0.49 | 0.3 | 2.76 | 0.76 | 1.06 |
 | A few components (Button + Input + Dialog + Popover + Tabs) | 0.98 | 0.49 | 13.92 | 2.81 | 3.31 |
-| Nearly all components (namespace import) | 20.08 | 5.94 | 87.17 | 15.15 | 21.09 |
+| Nearly all components (namespace import) | 20.08 | 5.94 | 87.31 | 15.15 | 21.09 |
 
 ## Per-component (isolated import)
 
@@ -32,7 +32,7 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | carousel | 3.5 | 1.38 | 0.67 | 0.36 | 1.74 |
 | spinner | 0.3 | 0.21 | 7.39 | 1.47 | 1.68 |
 | list | 2.39 | 1.05 | 1.11 | 0.48 | 1.53 |
-| tags-input | 1.07 | 0.62 | 2.48 | 0.78 | 1.4 |
+| tags-input | 1.07 | 0.62 | 2.62 | 0.82 | 1.44 |
 | hotkey | 2.52 | 1.17 | 0.02 | 0.04 | 1.21 |
 | code | 1.37 | 0.67 | 1.09 | 0.46 | 1.12 |
 | chip | 1.01 | 0.51 | 1.93 | 0.6 | 1.11 |
