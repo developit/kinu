@@ -1,0 +1,54 @@
+[k="tags-input"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid hsl(var(--k-input));
+  border-radius: var(--k-radius);
+  background: hsl(var(--k-background));
+}
+
+[k="tags-input"]:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--k-ring));
+}
+
+[k="tags-input"]:has(:user-invalid),
+[k="tags-input"][invalid] {
+  border-color: hsl(var(--k-destructive));
+}
+
+[k="tags-input-field"] {
+  flex: 1;
+  min-width: 6rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  /* Stretch to the box's edges so the empty area after the last tag is all
+     field: clicking it focuses the input with no click-forwarding JS. */
+  align-self: stretch;
+  margin: -0.3125rem -0.5rem -0.3125rem 0;
+  padding: 0.5625rem 0.75rem 0.5625rem 0.25rem;
+}
+
+[k="tags-input"]:has([k="tags-input-field"]:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[k="tags-input-field"]::placeholder {
+  color: hsl(var(--k-muted-foreground));
+}
+
+/* A Tag is a readonly input with k="chip": size it to its text and hide the
+   caret; everything else comes from Chip. */
+input[k="chip"] {
+  field-sizing: content;
+  min-width: 0;
+  caret-color: transparent;
+  cursor: default;
+}

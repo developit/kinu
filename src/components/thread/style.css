@@ -1,0 +1,25 @@
+[k="thread"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+[k="thread"][scrollable] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Stick-to-bottom with zero JS: messages opt out of scroll anchoring, leaving
+   a 1px ::after as the only anchor candidate, so the browser keeps the bottom
+   in view as messages are appended. Where scroll anchoring is unsupported it
+   degrades to a normal scroll container. */
+[k="thread"][scrollable] > * {
+  overflow-anchor: none;
+}
+
+[k="thread"][scrollable]::after {
+  content: "";
+  flex-shrink: 0;
+  height: 1px;
+  overflow-anchor: auto;
+}
