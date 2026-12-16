@@ -97,11 +97,27 @@
     transform: none;
   }
   [k="sidebar"]::backdrop {
-    background-color: hsl(var(--k-background) / 0.96);
-    backdrop-filter: blur(3px);
+    /* The swipe animation owns opacity. Fade the tint and blur separately
+       so opening and closing can transition independently of scroll. */
+    background-color: transparent;
     overscroll-behavior: contain;
     overflow: auto;
     scrollbar-width: none;
+    transition:
+      background-color 300ms var(--k-ease),
+      backdrop-filter 300ms var(--k-ease),
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  [k="sidebar"][open]::backdrop {
+    background-color: hsl(var(--k-background) / 0.4);
+    backdrop-filter: blur(3px) saturate(140%);
+  }
+  @starting-style {
+    [k="sidebar"][open]::backdrop {
+      background-color: transparent;
+      backdrop-filter: none;
+    }
   }
 }
 
@@ -153,6 +169,16 @@
     scroll-snap-align: end;
     scroll-snap-stop: always;
   }
+  /* Span the panel rows so the shadow follows the panel as a single box. */
+  [k="sidebar"]::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    grid-column: 1 / 2;
+    grid-row: 1 / -1;
+    pointer-events: none;
+    box-shadow: 0 0 15px rgb(0 0 0 / 0.15);
+  }
   [k="sidebar"] > * {
     grid-column: 1;
     flex: none !important;
@@ -188,11 +214,9 @@
     [k="sidebar"] {
       scroll-timeline: --k-swipe inline;
     }
-    [k="sidebar"][open]::backdrop {
-      animation:
-        k-swipe-fade linear both reverse,
-        k-swipe-fade 300ms var(--k-ease);
-      animation-timeline: --k-swipe, auto;
+    [k="sidebar"]::backdrop {
+      animation: k-swipe-fade linear both reverse;
+      animation-timeline: --k-swipe;
     }
   }
 }
