@@ -2,7 +2,7 @@ import {createContext} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
 import {forwardRef} from '../../lib/forwardref';
-import {installCommands, installDialogsDropdowns} from '../../lib/commands';
+import {installCommands, installDialogsDropdowns, installSwipe} from '../../lib/commands';
 import type {
   DrawerOwnProps,
   DrawerTriggerOwnProps,
@@ -16,6 +16,7 @@ const IdCtx = createContext<string | undefined>(undefined);
 export function Drawer({id: idProp, children}: DrawerOwnProps) {
   installCommands();
   installDialogsDropdowns();
+  installSwipe();
   const gen = useId();
   const id = idProp ?? gen;
   return (
