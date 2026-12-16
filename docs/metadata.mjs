@@ -390,20 +390,6 @@ export default [
     ]
   },
   {
-    slug: 'hover-card',
-    title: 'Hover Card',
-    section: 'Components',
-    category: 'Data Display',
-    order: 8,
-    folder: 'hover-card',
-    description: 'Delayed hover preview card with trigger/content primitives.',
-    usage: `<HoverCard>\n  <HoverCardTrigger>Hover me</HoverCardTrigger>\n  <HoverCardContent>Details</HoverCardContent>\n</HoverCard>`,
-    notes: [
-      'Uses CSS-only timers for opening and closing.',
-      'Content positioning is handled via data attributes.'
-    ]
-  },
-  {
     slug: 'input',
     title: 'Input',
     section: 'Components',
@@ -499,7 +485,8 @@ export default [
     notes: [
       'Control placement with the placement attribute on PopoverContent.',
       'Set `mobile="drawer"` on PopoverContent to render as a bottom-sheet drawer on small screens (≤640px). It takes `--k-drawer-height` for a detent and `--k-theme-color` for the browser chrome at full height, same as Drawer.',
-      'Stays declarative thanks to the commands polyfill.'
+      'Stays declarative thanks to the commands polyfill.',
+      'For a hover card, add `interest`: `<Popover interest><PopoverTrigger><a href="/u/ada">@ada</a></PopoverTrigger><PopoverContent>…</PopoverContent></Popover>`. The trigger gets `interestfor` instead of a click command, so hover, keyboard focus or a touch long-press opens the content and leaving dismisses it. The trigger must be a link or a button. Content renders as `<div popover="hint">`, not a `<dialog>`, so it never takes focus. Interest Invokers ship in Chromium 142+; elsewhere CSS alone reveals the content on `:hover` / `:focus-within` (no touch long-press, and it is not in the top layer).'
     ]
   },
   {

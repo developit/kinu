@@ -29,6 +29,19 @@ Behaviour changes worth knowing if you relied on the old behaviour:
   which no `z-index` could fix.
 - **The adaptive `mobile="drawer"` conversion fires again.** Its `beforetoggle`
   interception listened on the bubble phase, and toggle events don't bubble.
+- **HoverCard is removed; use `<Popover interest>`.** A hover card is a
+  popover that opens on interest rather than on click, so Popover now does
+  both. `interest` gives its trigger `interestfor` in place of a click command
+  (hover, keyboard focus or a touch long-press opens the content, losing
+  interest closes it) and renders the content as a `<div popover="hint">` —
+  not a `<dialog>`, which would pull focus into the card when it opens. The
+  trigger must be a link or a button, the elements that can be interest
+  invokers. Where Interest Invokers are missing (Firefox and Safari today),
+  CSS alone reveals the content on `:hover` / `:focus-within` after the same
+  0.5s delay. No JavaScript in either case. To migrate, rename
+  `HoverCard`/`HoverCardTrigger`/`HoverCardContent` to
+  `Popover interest`/`PopoverTrigger`/`PopoverContent`, and make the trigger's
+  child a link or button.
 - **Drawer works on its own.** Every other swipe surface installed the swipe
   handlers; Drawer relied on one of them sharing the page, and on touch a
   Drawer by itself opened to a blank screen. Every overlay family now installs
@@ -37,7 +50,7 @@ Behaviour changes worth knowing if you relied on the old behaviour:
 **Styling and platform polish**
 
 - Squircle corners (`corner-shape`) on rounded-rectangle surfaces, and
-  translucent "material" surfaces on floating menus, hover cards and toasts —
+  translucent "material" surfaces on popovers, menus and toasts —
   all respecting `prefers-reduced-transparency`, `prefers-contrast` and
   `forced-colors`.
 - The elevation scale (`--k-shadow-1/2/3`) is now tinted from a single hue
@@ -133,12 +146,9 @@ Behaviour changes worth knowing if you relied on the old behaviour:
   assistive tech — no virtualization library.
 - Combobox and Listbox highlight matched substrings using the Custom Highlight
   API, with no wrapper elements or DOM mutation.
-- HoverCard wires up `interestfor` where Interest Invokers exist, so keyboard
-  focus and touch long-press can open it; the CSS `:hover` fallback is
-  unchanged elsewhere.
 
 **Smaller, too.** The overlay families now share one implementation of their
 Root/Trigger/Close/Content parts, and a pass
 over the command, swipe, menu-keyboard and toast code trimmed what was left, so
-everything above costs the whole library about 390 bytes of minified+gzipped
-JS.
+everything above costs the whole library about 260 bytes of minified+gzipped
+JS, with HoverCard's removal paying for part of it.

@@ -5,7 +5,7 @@
   anchor-scope: --k-trigger;
 }
 
-[k="popover"] > [commandfor],
+[k="popover"] > :is([commandfor], [interestfor]),
 [k="dropdown"] > [commandfor],
 [k="combobox"] > [k="combobox-input"] {
   anchor-name: --k-trigger;
@@ -89,6 +89,34 @@
   opacity: 1;
   transform: translateX(var(--tf-x)) scale(1);
   overscroll-behavior: contain;
+}
+
+/* <Popover interest> without Interest Invokers (Firefox, Safari): reveal the
+ * content in place on hover or focus, after the same 0.5s as the native
+ * interest-delay-start. It toggles visibility rather than display: visibility
+ * stays `visible` for the whole exit transition, so the card can still be
+ * hovered as it fades and the pointer can cross the gap from the trigger (an
+ * element leaving `display: none` stops being hit-testable at once), while
+ * staying `hidden` (unclickable, unfocusable) through the opening delay. */
+@supports not selector(:interest-source) {
+  [k="popover"][interest] > [k="popover-content"] {
+    display: block;
+    visibility: hidden;
+    pointer-events: auto;
+    transition-property: opacity, transform, visibility;
+  }
+
+  [k="popover"][interest]:is(:hover, :focus-within) > [k="popover-content"] {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(var(--tf-x)) scale(1);
+    transition-delay: 0.5s;
+  }
+
+  /* Back onto the card as it fades: return at once, not after the delay. */
+  [k="popover"][interest] > [k="popover-content"]:hover {
+    transition-delay: 0s;
+  }
 }
 
 @starting-style {

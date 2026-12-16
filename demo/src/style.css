@@ -4587,6 +4587,27 @@ body .example-demo {
   font-weight: 500;
 }
 
+/* Text that opens a hover card (<Popover interest>). It is a real
+ * button so that it can be an interest invoker, dressed as the text it wraps. */
+.hover-trigger {
+  all: unset;
+  cursor: default;
+  text-decoration: underline dotted hsl(var(--k-muted-foreground) / 0.6);
+  text-underline-offset: 3px;
+}
+
+.hover-trigger:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid hsl(var(--k-ring));
+  outline-offset: 2px;
+}
+
+/* Some triggers sit inside headings; don't let the card inherit their type. */
+.hover-trigger ~ [k="popover-content"] {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
 .budget-amount {
   font-size: 0.875rem;
   color: hsl(var(--k-muted-foreground));

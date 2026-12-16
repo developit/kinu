@@ -20,17 +20,18 @@ type Ctx = Context<string | undefined>;
  * The Root: installs the overlay document listeners, then publishes
  * the overlay's id — the caller's, or a generated one — to its parts. `k`
  * renders a wrapper element carrying that name, for families whose CSS keys
- * off one (Popover and DropdownMenu anchor their trigger through it).
+ * off one (Popover and DropdownMenu anchor their trigger through it); any
+ * other props land on that wrapper as attributes (Popover's `interest`).
  */
 export function overlayRoot<P extends {id?: string; children?: ComponentChildren}>(
   ctx: Ctx,
   k?: string,
   tag = 'span',
 ) {
-  return function Root({id, children}: P): VNode<any> {
+  return function Root({id, children, ...rest}: P): VNode<any> {
     installOverlays();
     const gen = useId();
-    return h(ctx.Provider, {value: id || gen}, k ? h(tag, {k}, children) : children);
+    return h(ctx.Provider, {value: id || gen}, k ? h(tag, {k, ...rest}, children) : children);
   };
 }
 
@@ -49,15 +50,16 @@ export function commandChild<P>(ctx: Ctx, command: string): RefForwardingCompone
  * The Content: the `<dialog>` itself, light-dismissable by default. `defaults`
  * sit between kinu's attributes and the caller's, so a family can change the
  * defaults (AlertDialog's `closedby`, Popover's `popover`) and the caller can
- * still override either.
+ * still override either. `tag` swaps the `<dialog>` for another element.
  */
 export function overlayContent<P extends {id?: string}>(
   ctx: Ctx,
   k: string,
   defaults?: object,
+  tag = 'dialog',
 ): RefForwardingComponent<P> {
   return forwardRef(({id, ...props}: P) => {
     const ctxId = useContext(ctx);
-    return h('dialog', {k, id: id || ctxId, closedby: 'any', ...defaults, ...props});
+    return h(tag, {k, id: id || ctxId, closedby: 'any', ...defaults, ...props});
   }) as RefForwardingComponent<P>;
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-18T15:47:39.264Z",
+  "generatedAt": "2026-12-16T12:58:07.872Z",
   "results": [
     {
       "id": "one-component",
@@ -11,16 +11,16 @@
     {
       "id": "few-components",
       "label": "A few components (Button + Input + Dialog + Popover + Tabs)",
-      "raw": 21901,
-      "gzip": 5475,
-      "brotli": 4804
+      "raw": 22446,
+      "gzip": 5618,
+      "brotli": 4928
     },
     {
       "id": "nearly-all-components",
       "label": "Nearly all components (namespace import)",
-      "raw": 108127,
-      "gzip": 22353,
-      "brotli": 19349
+      "raw": 105543,
+      "gzip": 21756,
+      "brotli": 18904
     }
   ]
 }

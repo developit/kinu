@@ -130,7 +130,7 @@
    * Surface shadows by role; a theme retunes all elevated surfaces
    * by overriding these three. Ordered low → high:
    *   1  resting   — cards
-   *   2  floating  — popovers, dropdowns, menus, hover-cards, combobox
+   *   2  floating  — popovers, dropdowns, menus, combobox
    *   3  modal     — dialogs, sheets, drawers (most elevated)
    *
    * Tinted from one hue rather than pure black, so shadows sit in the theme's

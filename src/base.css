@@ -41,7 +41,7 @@ button[k] {
 /* Prevent text selection on non-input components that don't house inputs,
  * for a native desktop/mobile app feel. Inputs and content-housing
  * containers (card, dialog, drawer, popover, sheet, table, tree, carousel,
- * combobox, hover-card, sidebar, etc.) are intentionally omitted so their
+ * combobox, sidebar, etc.) are intentionally omitted so their
  * inner text and form content remain selectable. */
 :where(
   button[k],
@@ -231,7 +231,6 @@ label[k] {
     [k="context-menu"],
     [k="combobox-list"],
     [k="listbox-list"],
-    [k="hover-card-content"],
     [k="tablist"],
     [k="tab"],
     [k="toast"],
@@ -296,7 +295,6 @@ label[k] {
     [k="context-menu"],
     [k="combobox-list"],
     [k="listbox-list"],
-    [k="hover-card-content"],
     [k="sheet-content"],
     [k="toast"]
   ) {
