@@ -325,16 +325,15 @@ rides `--custom` commands exactly like `Carousel`'s `--prev`/`--next`.
 old-Safari fallback.
 
 ### CTL-3 — `TagsInput`
-**Status:** READY · **Priority:** P2 · **Mechanism:** the one place a little array
-state is honest — a thin per-instance `refCb`, no framework store.
-**Renders:** `<div k="tags-input">` = a `Cluster` of `Chip`s + a bare `<input>`; a
-hidden form-associated field mirrors the value (JSON or CSV) so it submits natively.
-**Behavior:** Enter adds the typed token; `Backspace` on empty removes the last;
-click `×` on a chip removes it; each mutation re-writes the hidden field and
-dispatches `input`. Optionally compose `Combobox` for suggestions.
-**API:** `name`, `value?: string[]`, `separator?`, `max?`, `duplicates?`.
-**Demo impact:** deletes the hand-rolled label editor (Linear) and feature picker (Trip).
-**DoD delta:** SSR smoke case; document the value serialization format.
+**Status:** DONE (redesigned) · **Priority:** P2 · **Mechanism:** composition, zero
+state. **Renders:** `<div k="tags-input">` around app-rendered tags (usually `Chip`s)
++ `TagsInput.Field` = `<input form="">`. The app owns the array; the empty `form`
+attribute detaches the field from the enclosing form, so Enter never submits and the
+browser's native `change` (Enter or blur) is the "commit a tag" event. Forms get the
+tags from one hidden `<input name>` per tag (`formData.getAll`).
+**Decision:** the first cut (a ref-managed chip list with `separator`/`max`/
+`duplicates` props) cost ~500 B gzipped; each of those props is one line of app
+code, so they moved to the app.
 
 ### CTL-4 — `PasswordInput`
 **Status:** READY · **Priority:** P2 · **Mechanism:** native input + a reveal toggle
@@ -449,8 +448,8 @@ primitives. Ship the *chrome*, never an engine (no markdown parser, no model run
 
 ### CHT-2 — `Thread` (message list, stick-to-bottom)
 **Status:** READY · **Priority:** P2 · **Mechanism:** CSS, not a scroll loop
-**Renders:** `<div k="thread" scrollable>` · stick-to-bottom via
-`overflow-anchor:auto` (native) so new messages pin the viewport without the
+**Renders:** `<div k="thread" scrollable>` (bare factory) · stick-to-bottom via
+`overflow-anchor:auto` on a 1px `::after`, with messages opted out (native) so new messages pin the viewport without the
 `scrollTo(9e9)` effect the demo runs today. **DoD delta:** verify `overflow-anchor`
 behavior across engines; keep a one-line JS scroll-to-bottom as belt-and-braces only
 if a visual test shows drift.

@@ -8,7 +8,6 @@
   border: 1px solid hsl(var(--k-input));
   border-radius: var(--k-radius);
   background: hsl(var(--k-background));
-  cursor: text;
 }
 
 [k="tags-input"]:focus-within {
@@ -16,7 +15,7 @@
   box-shadow: 0 0 0 2px hsl(var(--k-ring));
 }
 
-[k="tags-input"]:user-invalid,
+[k="tags-input"]:has(:user-invalid),
 [k="tags-input"][invalid] {
   border-color: hsl(var(--k-destructive));
 }
@@ -29,7 +28,16 @@
   background: transparent;
   font: inherit;
   font-size: 0.875rem;
-  padding: 0.25rem;
+  /* Stretch to the box's edges so the empty area after the last tag is all
+     field: clicking it focuses the input with no click-forwarding JS. */
+  align-self: stretch;
+  margin: -0.3125rem -0.5rem -0.3125rem 0;
+  padding: 0.5625rem 0.75rem 0.5625rem 0.25rem;
+}
+
+[k="tags-input"]:has([k="tags-input-field"]:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 [k="tags-input-field"]::placeholder {

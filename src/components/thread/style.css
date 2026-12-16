@@ -9,17 +9,17 @@
   overscroll-behavior: contain;
 }
 
-/* Stick-to-bottom: content opts out of scroll anchoring so the browser pins to
-   the bottom anchor as messages are appended. Progressive enhancement — where
-   scroll anchoring is absent, it degrades to a normal scroll container. */
+/* Stick-to-bottom with zero JS: messages opt out of scroll anchoring, leaving
+   a 1px ::after as the only anchor candidate, so the browser keeps the bottom
+   in view as messages are appended. Where scroll anchoring is unsupported it
+   degrades to a normal scroll container. */
 [k="thread"][scrollable] > * {
   overflow-anchor: none;
 }
 
-[k="thread"][scrollable] > [k="thread-anchor"] {
-  overflow-anchor: auto;
-}
-
-[k="thread-anchor"] {
+[k="thread"][scrollable]::after {
+  content: "";
+  flex-shrink: 0;
   height: 1px;
+  overflow-anchor: auto;
 }
