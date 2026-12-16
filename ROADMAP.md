@@ -333,10 +333,7 @@ natively and take Chip's styles, sized by `field-sizing: content`) and
 never submits and the native `change` on Enter/blur is "add a tag"). One shared
 default `onKeyDown`: Backspace in the empty field focuses the last tag;
 Backspace/Delete on a tag focuses its neighbour and fires `change` on it, so a
-Tag's `onChange` is "remove me". No × button, no hidden inputs. Both `change`s
-bubble, so `<TagsInput onChange={(e) => setTags(TagsInput.values(e))}>` handles
-add and remove at once: `values` reads the DOM (non-empty values in order,
-trimmed, deduped) and clears the field.
+Tag's `onChange` is "remove me". No × button, no hidden inputs.
 **Rejected:** folding the keydown handling into the global hotkey listener —
 measured +20 B gzipped, and it would drag the hotkey code into TagsInput.
 **Decision:** the first cut (a ref-managed chip list with `separator`/`max`/
