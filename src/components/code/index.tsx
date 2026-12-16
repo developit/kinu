@@ -1,4 +1,5 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
+import {copyOnClick} from '../../lib/copy';
 import type {CodeOwnProps, CodeCopyOwnProps} from './types';
 import './style.css';
 
@@ -16,21 +17,10 @@ const CodeCopy = createSimpleComponent<'button', CodeCopyOwnProps>(
   'code-copy',
   'button',
   {type: 'button'},
-  (el: HTMLButtonElement) => {
-    const onClick = async () => {
-      const code = el.closest('[k="code"]');
-      const text = (code?.textContent ?? '').trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        el.toggleAttribute('copied', true);
-        setTimeout(() => el.toggleAttribute('copied', false), 1200);
-      } catch {
-        // Clipboard blocked or unavailable.
-      }
-    };
-    el.addEventListener('click', onClick);
-    return () => el.removeEventListener('click', onClick);
-  },
+  (el) =>
+    copyOnClick(el, () =>
+      (el.closest('[k="code"]')?.textContent ?? '').trim(),
+    ),
 );
 
 export const Code = Object.assign(CodeBase, {Copy: CodeCopy});

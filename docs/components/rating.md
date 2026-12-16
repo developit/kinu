@@ -7,30 +7,26 @@ Star rating built from a native radio group — form-associated, zero JavaScript
 ```tsx
 import {Rating} from 'kinu';
 
-<Rating name="score" value={3} />
+<Rating name="score" defaultValue={3} />
 ```
 
 ## Exports
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Rating | Component | — |
+| Rating | Component | `<input k="rating">` |
 
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| name | `string` | — | Form field name. The rating submits its value under this name. |
-| value | `number` | — | Initial rating (0 through `count`). |
-| count | `number` | 5 | Number of stars. |
-| readOnly | `boolean` | — | Render a non-interactive display of `value`. |
 | size | `RatingSize` | 'md' | Star size. |
 
 ## Notes
 
 - Zero JavaScript: a styled native `<input type="range">`. The fill follows the live value entirely in CSS — a thumb `box-shadow` paints the filled stars on WebKit and `::-moz-range-progress` on Firefox, masked into a star row; the star count reads from `max` via typed `attr()`.
-- Keyboard-accessible and form-submittable natively: set `name` and an initial `value`, arrow keys adjust, and the value submits with the form.
-- Pass `count` to change the number of stars (Baseline-2025 typed `attr()`; older engines fall back to 5), `readOnly` for a non-interactive display, and `size` (`sm`/`md`/`lg`) to scale.
+- Keyboard-accessible and form-submittable natively: set `name` and a `defaultValue`, arrow keys adjust, and the value submits with the form.
+- Its API is the native range: `max` sets the number of stars (default 5; read by CSS via Baseline-2025 typed `attr()`, older engines show 5), `defaultValue` / `value` the rating, `readOnly` a non-interactive display. `size` (`sm`/`md`/`lg`) scales the stars.
 
 ---
 

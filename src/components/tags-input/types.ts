@@ -5,7 +5,7 @@ export interface TagsInputOwnProps extends BaseProps {
   /**
    * Form field name. A hidden input submits the tags joined by `separator`.
    */
-  name?: string | null;
+  name?: string;
 
   /**
    * Initial tags.
@@ -32,7 +32,7 @@ export interface TagsInputOwnProps extends BaseProps {
   /**
    * Placeholder for the text input.
    */
-  placeholder?: string | null;
+  placeholder?: string;
 }
 
 export type TagsInputProps = TagsInputOwnProps &

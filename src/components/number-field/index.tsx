@@ -31,7 +31,6 @@ const NumberFieldInput = createSimpleComponent<'input', NumberFieldOwnProps>(
 );
 
 export function NumberField({id: idProp, ...props}: NumberFieldProps) {
-  installCommands();
   const generatedId = useId();
   const id = idProp ?? generatedId;
 

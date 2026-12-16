@@ -14,7 +14,7 @@ import {CopyButton} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| CopyButton | Component | — |
+| CopyButton | Component | `<button k="copy-button">` |
 
 ## Props
 

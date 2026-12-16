@@ -44,7 +44,6 @@ export function PasswordInput({
   defaultRevealed,
   ...props
 }: PasswordInputProps) {
-  installCommands();
   const generatedId = useId();
   const id = idProp ?? generatedId;
 

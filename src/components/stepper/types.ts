@@ -18,4 +18,4 @@ export interface StepOwnProps extends BaseProps {
   state?: StepState | null;
 }
 export type StepProps = StepOwnProps &
-  Omit<JSX.IntrinsicElements['li'], keyof StepOwnProps | 'k' | 'ref'>;
+  Omit<JSX.IntrinsicElements['li'], keyof StepOwnProps>;

@@ -6,105 +6,70 @@ import '../chip/style.css';
 import './style.css';
 
 // TagsInput is the one place a little array state is honest. Rather than a
-// framework store, a single per-mount ref manages the chips imperatively and
-// mirrors the value into a hidden form field. Config is read from data-*
-// attributes so the ref stays module-scoped (set up once, torn down on unmount)
-// and SSR-safe — the ref never runs without a DOM.
+// framework store, one per-mount ref manages the chips imperatively and mirrors
+// them into the hidden form field — which also carries the initial tags. Config
+// (`separator`, `max`, `duplicates`) is read from plain attributes, so the ref
+// stays module-scoped and SSR-safe.
 const TagsInputRoot = createSimpleComponent<'div', TagsInputOwnProps>(
   'tags-input',
   'div',
   {},
-  (root: HTMLElement) => {
-    const field = root.querySelector<HTMLInputElement>(
-      '[k="tags-input-field"]',
-    );
-    const hidden = root.querySelector<HTMLInputElement>(
-      '[k="tags-input-hidden"]',
-    );
-    if (!field || !hidden) return;
+  (root) => {
+    const [field, hidden] = root.querySelectorAll('input');
+    const sep = root.getAttribute('separator') || ',';
+    const max = +(root.getAttribute('max') || Infinity);
+    const dupes = root.hasAttribute('duplicates');
+    const tags = hidden.value ? hidden.value.split(sep) : [];
 
-    const separator = root.getAttribute('data-separator') || ',';
-    const maxAttr = root.getAttribute('data-max');
-    const max = maxAttr ? Number(maxAttr) : Number.POSITIVE_INFINITY;
-    const allowDuplicates = root.hasAttribute('data-duplicates');
-
-    let tags: string[] = [];
-    try {
-      tags = JSON.parse(root.getAttribute('data-value') || '[]');
-    } catch {
-      tags = [];
-    }
-
-    function sync() {
-      if (!hidden) return;
-      hidden.value = tags.join(separator);
-      hidden.dispatchEvent(new Event('input', {bubbles: true}));
-      hidden.dispatchEvent(new Event('change', {bubbles: true}));
-    }
-
-    function render() {
+    const update = (notify?: boolean) => {
       for (const chip of root.querySelectorAll('[k="chip"]')) chip.remove();
-      tags.forEach((tag, index) => {
+      tags.forEach((tag, i) => {
         const chip = document.createElement('button');
-        chip.setAttribute('k', 'chip');
         chip.type = 'button';
         chip.tabIndex = -1;
+        chip.setAttribute('k', 'chip');
         chip.textContent = tag;
-        const close = document.createElement('span');
-        close.setAttribute('k', 'chip-button');
-        close.setAttribute('role', 'button');
-        close.setAttribute('tabindex', '0');
-        close.setAttribute('aria-label', `Remove ${tag}`);
-        close.dataset.index = String(index);
-        close.textContent = '×';
-        chip.appendChild(close);
+        const x = chip.appendChild(document.createElement('span'));
+        x.setAttribute('k', 'chip-button');
+        x.setAttribute('role', 'button');
+        x.setAttribute('aria-label', `Remove ${tag}`);
+        x.tabIndex = 0;
+        x.dataset.i = `${i}`;
+        x.textContent = '×';
         root.insertBefore(chip, field);
       });
-    }
-
-    function addTag(text: string) {
-      const value = text.trim();
-      if (!value || tags.length >= max) return;
-      if (!allowDuplicates && tags.includes(value)) return;
-      tags.push(value);
-      render();
-      sync();
-    }
-
-    function removeAt(index: number) {
-      tags.splice(index, 1);
-      render();
-      sync();
-    }
-
-    const onKeydown = (e: KeyboardEvent) => {
-      if (!field) return;
-      if ((e.key === 'Enter' || e.key === separator) && field.value.trim()) {
-        e.preventDefault();
-        addTag(field.value);
-        field.value = '';
-      } else if (e.key === 'Backspace' && !field.value && tags.length) {
-        removeAt(tags.length - 1);
+      hidden.value = tags.join(sep);
+      if (notify) {
+        hidden.dispatchEvent(new Event('input', {bubbles: true}));
+        hidden.dispatchEvent(new Event('change', {bubbles: true}));
       }
     };
 
-    const onClick = (e: MouseEvent) => {
-      const close = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-        '[k="chip-button"]',
-      );
-      if (close) {
+    const onKeydown = (e: KeyboardEvent) => {
+      const v = field.value.trim();
+      if ((e.key === 'Enter' || e.key === sep) && v) {
         e.preventDefault();
-        removeAt(Number(close.dataset.index));
-      } else if (field && e.target === root) {
-        field.focus();
+        field.value = '';
+        if (tags.length < max && (dupes || !tags.includes(v))) {
+          tags.push(v);
+          update(true);
+        }
+      } else if (e.key === 'Backspace' && !field.value && tags.length) {
+        tags.pop();
+        update(true);
       }
+    };
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.dataset.i) {
+        tags.splice(+t.dataset.i, 1);
+        update(true);
+      } else if (t === root) field.focus();
     };
 
     field.addEventListener('keydown', onKeydown);
     root.addEventListener('click', onClick);
-    render();
-    sync();
-
+    update();
     return () => {
       field.removeEventListener('keydown', onKeydown);
       root.removeEventListener('click', onClick);
@@ -112,29 +77,16 @@ const TagsInputRoot = createSimpleComponent<'div', TagsInputOwnProps>(
   },
 );
 
-export function TagsInput({
-  name,
-  value,
-  separator = ',',
-  max,
-  duplicates,
-  placeholder,
-  ...props
-}: TagsInputProps) {
+export function TagsInput({name, value, placeholder, ...props}: TagsInputProps) {
   return (
-    <TagsInputRoot
-      data-separator={separator ?? ','}
-      data-value={JSON.stringify(value ?? [])}
-      data-max={max != null ? String(max) : undefined}
-      data-duplicates={duplicates ? '' : undefined}
-      {...props}
-    >
+    <TagsInputRoot {...props}>
+      <input k="tags-input-field" type="text" placeholder={placeholder} />
       <input
-        k="tags-input-field"
-        type="text"
-        placeholder={placeholder ?? undefined}
+        k="tags-input-hidden"
+        type="hidden"
+        name={name}
+        defaultValue={value?.join(props.separator || ',')}
       />
-      <input k="tags-input-hidden" type="hidden" name={name ?? undefined} />
     </TagsInputRoot>
   );
 }

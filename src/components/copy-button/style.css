@@ -27,11 +27,11 @@
 
 /* Label is CSS-rendered so the success state needs no JS text swap */
 [k="copy-button"]::after {
-  content: attr(data-label, "Copy");
+  content: attr(label, "Copy");
 }
 
 [k="copy-button"][copied]::after {
-  content: attr(data-copied, "Copied");
+  content: attr(copiedLabel, "Copied");
 }
 
 [k="copy-button"][copied] {
