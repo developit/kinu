@@ -1,5 +1,5 @@
 import type {JSX} from 'preact';
-import type {BaseProps, RequiredChildrenProps} from '../../types/component-props';
+import type {BaseProps, RequiredChildrenProps, HTMLProps} from '../../types/component-props';
 
 export interface PopoverOwnProps extends RequiredChildrenProps {
   /**
@@ -31,10 +31,10 @@ export interface PopoverCloseOwnProps extends BaseProps {
 }
 
 export type PopoverTriggerProps = PopoverTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;
 
 export type PopoverContentProps = PopoverContentOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof PopoverContentOwnProps>;
 
 export type PopoverCloseProps = PopoverCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>;
+  JSX.ElementChildrenAttribute & HTMLProps;

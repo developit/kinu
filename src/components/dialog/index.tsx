@@ -1,7 +1,7 @@
+import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {forwardRef} from '../../lib/forwardref';
 import {
   installAdaptiveCommands,
   installCommands,
@@ -23,11 +23,11 @@ export function Dialog({id: idProp, children}: DialogOwnProps) {
   return <IdCtx.Provider value={id}>{children}</IdCtx.Provider>;
 }
 
-export const DialogTrigger = /*#__PURE__*/ forwardRef(function DialogTrigger({
+export function DialogTrigger({
   children,
   ...props
 }: DialogTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   installCommands();
   installAdaptiveCommands();
   installDialogsDropdowns();
@@ -37,28 +37,28 @@ export const DialogTrigger = /*#__PURE__*/ forwardRef(function DialogTrigger({
     commandfor: id,
     command: 'show-modal',
   });
-});
+}
 
-export const DialogContent = /*#__PURE__*/ forwardRef(function DialogContent({
+export function DialogContent({
   id,
   ...props
 }: DialogContentOwnProps & JSX.IntrinsicElements['dialog']) {
   const ctx = useContext(IdCtx);
   return <dialog k="dialog-content" id={id ?? ctx} {...props} />;
-});
+}
 
-export const DialogClose = /*#__PURE__*/ forwardRef(function DialogClose({
+export function DialogClose({
   children,
   ...props
 }: DialogCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'close',
   });
-});
+}
 
 Dialog.Trigger = DialogTrigger;
 Dialog.Content = DialogContent;

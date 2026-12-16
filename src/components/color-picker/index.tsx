@@ -6,5 +6,5 @@ import './style.css';
 export const ColorPicker = createSimpleComponent<'input', ColorPickerOwnProps>(
   'color-picker',
   'input',
-  {type: 'color'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'color'} as Partial<JSX.IntrinsicElements['input']>,
 );

@@ -10,5 +10,5 @@ export const RadioGroup = createSimpleComponent<'div', RadioGroupOwnProps>(
 export const Radio = createSimpleComponent<'input', RadioOwnProps>(
   'radio',
   'input',
-  {type: 'radio'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'radio'} as Partial<JSX.IntrinsicElements['input']>,
 );

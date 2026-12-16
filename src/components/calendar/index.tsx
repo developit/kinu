@@ -6,5 +6,5 @@ import './style.css';
 export const Calendar = createSimpleComponent<'input', CalendarOwnProps>(
   'calendar',
   'input',
-  {type: 'date'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'date'} as Partial<JSX.IntrinsicElements['input']>,
 );

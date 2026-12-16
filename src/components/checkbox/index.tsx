@@ -6,5 +6,5 @@ import './style.css';
 export const Checkbox = createSimpleComponent<'input', CheckboxOwnProps>(
   'checkbox',
   'input',
-  {type: 'checkbox'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'checkbox'} as Partial<JSX.IntrinsicElements['input']>,
 );

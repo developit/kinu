@@ -1,7 +1,7 @@
+import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {forwardRef} from '../../lib/forwardref';
 import {
   installCommands,
   installAdaptiveCommands,
@@ -34,20 +34,20 @@ export function DropdownMenu({id: idProp, children}: DropdownMenuOwnProps) {
   );
 }
 
-export const DropdownMenuTrigger = /*#__PURE__*/ forwardRef(function DropdownMenuTrigger({
+export function DropdownMenuTrigger({
   children,
   ...props
 }: DropdownMenuTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandFor: id,
     command: 'show',
   });
-});
+}
 
-export const DropdownMenuContent = /*#__PURE__*/ forwardRef(function DropdownMenuContent({
+export function DropdownMenuContent({
   id,
   command = 'close',
   commandFor,
@@ -65,7 +65,7 @@ export const DropdownMenuContent = /*#__PURE__*/ forwardRef(function DropdownMen
       {...props}
     />
   );
-});
+}
 
 /** @deprecated Use `Item` instead. */
 export const DropdownMenuItem = Item;

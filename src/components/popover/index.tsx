@@ -1,7 +1,7 @@
+import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {forwardRef} from '../../lib/forwardref';
 import {installCommands, installAdaptiveCommands, installDialogsDropdowns, installSwipe} from '../../lib/commands';
 import type {
   PopoverOwnProps,
@@ -27,18 +27,18 @@ export function Popover({id: idProp, children}: PopoverOwnProps) {
   );
 }
 
-export const PopoverTrigger = /*#__PURE__*/ forwardRef(function PopoverTrigger({
+export function PopoverTrigger({
   children,
   ...props
 }: PopoverTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'show',
   });
-});
+}
 
 // addEventListener(
 //   'click',
@@ -56,23 +56,23 @@ export const PopoverTrigger = /*#__PURE__*/ forwardRef(function PopoverTrigger({
 //   true,
 // );
 
-export const PopoverContent = /*#__PURE__*/ forwardRef(function PopoverContent({
+export function PopoverContent({
   id,
   ...props
 }: PopoverContentOwnProps & JSX.IntrinsicElements['dialog']) {
   const ctx = useContext(IdCtx);
   return <dialog k="popover-content" id={id ?? ctx} {...props} />;
-});
+}
 
-export const PopoverClose = /*#__PURE__*/ forwardRef(function PopoverClose({
+export function PopoverClose({
   children,
   ...props
 }: PopoverCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'close',
   });
-});
+}

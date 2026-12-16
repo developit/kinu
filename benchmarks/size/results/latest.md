@@ -1,9 +1,9 @@
 # Kinu size benchmarks
 
-Generated at: 2026-08-15T18:28:06.312Z
+Generated at: 2026-12-16T12:58:20.542Z
 
 | Scenario | Raw (KiB) | Gzip (KiB) | Brotli (KiB) |
 | --- | ---: | ---: | ---: |
-| One component (Button) | 6.15 | 1.68 | 1.42 |
-| A few components (Button + Input + Dialog + Popover + Tabs) | 17.72 | 4 | 3.48 |
-| Nearly all components (namespace import) | 81.69 | 16.04 | 13.9 |
+| One component (Button) | 2.78 | 0.8 | 0.63 |
+| A few components (Button + Input + Dialog + Popover + Tabs) | 14.04 | 2.91 | 2.55 |
+| Nearly all components (namespace import) | 84.14 | 16.39 | 14.2 |

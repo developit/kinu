@@ -1,7 +1,7 @@
+import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
 import {useId, useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {forwardRef} from '../../lib/forwardref';
 import {installCommands, installDialogsDropdowns, installSwipe} from '../../lib/commands';
 import type {
   DrawerOwnProps,
@@ -26,39 +26,39 @@ export function Drawer({id: idProp, children}: DrawerOwnProps) {
   );
 }
 
-export const DrawerTrigger = /*#__PURE__*/ forwardRef(function DrawerTrigger({
+export function DrawerTrigger({
   children,
   ...props
 }: DrawerTriggerOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'show-modal',
   });
-});
+}
 
-export const DrawerContent = /*#__PURE__*/ forwardRef(function DrawerContent({
+export function DrawerContent({
   id,
   ...props
 }: DrawerContentOwnProps & JSX.IntrinsicElements['dialog']) {
   const ctx = useContext(IdCtx);
   return <dialog k="drawer-content" id={id ?? ctx} {...props} />;
-});
+}
 
-export const DrawerClose = /*#__PURE__*/ forwardRef(function DrawerClose({
+export function DrawerClose({
   children,
   ...props
 }: DrawerCloseOwnProps &
-  JSX.ElementChildrenAttribute & JSX.HTMLAttributes<HTMLElement>) {
+  JSX.ElementChildrenAttribute & HTMLProps) {
   const id = useContext(IdCtx);
   return applyPropsToChildren(children, {
     ...props,
     commandfor: id,
     command: 'close',
   });
-});
+}
 
 Drawer.Trigger = DrawerTrigger;
 Drawer.Content = DrawerContent;

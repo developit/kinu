@@ -11,7 +11,7 @@ function updateSlider(this: HTMLInputElement) {
 export const Slider = createSimpleComponent<'input', SliderOwnProps>(
   'slider',
   'input',
-  {type: 'range'} as Partial<JSX.HTMLAttributes<HTMLInputElement>>,
+  {type: 'range'} as Partial<JSX.IntrinsicElements['input']>,
   (el: HTMLInputElement) => {
     el.addEventListener('input', updateSlider);
     updateSlider.call(el);
