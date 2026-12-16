@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:46:22.776Z",
+  "generatedAt": "2026-12-16T23:07:24.744Z",
   "results": [
     {
       "id": "one-component",
@@ -48,14 +48,14 @@
         "brotli": 5367
       },
       "css": {
-        "raw": 89264,
+        "raw": 89401,
         "gzip": 15509,
-        "brotli": 13181
+        "brotli": 13177
       },
       "total": {
-        "raw": 109822,
+        "raw": 109959,
         "gzip": 21594,
-        "brotli": 18548
+        "brotli": 18544
       }
     }
   ],
@@ -373,14 +373,14 @@
         "brotli": 546
       },
       "css": {
-        "raw": 2543,
-        "gzip": 795,
-        "brotli": 643
+        "raw": 2680,
+        "gzip": 836,
+        "brotli": 677
       },
       "total": {
-        "raw": 3639,
-        "gzip": 1432,
-        "brotli": 1189
+        "raw": 3776,
+        "gzip": 1473,
+        "brotli": 1223
       }
     },
     {
