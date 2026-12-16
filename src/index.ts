@@ -234,6 +234,7 @@ export {TagsInput} from './components/tags-input';
 export type {
   TagsInputProps,
   TagsInputOwnProps,
+  TagsInputTagOwnProps,
 } from './components/tags-input/types';
 export {PasswordInput} from './components/password-input';
 export type {

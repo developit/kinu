@@ -62,23 +62,48 @@ describe('attribute-driven controls (DOM)', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('TagsInput.Field is detached from the enclosing form', () => {
+  it('TagsInput submits tags natively and removes them from the keyboard', () => {
     const el = root();
+    const removed = vi.fn();
     render(
       <form>
-        <input name="x" defaultValue="1" />
         <TagsInput>
-          <input type="hidden" name="tags" value="a" />
+          {['a', 'b', 'c'].map((t) => (
+            <TagsInput.Tag key={t} name="tags" value={t} onChange={() => removed(t)} />
+          ))}
           <TagsInput.Field name="draft" defaultValue="typed" />
         </TagsInput>
       </form>,
       el,
     );
     const form = el.querySelector('form')!;
-    const field = el.querySelector('[k="tags-input-field"]') as HTMLInputElement;
-    expect(field.getAttribute('form')).toBe('');
+    const [a, b, c, field] = el.querySelectorAll('input');
+    const key = (t: HTMLElement, key: string) =>
+      t.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}));
+
+    // Tags submit; the draft field is detached from the form.
+    expect(a.readOnly).toBe(true);
     expect(field.form).toBeNull();
-    expect([...new FormData(form).keys()]).toEqual(['x', 'tags']);
+    expect(new FormData(form).getAll('tags')).toEqual(['a', 'b', 'c']);
+    expect([...new FormData(form).keys()]).toEqual(['tags', 'tags', 'tags']);
+
+    // Backspace in a non-empty field does nothing; once empty it focuses the last tag.
+    key(field, 'Backspace');
+    expect(document.activeElement).not.toBe(c);
+    field.value = '';
+    key(field, 'Backspace');
+    expect(document.activeElement).toBe(c);
+
+    // Backspace on a tag removes it and focuses the previous one; Delete the next.
+    key(c, 'Backspace');
+    expect(removed).toHaveBeenLastCalledWith('c');
+    expect(document.activeElement).toBe(b);
+    key(a, 'Delete');
+    expect(removed).toHaveBeenLastCalledWith('a');
+    expect(document.activeElement).toBe(b);
+    key(b, 'x');
+    expect(removed).toHaveBeenCalledTimes(2);
   });
+
 
 });

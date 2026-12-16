@@ -326,14 +326,16 @@ old-Safari fallback.
 
 ### CTL-3 — `TagsInput`
 **Status:** DONE (redesigned) · **Priority:** P2 · **Mechanism:** composition, zero
-state. **Renders:** `<div k="tags-input">` around app-rendered tags (usually `Chip`s)
-+ `TagsInput.Field` = `<input form="">`. The app owns the array; the empty `form`
-attribute detaches the field from the enclosing form, so Enter never submits and the
-browser's native `change` (Enter or blur) is the "commit a tag" event. Forms get the
-tags from one hidden `<input name>` per tag (`formData.getAll`).
+state, every part a native `<input>`. **Renders:** `<div k="tags-input">` around
+app-rendered `TagsInput.Tag`s (`<input readonly k="chip" name value>`, so tags submit
+natively and take Chip's styles, sized by `field-sizing: content`) and
+`TagsInput.Field` (`<input form="">`, detached from the enclosing form, so Enter
+never submits and the native `change` on Enter/blur is "add a tag"). One shared
+default `onKeyDown`: Backspace in the empty field focuses the last tag;
+Backspace/Delete on a tag focuses its neighbour and fires `change` on it, so a
+Tag's `onChange` is "remove me". No × button, no hidden inputs.
 **Decision:** the first cut (a ref-managed chip list with `separator`/`max`/
-`duplicates` props) cost ~500 B gzipped; each of those props is one line of app
-code, so they moved to the app.
+`duplicates` props) cost ~500 B gzipped; those props are one line of app code each.
 
 ### CTL-4 — `PasswordInput`
 **Status:** READY · **Priority:** P2 · **Mechanism:** native input + a reveal toggle

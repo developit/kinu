@@ -1071,14 +1071,15 @@ Composable token field: the app renders the tags, TagsInput makes them look and 
 
 ```tsx
 <TagsInput>
-  {tags.map((t) => <Chip key={t}>{t}<Chip.Button onClick={() => remove(t)}>×</Chip.Button></Chip>)}
+  {tags.map((t) => <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />)}
   <TagsInput.Field onChange={(e) => { add(e.currentTarget.value); e.currentTarget.value = ''; }} />
 </TagsInput>
 ```
 
-- Composable and state-free: you own the tag array and render each tag (usually a `Chip` with a `Chip.Button` to remove it). Dedupe, max, validation and Backspace-to-remove are a line of app code each, so the library ships no state machine.
-- `TagsInput.Field` renders `<input form="">`, which detaches it from any enclosing form: Enter never submits the form and the draft text is never submitted, while the browser still fires a native `change` on Enter (and on blur). Treat `onChange` as "commit a tag".
-- To submit tags with a form, render `<input type="hidden" name="tags" value={t}>` per tag and read them with `formData.getAll("tags")`. The field stretches over the box’s empty space, so clicking anywhere after the last tag focuses it.
+- State-free: you own the tag array. Dedupe, max and validation are app code, so the library ships no state machine.
+- `TagsInput.Tag` is a `readonly` `<input>` styled as a chip, so `name`/`value` submit natively — give every tag the same `name` and read `formData.getAll(name)`. Backspace/Delete on a focused tag moves focus to its neighbour, empties it and fires a native `change`: a Tag’s `onChange` means "remove me".
+- `TagsInput.Field` is `<input form="">`, detached from any enclosing form: Enter never submits and the draft text is never sent, while the browser still fires `change` on Enter (and on blur) — treat it as "add a tag". Backspace in the empty field focuses the last tag.
+- The keyboard behaviour is a default `onKeyDown`; passing your own `onKeyDown` replaces it. The field stretches over the box’s empty space, so clicking after the last tag focuses it.
 
 #### PasswordInput
 Native password input with a Show/Hide reveal toggle.

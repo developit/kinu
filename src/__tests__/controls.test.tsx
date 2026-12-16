@@ -70,7 +70,7 @@ describe('form controls ssr', () => {
     expect(() =>
       renderToString(
         <TagsInput>
-          <span>a</span>
+          <TagsInput.Tag name="tags" value="a" />
           <TagsInput.Field placeholder="Add…" />
         </TagsInput>,
       ),
