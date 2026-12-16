@@ -33,7 +33,7 @@
 
 [k="drawer-content"]::backdrop {
   background-color: hsl(var(--k-background) / 0.4);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px) saturate(140%);
   overscroll-behavior: contain;
   overflow: auto;
   scrollbar-width: none;
