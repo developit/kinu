@@ -12,7 +12,7 @@ export interface ProgressOwnProps {
   max?: number;
 
   /**
-   * Marks the progress as indeterminate for styling.
+   * Optional styling hook. Omit value for native indeterminate semantics.
    */
   'data-state'?: 'indeterminate';
 

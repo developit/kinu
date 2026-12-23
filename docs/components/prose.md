@@ -10,11 +10,9 @@ import {Prose} from 'kinu';
 <Prose><h1>Title</h1><p>Body...</p></Prose>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Prose | Typography wrapper | `<div k="prose">` |
+### `Prose` → `<div k="prose">`
 
 ## Notes
 
@@ -24,4 +22,4 @@ import {Prose} from 'kinu';
 
 ---
 
-_Source: `src/components/prose/index.tsx`
+_Source: `src/components/prose/index.tsx`_

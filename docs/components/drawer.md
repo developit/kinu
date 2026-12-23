@@ -5,43 +5,34 @@ Bottom sheet style overlay with trigger and close helpers.
 ## Usage
 
 ```tsx
-import {Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
+import {Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
 
 <Drawer>
-  <DrawerTrigger><Button>Open</Button></DrawerTrigger>
-  <DrawerContent>Content</DrawerContent>
-  <DrawerClose><Button>Close</Button></DrawerClose>
+  <DrawerTrigger><Button>Details</Button></DrawerTrigger>
+  <DrawerContent aria-label="Details">
+    <p>More information</p>
+    <DrawerClose><Button>Close</Button></DrawerClose>
+  </DrawerContent>
 </Drawer>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Drawer | Slide-out panel | — |
-| DrawerTrigger | Drawer trigger | — |
-| DrawerContent | Drawer content | — |
-| DrawerClose | Close button | — |
-
-## Props
-
-### DrawerProps
+### `Drawer` → `<div k="drawer">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the drawer dialog. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the drawer dialog. If not provided, one will be auto-generated. |
 
-### DrawerContentProps
+### `Drawer.Trigger`, `DrawerTrigger` → `decorates child`
+
+### `Drawer.Content`, `DrawerContent` → `<dialog k="drawer-content">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Override the auto-generated dialog ID. |
+| `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### Static Shortcuts
-
-- `Drawer.Trigger = DrawerTrigger`
-- `Drawer.Content = DrawerContent`
-- `Drawer.Close = DrawerClose`
+### `Drawer.Close`, `DrawerClose` → `decorates child`
 
 ## Notes
 
@@ -51,4 +42,4 @@ import {Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
 
 ---
 
-_Source: `src/components/drawer/index.tsx`
+_Source: `src/components/drawer/index.tsx`_

@@ -10,17 +10,13 @@ import {Alert} from 'kinu';
 <Alert variant="info">Heads up!</Alert>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Alert | Status message | `<div k="alert">` |
-
-## Props
+### `Alert` → `<div k="alert">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `AlertVariant` | 'default' | Visual style variant. |
+| `variant?` | `'destructive' \| 'info' \| 'success' \| 'warning'` | 'default' | Visual style variant. |
 
 ## Notes
 
@@ -29,4 +25,4 @@ import {Alert} from 'kinu';
 
 ---
 
-_Source: `src/components/alert/index.tsx`
+_Source: `src/components/alert/index.tsx`_

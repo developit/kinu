@@ -5,19 +5,17 @@ Compact fieldset wrapper for joined controls like input and button rows.
 ## Usage
 
 ```tsx
-import {InputGroup} from 'kinu';
+import {Button, Input, InputGroup} from 'kinu';
 
 <InputGroup>
-  <Input placeholder="Search" />
+  <Input aria-label="Search" placeholder="Search" />
   <Button variant="outline">Go</Button>
 </InputGroup>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| InputGroup | Input group | `<fieldset k="input-group">` |
+### `InputGroup` → `<fieldset k="input-group">`
 
 ## Notes
 
@@ -26,4 +24,4 @@ import {InputGroup} from 'kinu';
 
 ---
 
-_Source: `src/components/input-group/index.tsx`
+_Source: `src/components/input-group/index.tsx`_

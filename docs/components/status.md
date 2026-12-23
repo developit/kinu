@@ -10,18 +10,14 @@ import {Status} from 'kinu';
 <Status variant="success">Online</Status>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Status | Status indicator | `<span k="status">` |
-
-## Props
+### `Status` → `<span k="status">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `StatusVariant` | — | — |
-| pulse | `boolean` | — | Animate the dot with a pulsing "ping" ring. |
+| `variant?` | `'success' \| 'warning' \| 'info' \| 'destructive'` | — |  |
+| `pulse?` | `boolean` | — | Animate the dot with a pulsing "ping" ring. |
 
 ## Notes
 
@@ -32,4 +28,4 @@ import {Status} from 'kinu';
 
 ---
 
-_Source: `src/components/status/index.tsx`
+_Source: `src/components/status/index.tsx`_

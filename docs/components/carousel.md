@@ -11,26 +11,26 @@ import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious}
   <CarouselContent>
     <CarouselItem>Slide</CarouselItem>
   </CarouselContent>
-  <CarouselPrevious />
-  <CarouselNext />
+  <CarouselPrevious>Previous</CarouselPrevious>
+  <CarouselNext>Next</CarouselNext>
 </Carousel>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Carousel | Image slider | — |
-| CarouselContent | Slider content | — |
-| CarouselItem | Slide item | `<div k="carousel-item">` |
-| CarouselPrevious | Previous button | — |
-| CarouselNext | Next button | — |
-
-## Props
+### `Carousel`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the carousel content. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the carousel content. If not provided, one will be auto-generated. |
+
+### `CarouselContent`
+
+### `CarouselItem` → `<div k="carousel-item">`
+
+### `CarouselPrevious` → `<button k="carousel-previous">`
+
+### `CarouselNext` → `<button k="carousel-next">`
 
 ## Notes
 
@@ -39,4 +39,4 @@ import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious}
 
 ---
 
-_Source: `src/components/carousel/index.tsx`
+_Source: `src/components/carousel/index.tsx`_

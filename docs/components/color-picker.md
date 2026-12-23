@@ -7,23 +7,19 @@ Styled color swatch input that opens the native OS color picker.
 ```tsx
 import {ColorPicker} from 'kinu';
 
-<ColorPicker />
+<ColorPicker aria-label="Color" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ColorPicker | Component | `<input k="color-picker">` |
-
-## Props
+### `ColorPicker` → `<input k="color-picker">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Current color value as a hex string (e.g. "#ff0000"). |
-| onChange | `(event: Event) => void` | — | Change handler for the color input. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
+| `value?` | `native input.value` | — | Current color value as a hex string (e.g. "#ff0000"). |
+| `onChange?` | `native input.onChange` | — | Change handler for the color input. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
 
 ## Notes
 
@@ -32,4 +28,4 @@ import {ColorPicker} from 'kinu';
 
 ---
 
-_Source: `src/components/color-picker/index.tsx`
+_Source: `src/components/color-picker/index.tsx`_

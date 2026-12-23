@@ -13,22 +13,18 @@ import {Card} from 'kinu';
 </Card>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Card | Surface container | `<div k="card">` |
-
-## Props
+### `Card` → `<div k="card">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| padding | `CardPadding` | 'md' | Padding preset for the card content. |
+| `padding?` | `'none' \| 'sm' \| 'lg'` | 'md' | Padding preset for the card content. |
 
 ## Notes
 
-- Wraps a `<div>` and exposes padding/variant control via attributes.
+- Wraps a `<div>` and exposes padding control via attributes.
 
 ---
 
-_Source: `src/components/card/index.tsx`
+_Source: `src/components/card/index.tsx`_

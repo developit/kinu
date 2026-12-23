@@ -12,12 +12,11 @@ import {Menubar, MenubarItem} from 'kinu';
 </Menubar>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Menubar | Horizontal menu | `<nav k="menubar">` |
-| MenubarItem | Menu item | `<button k="menubar-item">` |
+### `Menubar` → `<nav k="menubar">`
+
+### `MenubarItem` → `<button k="menubar-item">`
 
 ## Notes
 
@@ -25,4 +24,4 @@ import {Menubar, MenubarItem} from 'kinu';
 
 ---
 
-_Source: `src/components/menubar/index.tsx`
+_Source: `src/components/menubar/index.tsx`_

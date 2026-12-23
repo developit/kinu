@@ -5,39 +5,43 @@ Non-modal filterable list for inline search and selection.
 ## Usage
 
 ```tsx
-import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
+import {Item, Listbox} from 'kinu';
 
 <Listbox>
-  <ListboxInput placeholder="Filter..." />
-  <ListboxList>
-    <ListboxOption>Apple</ListboxOption>
-  </ListboxList>
+  <Listbox.Input aria-label="Filter fruit" />
+  <Listbox.List><Item>Apple</Item><Item>Pear</Item></Listbox.List>
 </Listbox>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ListboxInput | Component | `<input k="listbox-input">` |
-| ListboxList | Component | `<div k="listbox-list">` |
-| ListboxOption | Component | Alias of Item |
-| Listbox | Component | — |
+### `Listbox` → `<div k="listbox">`
 
-## Props
+### `Listbox.Input`, `ListboxInput` → `<input k="listbox-input">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Input value for controlled usage. |
-| placeholder | `string` | — | Placeholder text for the input. |
-| onInput | `(event: InputEvent) => void` | — | Change handler for controlled inputs. |
-| disabled | `boolean` | — | Disable the input. |
+| `value?` | `native input.value` | — | Input value for controlled usage. |
+| `placeholder?` | `string` | — | Placeholder text for the input. |
+| `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
+| `disabled?` | `boolean` | — | Disable the input. |
 
-### Static Shortcuts
+### `Listbox.List`, `ListboxList` → `<div k="listbox-list">`
 
-- `Listbox.Input = ListboxInput`
-- `Listbox.List = ListboxList`
-- `Listbox.Option = Item`
+### `Listbox.Item`, `Listbox.Option` (deprecated), `ListboxOption` (deprecated) → `<button k="item"> or <a k="item">`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href?` | `string` | — | When provided, renders the item as an anchor element. |
+| `selected?` | `boolean` | — | Marks the item as selected for styling. |
+| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
+| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
+
+### `Listbox.Item.Field` → `<label k="item">`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `selected?` | `boolean` | — | Marks the row as selected for styling. |
 
 ## Notes
 
@@ -48,4 +52,4 @@ import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
 
 ---
 
-_Source: `src/components/listbox/index.tsx`
+_Source: `src/components/listbox/index.tsx`_

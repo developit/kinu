@@ -13,11 +13,9 @@ import {Empty} from 'kinu';
 </Empty>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Empty | Empty state placeholder | `<div k="empty">` |
+### `Empty` → `<div k="empty">`
 
 ## Notes
 
@@ -26,4 +24,4 @@ import {Empty} from 'kinu';
 
 ---
 
-_Source: `src/components/empty/index.tsx`
+_Source: `src/components/empty/index.tsx`_

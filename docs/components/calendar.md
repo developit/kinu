@@ -7,23 +7,19 @@ Styled wrapper around the native `<input type="date">` element.
 ```tsx
 import {Calendar} from 'kinu';
 
-<Calendar />
+<Calendar aria-label="Calendar" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Calendar | Date picker | `<input k="calendar">` |
-
-## Props
+### `Calendar` → `<input k="calendar">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Current date value. |
-| onChange | `(event: Event) => void` | — | Change handler for date input. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
+| `value?` | `native input.value` | — | Current date value. |
+| `onChange?` | `native input.onChange` | — | Change handler for date input. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
 
 ## Notes
 
@@ -32,4 +28,4 @@ import {Calendar} from 'kinu';
 
 ---
 
-_Source: `src/components/calendar/index.tsx`
+_Source: `src/components/calendar/index.tsx`_

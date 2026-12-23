@@ -5,7 +5,7 @@ Container that lets Toggle buttons coordinate pressed state.
 ## Usage
 
 ```tsx
-import {ToggleGroup} from 'kinu';
+import {Toggle, ToggleGroup} from 'kinu';
 
 <ToggleGroup>
   <Toggle>Bold</Toggle>
@@ -13,11 +13,9 @@ import {ToggleGroup} from 'kinu';
 </ToggleGroup>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ToggleGroup | Toggle group | `<div k="toggle-group">` |
+### `ToggleGroup` → `<div k="toggle-group">`
 
 ## Notes
 
@@ -26,4 +24,4 @@ import {ToggleGroup} from 'kinu';
 
 ---
 
-_Source: `src/components/toggle-group/index.tsx`
+_Source: `src/components/toggle-group/index.tsx`_

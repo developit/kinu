@@ -123,7 +123,7 @@
     "category": "Data Input",
     "order": 1,
     "file": "components/input.md",
-    "description": "Text input with size, tone, and invalid states handled in CSS."
+    "description": "Text input with size and invalid states handled in CSS."
   },
   {
     "slug": "alert",
@@ -141,7 +141,7 @@
     "category": "Feedback",
     "order": 1,
     "file": "components/tooltip.md",
-    "description": "Hover/focus tooltip with placement attributes and CSS timing."
+    "description": "CSS tooltip using the title attribute."
   },
   {
     "slug": "list",
@@ -177,7 +177,7 @@
     "category": "Data Display",
     "order": 2,
     "file": "components/table.md",
-    "description": "Table wrapper with zebra striping and compact density."
+    "description": "Native table with bordered cells and shaded headers."
   },
   {
     "slug": "checkbox",
@@ -321,7 +321,7 @@
     "category": "Layout",
     "order": 3,
     "file": "components/scroll-area.md",
-    "description": "Overflow wrapper with custom scrollbars and shadow indicators."
+    "description": "Vertically scrolling container."
   },
   {
     "slug": "navigation-menu",
@@ -339,7 +339,7 @@
     "category": "Actions",
     "order": 4,
     "file": "components/alert-dialog.md",
-    "description": "Alias of Dialog with alert-focused styling defaults."
+    "description": "Dialog alias for urgent decisions. Supply accessible alert semantics on Dialog.Content."
   },
   {
     "slug": "skeleton",
@@ -375,7 +375,7 @@
     "category": "Data Input",
     "order": 4,
     "file": "components/select.md",
-    "description": "Styled native `<select>` element with size variants."
+    "description": "Native select with option children."
   },
   {
     "slug": "resizable",
@@ -429,7 +429,7 @@
     "category": "Feedback",
     "order": 5,
     "file": "pages/toast.md",
-    "description": ""
+    "description": "Mount ToastContainer once and call toast.show(content, options)."
   },
   {
     "slug": "separator",
@@ -438,7 +438,7 @@
     "category": "Layout",
     "order": 5,
     "file": "components/separator.md",
-    "description": "Semantic horizontal or vertical divider."
+    "description": "Horizontal divider."
   },
   {
     "slug": "pagination",
@@ -447,7 +447,7 @@
     "category": "Navigation",
     "order": 5,
     "file": "components/pagination.md",
-    "description": "Semantic pagination list with previous/next helpers."
+    "description": "Page navigation using button controls."
   },
   {
     "slug": "dropdown-menu",
@@ -519,7 +519,7 @@
     "category": "Data Input",
     "order": 7,
     "file": "components/combobox.md",
-    "description": "Autocomplete input with trigger, list, and option primitives."
+    "description": "Text suggestions filtered as you type. Read Combobox.Input onInput."
   },
   {
     "slug": "listbox",
@@ -537,7 +537,7 @@
     "category": "Data Display",
     "order": 8,
     "file": "components/hover-card.md",
-    "description": "Delayed hover preview card with trigger/content primitives."
+    "description": "Hover preview card with trigger/content primitives."
   },
   {
     "slug": "date-picker",
@@ -564,7 +564,7 @@
     "category": "Actions",
     "order": 9,
     "file": "components/sheet.md",
-    "description": "Side or bottom sheet overlay with directional variants."
+    "description": "Right-side overlay panel."
   },
   {
     "slug": "label",
@@ -591,7 +591,7 @@
     "category": "Data Input",
     "order": 10,
     "file": "components/textarea.md",
-    "description": "Text area with matching input styling, variants, and sizes."
+    "description": "Native multiline text input."
   },
   {
     "slug": "toggle",

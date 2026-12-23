@@ -5,43 +5,45 @@ Command-driven dropdown built on top of `<dialog>`.
 ## Usage
 
 ```tsx
-import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from 'kinu';
+import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
 
 <DropdownMenu>
-  <DropdownMenuTrigger><Button>Open</Button></DropdownMenuTrigger>
+  <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
-    <DropdownMenuItem>Item</DropdownMenuItem>
+    <Item href="/settings">Settings</Item>
+    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
   </DropdownMenuContent>
 </DropdownMenu>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| DropdownMenu | Dropdown menu | — |
-| DropdownMenuTrigger | Menu trigger | — |
-| DropdownMenuContent | Menu content | — |
-| DropdownMenuItem | Menu item | Alias of Item |
-
-## Props
-
-### DropdownMenuProps
+### `DropdownMenu` → `<span k="dropdown">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the dropdown content. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the dropdown content. If not provided, one will be auto-generated. |
 
-### DropdownMenuContentProps
+### `DropdownMenuTrigger` → `decorates child`
+
+### `DropdownMenuContent` → `<dialog k="dropdown-content">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Override the auto-generated dialog ID. |
-| command | `string` | 'close' | Command dispatched when the dialog receives the command event. |
-| commandFor | `string` | — | Target dialog identifier for the command dispatch. |
-| to | `"left"` | — | Align the menu panel to the trigger's left or right edge. |
-| mobile | `"drawer"` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px)
-while keeping menu behavior on larger screens. |
+| `id?` | `string` | — | Override the auto-generated dialog ID. |
+| `command?` | `string` | 'close' | Command dispatched when the dialog receives the command event. |
+| `commandFor?` | `string` | — | Target dialog identifier for the command dispatch. |
+| `to?` | `'left'` | — | Align the menu panel to the trigger's left or right edge. |
+| `mobile?` | `'drawer'` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping menu behavior on larger screens. |
+
+### `DropdownMenuItem` (deprecated) → `<button k="item"> or <a k="item">`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href?` | `string` | — | When provided, renders the item as an anchor element. |
+| `selected?` | `boolean` | — | Marks the item as selected for styling. |
+| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
+| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
 
 ## Notes
 
@@ -51,4 +53,4 @@ while keeping menu behavior on larger screens. |
 
 ---
 
-_Source: `src/components/dropdown-menu/index.tsx`
+_Source: `src/components/dropdown-menu/index.tsx`_

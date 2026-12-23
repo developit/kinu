@@ -1,6 +1,6 @@
 # Separator
 
-Semantic horizontal or vertical divider.
+Horizontal divider.
 
 ## Usage
 
@@ -10,17 +10,14 @@ import {Separator} from 'kinu';
 <Separator />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Separator | Divider | `<div k="separator">` |
+### `Separator` → `<div k="separator">`
 
 ## Notes
 
-- Rendered as a `<div>` so you can set orientation via attribute.
-- Use decorative when the separator is purely visual.
+- Use role="separator" for a meaningful boundary or aria-hidden="true" for decoration.
 
 ---
 
-_Source: `src/components/separator/index.tsx`
+_Source: `src/components/separator/index.tsx`_

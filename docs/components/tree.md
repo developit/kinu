@@ -17,29 +17,25 @@ import {Tree} from 'kinu';
 </Tree>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Tree | Tree view | — |
-| Tree.Group | Tree branch | `<details k="tree-item">` |
-| Tree.GroupLabel | Branch label | `<summary k="tree-label">` |
-| Tree.GroupItems | Branch items | `<div k="tree-group">` |
-| Tree.Item | Tree leaf | `<button k="tree-leaf">` |
+### `Tree` → `<div k="tree">`
 
-## Props
-
-### Tree.GroupProps
+### `Tree.Group` → `<details k="tree-item">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| open | `boolean` | — | Controls the open state of the tree group. |
+| `open?` | `boolean` | — | Controls the open state of the tree group. |
 
-### Tree.ItemProps
+### `Tree.GroupLabel` → `<summary k="tree-label">`
+
+### `Tree.GroupItems` → `<div k="tree-group">`
+
+### `Tree.Item` → `<button k="tree-leaf">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| disabled | `boolean` | — | Disable tree item interactions. |
+| `disabled?` | `boolean` | — | Disable tree item interactions. |
 
 ## Notes
 
@@ -48,4 +44,4 @@ import {Tree} from 'kinu';
 
 ---
 
-_Source: `src/components/tree/index.tsx`
+_Source: `src/components/tree/index.tsx`_

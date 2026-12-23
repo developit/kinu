@@ -10,17 +10,15 @@ import {Skeleton} from 'kinu';
 <Skeleton style={{height: "1.5rem"}} />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Skeleton | Content placeholder | `<div k="skeleton">` |
+### `Skeleton` → `<div k="skeleton">`
 
 ## Notes
 
 - Wraps a `<div>` so you can size it however you want.
-- Use data-rounded to switch to pill skeletons.
+- Set borderRadius in style for a pill shape.
 
 ---
 
-_Source: `src/components/skeleton/index.tsx`
+_Source: `src/components/skeleton/index.tsx`_

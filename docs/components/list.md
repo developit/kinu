@@ -13,22 +13,28 @@ import {List} from 'kinu';
 </List>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| List | Component | — |
-
-## Props
+### `List` → `<div k="list">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `"nav"` | — | Visual variant for the list.
-- `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
+| `variant?` | `'nav'` | — | Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
 
-### Static Shortcuts
+### `List.Item` → `<button k="item"> or <a k="item">`
 
-- `List.Item = Item`
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href?` | `string` | — | When provided, renders the item as an anchor element. |
+| `selected?` | `boolean` | — | Marks the item as selected for styling. |
+| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
+| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
+
+### `List.Item.Field` → `<label k="item">`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `selected?` | `boolean` | — | Marks the row as selected for styling. |
 
 ## Notes
 
@@ -38,4 +44,4 @@ import {List} from 'kinu';
 
 ---
 
-_Source: `src/components/list/index.tsx`
+_Source: `src/components/list/index.tsx`_

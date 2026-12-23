@@ -10,17 +10,13 @@ import {Label} from 'kinu';
 <Label htmlFor="name">Name</Label>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Label | Form field label | `<label k="label">` |
-
-## Props
+### `Label` → `<label k="label">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| htmlFor | `string` | — | ID of the form element this label describes. |
+| `htmlFor?` | `string` | — | ID of the form element this label describes. |
 
 ## Notes
 
@@ -29,4 +25,4 @@ import {Label} from 'kinu';
 
 ---
 
-_Source: `src/components/label/index.tsx`
+_Source: `src/components/label/index.tsx`_

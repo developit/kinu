@@ -7,14 +7,12 @@ Single `<input>` styled as N segmented one-time-code cells.
 ```tsx
 import {OTPInput} from 'kinu';
 
-<OTPInput maxLength={6} />
+<OTPInput aria-label="Verification code" maxLength={6} />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| OTPInput | One-time code input | `<input k="otp">` |
+### `OTPInput` → `<input k="otp">`
 
 ## Notes
 
@@ -24,4 +22,4 @@ import {OTPInput} from 'kinu';
 
 ---
 
-_Source: `src/components/otp/index.tsx`
+_Source: `src/components/otp/index.tsx`_

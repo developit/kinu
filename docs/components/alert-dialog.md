@@ -1,35 +1,34 @@
 # Alert Dialog
 
-Alias of Dialog with alert-focused styling defaults.
+Dialog alias for urgent decisions. Supply accessible alert semantics on Dialog.Content.
 
 ## Usage
 
 ```tsx
-import {AlertDialog} from 'kinu';
+import {AlertDialog, Button, Dialog} from 'kinu';
 
 <AlertDialog>
-  <AlertDialog.Trigger>Delete</AlertDialog.Trigger>
-  <AlertDialog.Content>Confirm action</AlertDialog.Content>
+  <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
+  <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
+    <p id="warning">Unsaved settings will be lost.</p>
+    <Dialog.Close><Button>Cancel</Button></Dialog.Close>
+    <Button variant="destructive" onClick={() => location.reload()}>Reset</Button>
+  </Dialog.Content>
 </AlertDialog>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| AlertDialog | Alert modal | — |
-
-## Props
+### `AlertDialog`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
 
 ## Notes
 
-- Re-exports Dialog so you get Trigger, Content, Close, and other helpers.
-- Use when you want dialog markup that communicates a destructive decision.
+- Use Dialog.Trigger, Dialog.Content and Dialog.Close inside AlertDialog. The AlertDialog type only exposes the root.
 
 ---
 
-_Source: `src/components/alert-dialog/index.tsx`
+_Source: `src/components/alert-dialog/index.tsx`_

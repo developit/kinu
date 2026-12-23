@@ -10,18 +10,14 @@ import {Badge} from 'kinu';
 <Badge variant="secondary">New</Badge>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Badge | Inline status indicator | `<span k="badge">` |
-
-## Props
+### `Badge` → `<span k="badge">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `BadgeVariant` | 'default' | Visual style variant. |
+| `variant?` | `'secondary' \| 'destructive' \| 'outline'` | 'default' | Visual style variant. |
 
 ---
 
-_Source: `src/components/badge/index.tsx`
+_Source: `src/components/badge/index.tsx`_

@@ -16,14 +16,15 @@ import {NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuLi
 </NavigationMenu>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| NavigationMenu | Menu container | `<nav k="navigation-menu">` |
-| NavigationMenuList | Menu list | `<ul k="navigation-menu-list">` |
-| NavigationMenuItem | Menu item | `<li k="navigation-menu-item">` |
-| NavigationMenuLink | Menu link | `<a k="navigation-menu-link">` |
+### `NavigationMenu` → `<nav k="navigation-menu">`
+
+### `NavigationMenuList` → `<ul k="navigation-menu-list">`
+
+### `NavigationMenuItem` → `<li k="navigation-menu-item">`
+
+### `NavigationMenuLink` → `<a k="navigation-menu-link">`
 
 ## Notes
 
@@ -32,4 +33,4 @@ import {NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuLi
 
 ---
 
-_Source: `src/components/navigation-menu/index.tsx`
+_Source: `src/components/navigation-menu/index.tsx`_

@@ -7,14 +7,12 @@ Native `<meter>` wrapper for measurement values (disk quota, password strength, 
 ```tsx
 import {Meter} from 'kinu';
 
-<Meter value={0.7} min={0} max={1} low={0.3} high={0.8} optimum={0.9} />
+<Meter aria-label="Capacity" value={0.7} min={0} max={1} low={0.3} high={0.8} optimum={0.9} />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Meter | Measurement gauge | `<meter k="meter">` |
+### `Meter` → `<meter k="meter">`
 
 ## Notes
 
@@ -23,4 +21,4 @@ import {Meter} from 'kinu';
 
 ---
 
-_Source: `src/components/meter/index.tsx`
+_Source: `src/components/meter/index.tsx`_

@@ -7,25 +7,20 @@ Styled time input that shares the same foundation as Date Picker.
 ```tsx
 import {TimePicker} from 'kinu';
 
-<TimePicker />
+<TimePicker aria-label="Time" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| TimePicker | Component | `<input k="time-picker">` |
-
-## Props
+### `TimePicker` → `<input k="time-picker">`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Current time value in HH:MM or HH:MM:SS format. |
-| onChange | `(event: Event) => void` | — | Change handler for time input. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
-| step | `number` | 60 | Granularity of the time value in seconds.
-Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
+| `value?` | `native input.value` | — | Current time value in HH:MM or HH:MM:SS format. |
+| `onChange?` | `native input.onChange` | — | Change handler for time input. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
+| `step?` | `number` | 60 | Granularity of the time value in seconds. Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
 
 ## Notes
 
@@ -34,4 +29,4 @@ Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
 
 ---
 
-_Source: `src/components/time-picker/index.tsx`
+_Source: `src/components/time-picker/index.tsx`_
