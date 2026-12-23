@@ -110,8 +110,8 @@
       overlay 300ms allow-discrete;
   }
   [k="sidebar"][open]::backdrop {
-    background-color: hsl(var(--k-background) / 0.4);
-    backdrop-filter: blur(3px) saturate(140%);
+    background-color: hsl(var(--k-background) / 0.44);
+    backdrop-filter: blur(4px) saturate(140%);
   }
   @starting-style {
     [k="sidebar"][open]::backdrop {
