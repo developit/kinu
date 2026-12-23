@@ -192,8 +192,8 @@
   [k="popover-content"][mobile="drawer"]::backdrop,
   [k="dropdown-content"][mobile="drawer"]::backdrop,
   [k="context-menu"][mobile="drawer"]::backdrop {
-    background-color: hsl(var(--k-background) / 0.44);
-    backdrop-filter: blur(4px) saturate(140%);
+    background-color: hsl(var(--k-background) / 0.48);
+    backdrop-filter: blur(5px) saturate(140%);
     overscroll-behavior: contain;
     overflow: auto;
     scrollbar-width: none;
