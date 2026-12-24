@@ -1,5 +1,4 @@
-import type {JSX} from 'preact';
-import type {BaseProps} from '../../types/component-props';
+import type {BaseProps, SimpleComponentProps} from '../../types/component-props';
 
 /**
  * An event whose `currentTarget` is the form. Spelled out because Preact 11
@@ -18,5 +17,4 @@ export interface FormOwnProps extends BaseProps {
   onValid?: ((e: FormEvent) => void) | null;
 }
 
-export type FormProps = FormOwnProps &
-  Omit<JSX.IntrinsicElements['form'], keyof FormOwnProps | 'k' | 'ref'>;
+export type FormProps = SimpleComponentProps<'form', FormOwnProps>;

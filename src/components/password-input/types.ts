@@ -1,5 +1,4 @@
-import type {JSX} from 'preact';
-import type {BaseProps} from '../../types/component-props';
+import type {BaseProps, SimpleComponentProps} from '../../types/component-props';
 
 export interface PasswordInputOwnProps extends BaseProps {
   /**
@@ -8,8 +7,7 @@ export interface PasswordInputOwnProps extends BaseProps {
   defaultRevealed?: boolean | null;
 }
 
-export type PasswordInputProps = PasswordInputOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof PasswordInputOwnProps | 'k' | 'ref'>;
+export type PasswordInputProps = SimpleComponentProps<'input', PasswordInputOwnProps>;
 
 export interface PasswordFieldOwnProps extends BaseProps {}
 export interface PasswordToggleOwnProps extends BaseProps {}

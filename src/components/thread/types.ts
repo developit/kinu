@@ -1,5 +1,4 @@
-import type {JSX} from 'preact';
-import type {BaseProps} from '../../types/component-props';
+import type {BaseProps, SimpleComponentProps} from '../../types/component-props';
 
 export interface ThreadOwnProps extends BaseProps {
   /**
@@ -9,5 +8,4 @@ export interface ThreadOwnProps extends BaseProps {
   scrollable?: boolean | null;
 }
 
-export type ThreadProps = ThreadOwnProps &
-  Omit<JSX.IntrinsicElements['div'], keyof ThreadOwnProps | 'k' | 'ref'>;
+export type ThreadProps = SimpleComponentProps<'div', ThreadOwnProps>;

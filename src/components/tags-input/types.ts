@@ -1,5 +1,4 @@
-import type {JSX} from 'preact';
-import type {BaseProps} from '../../types/component-props';
+import type {BaseProps, SimpleComponentProps} from '../../types/component-props';
 
 export interface TagsInputOwnProps extends BaseProps {
   /**
@@ -9,8 +8,7 @@ export interface TagsInputOwnProps extends BaseProps {
   invalid?: boolean | null;
 }
 
-export type TagsInputProps = TagsInputOwnProps &
-  Omit<JSX.IntrinsicElements['fieldset'], keyof TagsInputOwnProps | 'k' | 'ref'>;
+export type TagsInputProps = SimpleComponentProps<'fieldset', TagsInputOwnProps>;
 
 export interface TagsInputTagOwnProps extends BaseProps {
   /**
