@@ -153,6 +153,47 @@
   margin: 0 0 0.25rem;
 }
 
+/* No anchor positioning (before Chrome 128, Safari 26, Firefox 147): place the
+ * overlay from the trigger's box, which lib/commands hands over as it opens.
+ * Percentages in `translate` are of the overlay itself, so min()/max() keep it
+ * in the viewport at any size. It doesn't follow a scroll. */
+@supports not ((position-anchor: --k-trigger) and (position-try-fallbacks: --k-menu-right-top)) {
+  [k="popover-content"][popover],
+  [k="dropdown-content"][popover],
+  [k="combobox-list"][popover] {
+    position: fixed;
+    inset: 0 auto auto 0;
+    --tf-x: 0;
+    translate: min(var(--k-x), 100vw - 100% - 0.5rem) min(var(--k-y), 100dvh - 100% - 0.5rem);
+    width: max-content;
+    min-width: var(--k-w);
+    max-inline-size: min(24rem, calc(100vw - 1rem));
+    max-block-size: min(24rem, calc(100dvh - 1rem));
+    overflow: auto;
+  }
+
+  [k="dropdown-content"][popover] {
+    min-width: max(13.5rem, var(--k-w));
+  }
+
+  [k="dropdown-content"][to="left"] {
+    translate: max(0.5rem, var(--k-x) + var(--k-w) - 100%) min(var(--k-y), 100dvh - 100% - 0.5rem);
+  }
+
+  /* A CSS-only hover card opens without any JS to place it, so its wrapper
+   * becomes the box it hangs from. */
+  [k="popover"][interest] {
+    display: inline-block;
+    position: relative;
+  }
+
+  [k="popover"][interest] > [k="popover-content"] {
+    position: absolute;
+    top: 100%;
+    translate: none;
+  }
+}
+
 @supports (position-anchor: --k-trigger) and (position-try-fallbacks: --k-menu-right-top) {
   [k="popover-content"],
   [k="dropdown-content"],
@@ -203,6 +244,7 @@
     width: 100%;
     max-width: 100vw;
     min-width: 0;
+    translate: none;
     /* Drawer-mode enter/exit is a pure slide; keep the panel opaque in the
      * closed state. Without this, the desktop fade's `opacity: 0` base leaks
      * in — and since drawer-mode transitions don't include opacity, closing

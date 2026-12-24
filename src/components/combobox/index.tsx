@@ -1,5 +1,5 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {installMenuShortcuts, usePopoverOverlays} from '../../lib/commands';
+import {installMenuShortcuts, placeAt} from '../../lib/commands';
 import {filterItems} from '../../lib/filter';
 import {Item} from '../item';
 import type {
@@ -19,20 +19,15 @@ const ComboboxBase = createSimpleComponent<'span', ComboboxOwnProps>(
 const getList = (el: Element) =>
   el.closest('[k="combobox"]')!.querySelector<HTMLDialogElement>('[k="combobox-list"]')!;
 
-/* The list opens in the top layer (popover="manual" — dismissal stays driven
- * by input blur) where supported, falling back to <dialog>.show(). */
+/* The list opens in the top layer; popover="manual" because dismissal is driven
+ * by input blur. */
 function openList(e: Event) {
   const el = e.currentTarget as HTMLInputElement;
   const list = getList(el);
   filterItems(el.value, list.querySelectorAll<HTMLElement>('[k="item"]'), e.type !== 'input');
-  if (usePopoverOverlays()) list.togglePopover(true);
-  else list.show();
+  placeAt(list, el);
+  list.togglePopover(true);
   el.focus();
-}
-
-function closeList(list: HTMLDialogElement) {
-  if (usePopoverOverlays()) list.togglePopover(false);
-  else list.close();
 }
 
 /* Capture-phase handlers, so a consumer's own onInput/onClick/onFocus/onBlur
@@ -46,7 +41,7 @@ export const ComboboxInput = createSimpleComponent<'input', ComboboxInputOwnProp
     onFocusCapture: openList,
     onBlurCapture: (e) => {
       const list = getList(e.currentTarget);
-      if (!list.contains(e.relatedTarget as Node | null)) closeList(list);
+      if (!list.contains(e.relatedTarget as Node | null)) list.togglePopover(false);
     },
   },
 );
@@ -69,7 +64,7 @@ export const ComboboxList = createSimpleComponent<'dialog', ComboboxListOwnProps
           input.focus();
         }
       }
-      closeList(e.currentTarget as HTMLDialogElement);
+      (e.currentTarget as HTMLDialogElement).togglePopover(false);
     },
   },
 );

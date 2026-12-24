@@ -8,11 +8,12 @@ features where they exist, and fall back to today's behaviour where they don't.
 **Overlays run on the Popover API.** Popover, DropdownMenu and Combobox open in
 the top layer, so they can no longer be clipped by an ancestor's `overflow` or
 lose a `z-index` fight, and light dismiss, Escape and nested-menu management
-come from the browser. This engages only where the Popover API *and* CSS anchor
-positioning are both supported — a top-layer popover without anchors would
-position against the viewport — so other engines keep the previous
-`<dialog>.show()` path. Triggers now issue `command="toggle-popover"`, and the
-command polyfill maps popover commands onto dialog methods on the fallback path.
+come from the browser. Triggers now issue `command="toggle-popover"`. Where CSS
+anchor positioning is missing (before Chrome 128, Safari 26 and Firefox 147),
+the overlay is placed from the trigger's measured position instead and kept
+inside the viewport; it stays put if the page scrolls while it is open. The old
+`<dialog>.show()` path is gone, so these three need the Popover API: Chrome
+114, Safari 17 or Firefox 125. Dialog, Sheet and Drawer do not.
 
 **Modals use `closedby`.** Dialog, Sheet, Drawer, Sidebar and ContextMenu default to
 `closedby="any"` for native light dismiss, with the JavaScript backdrop
@@ -150,5 +151,5 @@ Behaviour changes worth knowing if you relied on the old behaviour:
 **Smaller, too.** The overlay families now share one implementation of their
 Root/Trigger/Close/Content parts, and a pass
 over the command, swipe, menu-keyboard and toast code trimmed what was left, so
-everything above costs the whole library about 260 bytes of minified+gzipped
+everything above costs the whole library about 160 bytes of minified+gzipped
 JS, with HoverCard's removal paying for part of it.

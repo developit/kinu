@@ -39,20 +39,16 @@ export const installOverlays = /*#__PURE__*/ once(() => {
   if (!('onscrollend' in document)) addEventListener('scroll', swipeSettle, true);
 });
 
-let topLayerOverlays: boolean | undefined;
 /**
- * Overlays run in top-layer popover mode only where CSS anchor positioning is
- * available — without anchors, a top-layer popover's absolute-position
- * fallback would resolve against the viewport instead of near its trigger.
- * Otherwise they fall back to `<dialog>.show()`. The condition is
- * popover/style.css's @supports verbatim, so JS and CSS always agree (every
- * engine that passes it has the Popover API too). Only ever called from event
- * handlers, so `CSS` is always there.
+ * Hands CSS the box of the element an overlay opens from. Only engines without
+ * anchor positioning read it (popover/style.css), so nothing here has to ask
+ * which kind this is.
  */
-export function usePopoverOverlays() {
-  return (topLayerOverlays ??= CSS.supports(
-    '(position-anchor: --k-trigger) and (position-try-fallbacks: --k-menu-right-top)',
-  ));
+export function placeAt(el: HTMLElement, trigger: Element) {
+  const {left, bottom, width} = trigger.getBoundingClientRect();
+  el.style.setProperty('--k-x', `${left}px`);
+  el.style.setProperty('--k-y', `${bottom}px`);
+  el.style.setProperty('--k-w', `${width}px`);
 }
 
 function elementTarget(node: EventTarget) {
@@ -80,24 +76,15 @@ function commandClickHandler(e: MouseEvent) {
   }
 
   let method = command.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-  if (usePopoverOverlays()) {
-    // `close` closes the target however it is currently shown (modal or popover).
-    if (method === 'close' && target.matches(':popover-open')) method = 'hidePopover';
-  } else if (/Popover$/.test(method)) {
-    // Popover commands fall back to the equivalent <dialog> methods when
-    // top-layer popover mode is unavailable (kinu overlays are <dialog popover>).
-    method =
-      method === 'hidePopover' || (method === 'togglePopover' && (target as HTMLDialogElement).open)
-        ? 'close'
-        : 'show';
+  // `close` closes the target however it is currently shown: a dialog open as a
+  // popover isn't `open`. (Not :popover-open, which throws where unsupported and
+  // would take Dialog's own close button down with it.)
+  if (method === 'close' && (target as HTMLElement).popover && !(target as HTMLDialogElement).open) {
+    method = 'hidePopover';
   }
-  if (
-    method === 'show' &&
-    !target.dispatchEvent(
-      Object.assign(new Event('beforetoggle', {cancelable: true, bubbles: true}), {newState: 'open'}),
-    )
-  ) {
-    return;
+  // Only on the way in, or closing from a button inside would move it.
+  if (/(show|toggle)Popover/.test(method) && !target.matches(':popover-open')) {
+    placeAt(target as HTMLElement, trigger);
   }
   (target as any)[method]?.();
   // showPopover leaves focus on the invoker; mirror dialog.show()'s focus
@@ -157,18 +144,6 @@ function dialogsDropdownsClickHandler(e: MouseEvent) {
     }
     if (swipe) return;
   }
-
-  // close other dropdowns — fallback where top-layer popover mode (with its
-  // native light dismiss) is unavailable
-  if (!usePopoverOverlays()) {
-    for (const el of document.querySelectorAll<HTMLDialogElement>(
-      '[k="dropdown-content"],[k="popover-content"]',
-    )) {
-      if (!el.contains(target)) {
-        el.close();
-      }
-    }
-  }
 }
 
 export const installMenuShortcuts = /*#__PURE__*/ once(() =>
@@ -182,9 +157,7 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   let container: Element | null | undefined = el.closest('dialog[k]') || el.closest('[k="list"]');
   const useFocus = !!container;
   container ||=
-    el.parentNode!.querySelector(
-      usePopoverOverlays() ? 'dialog[k][open], dialog[k]:popover-open' : 'dialog[k][open]',
-    ) || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]');
+    el.parentNode!.querySelector('dialog[k]:is([open], :popover-open)') || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]');
   if (!container) return;
   const selected = container.querySelector<HTMLElement>(
     useFocus ? '[k="item"]:focus' : '[k="item"][selected]',

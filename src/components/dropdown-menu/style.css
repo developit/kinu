@@ -1,18 +1,6 @@
 @import "../popover/style.css";
 @import "../item/style.css";
 
-[k="dropdown-content"] {
-  left: 0;
-  --tf-x: 0;
-  min-width: max(13.5rem, 100%);
-}
-[k="dropdown-content"][to="left"] {
-  left: auto;
-  right: 0;
-  --tf-x: 0;
-  min-width: max(13.5rem, 100%);
-}
-
 [k="dropdown-content"],
 [k="context-menu"],
 [k="combobox-list"] {
