@@ -8,6 +8,8 @@ This benchmark suite measures what consumers pay after tree-shaking and minifica
 - **few-components**: imports a small UI slice (`Button`, `Input`, `Dialog`, `Popover`, and tab primitives)
 - **nearly-all-components**: imports the full namespace from `src/index.ts`
 
+Each case re-exports what it measures. Importing without using it (`void Button`) tree-shakes the JS away and reports only CSS.
+
 ## Run
 
 ```bash

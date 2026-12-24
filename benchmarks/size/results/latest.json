@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-24T15:44:24.708Z",
+  "generatedAt": "2026-12-24T17:43:39.080Z",
   "results": [
     {
       "id": "one-component",
       "label": "One component (Button)",
       "js": {
-        "raw": 17,
-        "gzip": 37,
-        "brotli": 21
+        "raw": 521,
+        "gzip": 315,
+        "brotli": 278
       },
       "css": {
         "raw": 2831,
@@ -15,18 +15,18 @@
         "brotli": 623
       },
       "total": {
-        "raw": 2848,
-        "gzip": 816,
-        "brotli": 644
+        "raw": 3352,
+        "gzip": 1094,
+        "brotli": 901
       }
     },
     {
       "id": "few-components",
       "label": "A few components (Button + Input + Dialog + Popover + Tabs)",
       "js": {
-        "raw": 119,
-        "gzip": 102,
-        "brotli": 86
+        "raw": 5593,
+        "gzip": 2034,
+        "brotli": 1758
       },
       "css": {
         "raw": 14257,
@@ -34,18 +34,18 @@
         "brotli": 2527
       },
       "total": {
-        "raw": 14376,
-        "gzip": 2982,
-        "brotli": 2613
+        "raw": 19850,
+        "gzip": 4914,
+        "brotli": 4285
       }
     },
     {
       "id": "nearly-all-components",
       "label": "Nearly all components (namespace import)",
       "js": {
-        "raw": 19897,
-        "gzip": 5876,
-        "brotli": 5167
+        "raw": 30904,
+        "gzip": 8549,
+        "brotli": 7591
       },
       "css": {
         "raw": 89710,
@@ -53,9 +53,9 @@
         "brotli": 13262
       },
       "total": {
-        "raw": 109607,
-        "gzip": 21435,
-        "brotli": 18429
+        "raw": 120614,
+        "gzip": 24108,
+        "brotli": 20853
       }
     }
   ],

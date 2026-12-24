@@ -1,14 +1,14 @@
 # Kinu size benchmarks
 
-Generated at: 2026-12-24T15:44:24.708Z
+Generated at: 2026-12-24T17:43:39.080Z
 
 ## Aggregate scenarios
 
 | Scenario | JS raw (KiB) | JS gzip (KiB) | CSS raw (KiB) | CSS gzip (KiB) | Total gzip (KiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| One component (Button) | 0.02 | 0.04 | 2.76 | 0.76 | 0.8 |
-| A few components (Button + Input + Dialog + Popover + Tabs) | 0.12 | 0.1 | 13.92 | 2.81 | 2.91 |
-| Nearly all components (namespace import) | 19.43 | 5.74 | 87.61 | 15.19 | 20.93 |
+| One component (Button) | 0.51 | 0.31 | 2.76 | 0.76 | 1.07 |
+| A few components (Button + Input + Dialog + Popover + Tabs) | 5.46 | 1.99 | 13.92 | 2.81 | 4.8 |
+| Nearly all components (namespace import) | 30.18 | 8.35 | 87.61 | 15.19 | 23.54 |
 
 ## Per-component (isolated import)
 
