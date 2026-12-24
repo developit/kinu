@@ -15,11 +15,17 @@ import {HoverCard, HoverCardContent, HoverCardTrigger} from 'kinu';
 
 ## API
 
-### `HoverCard` → `<div k="hover-card">`
+### HoverCard
 
-### `HoverCardTrigger` → `<span k="hover-card-trigger">`
+Renders a `<div>`.
 
-### `HoverCardContent` → `<div k="hover-card-content">`
+### HoverCardTrigger
+
+Renders a `<span>`.
+
+### HoverCardContent
+
+Renders a `<div>`.
 
 ## Notes
 

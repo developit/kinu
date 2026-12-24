@@ -15,17 +15,25 @@ import {Field, Input} from 'kinu';
 
 ## API
 
-### `Field` → `<div k="field">`
+### Field
 
-### `Field.Label` → `<label k="label">`
+Renders a `<div>`.
+
+### Field.Label
+
+Renders a `<label>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `htmlFor?` | `string` | — | ID of the form element this label describes. |
 
-### `Field.Description` → `<div k="field-description">`
+### Field.Description
 
-### `Field.Error` → `<div k="field-error">`
+Renders a `<div>`.
+
+### Field.Error
+
+Renders a `<div>`.
 
 ## Notes
 

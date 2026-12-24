@@ -37,7 +37,7 @@ application without prop drilling.
 
 ### Styling
 
-Toast markup uses `[k="toast"]` attributes. Override them in your app to change layout or colors:
+Use CSS to customize toast layout and colors.
 
 ```css
 [k="toast"] {

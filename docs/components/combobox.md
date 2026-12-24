@@ -18,9 +18,13 @@ import {Combobox, Item} from 'kinu';
 
 ## API
 
-### `Combobox` → `<span k="combobox">`
+### Combobox
 
-### `Combobox.Input`, `ComboboxInput` → `<input k="combobox-input">`
+Renders a `<span>`.
+
+### Combobox.Input, ComboboxInput
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -29,9 +33,13 @@ import {Combobox, Item} from 'kinu';
 | `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
 | `disabled?` | `boolean` | — | Disable the input. |
 
-### `Combobox.List`, `ComboboxList` → `<dialog k="combobox-list">`
+### Combobox.List, ComboboxList
 
-### `Combobox.Item`, `Combobox.Option` (deprecated), `ComboboxOption` (deprecated) → `<button k="item"> or <a k="item">`
+Renders a `<dialog>`.
+
+### Combobox.Item, Combobox.Option (deprecated), ComboboxOption (deprecated)
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -40,7 +48,9 @@ import {Combobox, Item} from 'kinu';
 | `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
 | `destructive?` | `boolean` | — | Applies destructive styling to the item. |
 
-### `Combobox.Item.Field` → `<label k="item">`
+### Combobox.Item.Field
+
+Renders a `<label>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

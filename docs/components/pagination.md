@@ -16,13 +16,21 @@ import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
 
 ## API
 
-### `Pagination` → `<nav k="pagination">`
+### Pagination
 
-### `PaginationList` → `<ul k="pagination-list">`
+Renders a `<nav>`.
 
-### `PaginationItem` → `<li k="pagination-item">`
+### PaginationList
 
-### `PaginationLink` → `<button k="pagination-link">`
+Renders an `<ul>`.
+
+### PaginationItem
+
+Renders a `<li>`.
+
+### PaginationLink
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

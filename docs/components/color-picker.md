@@ -12,7 +12,9 @@ import {ColorPicker} from 'kinu';
 
 ## API
 
-### `ColorPicker` → `<input k="color-picker">`
+### ColorPicker
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

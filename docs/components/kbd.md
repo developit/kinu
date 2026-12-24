@@ -12,7 +12,9 @@ import {Kbd} from 'kinu';
 
 ## API
 
-### `Kbd` → `<kbd k="kbd">`
+### Kbd
+
+Renders a `<kbd>`.
 
 ## Notes
 

@@ -95,36 +95,57 @@ for (const file of program.getSourceFiles()) {
       ts.isCallExpression(node) &&
       node.expression.getText() === 'createSimpleComponent'
     ) {
-      const [name, tag] = node.arguments;
+      const tag = node.arguments[1];
       const signature = checker.getTypeAtLocation(node).getCallSignatures()[0];
-      const tags =
-        tag && ts.isStringLiteral(tag)
-          ? tag.text
-          : node.typeArguments?.[0].getText().replaceAll("'", '');
-      if (signature && tags)
-        wrappers.set(
-          signature,
-          tags
-            .split(' | ')
-            .map((t) => `<${t} k="${name.text}">`)
-            .join(' or '),
-        );
+      if (signature && tag && ts.isStringLiteral(tag))
+        wrappers.set(signature, tag.text);
+      else if (signature && tag && ts.isArrowFunction(tag)) {
+        const body = ts.isParenthesizedExpression(tag.body)
+          ? tag.body.expression
+          : tag.body;
+        if (
+          ts.isConditionalExpression(body) &&
+          ts.isPropertyAccessExpression(body.condition) &&
+          ts.isStringLiteral(body.whenTrue) &&
+          ts.isStringLiteral(body.whenFalse)
+        ) {
+          wrappers.set(signature, {
+            tag: body.whenFalse.text,
+            alternate: body.whenTrue.text,
+            prop: body.condition.name.text,
+          });
+        }
+      }
     }
     ts.forEachChild(node, index);
   }
   index(file);
 }
 
-function markup(signature) {
+function rendering(signature) {
   if (wrappers.has(signature)) return wrappers.get(signature);
   const decl = signature?.declaration;
-  if (!decl) return '';
-  if (ts.isFunctionTypeNode(decl)) return '';
-  const source = decl.getText();
-  const element = source.match(/<(\w+)\s+[^<>]*?\bk="([^"]+)"/);
-  if (element) return `<${element[1]} k="${element[2]}">`;
-  if (source.includes('applyPropsToChildren(')) return 'decorates child';
-  return '';
+  if (!decl || !ts.isFunctionDeclaration(decl)) return;
+  function find(node) {
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.getText() === 'applyPropsToChildren'
+    )
+      return 'decorator';
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const tag = node.tagName.getText();
+      if (/^[a-z]/.test(tag)) return tag;
+      const child = checker
+        .getTypeAtLocation(node.tagName)
+        .getCallSignatures()[0];
+      if (wrappers.has(child)) return wrappers.get(child);
+    }
+    return ts.forEachChild(node, find);
+  }
+  return (
+    find(decl) ??
+    (decl.getText().includes('.Provider') ? 'provider' : undefined)
+  );
 }
 
 export function apiFor(folder) {
@@ -141,7 +162,7 @@ export function apiFor(folder) {
     if (!groups.has(key)) {
       groups.set(key, {
         names: [],
-        html: markup(signature),
+        renders: rendering(signature),
         props: props
           ? (props.isIntersection() ? props.types : [props])
               .flatMap((t) => t.getProperties())

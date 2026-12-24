@@ -15,7 +15,9 @@ import {Empty} from 'kinu';
 
 ## API
 
-### `Empty` → `<div k="empty">`
+### Empty
+
+Renders a `<div>`.
 
 ## Notes
 

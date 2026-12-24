@@ -12,7 +12,9 @@ import {Label} from 'kinu';
 
 ## API
 
-### `Label` → `<label k="label">`
+### Label
+
+Renders a `<label>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

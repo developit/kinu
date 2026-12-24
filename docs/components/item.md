@@ -12,7 +12,9 @@ import {Item} from 'kinu';
 
 ## API
 
-### `Item` → `<button k="item"> or <a k="item">`
+### Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -21,7 +23,9 @@ import {Item} from 'kinu';
 | `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
 | `destructive?` | `boolean` | — | Applies destructive styling to the item. |
 
-### `Item.Field` → `<label k="item">`
+### Item.Field
+
+Renders a `<label>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -29,7 +33,6 @@ import {Item} from 'kinu';
 
 ## Notes
 
-- Renders as `<button>` by default, or `<a>` when href is provided.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
 - Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
 - `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.

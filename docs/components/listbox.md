@@ -15,9 +15,13 @@ import {Item, Listbox} from 'kinu';
 
 ## API
 
-### `Listbox` → `<div k="listbox">`
+### Listbox
 
-### `Listbox.Input`, `ListboxInput` → `<input k="listbox-input">`
+Renders a `<div>`.
+
+### Listbox.Input, ListboxInput
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -26,9 +30,13 @@ import {Item, Listbox} from 'kinu';
 | `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
 | `disabled?` | `boolean` | — | Disable the input. |
 
-### `Listbox.List`, `ListboxList` → `<div k="listbox-list">`
+### Listbox.List, ListboxList
 
-### `Listbox.Item`, `Listbox.Option` (deprecated), `ListboxOption` (deprecated) → `<button k="item"> or <a k="item">`
+Renders a `<div>`.
+
+### Listbox.Item, Listbox.Option (deprecated), ListboxOption (deprecated)
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -37,7 +45,9 @@ import {Item, Listbox} from 'kinu';
 | `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
 | `destructive?` | `boolean` | — | Applies destructive styling to the item. |
 
-### `Listbox.Item.Field` → `<label k="item">`
+### Listbox.Item.Field
+
+Renders a `<label>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

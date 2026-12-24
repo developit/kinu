@@ -12,14 +12,18 @@ import {Chip} from 'kinu';
 
 ## API
 
-### `Chip` → `<button k="chip">`
+### Chip
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant?` | `'primary' \| 'destructive' \| 'outline'` | — | Visual variant for the chip. |
 | `selected?` | `boolean` | — | Marks the chip as selected for styling. |
 
-### `Chip.Button` → `<span k="chip-button">`
+### Chip.Button
+
+Renders a `<span>`.
 
 ## Notes
 

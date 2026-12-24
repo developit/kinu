@@ -12,7 +12,9 @@ import {Input} from 'kinu';
 
 ## API
 
-### `Input` → `<input k="input">`
+### Input
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

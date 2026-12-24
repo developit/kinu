@@ -12,7 +12,9 @@ import {TimePicker} from 'kinu';
 
 ## API
 
-### `TimePicker` → `<input k="time-picker">`
+### TimePicker
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

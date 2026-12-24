@@ -12,7 +12,9 @@ import {Switch} from 'kinu';
 
 ## API
 
-### `Switch` → `<input k="switch">`
+### Switch
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

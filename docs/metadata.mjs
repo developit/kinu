@@ -68,7 +68,7 @@ export default [
     category: 'Actions',
     order: 4,
     folder: 'alert-dialog',
-    description: 'Dialog alias for urgent decisions. Supply accessible alert semantics on Dialog.Content.',
+    description: 'Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.',
     usage: `<AlertDialog>
   <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
   <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
@@ -156,7 +156,6 @@ export default [
     description: 'Generic selectable item for lists, menus, comboboxes, and more.',
     usage: '<Item selected>Inbox</Item>',
     notes: [
-      'Renders as `<button>` by default, or `<a>` when href is provided.',
       'The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.',
       'Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.',
       '`<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.'
@@ -170,7 +169,7 @@ export default [
     order: 0,
     folder: 'button',
     description:
-      'Button component that forwards props to `<button>` or `<a>` when href is provided.',
+      'Use for actions or pass `href` for navigation.',
     usage: '<Button variant="outline">Action</Button>',
     notes: [
       'Buttons default to type="button". Set type="submit" for form submission. Pair loading with disabled to prevent keyboard activation too.',
@@ -658,7 +657,7 @@ export default [
       'Sheet opens from the right. Use Drawer for a bottom panel.',
       'SheetClose attaches the close command to any child element.',
       'On touch devices the sheet is swipeable — swipe it back toward the edge it came from to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.',
-      'SheetContent wraps your children in a `[k="sheet-panel"]` element: the dialog is the swipe scroller and the panel is the surface, which keeps content in normal block flow at every breakpoint. Style through the panel if you target direct children (`[k="sheet-content"] > …`); descendant selectors are unaffected.'
+      'SheetContent wraps its children in a panel inside the scrollable dialog. Use descendant selectors when styling the contents.'
     ]
   },
   {
@@ -783,9 +782,8 @@ export default [
     description: 'Interactive selectable list with shared item styling.',
     usage: `<List>\n  <List.Item selected>Inbox</List.Item>\n  <List.Item>Drafts</List.Item>\n</List>`,
     notes: [
-      'Items render as `<button>` by default, or `<a>` when href is provided.',
       'Use variant="nav" for sidebar-style navigation with softer accent colors.',
-      'Shares the same item styles as DropdownMenuItem and ComboboxOption.'
+      'Use Item for rows in lists, menus and comboboxes.'
     ]
   },
   {

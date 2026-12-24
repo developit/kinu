@@ -12,7 +12,9 @@ import {Progress} from 'kinu';
 
 ## API
 
-### `Progress` → `<progress k="progress">`
+### Progress
+
+Renders a `<progress>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -12,7 +12,9 @@ import {Slider} from 'kinu';
 
 ## API
 
-### `Slider` → `<input k="slider">`
+### Slider
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

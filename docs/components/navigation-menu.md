@@ -18,13 +18,21 @@ import {NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuLi
 
 ## API
 
-### `NavigationMenu` → `<nav k="navigation-menu">`
+### NavigationMenu
 
-### `NavigationMenuList` → `<ul k="navigation-menu-list">`
+Renders a `<nav>`.
 
-### `NavigationMenuItem` → `<li k="navigation-menu-item">`
+### NavigationMenuList
 
-### `NavigationMenuLink` → `<a k="navigation-menu-link">`
+Renders an `<ul>`.
+
+### NavigationMenuItem
+
+Renders a `<li>`.
+
+### NavigationMenuLink
+
+Renders an `<a>`.
 
 ## Notes
 

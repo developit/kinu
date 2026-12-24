@@ -12,7 +12,9 @@ import {FileUpload} from 'kinu';
 
 ## API
 
-### `FileUpload` → `<input k="file-upload">`
+### FileUpload
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

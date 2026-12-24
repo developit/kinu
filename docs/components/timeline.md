@@ -17,9 +17,13 @@ import {Timeline} from 'kinu';
 
 ## API
 
-### `Timeline` → `<ol k="timeline">`
+### Timeline
 
-### `Timeline.Entry` → `<li k="timeline-entry">`
+Renders an `<ol>`.
+
+### Timeline.Entry
+
+Renders a `<li>`.
 
 ## Notes
 

@@ -12,7 +12,9 @@ import {Textarea} from 'kinu';
 
 ## API
 
-### `Textarea` → `<textarea k="textarea">`
+### Textarea
+
+Renders a `<textarea>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

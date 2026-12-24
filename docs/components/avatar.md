@@ -12,7 +12,9 @@ import {Avatar} from 'kinu';
 
 ## API
 
-### `Avatar` → `<img k="avatar">`
+### Avatar
+
+Renders an `<img>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -21,7 +23,9 @@ import {Avatar} from 'kinu';
 | `children?` | `string \| number \| ComponentChildren` | — | Fallback initials or text rendered via the alt attribute. |
 | `size?` | `'sm' \| 'md' \| 'lg'` | — | Size preset for the avatar. |
 
-### `Avatar.Group` → `<div k="avatar-group">`
+### Avatar.Group
+
+Renders a `<div>`.
 
 ## Notes
 

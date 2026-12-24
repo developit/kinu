@@ -18,15 +18,21 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 ## API
 
-### `DropdownMenu` → `<span k="dropdown">`
+### DropdownMenu
+
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the dropdown content. If not provided, one will be auto-generated. |
 
-### `DropdownMenuTrigger` → `decorates child`
+### DropdownMenuTrigger
 
-### `DropdownMenuContent` → `<dialog k="dropdown-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### DropdownMenuContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -36,7 +42,9 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 | `to?` | `'left'` | — | Align the menu panel to the trigger's left or right edge. |
 | `mobile?` | `'drawer'` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping menu behavior on larger screens. |
 
-### `DropdownMenuItem` (deprecated) → `<button k="item"> or <a k="item">`
+### DropdownMenuItem (deprecated)
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

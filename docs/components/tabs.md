@@ -19,16 +19,22 @@ import {Tab, TabList, TabPanel} from 'kinu';
 
 ## API
 
-### `TabList` → `<div k="tablist">`
+### TabList
 
-### `Tab` → `<button k="tab">`
+Renders a `<div>`.
+
+### Tab
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `aria-selected?` | `'true' \| 'false' \| boolean` | — | Marks the tab as selected. |
 | `disabled?` | `boolean` | — | Disable tab interactions. |
 
-### `TabPanel` → `<div k="tab-panel">`
+### TabPanel
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

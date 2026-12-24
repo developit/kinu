@@ -15,9 +15,13 @@ import {Radio, RadioGroup} from 'kinu';
 
 ## API
 
-### `RadioGroup` → `<div k="radio-group">`
+### RadioGroup
 
-### `Radio` → `<input k="radio">`
+Renders a `<div>`.
+
+### Radio
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

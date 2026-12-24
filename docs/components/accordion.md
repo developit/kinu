@@ -15,7 +15,9 @@ import {Accordion} from 'kinu';
 
 ## API
 
-### `Accordion` → `<details k="accordion">`
+### Accordion
+
+Renders a `<details>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

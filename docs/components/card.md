@@ -15,7 +15,9 @@ import {Card} from 'kinu';
 
 ## API
 
-### `Card` → `<div k="card">`
+### Card
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

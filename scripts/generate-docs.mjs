@@ -17,13 +17,27 @@ const fence = (snippet) => '```tsx\n' + snippet + '\n```';
 const list = (rows) => rows.map((row) => '- ' + row).join('\n');
 const output = new Map();
 
+function describe(renders) {
+  if (renders === 'provider')
+    return 'Provides context without rendering an element.';
+  if (renders === 'decorator')
+    return 'Decorates its child. Pass a single element that accepts the forwarded props.';
+  const element = (tag) =>
+    (/^[aeiou]/.test(tag) ? 'an ' : 'a ') + code('<' + tag + '>');
+  if (typeof renders === 'string') return 'Renders ' + element(renders) + '.';
+  return `Renders ${element(renders.tag)} by default, or ${element(renders.alternate)} when ${code(renders.prop)} is provided.`;
+}
+
 function reference(page, compact) {
   const sections = [];
-  for (const {names, html, props} of page.api) {
+  for (const {names, renders, props} of page.api) {
     const title = names
-      .map((n) => code(n.name) + (n.deprecated ? ' (deprecated)' : ''))
+      .filter((n) => !compact || !n.deprecated)
+      .map((n) => n.name + (n.deprecated ? ' (deprecated)' : ''))
       .join(', ');
-    sections.push('### ' + title + (html ? ' → ' + code(html) : ''));
+    if (!title) continue;
+    sections.push('### ' + title);
+    if (renders) sections.push(describe(renders));
     if (!props.length) continue;
     if (compact) {
       sections.push(
@@ -212,6 +226,14 @@ function agents(full) {
 
 output.set('demo/public/llms.txt', agents(false));
 output.set('demo/public/llms-full.txt', agents(true));
+// Keep internal styling attributes out of copyable markup and prose.
+for (const [file, body] of output) {
+  const outsideCSS = body.replace(/^```css\n[\s\S]*?^```/gm, '');
+  assert(
+    !/\bk\s*=/.test(outsideCSS),
+    'Use k selectors only in CSS blocks: ' + file,
+  );
+}
 if (check || !process.argv.includes('--fast')) {
   validate(
     pages.map((p) => [p.slug, render(p, false)]),

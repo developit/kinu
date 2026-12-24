@@ -12,7 +12,9 @@ import {Alert} from 'kinu';
 
 ## API
 
-### `Alert` → `<div k="alert">`
+### Alert
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

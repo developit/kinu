@@ -15,7 +15,9 @@ import {Button, Input, InputGroup} from 'kinu';
 
 ## API
 
-### `InputGroup` → `<fieldset k="input-group">`
+### InputGroup
+
+Renders a `<fieldset>`.
 
 ## Notes
 

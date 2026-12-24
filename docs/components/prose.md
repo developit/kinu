@@ -12,7 +12,9 @@ import {Prose} from 'kinu';
 
 ## API
 
-### `Prose` → `<div k="prose">`
+### Prose
+
+Renders a `<div>`.
 
 ## Notes
 

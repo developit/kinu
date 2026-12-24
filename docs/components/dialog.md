@@ -21,21 +21,29 @@ import {Button, Dialog} from 'kinu';
 
 ## API
 
-### `Dialog`
+### Dialog
+
+Provides context without rendering an element.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
 
-### `Dialog.Trigger` → `decorates child`
+### Dialog.Trigger
 
-### `Dialog.Content` → `<dialog k="dialog-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Dialog.Content
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### `Dialog.Close` → `decorates child`
+### Dialog.Close
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 

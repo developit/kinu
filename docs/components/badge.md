@@ -12,7 +12,9 @@ import {Badge} from 'kinu';
 
 ## API
 
-### `Badge` → `<span k="badge">`
+### Badge
+
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

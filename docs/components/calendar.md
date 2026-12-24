@@ -12,7 +12,9 @@ import {Calendar} from 'kinu';
 
 ## API
 
-### `Calendar` → `<input k="calendar">`
+### Calendar
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

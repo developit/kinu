@@ -12,7 +12,9 @@ import {Status} from 'kinu';
 
 ## API
 
-### `Status` → `<span k="status">`
+### Status
+
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

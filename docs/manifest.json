@@ -51,7 +51,7 @@
     "category": "Actions",
     "order": 0,
     "file": "components/button.md",
-    "description": "Button component that forwards props to `<button>` or `<a>` when href is provided."
+    "description": "Use for actions or pass `href` for navigation."
   },
   {
     "slug": "item",
@@ -339,7 +339,7 @@
     "category": "Actions",
     "order": 4,
     "file": "components/alert-dialog.md",
-    "description": "Dialog alias for urgent decisions. Supply accessible alert semantics on Dialog.Content."
+    "description": "Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content."
   },
   {
     "slug": "skeleton",

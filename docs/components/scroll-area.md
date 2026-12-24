@@ -12,7 +12,9 @@ import {ScrollArea} from 'kinu';
 
 ## API
 
-### `ScrollArea` → `<div k="scroll-area">`
+### ScrollArea
+
+Renders a `<div>`.
 
 ## Notes
 

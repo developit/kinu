@@ -12,7 +12,9 @@ import {Skeleton} from 'kinu';
 
 ## API
 
-### `Skeleton` → `<div k="skeleton">`
+### Skeleton
+
+Renders a `<div>`.
 
 ## Notes
 

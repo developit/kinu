@@ -12,7 +12,9 @@ import {Button, Tooltip} from 'kinu';
 
 ## API
 
-### `Tooltip` → `<span k="tooltip">`
+### Tooltip
+
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

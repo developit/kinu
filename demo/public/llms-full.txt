@@ -23,13 +23,15 @@ export function Settings() {
 
 ## Building with Kinu
 
+Use Kinu components in JSX. Kinu adds the `k` attribute internally. Never set it yourself. The native elements described below explain browser behavior and which props to use. Use native HTML directly for elements Kinu does not provide.
+
 - Start with semantic HTML. Use native form validation and FormData when values are only needed at submit time. For live text use `onInput={e => setText(e.currentTarget.value)}`. For checkboxes and switches read `e.currentTarget.checked` in `onChange`. Give every control a label.
 - Button defaults to `type="button"`. Pass `type="submit"` explicitly. With `href` it renders an anchor. Omit a variant or size for its default appearance. Use `disabled` as well as `loading` while submitting.
 - Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and Item.Field for an embedded control.
 - Use Dialog for modal work, Popover for anchored content, Sheet for a side panel and Drawer for a bottom panel. Let triggers handle opening. Give a trigger or close decorator one actionable child such as Button. Put the close control inside the content. Give dialogs an accessible name.
 - For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use Dialog.Trigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
 - Follow each example's exact names. Import `Dialog` and use `Dialog.Trigger`, but import `PopoverTrigger` directly. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
-- Use plain HTML and CSS grid or flex for layout. Scope `--k-*` custom properties to a container. Color tokens hold HSL channels, for example `color: hsl(var(--k-foreground))`. Target rendered attributes like `[k="button"][variant="outline"]`. Set `data-color-scheme="dark"` or `"light"` on html, or omit it for the OS preference.
+- Use plain HTML and CSS grid or flex for layout. Scope `--k-*` custom properties to a container. Color tokens hold HSL channels, for example `color: hsl(var(--k-foreground))`. Set `data-color-scheme="dark"` or `"light"` on html, or omit it for the OS preference.
 - In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on Dialog.Content, since Dialog only provides context.
 
 ## Typography
@@ -129,7 +131,7 @@ Import top-level names from `kinu`. Dotted names are properties. Each example st
 
 ## Button
 
-Button component that forwards props to `<button>` or `<a>` when href is provided.
+Use for actions or pass `href` for navigation.
 
 ```tsx
 import {Button} from 'kinu';
@@ -137,7 +139,9 @@ import {Button} from 'kinu';
 <Button variant="outline">Action</Button>
 ```
 
-### `Button` → `<button k="button"> or <a k="button">`
+### Button
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 - `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input' | null` (default 'default') — Visual style variant.
 - `size?: 'sm' | 'md' | 'lg' | 'icon' | null` (default 'md') — Size preset for the button.
@@ -162,18 +166,21 @@ import {Item} from 'kinu';
 <Item selected>Inbox</Item>
 ```
 
-### `Item` → `<button k="item"> or <a k="item">`
+### Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 - `href?: string` — When provided, renders the item as an anchor element.
 - `selected?: boolean` — Marks the item as selected for styling.
 - `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
 - `destructive?: boolean` — Applies destructive styling to the item.
 
-### `Item.Field` → `<label k="item">`
+### Item.Field
+
+Renders a `<label>`.
 
 - `selected?: boolean` — Marks the row as selected for styling.
 
-- Renders as `<button>` by default, or `<a>` when href is provided.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
 - Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
 - `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
@@ -188,7 +195,9 @@ import {Badge} from 'kinu';
 <Badge variant="secondary">New</Badge>
 ```
 
-### `Badge` → `<span k="badge">`
+### Badge
+
+Renders a `<span>`.
 
 - `variant?: 'secondary' | 'destructive' | 'outline'` (default 'default') — Visual style variant.
 
@@ -202,12 +211,16 @@ import {Chip} from 'kinu';
 <Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>
 ```
 
-### `Chip` → `<button k="chip">`
+### Chip
+
+Renders a `<button>`.
 
 - `variant?: 'primary' | 'destructive' | 'outline'` — Visual variant for the chip.
 - `selected?: boolean` — Marks the chip as selected for styling.
 
-### `Chip.Button` → `<span k="chip-button">`
+### Chip.Button
+
+Renders a `<span>`.
 
 - Chip.Button fires standard click events with no custom event wiring.
 - Use the selected attribute to mark a chip as active.
@@ -226,15 +239,23 @@ import {Field, Input} from 'kinu';
 </Field>
 ```
 
-### `Field` → `<div k="field">`
+### Field
 
-### `Field.Label` → `<label k="label">`
+Renders a `<div>`.
+
+### Field.Label
+
+Renders a `<label>`.
 
 - `htmlFor?: string` — ID of the form element this label describes.
 
-### `Field.Description` → `<div k="field-description">`
+### Field.Description
 
-### `Field.Error` → `<div k="field-error">`
+Renders a `<div>`.
+
+### Field.Error
+
+Renders a `<div>`.
 
 - Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
 - `Field.Label` is an alias of `Label`, so the regular label styles and props apply.
@@ -254,7 +275,9 @@ import {Accordion} from 'kinu';
 </Accordion>
 ```
 
-### `Accordion` → `<details k="accordion">`
+### Accordion
+
+Renders a `<details>`.
 
 - `open?: boolean` — Controls the open state of the details element.
 
@@ -272,14 +295,18 @@ import {Avatar} from 'kinu';
 <Avatar alt="JM" src="/user.jpg" />
 ```
 
-### `Avatar` → `<img k="avatar">`
+### Avatar
+
+Renders an `<img>`.
 
 - `src?: string` — Image source for the avatar.
 - `alt?: string` — Alt text used by the image and for fallback initials.
 - `children?: string | number | ComponentChildren` — Fallback initials or text rendered via the alt attribute.
 - `size?: 'sm' | 'md' | 'lg'` — Size preset for the avatar.
 
-### `Avatar.Group` → `<div k="avatar-group">`
+### Avatar.Group
+
+Renders a `<div>`.
 
 - Uses the alt attribute content as a CSS-rendered fallback when the image fails.
 - Override dimensions in CSS if you need sizes other than the 2rem default.
@@ -298,7 +325,9 @@ import {Card} from 'kinu';
 </Card>
 ```
 
-### `Card` → `<div k="card">`
+### Card
+
+Renders a `<div>`.
 
 - `padding?: 'none' | 'sm' | 'lg'` (default 'md') — Padding preset for the card content.
 
@@ -314,7 +343,9 @@ import {Input} from 'kinu';
 <Input aria-label="Email" placeholder="Email" type="email" />
 ```
 
-### `Input` → `<input k="input">`
+### Input
+
+Renders an `<input>`.
 
 - `size?: 'sm' | 'lg'` (default 'md') — Size preset for the input field.
 - `invalid?: boolean` — Marks the input as invalid for styling purposes.
@@ -340,7 +371,9 @@ import {Alert} from 'kinu';
 <Alert variant="info">Heads up!</Alert>
 ```
 
-### `Alert` → `<div k="alert">`
+### Alert
+
+Renders a `<div>`.
 
 - `variant?: 'destructive' | 'info' | 'success' | 'warning'` (default 'default') — Visual style variant.
 
@@ -357,7 +390,9 @@ import {Button, Tooltip} from 'kinu';
 <Tooltip title="Save changes" side="bottom"><Button>Save</Button></Tooltip>
 ```
 
-### `Tooltip` → `<span k="tooltip">`
+### Tooltip
+
+Renders a `<span>`.
 
 - `title?: string` — Tooltip text provided via the title attribute.
 - `side?: 'left' | 'right' | 'top' | 'bottom' | null` — The direction the tooltip should open towards.
@@ -377,24 +412,29 @@ import {List} from 'kinu';
 </List>
 ```
 
-### `List` → `<div k="list">`
+### List
+
+Renders a `<div>`.
 
 - `variant?: 'nav'` — Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style).
 
-### `List.Item` → `<button k="item"> or <a k="item">`
+### List.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 - `href?: string` — When provided, renders the item as an anchor element.
 - `selected?: boolean` — Marks the item as selected for styling.
 - `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
 - `destructive?: boolean` — Applies destructive styling to the item.
 
-### `List.Item.Field` → `<label k="item">`
+### List.Item.Field
+
+Renders a `<label>`.
 
 - `selected?: boolean` — Marks the row as selected for styling.
 
-- Items render as `<button>` by default, or `<a>` when href is provided.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
-- Shares the same item styles as DropdownMenuItem and ComboboxOption.
+- Use Item for rows in lists, menus and comboboxes.
 
 ## Tabs
 
@@ -413,14 +453,20 @@ import {Tab, TabList, TabPanel} from 'kinu';
 </>
 ```
 
-### `TabList` → `<div k="tablist">`
+### TabList
 
-### `Tab` → `<button k="tab">`
+Renders a `<div>`.
+
+### Tab
+
+Renders a `<button>`.
 
 - `aria-selected?: 'true' | 'false' | boolean` — Marks the tab as selected.
 - `disabled?: boolean` — Disable tab interactions.
 
-### `TabPanel` → `<div k="tab-panel">`
+### TabPanel
+
+Renders a `<div>`.
 
 - `hidden?: boolean` — Hide the panel when inactive.
 
@@ -436,7 +482,9 @@ import {Collapsible} from 'kinu';
 <Collapsible open>Extra details</Collapsible>
 ```
 
-### `Collapsible` → `<details k="collapsible">`
+### Collapsible
+
+Renders a `<details>`.
 
 - `open?: boolean` — Controls the open state of the details element.
 
@@ -455,7 +503,9 @@ import {Table} from 'kinu';
 </Table>
 ```
 
-### `Table` → `<table k="table">`
+### Table
+
+Renders a `<table>`.
 
 - Uses native `<table>` markup so semantics stay intact.
 - For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.
@@ -470,7 +520,9 @@ import {Checkbox} from 'kinu';
 <Checkbox checked aria-label="Accept" />
 ```
 
-### `Checkbox` → `<input k="checkbox">`
+### Checkbox
+
+Renders an `<input>`.
 
 - `checked?: boolean` — Controls the checked state.
 - `data-state?: 'indeterminate'` — Optional styling hook. Set the native indeterminate DOM property separately.
@@ -495,7 +547,9 @@ import {Button, Input, InputGroup} from 'kinu';
 </InputGroup>
 ```
 
-### `InputGroup` → `<fieldset k="input-group">`
+### InputGroup
+
+Renders a `<fieldset>`.
 
 - Uses CSS-only border and radius joining for grouped controls.
 - Works with both kinu primitives and native form elements.
@@ -510,7 +564,9 @@ import {OTPInput} from 'kinu';
 <OTPInput aria-label="Verification code" maxLength={6} />
 ```
 
-### `OTPInput` → `<input k="otp">`
+### OTPInput
+
+Renders an `<input>`.
 
 - Defaults to `type="password"`, `inputMode="numeric"`, `autoComplete="one-time-code"`, and `pattern="\\d*"` — iOS SMS autofill, paste, and password managers just work.
 - The visual cell count reads directly from the `maxlength` HTML attribute via CSS `attr()`, so just set `maxLength` and the cells follow.
@@ -526,7 +582,9 @@ import {Spinner} from 'kinu';
 <Spinner aria-label="Loading" />
 ```
 
-### `Spinner` → `<span k="spinner">`
+### Spinner
+
+Renders a `<span>`.
 
 - `size?: 'sm' | 'lg'` — Size preset for the spinner.
 - `type?: 'turn' | 'concentric' | 'ripple' | 'light' | 'radar' | 'bubble' | 'fold' | 'circle' | 'dots'` — Visual style preset for the spinner.
@@ -547,7 +605,9 @@ import {AspectRatio} from 'kinu';
 </AspectRatio>
 ```
 
-### `AspectRatio` → `<div k="aspect-ratio">`
+### AspectRatio
+
+Renders a `<div>`.
 
 - `ratio?: string` — Aspect ratio expressed as a CSS ratio string (e.g. "16 / 9").
 
@@ -569,18 +629,26 @@ import {Button, Popover, PopoverClose, PopoverContent, PopoverTrigger} from 'kin
 </Popover>
 ```
 
-### `Popover` → `<span k="popover">`
+### Popover
+
+Renders a `<span>`.
 
 - `id?: string` — Optional ID for the popover content. If not provided, one will be auto-generated.
 
-### `PopoverTrigger` → `decorates child`
+### PopoverTrigger
 
-### `PopoverContent` → `<dialog k="popover-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### PopoverContent
+
+Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 - `mobile?: 'drawer'` — When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping popover behavior on larger screens.
 
-### `PopoverClose` → `decorates child`
+### PopoverClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 - Use PopoverTrigger and PopoverContent as named imports.
 - Set `mobile="drawer"` on PopoverContent to render as a bottom-sheet drawer on small screens (≤640px).
@@ -600,13 +668,21 @@ import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList} from 'kinu';
 </Breadcrumb>
 ```
 
-### `Breadcrumb` → `<nav k="breadcrumb">`
+### Breadcrumb
 
-### `BreadcrumbList` → `<ol k="breadcrumb-list">`
+Renders a `<nav>`.
 
-### `BreadcrumbItem` → `<li k="breadcrumb-item">`
+### BreadcrumbList
 
-### `BreadcrumbLink` → `<a k="breadcrumb-link">`
+Renders an `<ol>`.
+
+### BreadcrumbItem
+
+Renders a `<li>`.
+
+### BreadcrumbLink
+
+Renders an `<a>`.
 
 - Ships structural wrappers so you can supply router-aware links.
 - Uses semantic list markup for accessibility.
@@ -630,17 +706,25 @@ import {Button, Dialog} from 'kinu';
 </Dialog>
 ```
 
-### `Dialog`
+### Dialog
+
+Provides context without rendering an element.
 
 - `id?: string` — Optional ID for the dialog. If not provided, one will be auto-generated.
 
-### `Dialog.Trigger` → `decorates child`
+### Dialog.Trigger
 
-### `Dialog.Content` → `<dialog k="dialog-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Dialog.Content
+
+Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### `Dialog.Close` → `decorates child`
+### Dialog.Close
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 - Use Dialog.Trigger to open the modal. Dialog itself supplies the shared ID and renders no element.
 - Put native dialog props such as onClose on Dialog.Content. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
@@ -659,7 +743,9 @@ import {Empty} from 'kinu';
 </Empty>
 ```
 
-### `Empty` → `<div k="empty">`
+### Empty
+
+Renders a `<div>`.
 
 - Centers heading, body text, and optional actions in a flex column.
 - Headings inherit the foreground color; body text defaults to muted foreground.
@@ -674,7 +760,9 @@ import {Kbd} from 'kinu';
 <Kbd>⌘K</Kbd>
 ```
 
-### `Kbd` → `<kbd k="kbd">`
+### Kbd
+
+Renders a `<kbd>`.
 
 - Wraps the native `<kbd>` element so semantics stay intact.
 - Combine multiple keys in a single `<Kbd>` (e.g. `⌘S`) to render them as one keycap.
@@ -697,17 +785,27 @@ import {Tree} from 'kinu';
 </Tree>
 ```
 
-### `Tree` → `<div k="tree">`
+### Tree
 
-### `Tree.Group` → `<details k="tree-item">`
+Renders a `<div>`.
+
+### Tree.Group
+
+Renders a `<details>`.
 
 - `open?: boolean` — Controls the open state of the tree group.
 
-### `Tree.GroupLabel` → `<summary k="tree-label">`
+### Tree.GroupLabel
 
-### `Tree.GroupItems` → `<div k="tree-group">`
+Renders a `<summary>`.
 
-### `Tree.Item` → `<button k="tree-leaf">`
+### Tree.GroupItems
+
+Renders a `<div>`.
+
+### Tree.Item
+
+Renders a `<button>`.
 
 - `disabled?: boolean` — Disable tree item interactions.
 
@@ -727,9 +825,13 @@ import {Radio, RadioGroup} from 'kinu';
 </RadioGroup>
 ```
 
-### `RadioGroup` → `<div k="radio-group">`
+### RadioGroup
 
-### `Radio` → `<input k="radio">`
+Renders a `<div>`.
+
+### Radio
+
+Renders an `<input>`.
 
 - `checked?: boolean` — Controls the checked state.
 - `name?: string` — Radio group name.
@@ -750,7 +852,9 @@ import {Meter} from 'kinu';
 <Meter aria-label="Capacity" value={0.7} min={0} max={1} low={0.3} high={0.8} optimum={0.9} />
 ```
 
-### `Meter` → `<meter k="meter">`
+### Meter
+
+Renders a `<meter>`.
 
 - Forwards every native `<meter>` attribute.
 - Fill color reflects the value range: primary when in the optimum band, warning in the suboptimum band, destructive outside.
@@ -765,7 +869,9 @@ import {Progress} from 'kinu';
 <Progress aria-label="Upload" value={60} max={100} />
 ```
 
-### `Progress` → `<progress k="progress">`
+### Progress
+
+Renders a `<progress>`.
 
 - `value?: number` — Current progress value.
 - `max?: number` — Maximum progress value.
@@ -784,7 +890,9 @@ import {ProgressRing} from 'kinu';
 <ProgressRing aria-label="Download" value={60} max={100} />
 ```
 
-### `ProgressRing` → `<progress k="progress-ring">`
+### ProgressRing
+
+Renders a `<progress>`.
 
 - `value?: number` — Current progress value. Omit (or pass `undefined`) to render as indeterminate.
 - `max?: number` — Maximum progress value. Defaults to 100.
@@ -805,7 +913,9 @@ import {ScrollArea} from 'kinu';
 <ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>
 ```
 
-### `ScrollArea` → `<div k="scroll-area">`
+### ScrollArea
+
+Renders a `<div>`.
 
 - Set a height or max-height to constrain the scroll area.
 - Use CSS to customize overflow.
@@ -826,20 +936,28 @@ import {NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuLi
 </NavigationMenu>
 ```
 
-### `NavigationMenu` → `<nav k="navigation-menu">`
+### NavigationMenu
 
-### `NavigationMenuList` → `<ul k="navigation-menu-list">`
+Renders a `<nav>`.
 
-### `NavigationMenuItem` → `<li k="navigation-menu-item">`
+### NavigationMenuList
 
-### `NavigationMenuLink` → `<a k="navigation-menu-link">`
+Renders an `<ul>`.
+
+### NavigationMenuItem
+
+Renders a `<li>`.
+
+### NavigationMenuLink
+
+Renders an `<a>`.
 
 - Zero runtime state; rely on CSS for active styling.
 - Ideal for top-level navigation bars.
 
 ## Alert Dialog
 
-Dialog alias for urgent decisions. Supply accessible alert semantics on Dialog.Content.
+Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
 
 ```tsx
 import {AlertDialog, Button, Dialog} from 'kinu';
@@ -854,7 +972,7 @@ import {AlertDialog, Button, Dialog} from 'kinu';
 </AlertDialog>
 ```
 
-### `AlertDialog`
+### AlertDialog
 
 - `id?: string` — Optional ID for the dialog. If not provided, one will be auto-generated.
 
@@ -870,7 +988,9 @@ import {Skeleton} from 'kinu';
 <Skeleton style={{height: "1.5rem"}} />
 ```
 
-### `Skeleton` → `<div k="skeleton">`
+### Skeleton
+
+Renders a `<div>`.
 
 - Wraps a `<div>` so you can size it however you want.
 - Set borderRadius in style for a pill shape.
@@ -885,7 +1005,9 @@ import {Status} from 'kinu';
 <Status variant="success">Online</Status>
 ```
 
-### `Status` → `<span k="status">`
+### Status
+
+Renders a `<span>`.
 
 - `variant?: 'success' | 'warning' | 'info' | 'destructive'`
 - `pulse?: boolean` — Animate the dot with a pulsing "ping" ring.
@@ -910,9 +1032,13 @@ import {Timeline} from 'kinu';
 </Timeline>
 ```
 
-### `Timeline` → `<ol k="timeline">`
+### Timeline
 
-### `Timeline.Entry` → `<li k="timeline-entry">`
+Renders an `<ol>`.
+
+### Timeline.Entry
+
+Renders a `<li>`.
 
 - Renders as `<ol>` + `<li>` so activity feeds and audit logs stay semantic.
 - Dot and connector line are both drawn on each entry from one `--k-timeline-x` variable (the dot radius), so they can't drift out of alignment.
@@ -930,7 +1056,9 @@ import {Select} from 'kinu';
 </Select>
 ```
 
-### `Select` → `<select k="select">`
+### Select
+
+Renders a `<select>`.
 
 - `value?: native select.value` — Current selected value.
 - `onChange?: native select.onChange` — Change handler for controlled selects.
@@ -951,7 +1079,9 @@ import {Resizable} from 'kinu';
 <Resizable style={{width: "20rem", height: "12rem"}} />
 ```
 
-### `Resizable` → `<div k="resizable">`
+### Resizable
+
+Renders a `<div>`.
 
 - Wraps a `<div>` with resize: both so the browser handles drag gestures.
 - Perfect for scratchpads, preview panes, or demos where users adjust size.
@@ -968,9 +1098,13 @@ import {Menubar, MenubarItem} from 'kinu';
 </Menubar>
 ```
 
-### `Menubar` → `<nav k="menubar">`
+### Menubar
 
-### `MenubarItem` → `<button k="menubar-item">`
+Renders a `<nav>`.
+
+### MenubarItem
+
+Renders a `<button>`.
 
 - Pairs nicely with dropdowns for nested menus.
 
@@ -990,17 +1124,25 @@ import {Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
 </Drawer>
 ```
 
-### `Drawer` → `<div k="drawer">`
+### Drawer
+
+Renders a `<div>`.
 
 - `id?: string` — Optional ID for the drawer dialog. If not provided, one will be auto-generated.
 
-### `Drawer.Trigger`, `DrawerTrigger` → `decorates child`
+### Drawer.Trigger, DrawerTrigger
 
-### `Drawer.Content`, `DrawerContent` → `<dialog k="drawer-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Drawer.Content, DrawerContent
+
+Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### `Drawer.Close`, `DrawerClose` → `decorates child`
+### Drawer.Close, DrawerClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 - Positions content with CSS variables so you can change direction.
 - Attach Drawer.Close to any element that should dismiss.
@@ -1016,7 +1158,9 @@ import {Prose} from 'kinu';
 <Prose><h1>Title</h1><p>Body...</p></Prose>
 ```
 
-### `Prose` → `<div k="prose">`
+### Prose
+
+Renders a `<div>`.
 
 - Tune spacing, font, and heading weight via CSS variables: `--k-prose-spacing`, `--k-prose-font`, `--k-prose-heading-weight`.
 - Only styles direct and nested standard elements; does not touch Kinu components used inside.
@@ -1032,7 +1176,9 @@ import {Slider} from 'kinu';
 <Slider aria-label="Volume" min={0} max={100} value={50} />
 ```
 
-### `Slider` → `<input k="slider">`
+### Slider
+
+Renders an `<input>`.
 
 - `min?: number` — Minimum slider value.
 - `max?: number` — Maximum slider value.
@@ -1083,7 +1229,7 @@ application without prop drilling.
 
 ### Styling
 
-Toast markup uses `[k="toast"]` attributes. Override them in your app to change layout or colors:
+Use CSS to customize toast layout and colors.
 
 ```css
 [k="toast"] {
@@ -1109,7 +1255,9 @@ import {Separator} from 'kinu';
 <Separator />
 ```
 
-### `Separator` → `<div k="separator">`
+### Separator
+
+Renders a `<div>`.
 
 - Use role="separator" for a meaningful boundary or aria-hidden="true" for decoration.
 
@@ -1127,13 +1275,21 @@ import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
 </Pagination>
 ```
 
-### `Pagination` → `<nav k="pagination">`
+### Pagination
 
-### `PaginationList` → `<ul k="pagination-list">`
+Renders a `<nav>`.
 
-### `PaginationItem` → `<li k="pagination-item">`
+### PaginationList
 
-### `PaginationLink` → `<button k="pagination-link">`
+Renders an `<ul>`.
+
+### PaginationItem
+
+Renders a `<li>`.
+
+### PaginationLink
+
+Renders a `<button>`.
 
 - `aria-current?: 'page' | 'true' | 'false' | boolean` — Marks the current page for styling.
 
@@ -1156,26 +1312,25 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 </DropdownMenu>
 ```
 
-### `DropdownMenu` → `<span k="dropdown">`
+### DropdownMenu
+
+Renders a `<span>`.
 
 - `id?: string` — Optional ID for the dropdown content. If not provided, one will be auto-generated.
 
-### `DropdownMenuTrigger` → `decorates child`
+### DropdownMenuTrigger
 
-### `DropdownMenuContent` → `<dialog k="dropdown-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### DropdownMenuContent
+
+Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 - `command?: string` (default 'close') — Command dispatched when the dialog receives the command event.
 - `commandFor?: string` — Target dialog identifier for the command dispatch.
 - `to?: 'left'` — Align the menu panel to the trigger's left or right edge.
 - `mobile?: 'drawer'` — When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping menu behavior on larger screens.
-
-### `DropdownMenuItem` (deprecated) → `<button k="item"> or <a k="item">`
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
 
 - Menu items render as `<button>` elements by default.
 - Automatically closes when an item dispatches the close command.
@@ -1197,17 +1352,27 @@ import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious}
 </Carousel>
 ```
 
-### `Carousel`
+### Carousel
+
+Renders a `<div>`.
 
 - `id?: string` — Optional ID for the carousel content. If not provided, one will be auto-generated.
 
-### `CarouselContent`
+### CarouselContent
 
-### `CarouselItem` → `<div k="carousel-item">`
+Renders a `<div>`.
 
-### `CarouselPrevious` → `<button k="carousel-previous">`
+### CarouselItem
 
-### `CarouselNext` → `<button k="carousel-next">`
+Renders a `<div>`.
+
+### CarouselPrevious
+
+Renders a `<button>`.
+
+### CarouselNext
+
+Renders a `<button>`.
 
 - Leverages CSS scroll snap for buttery momentum.
 - Content remains fully declarative.
@@ -1222,7 +1387,9 @@ import {Calendar} from 'kinu';
 <Calendar aria-label="Calendar" />
 ```
 
-### `Calendar` → `<input k="calendar">`
+### Calendar
+
+Renders an `<input>`.
 
 - `value?: native input.value` — Current date value.
 - `onChange?: native input.onChange` — Change handler for date input.
@@ -1242,7 +1409,9 @@ import {Switch} from 'kinu';
 <Switch aria-label="Notifications" />
 ```
 
-### `Switch` → `<input k="switch">`
+### Switch
+
+Renders an `<input>`.
 
 - `checked?: boolean` — Controls the checked state.
 - `onChange?: native input.onChange` — Change handler for the switch.
@@ -1266,11 +1435,15 @@ import {Sidebar, SidebarTrigger} from 'kinu';
 </>
 ```
 
-### `Sidebar` → `<dialog k="sidebar">`
+### Sidebar
+
+Renders a `<dialog>`.
 
 - `id?: string` — Optional ID for the sidebar dialog.
 
-### `SidebarTrigger` → `<button k="sidebar-trigger">`
+### SidebarTrigger
+
+Renders a `<button>`.
 
 - `commandFor?: string` — Target sidebar ID to control.
 
@@ -1292,23 +1465,22 @@ import {Button, ContextMenu, ContextMenuContent, ContextMenuTrigger, Item} from 
 </ContextMenu>
 ```
 
-### `ContextMenu`
+### ContextMenu
+
+Provides context without rendering an element.
 
 - `id?: string` — Optional ID for the context menu dialog. If not provided, one will be auto-generated.
 
-### `ContextMenuTrigger` → `decorates child`
+### ContextMenuTrigger
 
-### `ContextMenuContent` → `<dialog k="context-menu">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### ContextMenuContent
+
+Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 - `mobile?: 'drawer'` — When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping context-menu behavior on larger screens.
-
-### `ContextMenuItem` (deprecated) → `<button k="item"> or <a k="item">`
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
 
 - The trigger decorates its child. Make actions available to keyboard users through a visible menu too.
 - Set mobile="drawer" on ContextMenuContent for a bottom sheet on small screens.
@@ -1323,7 +1495,9 @@ import {ColorPicker} from 'kinu';
 <ColorPicker aria-label="Color" />
 ```
 
-### `ColorPicker` → `<input k="color-picker">`
+### ColorPicker
+
+Renders an `<input>`.
 
 - `value?: native input.value` — Current color value as a hex string (e.g. "#ff0000").
 - `onChange?: native input.onChange` — Change handler for the color input.
@@ -1349,25 +1523,35 @@ import {Combobox, Item} from 'kinu';
 </Combobox>
 ```
 
-### `Combobox` → `<span k="combobox">`
+### Combobox
 
-### `Combobox.Input`, `ComboboxInput` → `<input k="combobox-input">`
+Renders a `<span>`.
+
+### Combobox.Input, ComboboxInput
+
+Renders an `<input>`.
 
 - `value?: native input.value` — Input value for controlled usage.
 - `placeholder?: string` — Placeholder text for the input.
 - `onInput?: native input.onInput` — Change handler for controlled inputs.
 - `disabled?: boolean` — Disable the input.
 
-### `Combobox.List`, `ComboboxList` → `<dialog k="combobox-list">`
+### Combobox.List, ComboboxList
 
-### `Combobox.Item`, `Combobox.Option` (deprecated), `ComboboxOption` (deprecated) → `<button k="item"> or <a k="item">`
+Renders a `<dialog>`.
+
+### Combobox.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 - `href?: string` — When provided, renders the item as an anchor element.
 - `selected?: boolean` — Marks the item as selected for styling.
 - `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
 - `destructive?: boolean` — Applies destructive styling to the item.
 
-### `Combobox.Item.Field` → `<label k="item">`
+### Combobox.Item.Field
+
+Renders a `<label>`.
 
 - `selected?: boolean` — Marks the row as selected for styling.
 
@@ -1387,25 +1571,35 @@ import {Item, Listbox} from 'kinu';
 </Listbox>
 ```
 
-### `Listbox` → `<div k="listbox">`
+### Listbox
 
-### `Listbox.Input`, `ListboxInput` → `<input k="listbox-input">`
+Renders a `<div>`.
+
+### Listbox.Input, ListboxInput
+
+Renders an `<input>`.
 
 - `value?: native input.value` — Input value for controlled usage.
 - `placeholder?: string` — Placeholder text for the input.
 - `onInput?: native input.onInput` — Change handler for controlled inputs.
 - `disabled?: boolean` — Disable the input.
 
-### `Listbox.List`, `ListboxList` → `<div k="listbox-list">`
+### Listbox.List, ListboxList
 
-### `Listbox.Item`, `Listbox.Option` (deprecated), `ListboxOption` (deprecated) → `<button k="item"> or <a k="item">`
+Renders a `<div>`.
+
+### Listbox.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 - `href?: string` — When provided, renders the item as an anchor element.
 - `selected?: boolean` — Marks the item as selected for styling.
 - `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
 - `destructive?: boolean` — Applies destructive styling to the item.
 
-### `Listbox.Item.Field` → `<label k="item">`
+### Listbox.Item.Field
+
+Renders a `<label>`.
 
 - `selected?: boolean` — Marks the row as selected for styling.
 
@@ -1427,11 +1621,17 @@ import {HoverCard, HoverCardContent, HoverCardTrigger} from 'kinu';
 </HoverCard>
 ```
 
-### `HoverCard` → `<div k="hover-card">`
+### HoverCard
 
-### `HoverCardTrigger` → `<span k="hover-card-trigger">`
+Renders a `<div>`.
 
-### `HoverCardContent` → `<div k="hover-card-content">`
+### HoverCardTrigger
+
+Renders a `<span>`.
+
+### HoverCardContent
+
+Renders a `<div>`.
 
 - CSS hover reveals the content. Keep essential actions accessible outside the card.
 - Place HoverCardContent directly under HoverCard for the hover selector to match.
@@ -1446,7 +1646,9 @@ import {DatePicker} from 'kinu';
 <DatePicker aria-label="Date" />
 ```
 
-### `DatePicker` → `<input k="date-picker">`
+### DatePicker
+
+Renders an `<input>`.
 
 - `value?: native input.value` — Current date value.
 - `onChange?: native input.onChange` — Change handler for date input.
@@ -1466,7 +1668,9 @@ import {FileUpload} from 'kinu';
 <FileUpload aria-label="Photo" accept="image/*" />
 ```
 
-### `FileUpload` → `<input k="file-upload">`
+### FileUpload
+
+Renders an `<input>`.
 
 - `onChange?: native input.onChange` — Change handler called when the user selects files.
 - `accept?: string` — Allowed file types as MIME types or extensions (e.g. "image/*" or ".pdf").
@@ -1494,22 +1698,30 @@ import {Button, Sheet, SheetClose, SheetContent, SheetTrigger} from 'kinu';
 </Sheet>
 ```
 
-### `Sheet` → `<div k="sheet">`
+### Sheet
+
+Renders a `<div>`.
 
 - `id?: string` — Optional ID for the sheet dialog. If not provided, one will be auto-generated.
 
-### `Sheet.Trigger`, `SheetTrigger` → `decorates child`
+### Sheet.Trigger, SheetTrigger
 
-### `Sheet.Content`, `SheetContent` → `<dialog k="sheet-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Sheet.Content, SheetContent
+
+Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### `Sheet.Close`, `SheetClose` → `decorates child`
+### Sheet.Close, SheetClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 - Sheet opens from the right. Use Drawer for a bottom panel.
 - SheetClose attaches the close command to any child element.
 - On touch devices the sheet is swipeable — swipe it back toward the edge it came from to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.
-- SheetContent wraps your children in a `[k="sheet-panel"]` element: the dialog is the swipe scroller and the panel is the surface, which keeps content in normal block flow at every breakpoint. Style through the panel if you target direct children (`[k="sheet-content"] > …`); descendant selectors are unaffected.
+- SheetContent wraps its children in a panel inside the scrollable dialog. Use descendant selectors when styling the contents.
 
 ## Label
 
@@ -1521,7 +1733,9 @@ import {Label} from 'kinu';
 <Label htmlFor="name">Name</Label>
 ```
 
-### `Label` → `<label k="label">`
+### Label
+
+Renders a `<label>`.
 
 - `htmlFor?: string` — ID of the form element this label describes.
 
@@ -1538,7 +1752,9 @@ import {TimePicker} from 'kinu';
 <TimePicker aria-label="Time" />
 ```
 
-### `TimePicker` → `<input k="time-picker">`
+### TimePicker
+
+Renders an `<input>`.
 
 - `value?: native input.value` — Current time value in HH:MM or HH:MM:SS format.
 - `onChange?: native input.onChange` — Change handler for time input.
@@ -1559,7 +1775,9 @@ import {Textarea} from 'kinu';
 <Textarea aria-label="Notes" rows={4} placeholder="Write here" />
 ```
 
-### `Textarea` → `<textarea k="textarea">`
+### Textarea
+
+Renders a `<textarea>`.
 
 - `rows?: number` — Number of visible text rows.
 - `placeholder?: string` — Placeholder text for the textarea.
@@ -1579,7 +1797,9 @@ import {Toggle} from 'kinu';
 <Toggle pressed>Bold</Toggle>
 ```
 
-### `Toggle` → `<button k="toggle">`
+### Toggle
+
+Renders a `<button>`.
 
 - `size?: 'sm' | 'md' | 'lg'` (default 'md') — Size preset for the toggle.
 - `pressed?: boolean` — Controls the pressed state and maps to `aria-pressed` on the DOM element.
@@ -1602,7 +1822,9 @@ import {Toggle, ToggleGroup} from 'kinu';
 </ToggleGroup>
 ```
 
-### `ToggleGroup` → `<div k="toggle-group">`
+### ToggleGroup
+
+Renders a `<div>`.
 
 - Each Toggle toggles aria-pressed and clears other toggles in the same group.
 - Pass props like disabled or value straight to the underlying `<button>`.

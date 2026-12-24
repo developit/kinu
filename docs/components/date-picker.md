@@ -12,7 +12,9 @@ import {DatePicker} from 'kinu';
 
 ## API
 
-### `DatePicker` → `<input k="date-picker">`
+### DatePicker
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

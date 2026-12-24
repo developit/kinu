@@ -14,7 +14,9 @@ import {Select} from 'kinu';
 
 ## API
 
-### `Select` → `<select k="select">`
+### Select
+
+Renders a `<select>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

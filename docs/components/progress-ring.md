@@ -12,7 +12,9 @@ import {ProgressRing} from 'kinu';
 
 ## API
 
-### `ProgressRing` → `<progress k="progress-ring">`
+### ProgressRing
+
+Renders a `<progress>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

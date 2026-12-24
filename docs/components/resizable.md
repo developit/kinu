@@ -12,7 +12,9 @@ import {Resizable} from 'kinu';
 
 ## API
 
-### `Resizable` → `<div k="resizable">`
+### Resizable
+
+Renders a `<div>`.
 
 ## Notes
 

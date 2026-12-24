@@ -12,7 +12,9 @@ import {Meter} from 'kinu';
 
 ## API
 
-### `Meter` → `<meter k="meter">`
+### Meter
+
+Renders a `<meter>`.
 
 ## Notes
 

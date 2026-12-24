@@ -12,7 +12,9 @@ import {Toggle} from 'kinu';
 
 ## API
 
-### `Toggle` → `<button k="toggle">`
+### Toggle
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

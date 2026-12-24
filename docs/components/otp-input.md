@@ -12,7 +12,9 @@ import {OTPInput} from 'kinu';
 
 ## API
 
-### `OTPInput` → `<input k="otp">`
+### OTPInput
+
+Renders an `<input>`.
 
 ## Notes
 

@@ -14,7 +14,9 @@ import {AspectRatio} from 'kinu';
 
 ## API
 
-### `AspectRatio` → `<div k="aspect-ratio">`
+### AspectRatio
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

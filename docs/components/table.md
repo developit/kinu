@@ -15,7 +15,9 @@ import {Table} from 'kinu';
 
 ## API
 
-### `Table` → `<table k="table">`
+### Table
+
+Renders a `<table>`.
 
 ## Notes
 

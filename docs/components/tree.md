@@ -19,19 +19,29 @@ import {Tree} from 'kinu';
 
 ## API
 
-### `Tree` → `<div k="tree">`
+### Tree
 
-### `Tree.Group` → `<details k="tree-item">`
+Renders a `<div>`.
+
+### Tree.Group
+
+Renders a `<details>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `open?` | `boolean` | — | Controls the open state of the tree group. |
 
-### `Tree.GroupLabel` → `<summary k="tree-label">`
+### Tree.GroupLabel
 
-### `Tree.GroupItems` → `<div k="tree-group">`
+Renders a `<summary>`.
 
-### `Tree.Item` → `<button k="tree-leaf">`
+### Tree.GroupItems
+
+Renders a `<div>`.
+
+### Tree.Item
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -12,7 +12,9 @@ import {Checkbox} from 'kinu';
 
 ## API
 
-### `Checkbox` → `<input k="checkbox">`
+### Checkbox
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

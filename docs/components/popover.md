@@ -18,22 +18,30 @@ import {Button, Popover, PopoverClose, PopoverContent, PopoverTrigger} from 'kin
 
 ## API
 
-### `Popover` → `<span k="popover">`
+### Popover
+
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the popover content. If not provided, one will be auto-generated. |
 
-### `PopoverTrigger` → `decorates child`
+### PopoverTrigger
 
-### `PopoverContent` → `<dialog k="popover-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### PopoverContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 | `mobile?` | `'drawer'` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping popover behavior on larger screens. |
 
-### `PopoverClose` → `decorates child`
+### PopoverClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 

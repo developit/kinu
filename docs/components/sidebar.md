@@ -15,13 +15,17 @@ import {Sidebar, SidebarTrigger} from 'kinu';
 
 ## API
 
-### `Sidebar` → `<dialog k="sidebar">`
+### Sidebar
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the sidebar dialog. |
 
-### `SidebarTrigger` → `<button k="sidebar-trigger">`
+### SidebarTrigger
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

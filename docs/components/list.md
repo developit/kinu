@@ -15,13 +15,17 @@ import {List} from 'kinu';
 
 ## API
 
-### `List` → `<div k="list">`
+### List
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant?` | `'nav'` | — | Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
 
-### `List.Item` → `<button k="item"> or <a k="item">`
+### List.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -30,7 +34,9 @@ import {List} from 'kinu';
 | `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
 | `destructive?` | `boolean` | — | Applies destructive styling to the item. |
 
-### `List.Item.Field` → `<label k="item">`
+### List.Item.Field
+
+Renders a `<label>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -38,9 +44,8 @@ import {List} from 'kinu';
 
 ## Notes
 
-- Items render as `<button>` by default, or `<a>` when href is provided.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
-- Shares the same item styles as DropdownMenuItem and ComboboxOption.
+- Use Item for rows in lists, menus and comboboxes.
 
 ---
 

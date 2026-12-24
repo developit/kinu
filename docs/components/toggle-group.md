@@ -15,7 +15,9 @@ import {Toggle, ToggleGroup} from 'kinu';
 
 ## API
 
-### `ToggleGroup` → `<div k="toggle-group">`
+### ToggleGroup
+
+Renders a `<div>`.
 
 ## Notes
 

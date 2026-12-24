@@ -12,7 +12,9 @@ import {Separator} from 'kinu';
 
 ## API
 
-### `Separator` → `<div k="separator">`
+### Separator
+
+Renders a `<div>`.
 
 ## Notes
 

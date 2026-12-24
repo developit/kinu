@@ -1,6 +1,6 @@
 # Alert Dialog
 
-Dialog alias for urgent decisions. Supply accessible alert semantics on Dialog.Content.
+Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
 
 ## Usage
 
@@ -19,7 +19,7 @@ import {AlertDialog, Button, Dialog} from 'kinu';
 
 ## API
 
-### `AlertDialog`
+### AlertDialog
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

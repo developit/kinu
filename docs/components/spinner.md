@@ -12,7 +12,9 @@ import {Spinner} from 'kinu';
 
 ## API
 
-### `Spinner` → `<span k="spinner">`
+### Spinner
+
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

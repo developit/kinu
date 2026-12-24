@@ -1,6 +1,6 @@
 # Button
 
-Button component that forwards props to `<button>` or `<a>` when href is provided.
+Use for actions or pass `href` for navigation.
 
 ## Usage
 
@@ -12,7 +12,9 @@ import {Button} from 'kinu';
 
 ## API
 
-### `Button` → `<button k="button"> or <a k="button">`
+### Button
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

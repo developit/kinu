@@ -16,13 +16,21 @@ import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList} from 'kinu';
 
 ## API
 
-### `Breadcrumb` → `<nav k="breadcrumb">`
+### Breadcrumb
 
-### `BreadcrumbList` → `<ol k="breadcrumb-list">`
+Renders a `<nav>`.
 
-### `BreadcrumbItem` → `<li k="breadcrumb-item">`
+### BreadcrumbList
 
-### `BreadcrumbLink` → `<a k="breadcrumb-link">`
+Renders an `<ol>`.
+
+### BreadcrumbItem
+
+Renders a `<li>`.
+
+### BreadcrumbLink
+
+Renders an `<a>`.
 
 ## Notes
 

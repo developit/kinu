@@ -15,22 +15,30 @@ import {Button, ContextMenu, ContextMenuContent, ContextMenuTrigger, Item} from 
 
 ## API
 
-### `ContextMenu`
+### ContextMenu
+
+Provides context without rendering an element.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the context menu dialog. If not provided, one will be auto-generated. |
 
-### `ContextMenuTrigger` → `decorates child`
+### ContextMenuTrigger
 
-### `ContextMenuContent` → `<dialog k="context-menu">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### ContextMenuContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 | `mobile?` | `'drawer'` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping context-menu behavior on larger screens. |
 
-### `ContextMenuItem` (deprecated) → `<button k="item"> or <a k="item">`
+### ContextMenuItem (deprecated)
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

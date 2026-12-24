@@ -12,7 +12,9 @@ import {Collapsible} from 'kinu';
 
 ## API
 
-### `Collapsible` → `<details k="collapsible">`
+### Collapsible
+
+Renders a `<details>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

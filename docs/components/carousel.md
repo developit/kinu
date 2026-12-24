@@ -18,19 +18,29 @@ import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious}
 
 ## API
 
-### `Carousel`
+### Carousel
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the carousel content. If not provided, one will be auto-generated. |
 
-### `CarouselContent`
+### CarouselContent
 
-### `CarouselItem` → `<div k="carousel-item">`
+Renders a `<div>`.
 
-### `CarouselPrevious` → `<button k="carousel-previous">`
+### CarouselItem
 
-### `CarouselNext` → `<button k="carousel-next">`
+Renders a `<div>`.
+
+### CarouselPrevious
+
+Renders a `<button>`.
+
+### CarouselNext
+
+Renders a `<button>`.
 
 ## Notes
 

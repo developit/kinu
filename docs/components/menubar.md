@@ -14,9 +14,13 @@ import {Menubar, MenubarItem} from 'kinu';
 
 ## API
 
-### `Menubar` → `<nav k="menubar">`
+### Menubar
 
-### `MenubarItem` → `<button k="menubar-item">`
+Renders a `<nav>`.
+
+### MenubarItem
+
+Renders a `<button>`.
 
 ## Notes
 

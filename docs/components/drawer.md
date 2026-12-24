@@ -18,21 +18,29 @@ import {Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
 
 ## API
 
-### `Drawer` → `<div k="drawer">`
+### Drawer
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the drawer dialog. If not provided, one will be auto-generated. |
 
-### `Drawer.Trigger`, `DrawerTrigger` → `decorates child`
+### Drawer.Trigger, DrawerTrigger
 
-### `Drawer.Content`, `DrawerContent` → `<dialog k="drawer-content">`
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Drawer.Content, DrawerContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### `Drawer.Close`, `DrawerClose` → `decorates child`
+### Drawer.Close, DrawerClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 
