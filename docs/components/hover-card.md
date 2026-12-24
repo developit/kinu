@@ -1,6 +1,6 @@
 # Hover Card
 
-Delayed hover preview card with trigger/content primitives.
+Hover preview card with trigger/content primitives.
 
 ## Usage
 
@@ -13,19 +13,25 @@ import {HoverCard, HoverCardContent, HoverCardTrigger} from 'kinu';
 </HoverCard>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| HoverCard | Hover preview | `<div k="hover-card">` |
-| HoverCardTrigger | Hover target | `<span k="hover-card-trigger">` |
-| HoverCardContent | Preview content | `<div k="hover-card-content">` |
+### HoverCard
+
+Renders a `<div>`.
+
+### HoverCardTrigger
+
+Renders a `<span>`.
+
+### HoverCardContent
+
+Renders a `<div>`.
 
 ## Notes
 
-- Uses CSS-only timers for opening and closing.
-- Content positioning is handled via data attributes.
+- CSS hover reveals the content. Keep essential actions accessible outside the card.
+- Place HoverCardContent directly under HoverCard for the hover selector to match.
 
 ---
 
-_Source: `src/components/hover-card/index.tsx`
+_Source: `src/components/hover-card/index.tsx`_

@@ -5,47 +5,53 @@ Right-click context menu powered by the native dialog element.
 ## Usage
 
 ```tsx
-import {ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger} from 'kinu';
+import {Button, ContextMenu, ContextMenuContent, ContextMenuTrigger, Item} from 'kinu';
 
 <ContextMenu>
-  <ContextMenuTrigger>Right click this area</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem>Copy</ContextMenuItem>
-  </ContextMenuContent>
+  <ContextMenuTrigger><Button>Right click here</Button></ContextMenuTrigger>
+  <ContextMenuContent><Item>Copy</Item></ContextMenuContent>
 </ContextMenu>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ContextMenuTrigger | Menu trigger | — |
-| ContextMenu | Right-click menu | — |
-| ContextMenuContent | Menu content | — |
-| ContextMenuItem | Menu item | Alias of Item |
+### ContextMenu
 
-## Props
-
-### ContextMenuProps
+Provides context without rendering an element.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the context menu dialog. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the context menu dialog. If not provided, one will be auto-generated. |
 
-### ContextMenuContentProps
+### ContextMenuTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### ContextMenuContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Override the auto-generated dialog ID. |
-| mobile | `"drawer"` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px)
-while keeping context-menu behavior on larger screens. |
+| `id?` | `string` | — | Override the auto-generated dialog ID. |
+| `mobile?` | `'drawer'` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping context-menu behavior on larger screens. |
+
+### ContextMenuItem (deprecated)
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href?` | `string` | — | When provided, renders the item as an anchor element. |
+| `selected?` | `boolean` | — | Marks the item as selected for styling. |
+| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
+| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
 
 ## Notes
 
-- Installs the commands polyfill when rendered.
-- Menu content is focus-trapped via `<dialog>`.
-- Set `mobile="drawer"` on `ContextMenuContent` to render as a bottom-sheet on narrow viewports (≤640px).
+- The trigger decorates its child. Make actions available to keyboard users through a visible menu too.
+- Set mobile="drawer" on ContextMenuContent for a bottom sheet on small screens.
 
 ---
 
-_Source: `src/components/context-menu/index.tsx`
+_Source: `src/components/context-menu/index.tsx`_

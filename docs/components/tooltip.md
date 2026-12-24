@@ -1,33 +1,30 @@
 # Tooltip
 
-Hover/focus tooltip with placement attributes and CSS timing.
+CSS tooltip using the title attribute.
 
 ## Usage
 
 ```tsx
-import {Tooltip} from 'kinu';
+import {Button, Tooltip} from 'kinu';
 
-<Tooltip text="Info"><Button>Hover</Button></Tooltip>
+<Tooltip title="Save changes" side="bottom"><Button>Save</Button></Tooltip>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Tooltip | Hover hint | `<span k="tooltip">` |
+### Tooltip
 
-## Props
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| title | `string` | — | Tooltip text provided via the title attribute. |
-| side | `"left" | "right" | "top" | "bottom"` | — | The direction the tooltip should open towards. |
+| `title?` | `string` | — | Tooltip text provided via the title attribute. |
+| `side?` | `'left' \| 'right' \| 'top' \| 'bottom' \| null` | — | The direction the tooltip should open towards. |
 
 ## Notes
 
-- Uses data attributes for fade transitions.
-- Position via the placement attribute without extra JS.
+- Set side to top, right, bottom or left. Give the control its own accessible name.
 
 ---
 
-_Source: `src/components/tooltip/index.tsx`
+_Source: `src/components/tooltip/index.tsx`_

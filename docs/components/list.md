@@ -13,29 +13,40 @@ import {List} from 'kinu';
 </List>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| List | Component | — |
+### List
 
-## Props
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `"nav"` | — | Visual variant for the list.
-- `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
+| `variant?` | `'nav'` | — | Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
 
-### Static Shortcuts
+### List.Item
 
-- `List.Item = Item`
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href?` | `string` | — | When provided, renders the item as an anchor element. |
+| `selected?` | `boolean` | — | Marks the item as selected for styling. |
+| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
+| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
+
+### List.Item.Field
+
+Renders a `<label>`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `selected?` | `boolean` | — | Marks the row as selected for styling. |
 
 ## Notes
 
-- Items render as `<button>` by default, or `<a>` when href is provided.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
-- Shares the same item styles as DropdownMenuItem and ComboboxOption.
+- Use Item for rows in lists, menus and comboboxes.
 
 ---
 
-_Source: `src/components/list/index.tsx`
+_Source: `src/components/list/index.tsx`_

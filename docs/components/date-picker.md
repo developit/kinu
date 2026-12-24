@@ -7,23 +7,21 @@ Styled date input that shares the same foundation as Calendar.
 ```tsx
 import {DatePicker} from 'kinu';
 
-<DatePicker />
+<DatePicker aria-label="Date" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| DatePicker | Date input | `<input k="date-picker">` |
+### DatePicker
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Current date value. |
-| onChange | `(event: Event) => void` | — | Change handler for date input. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
+| `value?` | `native input.value` | — | Current date value. |
+| `onChange?` | `native input.onChange` | — | Change handler for date input. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
 
 ## Notes
 
@@ -32,4 +30,4 @@ import {DatePicker} from 'kinu';
 
 ---
 
-_Source: `src/components/date-picker/index.tsx`
+_Source: `src/components/date-picker/index.tsx`_

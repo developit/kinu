@@ -13,17 +13,15 @@ import {Accordion} from 'kinu';
 </Accordion>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Accordion | Collapsible section | `<details k="accordion">` |
+### Accordion
 
-## Props
+Renders a `<details>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| open | `boolean` | — | Controls the open state of the details element. |
+| `open?` | `boolean` | — | Controls the open state of the details element. |
 
 ## Notes
 
@@ -33,4 +31,4 @@ import {Accordion} from 'kinu';
 
 ---
 
-_Source: `src/components/accordion/index.tsx`
+_Source: `src/components/accordion/index.tsx`_

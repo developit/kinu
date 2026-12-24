@@ -6,6 +6,8 @@ checks:
     command: pnpm exec tsc
   - label: Build
     command: pnpm build
+  - label: Documentation
+    command: pnpm docs:check --dist
   - label: Test
     command: pnpm test
 hooks:

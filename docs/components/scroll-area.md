@@ -1,6 +1,6 @@
 # Scroll Area
 
-Overflow wrapper with custom scrollbars and shadow indicators.
+Vertically scrolling container.
 
 ## Usage
 
@@ -10,17 +10,17 @@ import {ScrollArea} from 'kinu';
 <ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ScrollArea | Scrollable area | `<div k="scroll-area">` |
+### ScrollArea
+
+Renders a `<div>`.
 
 ## Notes
 
-- Applies scroll shadows using CSS masks.
-- Forwards native overflow attributes for flexibility.
+- Set a height or max-height to constrain the scroll area.
+- Use CSS to customize overflow.
 
 ---
 
-_Source: `src/components/scroll-area/index.tsx`
+_Source: `src/components/scroll-area/index.tsx`_
