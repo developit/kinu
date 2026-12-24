@@ -816,7 +816,7 @@
     "category": "Data Input",
     "order": 16,
     "file": "components/tags-input.md",
-    "description": "Editable token box: a plaintext contenteditable whose tags are native checkboxes, so editing and form submission are the browser’s."
+    "description": "Tags and a text input that look and act like one field. Bring your own input; tags submit natively."
   },
   {
     "slug": "password-input",

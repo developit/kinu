@@ -325,21 +325,24 @@ rides `--custom` commands exactly like `Carousel`'s `--prev`/`--next`.
 old-Safari fallback.
 
 ### CTL-3 — `TagsInput`
-**Status:** DONE (redesigned) · **Priority:** P2 · **Mechanism:** a plaintext
-editor with native atoms. **Renders:** `<div k="tags-input" contenteditable=
-"plaintext-only" role="textbox">` holding app-rendered `TagsInput.Tag`s, each a
-checked `<input type="checkbox" k="chip" name value>` drawn as a Chip
-(`::after { content: attr(value) }`). The editor treats the checkboxes as atoms,
-so typing, caret movement over tags and Backspace/Delete are native, and tags
-submit natively (`formData.getAll`). The only JS is one `beforeinput` handler:
-Enter fires `change` (typed text = the box's `textContent`), clears the text and
-restores the caret; undo/redo are blocked so they cannot resurrect dropped tags.
-**Decision:** read-only text inputs, `<select>` and `<textarea>` break caret
-movement inside contenteditable; checkboxes and `<span contenteditable=false>`
-do not, and only the checkbox is also a form control. Earlier cuts (a ref-managed
-chip list, ~500 B; then read-only input tags + a `form=""` field) are superseded.
-**Rejected:** folding key handling into the global hotkey listener (+20 B);
-customizable `<select multiple>` (Chromium-only, classic-listbox fallback).
+**Status:** DONE (redesigned) · **Priority:** P2 · **Mechanism:** composition over
+native controls, zero state. **Renders:** `<fieldset k="tags-input">` around
+app-rendered `TagsInput.Tag`s (checked `<input type="checkbox" k="chip" name value>`,
+label drawn with `::after`) and the app's own text control (`<Input form="">`).
+Unchecking a tag removes it: native `change`, native `formData.getAll`, native
+`disabled`. The only JS is one delegated `onKeyDown` for Backspace/Delete/Space/arrows.
+**Known limit:** `form=""` takes the text control out of form validation, so "at
+least one tag" is app code.
+**Tried and rejected:**
+- Ref-managed chip list with `separator`/`max`/`duplicates` props: ~500 B gzipped.
+- Read-only text inputs as tags: no mouse/touch removal, removed tags submit `''`.
+- `contenteditable="plaintext-only"` box with checkbox atoms: no real input to
+  validate or swap, no per-tag focus state, drafts lost on submit, `disabled`
+  ignored. (Text inputs, `<select>` and `<textarea>` also break its caret.)
+- Customizable `<select multiple>` (`appearance: base-select`): best semantics, but
+  not cross-browser, and the classic-listbox fallback drops tags on a plain click.
+  Revisit once Firefox and Safari support it.
+- Key handling in the global hotkey listener: +20 B.
 
 ### CTL-4 — `PasswordInput`
 **Status:** READY · **Priority:** P2 · **Mechanism:** native input + a reveal toggle

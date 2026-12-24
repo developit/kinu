@@ -1,40 +1,53 @@
 import {useState} from 'preact/hooks';
-import {TagsInput} from 'kinu';
+import {Input, TagsInput} from 'kinu';
 
 export function Demo() {
   const [tags, setTags] = useState(['design', 'frontend']);
-  const read = (form: HTMLFormElement) => new FormData(form).getAll('tags') as string[];
   return (
-    <form
-      style={{maxWidth: '24rem'}}
-      onInput={(e) => setTags(read(e.currentTarget))}
-      onChange={(e) => {
-        const v = (e.target as HTMLElement).textContent!.trim();
-        setTags([...new Set([...read(e.currentTarget), ...(v ? [v] : [])])]);
-      }}
-    >
-      <TagsInput aria-label="Tags" placeholder="Add a tag and press Enter…">
-        {tags.map((t) => (
-          <TagsInput.Tag key={t} name="tags" value={t} />
-        ))}
-      </TagsInput>
-    </form>
+    <TagsInput aria-label="Tags" style={{maxWidth: '24rem'}}>
+      {tags.map((t) => (
+        <TagsInput.Tag
+          key={t}
+          name="tags"
+          value={t}
+          onChange={() => setTags(tags.filter((x) => x !== t))}
+        />
+      ))}
+      <Input
+        form=""
+        aria-label="Add a tag"
+        placeholder="Add a tag and press Enter…"
+        onChange={(e) => {
+          const v = e.currentTarget.value.trim();
+          e.currentTarget.value = '';
+          if (v && !tags.includes(v)) setTags([...tags, v]);
+        }}
+      />
+    </TagsInput>
   );
 }
 
 export const code = `const [tags, setTags] = useState(['design', 'frontend']);
-const read = (form) => new FormData(form).getAll('tags');
 
-<form
-  onInput={(e) => setTags(read(e.currentTarget))}        // a tag was deleted
-  onChange={(e) => {                                      // Enter: e.target holds the typed text
-    const v = e.target.textContent.trim();
-    setTags([...new Set([...read(e.currentTarget), ...(v ? [v] : [])])]);
-  }}
->
-  <TagsInput aria-label="Tags" placeholder="Add a tag…">
-    {tags.map((t) => <TagsInput.Tag key={t} name="tags" value={t} />)}
-  </TagsInput>
-</form>`;
+<TagsInput aria-label="Tags">
+  {tags.map((t) => (
+    <TagsInput.Tag
+      key={t}
+      name="tags"
+      value={t}
+      onChange={() => setTags(tags.filter((x) => x !== t))}
+    />
+  ))}
+  <Input
+    form=""
+    aria-label="Add a tag"
+    placeholder="Add a tag…"
+    onChange={(e) => {
+      const v = e.currentTarget.value.trim();
+      e.currentTarget.value = '';
+      if (v && !tags.includes(v)) setTags([...tags, v]);
+    }}
+  />
+</TagsInput>`;
 
 export default {Demo, code};

@@ -62,47 +62,59 @@ describe('attribute-driven controls (DOM)', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('TagsInput is an editable box of checkbox tags that submit natively', () => {
+  it('TagsInput submits tags natively and removes them from the keyboard', () => {
     const el = root();
-    const changes: string[] = [];
-    render(
-      <form onChange={(e) => changes.push((e.target as HTMLElement).textContent!)}>
-        <TagsInput>
-          {['a', 'b'].map((t) => (
-            <TagsInput.Tag key={t} name="tags" value={t} />
+    const removed: string[] = [];
+    const ui = (disabled: boolean) => (
+      <form>
+        <TagsInput disabled={disabled}>
+          {['a', 'b', 'c'].map((t) => (
+            <TagsInput.Tag key={t} name="tags" value={t} onChange={() => removed.push(t)} />
           ))}
+          <input form="" />
         </TagsInput>
-      </form>,
-      el,
+      </form>
     );
+    render(ui(false), el);
     const form = el.querySelector('form')!;
-    const box = el.querySelector('[k="tags-input"]') as HTMLElement;
-    const [a] = el.querySelectorAll('input');
-    expect(box.getAttribute('contenteditable')).toBe('plaintext-only');
-    expect(a.type).toBe('checkbox');
+    const [a, b, c, field] = el.querySelectorAll('input');
+    const tags = () => new FormData(form).getAll('tags');
+    const key = (t: HTMLElement, key: string, repeat = false) =>
+      t.dispatchEvent(new KeyboardEvent('keydown', {key, repeat, bubbles: true, cancelable: true}));
+
+    expect(tags()).toEqual(['a', 'b', 'c']);
     expect(a.getAttribute('aria-label')).toBe('a');
-    expect(new FormData(form).getAll('tags')).toEqual(['a', 'b']);
 
-    // Enter commits: `change` sees the typed text, which is then cleared.
-    box.append('c');
-    const enter = new InputEvent('beforeinput', {inputType: 'insertParagraph', cancelable: true});
-    box.dispatchEvent(enter);
-    expect(enter.defaultPrevented).toBe(true);
-    expect(changes).toEqual(['c']);
-    expect(box.textContent).toBe('');
+    // Only a fresh Backspace in an empty field moves to the last tag.
+    field.focus();
+    field.value = 'x';
+    key(field, 'Backspace');
+    expect(document.activeElement).toBe(field);
+    field.value = '';
+    key(field, 'Backspace', true);
+    expect(document.activeElement).toBe(field);
+    key(field, 'Backspace');
+    expect(document.activeElement).toBe(c);
 
-    // Undo is blocked; ordinary typing is not.
-    const undo = new InputEvent('beforeinput', {inputType: 'historyUndo', cancelable: true});
-    box.dispatchEvent(undo);
-    expect(undo.defaultPrevented).toBe(true);
-    const type = new InputEvent('beforeinput', {inputType: 'insertText', cancelable: true});
-    box.dispatchEvent(type);
-    expect(type.defaultPrevented).toBe(false);
+    // Arrows move without removing.
+    key(c, 'ArrowLeft');
+    expect(document.activeElement).toBe(b);
+    key(b, 'ArrowRight');
+    expect(document.activeElement).toBe(c);
+    expect(removed).toEqual([]);
 
-    // A tag the editor deleted is simply gone from the form.
-    a.remove();
-    expect(new FormData(form).getAll('tags')).toEqual(['b']);
+    // Removal moves focus to a neighbour and drops the tag from the form.
+    key(c, 'Backspace');
+    expect(document.activeElement).toBe(b);
+    key(a, 'Delete');
+    expect(document.activeElement).toBe(b);
+    expect(removed).toEqual(['c', 'a']);
+    expect(tags()).toEqual(['b']);
+
+    render(ui(true), el);
+    expect(tags()).toEqual([]);
   });
+
 
 
 

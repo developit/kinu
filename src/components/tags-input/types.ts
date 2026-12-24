@@ -3,18 +3,14 @@ import type {BaseProps} from '../../types/component-props';
 
 export interface TagsInputOwnProps extends BaseProps {
   /**
-   * Show the invalid (destructive) border.
+   * Show the invalid (destructive) border. Also shown while the text control
+   * inside is `:user-invalid`.
    */
   invalid?: boolean | null;
-
-  /**
-   * Shown while the box has no tags and no typed text.
-   */
-  placeholder?: string;
 }
 
 export type TagsInputProps = TagsInputOwnProps &
-  Omit<JSX.IntrinsicElements['div'], keyof TagsInputOwnProps | 'k' | 'ref'>;
+  Omit<JSX.IntrinsicElements['fieldset'], keyof TagsInputOwnProps | 'k' | 'ref'>;
 
 export interface TagsInputTagOwnProps extends BaseProps {
   /**
