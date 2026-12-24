@@ -23,7 +23,7 @@ import {Form} from 'kinu';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| onValid | `any` | — | Called with the submit event when the form passes native validation. When
+| onValid | `(e: FormEvent) => void` | — | Called with the submit event when the form passes native validation. When
 the form is invalid, Form instead prevents submission and focuses the first
 invalid control — so you never manage validation state yourself. |
 

@@ -1,6 +1,5 @@
-import type {JSX} from 'preact';
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import type {FormOwnProps, FormProps} from './types';
+import type {FormEvent, FormOwnProps, FormProps} from './types';
 import './style.css';
 
 const FormRoot = createSimpleComponent<'form', FormOwnProps>('form', 'form');
@@ -10,7 +9,7 @@ const FormRoot = createSimpleComponent<'form', FormOwnProps>('form', 'form');
 // offender, otherwise we hand the event to onValid. No validation engine, no
 // touched state — it pairs with the :user-invalid CSS layer and Field.Error.
 export function Form({onValid, ...props}: FormProps) {
-  const handleSubmit: JSX.GenericEventHandler<HTMLFormElement> = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     const form = e.currentTarget;
     if (!form.checkValidity()) {
       e.preventDefault();
