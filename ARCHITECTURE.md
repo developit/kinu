@@ -122,7 +122,6 @@ export const Button = createSimpleComponent('button', 'button');
 - **ContextMenu**: Right-click menu
 - **Drawer**: Bottom sliding panel (swipe-to-dismiss on touch)
 - **DropdownMenu**: Triggered action list
-- **HoverCard**: Card shown on hover
 - **Calendar**: Date selection input
 - **Carousel**: Horizontally scrollable list
 - **DatePicker**: Simple date input

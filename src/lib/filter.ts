@@ -14,9 +14,8 @@ export function filterItems(
   for (const item of items) {
     const match = item.textContent!.toLowerCase().includes(query);
     if (autoSelect) item.removeAttribute('selected');
-    const visible = showAll || match;
-    item.style.display = visible ? '' : 'none';
-    if (autoSelect && (showAll ? match : visible) && !hit) {
+    item.style.display = showAll || match ? '' : 'none';
+    if (autoSelect && match && !hit) {
       item.toggleAttribute('selected', true);
       hit = true;
     }
