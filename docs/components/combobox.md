@@ -19,7 +19,7 @@ import {Combobox, ComboboxInput, ComboboxList, ComboboxOption} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Combobox | Autocomplete input | — |
+| Combobox | Autocomplete input | `<span k="combobox">` |
 | ComboboxInput | Search input | `<input k="combobox-input">` |
 | ComboboxList | Results list | `<dialog k="combobox-list">` |
 | ComboboxOption | Result option | Alias of Item |
@@ -37,6 +37,7 @@ import {Combobox, ComboboxInput, ComboboxList, ComboboxOption} from 'kinu';
 
 - `Combobox.Input = ComboboxInput`
 - `Combobox.List = ComboboxList`
+- `Combobox.Item = Item`
 - `Combobox.Option = Item`
 
 ## Notes

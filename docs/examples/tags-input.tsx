@@ -1,29 +1,56 @@
 import {useState} from 'preact/hooks';
-import {Input, TagsInput} from 'kinu';
+import {Button, Field, Input, Stack, TagsInput, toast} from 'kinu';
 
 export function Demo() {
   const [tags, setTags] = useState(['design', 'frontend']);
   return (
-    <TagsInput aria-label="Tags" style={{maxWidth: '24rem'}}>
-      {tags.map((t) => (
-        <TagsInput.Tag
-          key={t}
-          name="tags"
-          value={t}
-          onChange={() => setTags(tags.filter((x) => x !== t))}
-        />
-      ))}
-      <Input
-        form=""
-        aria-label="Add a tag"
-        placeholder="Add a tag and press Enter…"
-        onChange={(e) => {
-          const v = e.currentTarget.value.trim();
-          e.currentTarget.value = '';
-          if (v && !tags.includes(v)) setTags([...tags, v]);
+    <Stack>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          toast.show(data.getAll('tags').join(', '), {title: 'Submitted'});
         }}
-      />
-    </TagsInput>
+      >
+        <Stack gap="sm" align="start">
+          <TagsInput aria-label="Tags" style={{width: '100%'}}>
+            {tags.map((t) => (
+              <TagsInput.Tag
+                key={t}
+                name="tags"
+                value={t}
+                onChange={() => setTags(tags.filter((x) => x !== t))}
+              />
+            ))}
+            <Input
+              form=""
+              aria-label="Add a tag"
+              placeholder="Add a tag and press Enter…"
+              list="tag-ideas"
+              onChange={(e) => {
+                const v = e.currentTarget.value.trim();
+                e.currentTarget.value = '';
+                if (v && !tags.includes(v)) setTags([...tags, v]);
+              }}
+            />
+          </TagsInput>
+          <datalist id="tag-ideas">
+            <option value="accessibility" />
+            <option value="performance" />
+            <option value="testing" />
+          </datalist>
+          <Button type="submit">Save</Button>
+        </Stack>
+      </form>
+      <Field>
+        <Field.Label>Disabled</Field.Label>
+        <TagsInput aria-label="Disabled tags" disabled>
+          <TagsInput.Tag value="read" />
+          <TagsInput.Tag value="only" />
+          <Input form="" aria-label="Add a tag" />
+        </TagsInput>
+      </Field>
+    </Stack>
   );
 }
 

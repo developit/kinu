@@ -8,8 +8,17 @@ Tags and a text input that look and act like one field. Bring your own input; ta
 import {TagsInput} from 'kinu';
 
 <TagsInput aria-label="Tags">
-  {tags.map((t) => <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />)}
-  <Input form="" aria-label="Add a tag" onChange={(e) => { add(e.currentTarget.value); e.currentTarget.value = ''; }} />
+  {tags.map((t) => (
+    <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />
+  ))}
+  <Input
+    form=""
+    aria-label="Add a tag"
+    onChange={(e) => {
+      add(e.currentTarget.value);
+      e.currentTarget.value = '';
+    }}
+  />
 </TagsInput>
 ```
 
@@ -17,7 +26,8 @@ import {TagsInput} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| TagsInput | Component | — |
+| TagsInput | Component | `<fieldset k="tags-input">` |
+| TagsInput.Tag | Component | `<input k="chip">` |
 
 ## Props
 

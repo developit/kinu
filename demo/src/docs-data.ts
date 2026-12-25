@@ -114,8 +114,15 @@ export async function loadExample(
 
   try {
     const module = await loader();
+    if (typeof window !== 'undefined') sessionStorage.removeItem('stale-reload');
     return module as {Demo: () => JSX.Element; code: string};
   } catch (error) {
+    // Deploying while the page is open replaces the hashed chunks, and the page
+    // would silently show no demo. Reload once to pick up the new ones.
+    if (typeof window !== 'undefined' && !sessionStorage.getItem('stale-reload')) {
+      sessionStorage.setItem('stale-reload', '1');
+      location.reload();
+    }
     console.error(`Failed to load example: ${path}`, error);
     return null;
   }

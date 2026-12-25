@@ -5251,9 +5251,12 @@ body .example-demo {
   overflow-x: auto;
 }
 
+/* The <pre> is the surface; only inline code gets its own background. */
 body .docs-content pre > code {
   padding: 0;
   margin: 0;
+  background: none;
+  color: inherit;
 }
 
 .docs-content table {
@@ -5313,11 +5316,5 @@ body .docs-content pre > code {
 
   .docs-sidebar-mobile-header {
     visibility: visible;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body .hljs {
-    color: #bbc9d7;
   }
 }

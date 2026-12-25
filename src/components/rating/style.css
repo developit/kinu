@@ -1,40 +1,35 @@
-/* The thumb is one star wide and rides one extra star-wide slot before the
-   first star, so slot N is exactly star N: clicking anywhere on a star picks
-   it, and a thumb in slot 0 means no rating. That slot is clipped away. The
-   thumb's box-shadow fills every star before it. */
+/* The host is exactly the stars. Inside it, the track starts one star early and
+   the thumb is one star wide, so slot N is exactly star N: clicking anywhere on
+   a star picks it, and a thumb in the hidden slot 0 means no rating. The
+   thumb's box-shadow fills every star before it. The mask is on the track, not
+   the host, so a normal focus outline shows. */
 [k="rating"] {
   --k-rating-star: 1.5rem;
-  --k-rating-dir: 1;
+  --k-rating-empty: hsl(var(--k-muted-foreground) / 0.35);
   --k-rating-fill: hsl(var(--k-warning));
+  --k-rating-shift: -100vw;
   --k-rating-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.7 7.1-.6z'/%3E%3C/svg%3E")
     0 0 / var(--k-rating-star) var(--k-rating-star) repeat-x;
   -webkit-appearance: none;
   appearance: none;
-  box-sizing: border-box;
   flex: none;
-  width: calc((attr(max type(<number>), 5) + 1) * var(--k-rating-star));
+  width: calc(attr(max type(<number>), 5) * var(--k-rating-star));
   height: var(--k-rating-star);
   margin: 0;
-  margin-inline-start: calc(-1 * var(--k-rating-star));
   padding: 0;
-  clip-path: inset(0 0 0 var(--k-rating-star));
   overflow: hidden;
-  background: hsl(var(--k-muted-foreground) / 0.35);
-  -webkit-mask: var(--k-rating-mask);
-  mask: var(--k-rating-mask);
-  outline: none;
+  background: none;
+  border-radius: var(--k-radius-1);
   cursor: pointer;
 }
 
 [k="rating"]:dir(rtl) {
-  --k-rating-dir: -1;
-  clip-path: inset(0 var(--k-rating-star) 0 0);
+  --k-rating-shift: 100vw;
 }
 
-/* An outline would be masked away, so focus recolors the stars. */
 [k="rating"]:focus-visible {
-  --k-rating-fill: hsl(var(--k-ring));
-  background: hsl(var(--k-ring) / 0.4);
+  outline: 2px solid hsl(var(--k-ring));
+  outline-offset: 2px;
 }
 
 [k="rating"]:disabled {
@@ -49,26 +44,35 @@
 }
 
 [k="rating"]::-webkit-slider-runnable-track {
+  flex: none;
+  width: calc(100% + var(--k-rating-star));
   height: 100%;
+  margin-inline-start: calc(-1 * var(--k-rating-star));
+  overflow: hidden;
+  background: var(--k-rating-empty);
+  -webkit-mask: var(--k-rating-mask);
+  mask: var(--k-rating-mask);
 }
-[k="rating"]::-moz-range-track {
-  height: 100%;
-  background: none;
-}
-
-/* Engines drop a whole rule over one unknown pseudo-element, hence two. */
 [k="rating"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: var(--k-rating-star);
   height: var(--k-rating-star);
   background: var(--k-rating-fill);
-  box-shadow: calc(var(--k-rating-dir) * -100vw) 0 0 100vw var(--k-rating-fill);
+  box-shadow: var(--k-rating-shift) 0 0 100vw var(--k-rating-fill);
+}
+
+/* Firefox positions the value by the host, not the track, so there the fill is
+   its native progress bar and a click rounds to the nearest star edge. */
+[k="rating"]::-moz-range-track,
+[k="rating"]::-moz-range-progress {
+  height: 100%;
+  background: var(--k-rating-empty);
+  mask: var(--k-rating-mask);
+}
+[k="rating"]::-moz-range-progress {
+  background: var(--k-rating-fill);
 }
 [k="rating"]::-moz-range-thumb {
-  width: var(--k-rating-star);
-  height: var(--k-rating-star);
+  width: 0;
   border: none;
-  border-radius: 0;
-  background: var(--k-rating-fill);
-  box-shadow: calc(var(--k-rating-dir) * -100vw) 0 0 100vw var(--k-rating-fill);
 }

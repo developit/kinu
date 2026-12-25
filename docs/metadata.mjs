@@ -1005,49 +1005,6 @@ export default [
     ]
   },
   {
-    slug: 'stepper',
-    title: 'Stepper',
-    section: 'Components',
-    category: 'Data Display',
-    order: 10,
-    folder: 'stepper',
-    description: 'Horizontal ordered steps with numbered markers and connectors.',
-    usage: `<Stepper>\n  <li>Cart</li>\n  <li aria-current="step">Payment</li>\n  <li>Review</li>\n</Stepper>`,
-    notes: [
-      'Pure CSS: an `<ol>` whose `<li>` children are the steps, numbered with CSS counters and joined by connectors.',
-      'Mark the current step with `aria-current="step"`. The steps before it show as complete. When they are all done, drop it and pass `complete`.',
-      'Distinct from `Timeline` (vertical event feed) and `Progress` (continuous bar).'
-    ]
-  },
-  {
-    slug: 'indicator',
-    title: 'Indicator',
-    section: 'Components',
-    category: 'Data Display',
-    order: 11,
-    folder: 'indicator',
-    description: 'Corner overlay for notification counts or status dots.',
-    usage: `<Indicator>\n  <Avatar alt="JM" />\n  <Badge variant="destructive">3</Badge>\n</Indicator>`,
-    notes: [
-      'Pure CSS: a `<span k="indicator">` that positions a `Badge` child (or a `[dot]`) at a corner of whatever it wraps — an Avatar, Button, icon, etc.',
-      'Set `placement` (`top-end` default, `top-start`, `bottom-end`, `bottom-start`). Pass `dot` for a small status dot with no count.'
-    ]
-  },
-  {
-    slug: 'code',
-    title: 'Code',
-    section: 'Components',
-    category: 'Data Display',
-    order: 12,
-    folder: 'code',
-    description: 'Inline code and code blocks.',
-    usage: `<Code>npm i kinu</Code>\n\n<pre><Code>{snippet}</Code></pre>`,
-    notes: [
-      'Renders `<code>`. Inside a `<pre>` it becomes a block that scrolls sideways, which is the standard HTML for a code block.',
-      'No highlighter in core: pass pre-highlighted markup as children. `Prose` already styles nested `<pre><code>`.'
-    ]
-  },
-  {
     slug: 'tags-input',
     title: 'Tags Input',
     section: 'Components',
@@ -1056,8 +1013,17 @@ export default [
     folder: 'tags-input',
     description: 'Tags and a text input that look and act like one field. Bring your own input; tags submit natively.',
     usage: `<TagsInput aria-label="Tags">
-  {tags.map((t) => <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />)}
-  <Input form="" aria-label="Add a tag" onChange={(e) => { add(e.currentTarget.value); e.currentTarget.value = ''; }} />
+  {tags.map((t) => (
+    <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />
+  ))}
+  <Input
+    form=""
+    aria-label="Add a tag"
+    onChange={(e) => {
+      add(e.currentTarget.value);
+      e.currentTarget.value = '';
+    }}
+  />
 </TagsInput>`,
     notes: [
       'State-free: you own the tag array. The root is a `<fieldset>`, so `disabled` natively disables the tags and the input together.',

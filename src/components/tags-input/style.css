@@ -40,9 +40,8 @@
 }
 
 [k="tags-input"] > [k="chip"]:focus {
-  outline: none;
-  background: hsl(var(--k-primary));
-  color: hsl(var(--k-primary-foreground));
+  outline: 2px solid hsl(var(--k-ring));
+  outline-offset: 1px;
 }
 
 [k="tags-input"] > [k="chip"]:not(:checked) {

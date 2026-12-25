@@ -38,7 +38,10 @@ const Tag = /*#__PURE__*/ createSimpleComponent<'input', TagsInputTagOwnProps>('
   },
 });
 
-export const TagsInput = /*#__PURE__*/ Object.assign(
-  /*#__PURE__*/ createSimpleComponent<'fieldset', TagsInputOwnProps>('tags-input', 'fieldset', {onKeyDown}),
-  {Tag},
+const TagsInputBase = /*#__PURE__*/ createSimpleComponent<'fieldset', TagsInputOwnProps>(
+  'tags-input',
+  'fieldset',
+  {onKeyDown},
 );
+
+export const TagsInput = /*#__PURE__*/ Object.assign(TagsInputBase, {Tag});

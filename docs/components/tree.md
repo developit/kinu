@@ -21,7 +21,7 @@ import {Tree} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Tree | Tree view | — |
+| Tree | Tree view | `<div k="tree">` |
 | Tree.Group | Tree branch | `<details k="tree-item">` |
 | Tree.GroupLabel | Branch label | `<summary k="tree-label">` |
 | Tree.GroupItems | Branch items | `<div k="tree-group">` |

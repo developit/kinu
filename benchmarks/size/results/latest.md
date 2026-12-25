@@ -1,6 +1,6 @@
 # Kinu size benchmarks
 
-Generated at: 2026-12-25T04:14:52.589Z
+Generated at: 2026-12-25T04:24:38.510Z
 
 ## Aggregate scenarios
 
@@ -8,7 +8,7 @@ Generated at: 2026-12-25T04:14:52.589Z
 | --- | ---: | ---: | ---: | ---: | ---: |
 | One component (Button) | 0.51 | 0.31 | 2.77 | 0.76 | 1.07 |
 | A few components (Button + Input + Dialog + Popover + Tabs) | 5.42 | 2.14 | 17.29 | 3.4 | 5.54 |
-| Nearly all components (namespace import) | 22.86 | 7.43 | 95.57 | 17.09 | 24.52 |
+| Nearly all components (namespace import) | 22.69 | 7.38 | 93.12 | 16.51 | 23.89 |
 
 ## Per-component (isolated import)
 
@@ -30,11 +30,11 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | select | 0.28 | 0.19 | 4.93 | 1.6 | 1.79 |
 | list | 2.72 | 1.24 | 1.19 | 0.52 | 1.76 |
 | spinner | 0.28 | 0.19 | 7.39 | 1.47 | 1.66 |
-| tags-input | 0.95 | 0.52 | 2.92 | 0.91 | 1.43 |
+| tags-input | 0.96 | 0.53 | 2.89 | 0.9 | 1.43 |
 | chip | 0.99 | 0.49 | 1.93 | 0.6 | 1.1 |
 | button | 0.51 | 0.31 | 2.77 | 0.76 | 1.07 |
 | status | 0.27 | 0.2 | 2.58 | 0.8 | 0.99 |
-| rating | 0.52 | 0.34 | 1.61 | 0.63 | 0.98 |
+| rating | 0.52 | 0.34 | 1.59 | 0.64 | 0.98 |
 | tabs | 0.36 | 0.23 | 1.91 | 0.69 | 0.92 |
 | tree | 0.49 | 0.29 | 1.69 | 0.63 | 0.92 |
 | item | 1.06 | 0.52 | 0.69 | 0.4 | 0.92 |
@@ -46,7 +46,6 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | otp | 0.52 | 0.33 | 0.76 | 0.39 | 0.72 |
 | collapsible | 0.97 | 0.5 | 0.45 | 0.22 | 0.71 |
 | accordion | 0.28 | 0.2 | 1.17 | 0.51 | 0.71 |
-| stepper | 0.28 | 0.21 | 1.22 | 0.48 | 0.69 |
 | checkbox | 0.44 | 0.28 | 0.88 | 0.4 | 0.68 |
 | switch | 0.46 | 0.29 | 0.76 | 0.36 | 0.65 |
 | radio-group | 0.48 | 0.3 | 0.69 | 0.35 | 0.65 |
@@ -64,12 +63,10 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | color-picker | 0.44 | 0.29 | 0.61 | 0.26 | 0.55 |
 | table | 0.27 | 0.19 | 0.6 | 0.33 | 0.52 |
 | file-upload | 0.44 | 0.29 | 0.41 | 0.23 | 0.52 |
-| indicator | 0.3 | 0.21 | 0.87 | 0.3 | 0.52 |
 | row | 0.28 | 0.2 | 0.82 | 0.3 | 0.5 |
 | stack | 0.28 | 0.21 | 0.79 | 0.29 | 0.5 |
 | skeleton | 0.28 | 0.2 | 0.4 | 0.25 | 0.45 |
 | meter | 0.27 | 0.19 | 0.76 | 0.25 | 0.45 |
-| code | 0.28 | 0.21 | 0.31 | 0.23 | 0.43 |
 | navigation-menu | 0.47 | 0.25 | 0.26 | 0.18 | 0.43 |
 | breadcrumb | 0.44 | 0.25 | 0.29 | 0.17 | 0.43 |
 | progress | 0.28 | 0.2 | 0.43 | 0.21 | 0.4 |

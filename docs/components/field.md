@@ -21,9 +21,13 @@ import {Field} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Field | Form field group | — |
+| Field | Form field group | `<div k="field">` |
 | Field.Description | Supporting helper text | `<div k="field-description">` |
 | Field.Error | Validation error message | `<div k="field-error">` |
+
+### Static Shortcuts
+
+- `Field.Label = Label`
 
 ## Notes
 

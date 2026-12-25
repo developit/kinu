@@ -133,16 +133,6 @@ export type {
   RatingOwnProps,
   RatingSize,
 } from './components/rating/types';
-export {Stepper} from './components/stepper';
-export type {StepperProps, StepperOwnProps} from './components/stepper/types';
-export {Indicator} from './components/indicator';
-export type {
-  IndicatorProps,
-  IndicatorOwnProps,
-  IndicatorPlacement,
-} from './components/indicator/types';
-export {Code} from './components/code';
-export type {CodeProps, CodeOwnProps} from './components/code/types';
 export {TagsInput} from './components/tags-input';
 export type {
   TagsInputProps,

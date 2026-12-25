@@ -43,6 +43,10 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 | mobile | `"drawer"` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px)
 while keeping menu behavior on larger screens. |
 
+### Static Shortcuts
+
+- `DropdownMenu.Item = Item`
+
 ## Notes
 
 - Menu items render as `<button>` elements by default.
