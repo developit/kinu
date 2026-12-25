@@ -6,6 +6,7 @@
 
 - `HoverCard` is removed. Use `<Popover interest>` with `PopoverTrigger` and `PopoverContent`, and a link or button as the trigger's child.
 - Popover, DropdownMenu and Combobox need the Popover API: Chrome 114, Safari 17 or Firefox 125.
+- `AlertDialog` no longer closes on an outside click. Escape still closes it.
 
 **Overlays**
 
@@ -27,3 +28,4 @@
 - `data-color-scheme="light"` sets `color-scheme: light`, so native controls no longer stay dark inside a light subtree.
 - Menus and lists hide their scrollbars. Use `scrollable` to show a themed one.
 - ScrollArea edges fade while there is more to scroll, and Carousel gets dots from `::scroll-marker`, where supported.
+- The `virtual` attribute on List and Tree skips rendering off-screen rows with `content-visibility`.
