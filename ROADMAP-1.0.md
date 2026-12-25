@@ -66,11 +66,9 @@ In order of impact. Each is done when every line under it is true.
 
 ### 2. As small as promised
 
-- Importing one component from the published package brings in only that component. Today it brings in about two
-  thirds of the library, because the package is one file whose component definitions bundlers can't prove unused.
-  In a prototype, publishing one file per module and marking only CSS as having side effects took `Button`
-  from 3,757 to 260 B.
-- The size benchmark measures the package, fully minified. Today it measures `src`, so it missed this.
+- Importing one component from the published package brings in only that component. Done on `main` in #157, which took
+  `Button` from 3,757 to 260 B and fails CI above 300 B. It reaches npm with 0.4.0.
+- The size benchmark measures the package, fully minified. Today only the `Button` check does; the rest measures `src`.
 - CI fails when JS grows and the pull request doesn't say why.
 - Size claims in the README, architecture page, overview page and homepage come from the benchmark. They say 1.2 to 5 kB of JS
   and 4 to 6 kB of CSS. The real numbers are 5.8 and 12.5 kB.
