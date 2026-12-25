@@ -182,10 +182,11 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   if (!container) return;
   const items = menuItems(container);
   const selected = items.find((item) => item.matches(useFocus ? ':focus' : '[selected]'));
-  // emulate button enter key behavior for pseudo-focused selection
-  if (e.key === 'Enter' && !useFocus) {
+  // Emulate a button's Enter key for pseudo-focused selection. A Listbox input
+  // in a Dialog (a command palette) runs the first match.
+  if (e.key === 'Enter' && (!useFocus || el.matches('[k="listbox-input"]'))) {
     e.preventDefault();
-    selected?.click();
+    (useFocus ? items[0] : selected)?.click();
     return;
   }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
@@ -203,7 +204,8 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   if (!next) return;
   if (useFocus) next.focus();
   else {
-    selected?.toggleAttribute('selected', false);
+    // Not `selected`: a filtered-out item may still have the attribute.
+    container.querySelector('[selected]')?.removeAttribute('selected');
     next.toggleAttribute('selected', true);
   }
 }

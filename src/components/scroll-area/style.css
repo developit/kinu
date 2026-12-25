@@ -57,3 +57,14 @@
     }
   }
 }
+
+/* A reversed column starts at its end and stays there as content grows, until
+   the user scrolls away. The auto margin keeps short content at the top. */
+[k="scroll-area"][stick] {
+  display: flex;
+  flex-direction: column-reverse;
+
+  & > * {
+    margin-bottom: auto;
+  }
+}

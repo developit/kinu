@@ -253,7 +253,7 @@ export default [
       'Selection is developer-controlled via the selected attribute on options.',
       'Shares filtering logic with Combobox via the filterItems utility.',
       'Unlike Combobox, the list is always visible with no dialog or popover.',
-      'Compose with Dialog to build a command palette.'
+      'Put it directly inside `Dialog.Content` for a command palette: the input gets focus, Enter runs the first match, and the arrow keys move through the rest.'
     ]
   },
   {
@@ -548,7 +548,8 @@ export default [
     usage: `<ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>`,
     notes: [
       'Applies scroll shadows using CSS masks.',
-      'Forwards native overflow attributes for flexibility.'
+      'Forwards native overflow attributes for flexibility.',
+      '`stick` starts at the bottom and stays there as content grows, until the user scrolls up. It is CSS only. Wrap the content in a single element, since the scroll box is a reversed flex column.'
     ]
   },
   {
@@ -919,5 +920,49 @@ export default [
       'Only styles direct and nested standard elements; does not touch Kinu components used inside.',
       'First/last child margins are zeroed so the wrapper can drop into any layout without margin collapse.'
     ]
-  }
+  },
+  {
+    slug: 'rating',
+    title: 'Rating',
+    section: 'Components',
+    category: 'Data Input',
+    order: 13,
+    folder: 'rating',
+    description: 'Star rating built on a native range input.',
+    usage: '<Rating name="score" defaultValue={3} />',
+    notes: [
+      'Zero JavaScript: a styled native `<input type="range">`. The fill follows the live value entirely in CSS: the thumb’s `box-shadow` paints the filled stars, masked into a star row.',
+      'Keyboard-accessible and form-submittable natively: set `name` and a `defaultValue`, arrow keys adjust, and the value submits with the form. Label it like any input, with `Label` or `aria-label`.',
+      'Always five stars. Otherwise its API is the native range: `defaultValue` / `value` the rating, `disabled` a non-interactive display (HTML has no read-only range). Use `step="any"` to show a fractional average. `size` (`sm`/`md`/`lg`) scales the stars.'
+    ]
+  },
+  {
+    slug: 'tags-input',
+    title: 'Tags Input',
+    section: 'Components',
+    category: 'Data Input',
+    order: 16,
+    folder: 'tags-input',
+    description: 'Tags and a text input that look and act like one field. Bring your own input; tags submit natively.',
+    usage: `<TagsInput aria-label="Tags">
+  {tags.map((t) => (
+    <TagsInput.Tag key={t} name="tags" value={t} onChange={() => remove(t)} />
+  ))}
+  <Input
+    form=""
+    aria-label="Add a tag"
+    onChange={(e) => {
+      add(e.currentTarget.value);
+      e.currentTarget.value = '';
+    }}
+  />
+</TagsInput>`,
+    notes: [
+      'State-free: you own the tag array. The root is a `<fieldset>`, so `disabled` natively disables the tags and the input together.',
+      '`TagsInput.Tag` is a checked `<input type="checkbox" name value>` drawn as a Chip. Give every tag the same `name` and read `formData.getAll(name)`. Removing a tag unchecks it and fires a native `change`, so a Tag’s `onChange` means "remove me".',
+      'Click or tap a tag to remove it, or focus it and press Backspace, Delete or Space. ←/→ move between tags, and Backspace or ← in the empty input focuses the last one. The keys are a default `onKeyDown`; passing your own replaces it.',
+      'The text control is yours: `pattern`, `type`, `list` and so on work as usual, and `:user-invalid` turns the border red. Its native `change` (Enter or blur) is "add a tag".',
+      'Set `form=""` on the input. It detaches the input from the surrounding form, so Enter adds a tag instead of submitting. It also leaves the input out of that form’s validation, so check "at least one tag" in app code.'
+    ]
+  },
 ];
