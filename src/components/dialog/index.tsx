@@ -1,65 +1,20 @@
-import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
-import {useId, useContext} from 'preact/hooks';
-import {applyPropsToChildren} from '../../lib/children';
-import {
-  installAdaptiveCommands,
-  installCommands,
-  installDialogsDropdowns,
-} from '../../lib/commands';
+import {commandChild, overlayContent, overlayRoot} from '../../lib/overlay';
 import type {
   DialogOwnProps,
-  DialogTriggerOwnProps,
-  DialogContentOwnProps,
-  DialogCloseOwnProps,
+  DialogTriggerProps,
+  DialogContentProps,
+  DialogCloseProps,
 } from './types';
 import './style.css';
 
-const IdCtx = createContext<string | undefined>(undefined);
+const DialogIdCtx = createContext<string | undefined>(undefined);
 
-export function Dialog({id: idProp, children}: DialogOwnProps) {
-  const gen = useId();
-  const id = idProp ?? gen;
-  return <IdCtx.Provider value={id}>{children}</IdCtx.Provider>;
-}
+export const DialogTrigger = /*#__PURE__*/ commandChild<DialogTriggerProps>(DialogIdCtx, 'show-modal');
+export const DialogContent = /*#__PURE__*/ overlayContent<DialogContentProps>(DialogIdCtx, 'dialog-content');
+export const DialogClose = /*#__PURE__*/ commandChild<DialogCloseProps>(DialogIdCtx, 'close');
 
-export function DialogTrigger({
-  children,
-  ...props
-}: DialogTriggerOwnProps &
-  JSX.ElementChildrenAttribute & HTMLProps) {
-  installCommands();
-  installAdaptiveCommands();
-  installDialogsDropdowns();
-  const id = useContext(IdCtx);
-  return applyPropsToChildren(children, {
-    ...props,
-    commandfor: id,
-    command: 'show-modal',
-  });
-}
-
-export function DialogContent({
-  id,
-  ...props
-}: DialogContentOwnProps & JSX.IntrinsicElements['dialog']) {
-  const ctx = useContext(IdCtx);
-  return <dialog k="dialog-content" id={id ?? ctx} {...props} />;
-}
-
-export function DialogClose({
-  children,
-  ...props
-}: DialogCloseOwnProps &
-  JSX.ElementChildrenAttribute & HTMLProps) {
-  const id = useContext(IdCtx);
-  return applyPropsToChildren(children, {
-    ...props,
-    commandfor: id,
-    command: 'close',
-  });
-}
-
-Dialog.Trigger = DialogTrigger;
-Dialog.Content = DialogContent;
-Dialog.Close = DialogClose;
+export const Dialog = /*#__PURE__*/ Object.assign(
+  overlayRoot<DialogOwnProps>(DialogIdCtx),
+  {Trigger: DialogTrigger, Content: DialogContent, Close: DialogClose},
+);

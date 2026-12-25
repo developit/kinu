@@ -5,7 +5,7 @@
   anchor-scope: --k-trigger;
 }
 
-[k="popover"] > [commandfor],
+[k="popover"] > :is([commandfor], [interestfor]),
 [k="dropdown"] > [commandfor],
 [k="combobox"] > [k="combobox-input"] {
   anchor-name: --k-trigger;
@@ -18,12 +18,16 @@
   position: absolute;
   top: 100%;
   left: 50%;
+  /* Neutralize the UA [popover] inset:0 so right/bottom don't stretch the
+   * absolute-position fallback. */
+  right: auto;
+  bottom: auto;
   --tf-x: -50%;
   min-width: 100%;
   transform-origin: top center;
   background-color: hsl(var(--k-popover));
   color: hsl(var(--k-popover-foreground));
-  border-radius: var(--k-radius);
+  border-radius: var(--k-radius-3);
   border: 1px solid hsl(var(--k-border));
   padding: 0;
   /* padding: 0.5rem; */
@@ -41,28 +45,85 @@
   outline: none;
 }
 
-[k="popover-content"]:not([open]),
-[k="dropdown-content"]:not([open]),
-[k="context-menu"]:not([open]),
-[k="combobox-list"]:not([open]) {
+/* Menus don't show a scrollbar. A long menu is a list you arrow through or
+ * flick, not a document, and no native menu on any platform runs a trough down
+ * its edge — where the classic bar is drawn (Windows, Linux, and macOS with
+ * "Show scroll bars: Always") it also eats a strip of the padding and cuts
+ * across the rounded corner. Scrolling itself is untouched.
+ *
+ * `scrollable` stays the escape hatch: it is already kinu's opt-in for a
+ * visible themed scrollbar, so a surface that asks for one still gets it, and
+ * a <ScrollArea> nested inside keeps its own.
+ *
+ * Both properties, as everywhere else in kinu: scrollbar-width is the
+ * standards one (Firefox 64+, Chrome 121+, Safari 18.2+), ::-webkit-scrollbar
+ * covers the WebKit and Blink versions that predate it. */
+[k="popover-content"]:not([scrollable]),
+[k="dropdown-content"]:not([scrollable]),
+[k="context-menu"]:not([scrollable]),
+[k="combobox-list"]:not([scrollable]) {
+  scrollbar-width: none;
+}
+
+[k="popover-content"]:not([scrollable])::-webkit-scrollbar,
+[k="dropdown-content"]:not([scrollable])::-webkit-scrollbar,
+[k="context-menu"]:not([scrollable])::-webkit-scrollbar,
+[k="combobox-list"]:not([scrollable])::-webkit-scrollbar {
   display: none;
 }
 
-[k="popover-content"][open],
-[k="dropdown-content"][open],
-[k="context-menu"][open],
-[k="combobox-list"][open] {
+/* Shown state is [open] when displayed as a <dialog>, :popover-open when
+ * displayed as a top-layer popover — both style identically. */
+[k="popover-content"]:not(:is([open], :popover-open)),
+[k="dropdown-content"]:not(:is([open], :popover-open)),
+[k="context-menu"]:not(:is([open], :popover-open)),
+[k="combobox-list"]:not(:is([open], :popover-open)) {
+  display: none;
+}
+
+[k="popover-content"]:is([open], :popover-open),
+[k="dropdown-content"]:is([open], :popover-open),
+[k="context-menu"]:is([open], :popover-open),
+[k="combobox-list"]:is([open], :popover-open) {
   pointer-events: auto;
   opacity: 1;
   transform: translateX(var(--tf-x)) scale(1);
   overscroll-behavior: contain;
 }
 
+/* <Popover interest> without Interest Invokers (Firefox, Safari): reveal the
+ * content in place on hover or focus, after the same 0.5s as the native
+ * interest-delay-start. It toggles visibility rather than display: visibility
+ * stays `visible` for the whole exit transition, so the card can still be
+ * hovered as it fades and the pointer can cross the gap from the trigger (an
+ * element leaving `display: none` stops being hit-testable at once), while
+ * staying `hidden` (unclickable, unfocusable) through the opening delay. */
+@supports not selector(:interest-source) {
+  [k="popover"][interest] > [k="popover-content"] {
+    display: block;
+    visibility: hidden;
+    pointer-events: auto;
+    transition-property: opacity, transform, visibility;
+  }
+
+  [k="popover"][interest]:is(:hover, :focus-within) > [k="popover-content"] {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(var(--tf-x)) scale(1);
+    transition-delay: 0.5s;
+  }
+
+  /* Back onto the card as it fades: return at once, not after the delay. */
+  [k="popover"][interest] > [k="popover-content"]:hover {
+    transition-delay: 0s;
+  }
+}
+
 @starting-style {
-  [k="popover-content"][open],
-  [k="dropdown-content"][open],
-  [k="context-menu"][open],
-  [k="combobox-list"][open] {
+  [k="popover-content"]:is([open], :popover-open),
+  [k="dropdown-content"]:is([open], :popover-open),
+  [k="context-menu"]:is([open], :popover-open),
+  [k="combobox-list"]:is([open], :popover-open) {
     opacity: 0;
     transform: translateX(var(--tf-x)) scale(0.94);
   }
@@ -92,6 +153,47 @@
   margin: 0 0 0.25rem;
 }
 
+/* No anchor positioning (before Chrome 128, Safari 26, Firefox 147): place the
+ * overlay from the trigger's box, which lib/commands hands over as it opens.
+ * Percentages in `translate` are of the overlay itself, so min()/max() keep it
+ * in the viewport at any size. It doesn't follow a scroll. */
+@supports not ((position-anchor: --k-trigger) and (position-try-fallbacks: --k-menu-right-top)) {
+  [k="popover-content"][popover],
+  [k="dropdown-content"][popover],
+  [k="combobox-list"][popover] {
+    position: fixed;
+    inset: 0 auto auto 0;
+    --tf-x: 0;
+    translate: min(var(--k-left), 100vw - 100% - 0.5rem) min(var(--k-bottom), 100dvh - 100% - 0.5rem);
+    width: max-content;
+    min-width: var(--k-width);
+    max-inline-size: min(24rem, calc(100vw - 1rem));
+    max-block-size: min(24rem, calc(100dvh - 1rem));
+    overflow: auto;
+  }
+
+  [k="dropdown-content"][popover] {
+    min-width: max(13.5rem, var(--k-width));
+  }
+
+  [k="dropdown-content"][to="left"] {
+    translate: max(0.5rem, var(--k-left) + var(--k-width) - 100%) min(var(--k-bottom), 100dvh - 100% - 0.5rem);
+  }
+
+  /* A CSS-only hover card opens without any JS to place it, so its wrapper
+   * becomes the box it hangs from. */
+  [k="popover"][interest] {
+    display: inline-block;
+    position: relative;
+  }
+
+  [k="popover"][interest] > [k="popover-content"] {
+    position: absolute;
+    top: 100%;
+    translate: none;
+  }
+}
+
 @supports (position-anchor: --k-trigger) and (position-try-fallbacks: --k-menu-right-top) {
   [k="popover-content"],
   [k="dropdown-content"],
@@ -110,6 +212,8 @@
     max-block-size: min(24rem, calc(100dvh - 1rem));
     overflow: auto;
     position-try-fallbacks: --k-menu-right-top, --k-menu-left-bottom, --k-menu-right-bottom;
+    /* Hide the overlay when its trigger is scrolled out of view. */
+    position-visibility: anchors-visible;
   }
 
   [k="popover-content"] {
@@ -140,6 +244,7 @@
     width: 100%;
     max-width: 100vw;
     min-width: 0;
+    translate: none;
     /* Drawer-mode enter/exit is a pure slide; keep the panel opaque in the
      * closed state. Without this, the desktop fade's `opacity: 0` base leaks
      * in — and since drawer-mode transitions don't include opacity, closing
@@ -149,14 +254,23 @@
     /* dvh — see above. */
     max-height: 70dvh;
     /* Drawer-mode is its own scroll container; overscroll-behavior
-     * below pairs with this. */
-    overflow: auto;
-    border-radius: var(--k-radius) var(--k-radius) 0 0;
+     * below pairs with this. Horizontal is clipped, matching Drawer: the panel
+     * is full-bleed and its swipe axis is vertical. */
+    overflow: hidden auto;
+    border-radius: var(--k-radius-3) var(--k-radius-3) 0 0;
     position: fixed;
     top: auto;
     bottom: 0;
     left: 0;
     background-color: hsl(var(--k-background));
+    /* Drop the floating-menu material. It is meant for a small panel sitting
+     * over content; a drawer is an opaque sheet, and in swipe mode (below) the
+     * element becomes a transparent box the size of the whole viewport with the
+     * surface painted in background-image — so a backdrop-filter here blurs the
+     * entire screen rather than anything behind a menu. The scrim does the
+     * separating instead. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     overscroll-behavior: contain;
     transform: translateY(100%);
     transform-origin: bottom center;
@@ -192,8 +306,8 @@
   [k="popover-content"][mobile="drawer"]::backdrop,
   [k="dropdown-content"][mobile="drawer"]::backdrop,
   [k="context-menu"][mobile="drawer"]::backdrop {
-    background-color: hsl(var(--k-background) / 0.96);
-    backdrop-filter: blur(3px);
+    background-color: hsl(var(--k-background) / var(--k-scrim-alpha));
+    backdrop-filter: var(--k-scrim-filter);
     overscroll-behavior: contain;
     overflow: auto;
     scrollbar-width: none;
@@ -234,6 +348,9 @@
   [k="dropdown-content"][mobile="drawer"],
   [k="context-menu"][mobile="drawer"] {
     --swipe: y;
+    /* Same sheet, same deal: once it is tall enough to cover the top of the
+       screen the browser chrome takes its surface. See drawer/style.css. */
+    --k-theme-color: hsl(var(--k-background));
     inset: 0;
     width: 100%;
     height: 100dvh;
@@ -243,13 +360,17 @@
     padding: 0 1rem;
     border: 0;
     border-radius: 0;
+    /* The dialog spans the viewport. Scroll the top-edge shadow with
+       the panel background, keeping the swipe rail transparent. */
+    box-shadow: none;
     background-color: transparent;
     background-image:
       radial-gradient(closest-side, hsl(var(--k-muted-foreground) / 0.35) 99%, transparent),
       radial-gradient(circle var(--k-radius) at 100% 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       radial-gradient(circle var(--k-radius) at 0 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
-      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background)));
+      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
+      linear-gradient(to top, rgb(0 0 0 / 0.12), transparent);
     background-repeat: no-repeat;
     background-attachment: local;
     background-position:
@@ -257,13 +378,15 @@
       0 100dvh,
       100% 100dvh,
       50% 100dvh,
-      0 calc(100dvh + var(--k-radius));
+      0 calc(100dvh + var(--k-radius)),
+      0 calc(100dvh - 1.5rem);
     background-size:
       2rem 0.25rem,
       var(--k-radius) var(--k-radius),
       var(--k-radius) var(--k-radius),
       calc(100% - 2 * var(--k-radius)) var(--k-radius),
-      100% 10000px;
+      100% 10000px,
+      100% 1.5rem;
     transform: none;
     translate: 0 100%;
     flex-direction: column;
@@ -271,6 +394,7 @@
     overscroll-behavior: contain;
     scrollbar-width: none;
     scroll-snap-type: y mandatory;
+    container-type: scroll-state;
     transition:
       translate 300ms var(--k-ease),
       display 300ms allow-discrete,
@@ -288,11 +412,20 @@
     flex: 0 0 100dvh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    /* Grab-pill clearance — see drawer/style.css. */
+    margin-block-end: 1rem;
   }
+  /* Detent marker — the geometry, and why it is ::after rather than a third
+     pseudo-element, is documented in drawer/style.css. */
   [k="popover-content"][mobile="drawer"]::after,
   [k="dropdown-content"][mobile="drawer"]::after,
   [k="context-menu"][mobile="drawer"]::after {
     content: "";
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 0;
+    top: calc(100dvh + var(--k-drawer-height));
     scroll-snap-align: end;
     scroll-snap-stop: always;
   }
@@ -302,15 +435,35 @@
   [k="context-menu"][mobile="drawer"] > * {
     flex: none !important;
   }
-  [k="popover-content"][mobile="drawer"] > :first-child,
-  [k="dropdown-content"][mobile="drawer"] > :first-child,
-  [k="context-menu"][mobile="drawer"] > :first-child {
-    margin-top: 1rem;
-  }
   [k="popover-content"][mobile="drawer"] > :last-child,
   [k="dropdown-content"][mobile="drawer"] > :last-child,
   [k="context-menu"][mobile="drawer"] > :last-child {
     margin-bottom: 1rem;
+    scroll-snap-align: end;
+    scroll-margin-block-end: 1rem;
+  }
+  /* Fallback when the last child is [hidden] — see drawer/style.css. */
+  [k="popover-content"][mobile="drawer"] > :nth-last-child(1 of :not([hidden])),
+  [k="dropdown-content"][mobile="drawer"] > :nth-last-child(1 of :not([hidden])),
+  [k="context-menu"][mobile="drawer"] > :nth-last-child(1 of :not([hidden])) {
+    scroll-snap-align: end;
+    scroll-margin-block-end: 1rem;
+  }
+
+  /* Chain a subregion's overscroll out to the sheet, and stand the subregion
+     down while the sheet still has room to grow — see drawer/style.css. */
+  [k="popover-content"][mobile="drawer"] :is([k="scroll-area"], [scrollable]),
+  [k="dropdown-content"][mobile="drawer"] :is([k="scroll-area"], [scrollable]),
+  [k="context-menu"][mobile="drawer"] :is([k="scroll-area"], [scrollable]) {
+    overscroll-behavior-y: auto;
+  }
+
+  @container scroll-state(scrollable: block-end) {
+    [k="popover-content"][mobile="drawer"] :is([k="scroll-area"], [scrollable]),
+    [k="dropdown-content"][mobile="drawer"] :is([k="scroll-area"], [scrollable]),
+    [k="context-menu"][mobile="drawer"] :is([k="scroll-area"], [scrollable]) {
+      overflow-y: hidden;
+    }
   }
   [k="popover-content"][mobile="drawer"][open],
   [k="dropdown-content"][mobile="drawer"][open],
@@ -346,6 +499,7 @@
   }
 }
 
+/* Opacity-only by design — see drawer/style.css. */
 @keyframes k-swipe-fade {
   from {
     opacity: 0;
@@ -368,6 +522,26 @@
       right: 0;
       top: auto;
       bottom: 0;
+    }
+  }
+}
+
+/* Translucent "material" surface (macOS/iOS vibrancy) for floating menus. Plain
+ * selectors match the base rule's specificity so this overrides the solid
+ * background, while the higher-specificity mobile-drawer rule above keeps its
+ * opaque sheet. Falls back to the solid background when backdrop-filter is
+ * unsupported or the user prefers reduced transparency / more contrast. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media not (prefers-reduced-transparency: reduce) {
+    @media not (prefers-contrast: more) {
+      [k="popover-content"],
+      [k="dropdown-content"],
+      [k="context-menu"],
+      [k="combobox-list"] {
+        background-color: hsl(var(--k-popover) / var(--k-material-opacity));
+        -webkit-backdrop-filter: var(--k-material-blur);
+        backdrop-filter: var(--k-material-blur);
+      }
     }
   }
 }

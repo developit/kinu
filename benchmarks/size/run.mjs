@@ -25,6 +25,9 @@ const scenarios = [
   },
 ];
 
+// Gzipped JS that importing only Button from the built package may cost.
+const IMPORT_LIMIT = 300;
+
 async function listFiles(dir) {
   const entries = await readdir(dir, {withFileTypes: true});
   const files = [];
@@ -115,6 +118,28 @@ function formatTable(results) {
   return [...header, ...rows].join('\n');
 }
 
+/** Fails when a one-component import pulls in code it doesn't use. */
+async function checkImportCost() {
+  // Not `lib` mode, which keeps whitespace in ES output.
+  const {output} = await build({
+    configFile: false,
+    logLevel: 'silent',
+    build: {
+      write: false,
+      modulePreload: false,
+      rollupOptions: {
+        input: resolve(rootDir, 'benchmarks/size/cases/one-component-from-dist.ts'),
+        preserveEntrySignatures: 'strict',
+        external: /^preact/,
+      },
+    },
+  });
+  const {gzip} = bundleSizes(Buffer.from(output[0].code));
+  const result = `Button from the built package: ${gzip} B gzip (limit ${IMPORT_LIMIT} B)`;
+  if (gzip > IMPORT_LIMIT) throw new Error(result);
+  console.log(result);
+}
+
 async function main() {
   await rm(outputRoot, {recursive: true, force: true});
   await mkdir(outputRoot, {recursive: true});
@@ -145,6 +170,7 @@ async function main() {
   await writeFile(resolve(resultsDir, 'latest.md'), report, 'utf8');
 
   console.log(report);
+  await checkImportCost();
 }
 
 main().catch((error) => {

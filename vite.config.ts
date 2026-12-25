@@ -33,13 +33,20 @@ function themes(): Plugin {
 export default defineConfig({
   plugins: [themes()],
   build: {
+    // The Popover API sets a higher floor than this, so don't pay to compile
+    // `?.` and `??` away.
+    target: 'es2022',
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'kinu',
       formats: ['es'],
-      fileName: 'index',
+      cssFileName: 'index',
+      fileName: (_format, name) => `${name}.js`,
     },
     rollupOptions: {
+      // One file per module, so `sideEffects` in package.json lets bundlers
+      // drop the components an app doesn't import.
+      output: {preserveModules: true, preserveModulesRoot: 'src'},
       external(id, importer) {
         const pfx = id.match(/^(@?[^/]+)?[^/]+/g)?.[0];
         if (!pfx) return false;

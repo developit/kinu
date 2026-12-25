@@ -48,8 +48,8 @@
 }
 
 [k="sheet-content"]::backdrop {
-  background-color: hsl(var(--k-background) / 0.96);
-  backdrop-filter: blur(3px);
+  background-color: hsl(var(--k-background) / var(--k-scrim-alpha));
+  backdrop-filter: var(--k-scrim-filter);
   overscroll-behavior: contain;
   overflow: auto;
   scrollbar-width: none;
@@ -115,6 +115,7 @@
   }
   [k="sheet-content"] > [k="sheet-panel"] {
     flex: 0 0 min(20rem, 90vw);
+    box-shadow: var(--k-shadow-3);
     background-color: hsl(var(--k-background));
     scroll-snap-align: end;
     scroll-snap-stop: always;
@@ -144,6 +145,7 @@
   }
 }
 
+/* Opacity-only by design — see drawer/style.css. */
 @keyframes k-swipe-fade {
   from {
     opacity: 0;
