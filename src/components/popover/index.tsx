@@ -1,6 +1,7 @@
 import {createContext, h} from 'preact';
 import {useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
+import {installPopovers} from '../../lib/commands';
 import {commandChild, overlayContent, overlayRoot} from '../../lib/overlay';
 import type {
   PopoverProps,
@@ -13,7 +14,7 @@ import './style.css';
 const IdCtx = createContext<string | undefined>(undefined);
 const InterestCtx = createContext<boolean | undefined>(undefined);
 
-const Root = /*#__PURE__*/ overlayRoot<PopoverProps>(IdCtx, 'popover');
+const Root = /*#__PURE__*/ overlayRoot<PopoverProps>(IdCtx, 'popover', 'span', installPopovers);
 
 /* `interest` makes this a hover card: the trigger gets `interestfor` in place
  * of a click command, so hover, focus or a touch long-press opens the content
