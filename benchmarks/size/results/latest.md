@@ -1,6 +1,6 @@
 # Kinu size benchmarks
 
-Generated at: 2026-12-25T04:14:17.168Z
+Generated at: 2026-12-25T04:14:52.589Z
 
 ## Aggregate scenarios
 
@@ -8,7 +8,7 @@ Generated at: 2026-12-25T04:14:17.168Z
 | --- | ---: | ---: | ---: | ---: | ---: |
 | One component (Button) | 0.51 | 0.31 | 2.77 | 0.76 | 1.07 |
 | A few components (Button + Input + Dialog + Popover + Tabs) | 5.42 | 2.14 | 17.29 | 3.4 | 5.54 |
-| Nearly all components (namespace import) | 22.83 | 7.42 | 95.57 | 17.09 | 24.51 |
+| Nearly all components (namespace import) | 22.86 | 7.43 | 95.57 | 17.09 | 24.52 |
 
 ## Per-component (isolated import)
 
@@ -16,19 +16,19 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 
 | Component | JS raw (KiB) | JS gzip (KiB) | CSS raw (KiB) | CSS gzip (KiB) | Total gzip (KiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| context-menu | 7.28 | 2.77 | 17.29 | 3.57 | 6.34 |
-| dropdown-menu | 7.13 | 2.68 | 16.43 | 3.45 | 6.13 |
-| combobox | 4.32 | 1.78 | 16.77 | 3.51 | 5.29 |
+| context-menu | 7.32 | 2.78 | 17.29 | 3.57 | 6.35 |
+| dropdown-menu | 7.16 | 2.69 | 16.43 | 3.45 | 6.14 |
+| combobox | 4.35 | 1.79 | 16.77 | 3.51 | 5.3 |
 | popover | 4.87 | 1.9 | 10.54 | 2.18 | 4.08 |
 | sidebar | 5.09 | 2.03 | 3.72 | 1.26 | 3.28 |
 | drawer | 4.8 | 1.94 | 3.48 | 1.06 | 2.99 |
 | carousel | 5.02 | 1.97 | 1.35 | 0.54 | 2.51 |
 | sheet | 4.61 | 1.83 | 2.1 | 0.69 | 2.51 |
 | alert-dialog | 4.58 | 1.81 | 0.97 | 0.39 | 2.19 |
-| listbox | 3.42 | 1.49 | 1.64 | 0.69 | 2.18 |
+| listbox | 3.46 | 1.5 | 1.64 | 0.69 | 2.19 |
 | dialog | 4.5 | 1.78 | 0.97 | 0.39 | 2.16 |
 | select | 0.28 | 0.19 | 4.93 | 1.6 | 1.79 |
-| list | 2.69 | 1.23 | 1.19 | 0.52 | 1.75 |
+| list | 2.72 | 1.24 | 1.19 | 0.52 | 1.76 |
 | spinner | 0.28 | 0.19 | 7.39 | 1.47 | 1.66 |
 | tags-input | 0.95 | 0.52 | 2.92 | 0.91 | 1.43 |
 | chip | 0.99 | 0.49 | 1.93 | 0.6 | 1.1 |

@@ -195,7 +195,8 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   if (!next) return;
   if (useFocus) next.focus();
   else {
-    selected?.toggleAttribute('selected', false);
+    // Not `selected`: a filtered-out item may still have the attribute.
+    container.querySelector('[selected]')?.removeAttribute('selected');
     next.toggleAttribute('selected', true);
   }
 }
