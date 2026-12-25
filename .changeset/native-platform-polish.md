@@ -45,8 +45,8 @@ Behaviour changes worth knowing if you relied on the old behaviour:
   child a link or button.
 - **Drawer works on its own.** Every other swipe surface installed the swipe
   handlers; Drawer relied on one of them sharing the page, and on touch a
-  Drawer by itself opened to a blank screen. Every overlay family now installs
-  the same set of document listeners.
+  Drawer by itself opened to a blank screen. Drawer now installs
+  them itself.
 
 **Styling and platform polish**
 

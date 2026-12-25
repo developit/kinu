@@ -1,5 +1,6 @@
 import {createContext} from 'preact';
 import {useContext} from 'preact/hooks';
+import {installSwipe} from '../../lib/commands';
 import {commandChild, overlayRoot} from '../../lib/overlay';
 import type {
   SheetOwnProps,
@@ -31,6 +32,6 @@ export function SheetContent({
 export const SheetClose = /*#__PURE__*/ commandChild<SheetCloseProps>(IdCtx, 'close');
 
 export const Sheet = /*#__PURE__*/ Object.assign(
-  overlayRoot<SheetOwnProps>(IdCtx, 'sheet', 'div'),
+  overlayRoot<SheetOwnProps>(IdCtx, 'sheet', 'div', installSwipe),
   {Trigger: SheetTrigger, Content: SheetContent, Close: SheetClose},
 );

@@ -10,10 +10,9 @@ function once(install: () => void) {
 }
 
 /**
- * Every overlay family's document listeners, installed together: they are a
- * handful of capture listeners that each bail on the first check for anything
- * that isn't theirs, so one install is cheaper than tracking which family
- * needs which.
+ * The document listeners every overlay needs. Families that swipe or convert to
+ * a drawer install one of the two below instead, which include these, so a
+ * plain Dialog doesn't ship code for either.
  *
  * The command polyfill is intentionally installed even where native Invoker
  * Commands exist: kinu supports command sources beyond <button> (e.g. a menu
@@ -23,9 +22,13 @@ function once(install: () => void) {
 export const installOverlays = /*#__PURE__*/ once(() => {
   addEventListener('click', commandClickHandler);
   addEventListener('click', dialogsDropdownsClickHandler, true);
+});
+
+/** For panels: `installOverlays` plus swipe-to-dismiss. */
+export const installSwipe = /*#__PURE__*/ once(() => {
+  installOverlays();
   // Capture phase: native popover/dialog beforetoggle events don't bubble,
   // but capture still visits the target from the window.
-  addEventListener('beforetoggle', adaptiveToggle, true);
   addEventListener('beforetoggle', swipeToggle as EventListener, true);
   addEventListener('scrollend', swipeSettle, true);
   // Safari only shipped scrollend in 26.2, so older WebKit would never dismiss.
@@ -37,6 +40,12 @@ export const installOverlays = /*#__PURE__*/ once(() => {
   // that a slow drag held at the boundary closes on arrival rather than on
   // release, which is why this stays off where scrollend exists.
   if (!('onscrollend' in document)) addEventListener('scroll', swipeSettle, true);
+});
+
+/** For popovers and menus: `installSwipe` plus `mobile="drawer"` and submenu focus. */
+export const installPopovers = /*#__PURE__*/ once(() => {
+  addEventListener('beforetoggle', adaptiveToggle, true);
+  installSwipe();
 });
 
 /**

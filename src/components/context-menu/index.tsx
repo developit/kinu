@@ -1,7 +1,7 @@
 import {type JSX, createContext} from 'preact';
 import {useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {installMenuShortcuts, placeAt} from '../../lib/commands';
+import {installMenuShortcuts, installPopovers, placeAt} from '../../lib/commands';
 import {overlayContent, overlayRoot} from '../../lib/overlay';
 import {Item} from '../item';
 import type {
@@ -37,7 +37,7 @@ export function ContextMenuTrigger({
 }
 
 export const ContextMenu = /*#__PURE__*/ Object.assign(
-  overlayRoot<ContextMenuOwnProps>(IdCtx),
+  overlayRoot<ContextMenuOwnProps>(IdCtx, undefined, undefined, installPopovers),
   {Item},
 );
 

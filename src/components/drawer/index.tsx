@@ -1,4 +1,5 @@
 import {createContext} from 'preact';
+import {installSwipe} from '../../lib/commands';
 import {commandChild, overlayContent, overlayRoot} from '../../lib/overlay';
 import type {
   DrawerOwnProps,
@@ -15,10 +16,10 @@ export const DrawerContent = /*#__PURE__*/ overlayContent<DrawerContentProps>(Id
 export const DrawerClose = /*#__PURE__*/ commandChild<DrawerCloseProps>(IdCtx, 'close');
 
 export const Drawer = /*#__PURE__*/ Object.assign(
-  /* The overlay listeners include swipe, which Drawer once forgot to install:
+  /* Drawer once forgot to install swipe:
    * alone on a page it opened to a blank screen, because the touch layout puts
    * the panel one viewport down the scroller and it is the swipe control plane
    * that scrolls it into view. */
-  overlayRoot<DrawerOwnProps>(IdCtx, 'drawer', 'div'),
+  overlayRoot<DrawerOwnProps>(IdCtx, 'drawer', 'div', installSwipe),
   {Trigger: DrawerTrigger, Content: DrawerContent, Close: DrawerClose},
 );
