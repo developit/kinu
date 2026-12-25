@@ -54,6 +54,20 @@ export function Demo() {
           </div>
         </PopoverContent>
       </Popover>
+
+      <Popover interest>
+        <PopoverTrigger>
+          <Button variant="link">@kinu</Button>
+        </PopoverTrigger>
+        <PopoverContent>
+          <div style={{padding: '0.75rem 1rem', maxWidth: '16rem'}}>
+            <p style={{margin: 0, fontWeight: 500}}>kinu</p>
+            <p style={{margin: '0.25rem 0 0', fontSize: '0.875rem'}}>
+              Hover, focus or long-press the trigger: no click needed.
+            </p>
+          </div>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }
@@ -68,6 +82,12 @@ export const code = `{/* Standard popover */}
 <Popover>
   <PopoverTrigger><Button>Pick color</Button></PopoverTrigger>
   <PopoverContent mobile="drawer">...</PopoverContent>
+</Popover>
+
+{/* Hover card: opens on interest (hover, focus, long-press) */}
+<Popover interest>
+  <PopoverTrigger><a href="/u/kinu">@kinu</a></PopoverTrigger>
+  <PopoverContent>...</PopoverContent>
 </Popover>`;
 
 export default {Demo, code};

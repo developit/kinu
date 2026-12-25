@@ -1,3 +1,3 @@
-// Export what's measured: a bare `void Button` tree-shakes to nothing, leaving
-// only the CSS.
+// Re-exported, not just referenced: `void X` lets the bundler drop X entirely,
+// so the measurement would be of the module's side effects alone.
 export {Button} from '../../../src/components/button';

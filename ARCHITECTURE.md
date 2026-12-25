@@ -147,7 +147,6 @@ Components import only the installers they need (unused behaviour tree-shakes aw
 - **ContextMenu**: Right-click menu
 - **Drawer**: Bottom sliding panel (swipe-to-dismiss on touch)
 - **DropdownMenu**: Triggered action list
-- **HoverCard**: Card shown on hover
 - **Calendar**: Date selection input
 - **Carousel**: Horizontally scrollable list
 - **DatePicker**: Simple date input

@@ -567,15 +567,6 @@
     "description": "Non-modal filterable list for inline search and selection."
   },
   {
-    "slug": "hover-card",
-    "title": "Hover Card",
-    "section": "Components",
-    "category": "Data Display",
-    "order": 8,
-    "file": "components/hover-card.md",
-    "description": "Delayed hover preview card with trigger/content primitives."
-  },
-  {
     "slug": "date-picker",
     "title": "Date Picker",
     "section": "Components",
