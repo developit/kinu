@@ -19,8 +19,8 @@ import {ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger} fr
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| ContextMenu | Right-click menu | — |
 | ContextMenuTrigger | Menu trigger | — |
+| ContextMenu | Right-click menu | — |
 | ContextMenuContent | Menu content | — |
 | ContextMenuItem | Menu item | Alias of Item |
 
@@ -39,10 +39,6 @@ import {ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger} fr
 | id | `string` | — | Override the auto-generated dialog ID. |
 | mobile | `"drawer"` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px)
 while keeping context-menu behavior on larger screens. |
-
-### Static Shortcuts
-
-- `ContextMenu.Item = Item`
 
 ## Notes
 

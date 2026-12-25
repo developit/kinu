@@ -45,15 +45,6 @@
     "description": ""
   },
   {
-    "slug": "forms",
-    "title": "Forms & Validation",
-    "section": "Foundations",
-    "category": "Forms",
-    "order": 4,
-    "file": "pages/forms.md",
-    "description": ""
-  },
-  {
     "slug": "button",
     "title": "Button",
     "section": "Components",
@@ -97,15 +88,6 @@
     "order": 0,
     "file": "components/field.md",
     "description": "Layout wrapper that groups a label, control, description, and error message."
-  },
-  {
-    "slug": "stack",
-    "title": "Stack",
-    "section": "Components",
-    "category": "Layout",
-    "order": 0,
-    "file": "components/stack.md",
-    "description": "Vertical flow layout — a flex column with a token-based gap."
   },
   {
     "slug": "accordion",
@@ -241,15 +223,6 @@
     "order": 2,
     "file": "components/aspect-ratio.md",
     "description": "Maintains responsive boxes at a fixed ratio using pure CSS."
-  },
-  {
-    "slug": "grid",
-    "title": "Grid",
-    "section": "Components",
-    "category": "Layout",
-    "order": 2,
-    "file": "components/grid.md",
-    "description": "Responsive auto-fit grid with a token-based gap — dashboards, card galleries."
   },
   {
     "slug": "popover",
@@ -412,15 +385,6 @@
     "order": 4,
     "file": "components/resizable.md",
     "description": "Resizable container that exposes native CSS handles."
-  },
-  {
-    "slug": "row",
-    "title": "Row",
-    "section": "Components",
-    "category": "Layout",
-    "order": 4,
-    "file": "components/row.md",
-    "description": "Horizontal flow layout — a flex row with a token-based gap."
   },
   {
     "slug": "menubar",

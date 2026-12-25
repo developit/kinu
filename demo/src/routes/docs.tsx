@@ -24,7 +24,7 @@ function normalizeLanguage(lang?: string) {
 
 marked.use(
   markedHighlight({
-    langPrefix: 'kh-hljs language-',
+    langPrefix: 'hljs language-',
     highlight(code: string, language?: string) {
       const lang = normalizeLanguage(language);
       if (lang) return hljs.highlight(code, {language: lang}).value;

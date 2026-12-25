@@ -1,9 +1,0 @@
-[k="row"] {
-  display: flex;
-  align-items: center;
-  gap: var(--k-space-sm);
-}
-
-[k="row"][wrap] {
-  flex-wrap: wrap;
-}

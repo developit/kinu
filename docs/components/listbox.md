@@ -19,7 +19,7 @@ import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Listbox | Component | `<div k="listbox">` |
+| Listbox | Component | — |
 | ListboxInput | Component | `<input k="listbox-input">` |
 | ListboxList | Component | `<div k="listbox-list">` |
 | ListboxOption | Component | Alias of Item |
@@ -37,7 +37,6 @@ import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
 
 - `Listbox.Input = ListboxInput`
 - `Listbox.List = ListboxList`
-- `Listbox.Item = Item`
 - `Listbox.Option = Item`
 
 ## Notes

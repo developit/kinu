@@ -13,7 +13,7 @@
   -webkit-appearance: none;
   appearance: none;
   flex: none;
-  width: calc(attr(max type(<number>), 5) * var(--k-rating-star));
+  width: calc(5 * var(--k-rating-star));
   height: var(--k-rating-star);
   margin: 0;
   padding: 0;
@@ -61,18 +61,31 @@
   box-shadow: var(--k-rating-shift) 0 0 100vw var(--k-rating-fill);
 }
 
-/* Firefox positions the value by the host, not the track, so there the fill is
-   its native progress bar and a click rounds to the nearest star edge. */
-[k="rating"]::-moz-range-track,
-[k="rating"]::-moz-range-progress {
-  height: 100%;
-  background: var(--k-rating-empty);
-  mask: var(--k-rating-mask);
-}
-[k="rating"]::-moz-range-progress {
-  background: var(--k-rating-fill);
-}
-[k="rating"]::-moz-range-thumb {
-  width: 0;
-  border: none;
+/* Firefox maps clicks to the host's content box, not the track, so there that
+   box starts half a star early: anywhere on star N rounds to N. Its native
+   progress bar is the fill. */
+@supports selector(::-moz-range-thumb) {
+  [k="rating"] {
+    box-sizing: content-box;
+    margin-inline: calc(-0.5 * var(--k-rating-star));
+    padding-inline-end: var(--k-rating-star);
+    --k-rating-shift: calc(0.5 * var(--k-rating-star));
+  }
+  [k="rating"]:dir(rtl) {
+    --k-rating-shift: calc(-0.5 * var(--k-rating-star));
+  }
+  [k="rating"]::-moz-range-track,
+  [k="rating"]::-moz-range-progress {
+    height: 100%;
+    background: var(--k-rating-empty);
+    mask: var(--k-rating-mask);
+    transform: translateX(var(--k-rating-shift));
+  }
+  [k="rating"]::-moz-range-progress {
+    background: var(--k-rating-fill);
+  }
+  [k="rating"]::-moz-range-thumb {
+    width: 0;
+    border: none;
+  }
 }

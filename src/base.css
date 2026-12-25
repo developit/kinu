@@ -308,18 +308,4 @@ label[k] {
     --k-scrim-alpha: 0.9;
     backdrop-filter: none;
   }
-
-  /* box-shadow focus rings are dropped here, so use an outline. */
-  :is(
-    [k="button"],
-    [k="input"],
-    [k="select"],
-    [k="textarea"],
-    [k="checkbox"],
-    [k="switch"]
-  ):focus-visible,
-  [k="tags-input"]:focus-within {
-    outline: 2px solid;
-    outline-offset: 2px;
-  }
 }

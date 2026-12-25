@@ -26,8 +26,7 @@ import {TagsInput} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| TagsInput | Component | `<fieldset k="tags-input">` |
-| TagsInput.Tag | Component | `<input k="chip">` |
+| TagsInput | Component | — |
 
 ## Props
 

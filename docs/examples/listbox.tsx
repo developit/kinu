@@ -1,4 +1,4 @@
-import {Button, Dialog, Item, Listbox, ListboxInput, ListboxList, Stack} from 'kinu';
+import {Button, Dialog, Item, Listbox, ListboxInput, ListboxList} from 'kinu';
 import {useState} from 'preact/hooks';
 
 const fruits = ['Apple', 'Banana', 'Cherry', 'Dragonfruit', 'Elderberry', 'Fig'];
@@ -6,7 +6,7 @@ const fruits = ['Apple', 'Banana', 'Cherry', 'Dragonfruit', 'Elderberry', 'Fig']
 export function Demo() {
   const [selected, setSelected] = useState<string | null>(null);
   return (
-    <Stack align="start">
+    <div style={{display: 'grid', gap: '1rem', justifyItems: 'start'}}>
       <Listbox style={{width: '16rem'}}>
         <ListboxInput placeholder="Search fruits..." />
         <ListboxList>
@@ -37,7 +37,7 @@ export function Demo() {
           </Listbox>
         </Dialog.Content>
       </Dialog>
-    </Stack>
+    </div>
   );
 }
 

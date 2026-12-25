@@ -32,14 +32,6 @@ export default [
     file: 'pages/base-styles.md'
   },
   {
-    slug: 'forms',
-    title: 'Forms & Validation',
-    section: 'Foundations',
-    category: 'Forms',
-    order: 4,
-    file: 'pages/forms.md'
-  },
-  {
     slug: 'accordion',
     title: 'Accordion',
     section: 'Components',
@@ -930,51 +922,6 @@ export default [
     ]
   },
   {
-    slug: 'stack',
-    title: 'Stack',
-    section: 'Components',
-    category: 'Layout',
-    order: 0,
-    folder: 'stack',
-    description: 'Vertical flow layout — a flex column with a token-based gap.',
-    usage: `<Stack gap="md">\n  <div>One</div>\n  <div>Two</div>\n</Stack>`,
-    notes: [
-      'CSS-only: renders a `<div k="stack">` with `display:flex;flex-direction:column`. Zero JavaScript.',
-      'Set `gap` to a spacing-scale step (`0`, `xs`, `sm`, `md`, `lg`, `xl`); it maps to the `--k-space-*` tokens and defaults to `md`.',
-      'Use `align` (cross-axis) and `justify` (main-axis) to position children.'
-    ]
-  },
-  {
-    slug: 'grid',
-    title: 'Grid',
-    section: 'Components',
-    category: 'Layout',
-    order: 2,
-    folder: 'grid',
-    description: 'Responsive auto-fit grid with a token-based gap — dashboards, card galleries.',
-    usage: `<Grid gap="md" min="sm">\n  <Card>One</Card>\n  <Card>Two</Card>\n</Grid>`,
-    notes: [
-      'CSS-only: renders a `<div k="grid">` using `repeat(auto-fit, minmax(...))`. Zero JavaScript.',
-      'By default it fits as many columns as will hold the `min` width (presets `xs`–`xl`, default `md` = 16rem); for any other width, set `--k-grid-min` on the Grid itself.',
-      'Pass `cols={3}` for a fixed equal-column grid instead of the responsive behaviour.'
-    ]
-  },
-  {
-    slug: 'row',
-    title: 'Row',
-    section: 'Components',
-    category: 'Layout',
-    order: 4,
-    folder: 'row',
-    description: 'Horizontal flow layout — a flex row with a token-based gap.',
-    usage: `<Row gap="sm" justify="between">\n  <strong>Title</strong>\n  <Button>Save</Button>\n</Row>`,
-    notes: [
-      'CSS-only: renders a `<div k="row">` with `display:flex`. The horizontal sibling of `Stack`. Zero JavaScript.',
-      '`gap` (default `sm`), `align` (default `center`), and `justify` mirror the other layout primitives.',
-      'Does not wrap by default. Pass `wrap` for chip rows and toolbars.'
-    ]
-  },
-  {
     slug: 'rating',
     title: 'Rating',
     section: 'Components',
@@ -986,7 +933,7 @@ export default [
     notes: [
       'Zero JavaScript: a styled native `<input type="range">`. The fill follows the live value entirely in CSS: the thumb’s `box-shadow` paints the filled stars, masked into a star row.',
       'Keyboard-accessible and form-submittable natively: set `name` and a `defaultValue`, arrow keys adjust, and the value submits with the form. Label it like any input, with `Label` or `aria-label`.',
-      'Its API is the native range: `max` sets the number of stars (default 5; read by CSS via Baseline-2025 typed `attr()`, older engines show 5), `defaultValue` / `value` the rating, `disabled` a non-interactive display (HTML has no read-only range). Use `step="any"` to show a fractional average. `size` (`sm`/`md`/`lg`) scales the stars.'
+      'Always five stars. Otherwise its API is the native range: `defaultValue` / `value` the rating, `disabled` a non-interactive display (HTML has no read-only range). Use `step="any"` to show a fractional average. `size` (`sm`/`md`/`lg`) scales the stars.'
     ]
   },
   {

@@ -18,8 +18,8 @@ describe('attribute-driven controls (DOM)', () => {
     render(<Rating name="r" />, el);
     const input = el.querySelector('input')!;
     expect([input.type, input.min, input.max, input.value]).toEqual(['range', '', '5', '0']);
-    render(<Rating name="r" defaultValue={3} max={10} disabled size="lg" />, el);
-    expect([input.value, input.max, input.disabled, input.getAttribute('size')]).toEqual(['3', '10', true, 'lg']);
+    render(<Rating name="r" defaultValue={3} disabled size="lg" />, el);
+    expect([input.value, input.max, input.disabled, input.getAttribute('size')]).toEqual(['3', '5', true, 'lg']);
   });
 
   it('TagsInput submits tags natively and removes them from the keyboard', () => {

@@ -1,10 +1,10 @@
-import {Button, ScrollArea, Stack} from 'kinu';
+import {Button, ScrollArea} from 'kinu';
 import {useState} from 'preact/hooks';
 
 export function Demo() {
   const [lines, setLines] = useState([1, 2, 3, 4, 5]);
   return (
-    <Stack>
+    <div style={{display: 'grid', gap: '1rem'}}>
       <ScrollArea
         style={{
           height: '100px',
@@ -36,7 +36,7 @@ export function Demo() {
       <Button onClick={() => setLines([...lines, lines.length + 1])}>
         Add a line
       </Button>
-    </Stack>
+    </div>
   );
 }
 

@@ -61,3 +61,11 @@
   font: inherit;
   color: inherit;
 }
+
+/* Forced colors drop the box-shadow focus ring. */
+@media (forced-colors: active) {
+  [k="tags-input"]:focus-within {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "files": { "ignore": ["dist", "benchmarks/size/.tmp"] },
+  "files": { "ignore": ["dist"] },
   "overrides": [
     {
       "include": [
@@ -22,11 +22,6 @@
     "formatter": {
       "bracketSpacing": false,
       "quoteStyle": "single"
-    }
-  },
-  "css": {
-    "linter": {
-      "enabled": false
     }
   },
   "linter": {

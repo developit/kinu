@@ -103,30 +103,6 @@ export {AspectRatio} from './components/aspect-ratio';
 export type {AspectRatioProps, AspectRatioOwnProps} from './components/aspect-ratio/types';
 export {ScrollArea} from './components/scroll-area';
 export type {ScrollAreaProps, ScrollAreaOwnProps} from './components/scroll-area/types';
-export {Stack} from './components/stack';
-export type {
-  StackProps,
-  StackOwnProps,
-  StackGap,
-  StackAlign,
-  StackJustify,
-} from './components/stack/types';
-export {Grid} from './components/grid';
-export type {
-  GridProps,
-  GridOwnProps,
-  GridGap,
-  GridMin,
-  GridCols,
-} from './components/grid/types';
-export {Row} from './components/row';
-export type {
-  RowProps,
-  RowOwnProps,
-  RowGap,
-  RowAlign,
-  RowJustify,
-} from './components/row/types';
 export {Rating} from './components/rating';
 export type {
   RatingProps,

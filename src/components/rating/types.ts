@@ -8,8 +8,8 @@ export type RatingSize = 'sm' | 'md' | 'lg';
 
 /**
  * Rating is a native `<input type="range">`, so every native input attribute
- * is its API: `name`, `value` / `defaultValue` (the rating, default 0),
- * `max` (the number of stars, default 5) and `step`.
+ * is its API: `name`, `value` / `defaultValue` (the rating, default 0) and
+ * `step`. There are always five stars.
  */
 export interface RatingOwnProps extends BaseProps {
   /**
@@ -25,4 +25,4 @@ export interface RatingOwnProps extends BaseProps {
 }
 
 export type RatingProps = RatingOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof RatingOwnProps | 'readOnly'>;
+  Omit<JSX.IntrinsicElements['input'], keyof RatingOwnProps | 'readOnly' | 'max'>;

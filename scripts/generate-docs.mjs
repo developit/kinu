@@ -40,11 +40,6 @@ function analyzeExports(sourceFile, sourceText) {
 
   function buildInfoFromDecl(name, decl) {
     const info = {name, kind: 'function', pNames: new Set(), elementMap: new Map()};
-    // `Object.assign(Base, {Part})` renders whatever Base does.
-    const base = decl.initializer && ts.isCallExpression(decl.initializer) &&
-      decl.initializer.expression.getText(sourceFile) === 'Object.assign' &&
-      localDecls.get(decl.initializer.arguments[0]?.getText(sourceFile));
-    if (base) return buildInfoFromDecl(name, base);
     if (decl.initializer) {
       if (
         ts.isCallExpression(decl.initializer) &&
@@ -97,10 +92,13 @@ function analyzeExports(sourceFile, sourceText) {
     const [, attachArg] = initializer.arguments;
     if (!attachArg || !ts.isObjectLiteralExpression(attachArg)) return;
     for (const prop of attachArg.properties) {
-      const target = ts.isShorthandPropertyAssignment(prop) ? prop.name : prop.initializer;
-      if (!target || !ts.isIdentifier(prop.name) || !ts.isIdentifier(target)) continue;
+      if (
+        !ts.isPropertyAssignment(prop) ||
+        !ts.isIdentifier(prop.name) ||
+        !ts.isIdentifier(prop.initializer)
+      ) continue;
       const propName = prop.name.text;
-      const targetName = target.text;
+      const targetName = prop.initializer.text;
       attachments.push({owner: ownerName, property: propName, target: targetName});
       addSyntheticExport(targetName, ownerName, propName);
     }

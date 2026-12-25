@@ -153,7 +153,6 @@ function generateCSS(settings: ThemeSettings, theme = ''): string {
     `${lightSel} {`,
     `  --k-primary: ${hsl(accent.light.step9)};`,
     `  --k-primary-hover: ${hsl(accent.light.step10)};`,
-    `  --k-primary-soft: ${hsl(accent.light.step3)};`,
     `  --k-primary-foreground: ${fgLight};`,
     `  --k-ring: ${hsl(accent.light.step8)};`,
     `  --k-accent: ${hsl(accent.light.step3)};`,
@@ -187,7 +186,6 @@ function generateCSS(settings: ThemeSettings, theme = ''): string {
   lines.push('    color-scheme: dark;');
   lines.push(`    --k-primary: ${hsl(accent.dark.step9)};`);
   lines.push(`    --k-primary-hover: ${hsl(accent.dark.step10)};`);
-  lines.push(`    --k-primary-soft: ${hsl(accent.dark.step3)};`);
   lines.push(`    --k-primary-foreground: ${fgDark};`);
   lines.push(`    --k-ring: ${hsl(accent.dark.step9)};`);
   lines.push(`    --k-accent: ${hsl(accent.dark.step3)};`);
@@ -214,7 +212,6 @@ function generateCSS(settings: ThemeSettings, theme = ''): string {
   lines.push('  color-scheme: dark;');
   lines.push(`  --k-primary: ${hsl(accent.dark.step9)};`);
   lines.push(`  --k-primary-hover: ${hsl(accent.dark.step10)};`);
-  lines.push(`  --k-primary-soft: ${hsl(accent.dark.step3)};`);
   lines.push(`  --k-primary-foreground: ${fgDark};`);
   lines.push(`  --k-ring: ${hsl(accent.dark.step9)};`);
   lines.push(`  --k-accent: ${hsl(accent.dark.step3)};`);
