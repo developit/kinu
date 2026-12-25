@@ -281,9 +281,7 @@
  *  it would chip the trigger).
  * ──────────────────────────────────────────────────────────── */
 
-/* sidebar isn't auto-elevated by base, so it carries the resting shadow
-   here; card already gets --k-shadow-1 from kinu base (same value). */
-[data-theme="claw"] :is([k="card"], [k="sidebar"]) {
+[data-theme="claw"] [k="card"] {
   border: 0;
   box-shadow: var(--k-shadow-1);
   border-radius: 8px; /* --df-radius-card */
@@ -452,8 +450,15 @@
   padding: 1rem;
 }
 
-[data-theme="claw"] [k="sidebar"] {
-  background: hsl(var(--k-sidebar));
+/* On touch phones the dialog spans the viewport. Its local background
+   paints only the panel, leaving the swipe rail clear over ::backdrop. */
+@media not all and (max-width: 640px) and (hover: none) and (pointer: coarse) {
+  [data-theme="claw"] [k="sidebar"] {
+    background: hsl(var(--k-sidebar));
+    border: 0;
+    box-shadow: var(--k-shadow-1);
+    border-radius: 8px;
+  }
 }
 
 /* Switch — slightly more compact + monochromatic off-state. */

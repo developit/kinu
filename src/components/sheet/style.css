@@ -115,6 +115,7 @@
   }
   [k="sheet-content"] > [k="sheet-panel"] {
     flex: 0 0 min(20rem, 90vw);
+    box-shadow: var(--k-shadow-3);
     background-color: hsl(var(--k-background));
     scroll-snap-align: end;
     scroll-snap-stop: always;

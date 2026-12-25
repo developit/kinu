@@ -87,13 +87,17 @@
     padding: 0 1rem;
     border: 0;
     border-radius: 0;
+    /* The dialog spans the viewport. Scroll the top-edge shadow with
+       the panel background, keeping the swipe rail transparent. */
+    box-shadow: none;
     background-color: transparent;
     background-image:
       radial-gradient(closest-side, hsl(var(--k-muted-foreground) / 0.35) 99%, transparent),
       radial-gradient(circle var(--k-radius) at 100% 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       radial-gradient(circle var(--k-radius) at 0 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
-      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background)));
+      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
+      linear-gradient(to top, rgb(0 0 0 / 0.12), transparent);
     background-repeat: no-repeat;
     background-attachment: local;
     background-position:
@@ -101,13 +105,15 @@
       0 100dvh,
       100% 100dvh,
       50% 100dvh,
-      0 calc(100dvh + var(--k-radius));
+      0 calc(100dvh + var(--k-radius)),
+      0 calc(100dvh - 1.5rem);
     background-size:
       2rem 0.25rem,
       var(--k-radius) var(--k-radius),
       var(--k-radius) var(--k-radius),
       calc(100% - 2 * var(--k-radius)) var(--k-radius),
-      100% 10000px;
+      100% 10000px,
+      100% 1.5rem;
     transform: none;
     translate: 0 100%;
     flex-direction: column;
