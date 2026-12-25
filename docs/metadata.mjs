@@ -476,7 +476,7 @@ export default [
     usage: `<Menubar>\n  <MenubarItem>File</MenubarItem>\n</Menubar>`,
     notes: [
       'Put a `DropdownMenu` around an item to give it a menu.',
-      'Left and Right move between items, and with a menu open they open the next one. Down opens an item’s menu, and Escape closes it.'
+      'Left and Right move between items, and with a menu open they open the next one. Down opens an item’s menu, and Escape closes it. The bar is one Tab stop.'
     ]
   },
   {
@@ -491,7 +491,7 @@ export default [
     notes: [
       'Zero runtime state; rely on CSS for active styling.',
       'Ideal for top-level navigation bars.',
-      'Left and Right move between links, and Down opens the menu of a link inside a `DropdownMenu`. Every link is still a Tab stop.'
+      'Left and Right move between links, and every link is still a Tab stop.'
     ]
   },
   {

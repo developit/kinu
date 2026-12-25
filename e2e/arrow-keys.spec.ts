@@ -73,6 +73,23 @@ test('menubar: a submenu opens and closes before the bar moves', async ({page}) 
   await expect(menus).toHaveCount(1);
 });
 
+test('menubar: Tab leaves it in one step, in both directions', async ({page}) => {
+  await open(page);
+  const {top} = bar(page);
+  await top('File').focus();
+  await press(page, 'ArrowRight', 'Tab');
+  // The text field is its own Tab stop, and here the next one.
+  await expect(page.getByRole('navigation', {name: 'ltr'}).getByRole('textbox')).toBeFocused();
+  await press(page, 'Shift+Tab');
+  await expect(top('Help')).toBeFocused();
+  await press(page, 'Shift+Tab');
+  await expect(page.getByRole('navigation', {name: 'ltr'}).locator(':focus')).toHaveCount(0);
+  // Also after a menu has opened and closed.
+  await top('View').focus();
+  await press(page, 'ArrowDown', 'Escape', 'Tab');
+  await expect(page.getByRole('navigation', {name: 'ltr'}).getByRole('textbox')).toBeFocused();
+});
+
 test('menubar: a text field in it keeps its arrow keys', async ({page}) => {
   await open(page);
   const input = page.getByRole('navigation', {name: 'ltr'}).getByRole('textbox');
@@ -90,15 +107,17 @@ test('menubar: pointing at an item without a menu does not activate it', async (
   await expect(page.locator('[k="toast"]')).toHaveCount(0);
 });
 
-test('navigation menu: arrows move between links and open menus, and Tab still works', async ({page, browserName}) => {
+test('navigation menu: arrows move between links, and Tab still works', async ({page, browserName}) => {
   await open(page);
   const nav = page.getByRole('navigation', {name: 'Main'});
   const link = (name: string) => nav.locator('[k="navigation-menu-link"]', {hasText: name});
   await link('Home').focus();
   await press(page, 'ArrowRight');
   await expect(link('Demos')).toBeFocused();
-  await press(page, 'ArrowDown');
-  await expect(nav.locator('[k="item"]')).toBeFocused();
+  await press(page, 'Enter');
+  await expect(nav.locator(':popover-open')).toHaveCount(1);
+  await press(page, 'Escape');
+  await expect(link('Demos')).toBeFocused();
   await press(page, 'ArrowRight');
   await expect(link('Home')).toBeFocused();
   // Safari only tabs to links when a setting is on.
