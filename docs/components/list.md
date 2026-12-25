@@ -22,13 +22,11 @@ Renders a `<div>`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant?` | `'nav'` | — | Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
-| `virtual?` | `boolean` | — | Render rows on demand via CSS content-visibility — keeps very long lists fast without a virtualization library, while rows stay in the DOM for find-in-page and assistive tech. |
 
 ## Notes
 
 - The list is one Tab stop, and arrow keys move between items.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
-- Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.
 - Use Item for rows in lists, menus and comboboxes.
 
 ---

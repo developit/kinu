@@ -23,10 +23,6 @@ import {Tree, TreeGroup, TreeGroupItems, TreeGroupLabel, TreeItem} from 'kinu';
 
 Renders a `<div>`.
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `virtual?` | `boolean` | — | Render nodes on demand via CSS content-visibility — keeps very large trees fast without a virtualization library, while nodes stay in the DOM for find-in-page and assistive tech. |
-
 ### TreeGroup
 
 Renders a `<details>`.
@@ -55,7 +51,6 @@ Renders a `<button>`.
 
 - State is native via the `open` attribute on `TreeGroup`.
 - Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.
-- Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.
 
 ---
 

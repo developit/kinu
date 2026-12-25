@@ -714,7 +714,6 @@ export default [
     notes: [
       'The list is one Tab stop, and arrow keys move between items.',
       'Use variant="nav" for sidebar-style navigation with softer accent colors.',
-      'Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.',
       'Use Item for rows in lists, menus and comboboxes.'
     ]
   },
@@ -878,8 +877,7 @@ export default [
     usage: `<Tree>\n  <TreeGroup open>\n    <TreeGroupLabel>src</TreeGroupLabel>\n    <TreeGroupItems>\n      <TreeItem>index.ts</TreeItem>\n    </TreeGroupItems>\n  </TreeGroup>\n</Tree>`,
     notes: [
       'State is native via the `open` attribute on `TreeGroup`.',
-      'Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.',
-      'Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.'
+      'Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.'
     ]
   },
   {

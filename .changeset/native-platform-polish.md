@@ -27,4 +27,3 @@
 - `data-color-scheme="light"` sets `color-scheme: light`, so native controls no longer stay dark inside a light subtree.
 - Menus and lists hide their scrollbars. Use `scrollable` to show a themed one.
 - ScrollArea edges fade while there is more to scroll, and Carousel gets dots from `::scroll-marker`, where supported.
-- The `virtual` attribute on List and Tree skips rendering off-screen rows with `content-visibility`.
