@@ -1140,13 +1140,15 @@ Use CSS to customize toast layout and colors.
   border: 1px solid hsl(var(--k-border));
 }
 
-[k="toast"][data-closing] {
-  opacity: 0;
-  transform: translateY(8px);
+@keyframes k-toast-exit {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 ```
 
-Animations rely on the `data-mounted` and `data-closing` attributes, so keep those selectors intact when customising.
+CSS times each toast. `@starting-style` brings it in, and the `k-toast-exit` animation, delayed by `duration`, takes it out. The toast is removed when that animation ends, so replace its keyframes to restyle the exit, but don't set `animation: none`.
 
 ## Separator
 
