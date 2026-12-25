@@ -249,4 +249,4 @@ for (const [file, body] of output) {
   else writeFileSync(file, body);
 }
 if (stale.length)
-  throw Error('Run pnpm docs to regenerate:\n' + stale.join('\n'));
+  throw Error('Run `pnpm run docs` to regenerate:\n' + stale.join('\n'));

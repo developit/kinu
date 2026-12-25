@@ -20,7 +20,7 @@ Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ratio?` | `string` | — | Aspect ratio expressed as a CSS ratio string (e.g. "16 / 9"). |
+| `ratio?` | `string \| number` | — | Aspect ratio expressed as a CSS ratio (`"16 / 9"`) or a number (`16 / 9`). |
 
 ## Notes
 

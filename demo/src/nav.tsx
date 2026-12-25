@@ -47,16 +47,16 @@ export function Nav({
               <NavigationMenuLink href="#">Demos</NavigationMenuLink>
             </DropdownMenuTrigger>
             <DropdownMenuContent to="left">
-              <DropdownMenuItem as="a" href="/linear">
+              <DropdownMenuItem href="/linear">
                 Linear Demo
               </DropdownMenuItem>
-              <DropdownMenuItem as="a" href="/chat">
+              <DropdownMenuItem href="/chat">
                 Chat Demo
               </DropdownMenuItem>
-              <DropdownMenuItem as="a" href="/player">
+              <DropdownMenuItem href="/player">
                 Music Demo
               </DropdownMenuItem>
-              <DropdownMenuItem as="a" href="/dashboard">
+              <DropdownMenuItem href="/dashboard">
                 Dashboard Demo
               </DropdownMenuItem>
             </DropdownMenuContent>

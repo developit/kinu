@@ -48,7 +48,7 @@ export function Demo() {
                 <DropdownMenuTrigger>
                   <Item><span>Link access <small>{access}</small></span></Item>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent aria-label="Link access" role="menu">
+                <DropdownMenuContent aria-label="Link access">
                   {['View only', 'Can comment', 'Can edit'].map(value => (
                     <Item key={value} role="menuitemradio" aria-checked={access === value}
                       onClick={() => setAccess(value)}>

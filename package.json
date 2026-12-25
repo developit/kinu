@@ -33,7 +33,7 @@
     "build:demo": "cd demo && pnpm build",
     "docs": "node scripts/generate-docs.mjs",
     "docs:check": "node scripts/generate-docs.mjs --check",
-    "lint": "tsc && biome lint",
+    "lint": "tsc && tsc -p demo && biome lint",
     "dev": "vite build --watch",
     "bench:size": "node benchmarks/size/run.mjs",
     "build:size": "pnpm build && pnpm bench:size",

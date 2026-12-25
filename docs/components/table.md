@@ -19,6 +19,10 @@ import {Table} from 'kinu';
 
 Renders a `<table>`.
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sticky?` | `boolean` | — | Keep the header visible while the table's container scrolls. |
+
 ## Notes
 
 - Uses native `<table>` markup so semantics stay intact.

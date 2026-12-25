@@ -17,7 +17,7 @@ import {Button, Dialog} from 'kinu';
 </>
 ```
 
-Use `show-modal` and `close` for dialogs. For native popovers use `show-popover`, `hide-popover` or `toggle-popover`. Kinu's Popover component uses a dialog internally, so use its own PopoverTrigger instead.
+Use `show-modal` and `close` for dialogs. For Popover, DropdownMenu and native popovers use `show-popover`, `hide-popover` or `toggle-popover`.
 
 Kinu installs a click fallback in components such as Dialog.Trigger when the browser lacks command support. Importing Button alone does not install that fallback. A custom command starts with `--` and dispatches a `command` event at the target. Read the event's command and source properties.
 

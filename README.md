@@ -4,10 +4,10 @@ A hyper-minimal UI toolkit that feels like a Preact UI toolkit, but is actually 
 
 ## Why kinu?
 
-- **🚀 Tiny Bundle**: ~5KB JS + ~6KB CSS for all components
+- **🚀 Tiny Bundle**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **⚡ Zero Re-renders**: No state, direct DOM reactions via native `commandFor` (polyfill included!)
 - **🌐 Platform-Native**: Uses `<dialog>`, anchor positioning, form validation, etc
-- **📦 Tree-Shakeable**: Import only what you use (though at 5kb who cares)
+- **📦 Tree-Shakeable**: Import only what you use (`Button` alone is 260 bytes of JS)
 - **🎨 Beautiful and themeable**: Override styles for components or define your own
 
 ## Screenshots
@@ -71,7 +71,7 @@ public imports from `src/index.ts`, attached components from their TypeScript si
 and prop descriptions and defaults from JSDoc. Keep each TSX block self-contained.
 The demo's interactive examples live separately in `docs/examples`.
 
-Run `pnpm docs` and commit the resulting component pages, manifest and both text files.
+Run `pnpm run docs` and commit the resulting component pages, manifest and both text files.
 `pnpm docs:check` checks examples against source and fails on stale files without writing.
 After `pnpm build`, run `pnpm docs:check --dist` to check against the built package.
 The demo regenerates docs at startup and before production builds.

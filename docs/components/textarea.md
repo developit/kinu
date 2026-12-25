@@ -19,6 +19,7 @@ Renders a `<textarea>`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `rows?` | `number` | — | Number of visible text rows. |
+| `autosize?` | `boolean` | — | Grow with the content, where `field-sizing` is supported. |
 | `placeholder?` | `string` | — | Placeholder text for the textarea. |
 | `value?` | `native textarea.value` | — | Textarea value. |
 | `onInput?` | `native textarea.onInput` | — | Change handler for controlled textareas. |

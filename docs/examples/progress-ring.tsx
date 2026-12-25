@@ -1,10 +1,10 @@
 import {ProgressRing, Toggle, ToggleGroup} from 'kinu';
 import {useEffect, useState} from 'preact/hooks';
 
-const variants = [null, 'primary', 'secondary', 'destructive'] as const;
+const variants = [undefined, 'primary', 'secondary', 'destructive'] as const;
 
 export function Demo() {
-  const [variant, setVariant] = useState<(typeof variants)[number]>(null);
+  const [variant, setVariant] = useState<(typeof variants)[number]>();
   const [progress, setProgress] = useState(10);
   useEffect(() => {
     setTimeout(setProgress, 500, 50);

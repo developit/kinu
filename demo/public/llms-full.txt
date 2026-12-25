@@ -99,7 +99,7 @@ import {Button, Dialog} from 'kinu';
 </>
 ```
 
-Use `show-modal` and `close` for dialogs. For native popovers use `show-popover`, `hide-popover` or `toggle-popover`. Kinu's Popover component uses a dialog internally, so use its own PopoverTrigger instead.
+Use `show-modal` and `close` for dialogs. For Popover, DropdownMenu and native popovers use `show-popover`, `hide-popover` or `toggle-popover`.
 
 Kinu installs a click fallback in components such as Dialog.Trigger when the browser lacks command support. Importing Button alone does not install that fallback. A custom command starts with `--` and dispatches a `command` event at the target. Read the event's command and source properties.
 
@@ -510,6 +510,8 @@ import {Table} from 'kinu';
 
 Renders a `<table>`.
 
+- `sticky?: boolean` — Keep the header visible while the table's container scrolls.
+
 - Uses native `<table>` markup so semantics stay intact.
 - For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.
 
@@ -612,7 +614,7 @@ import {AspectRatio} from 'kinu';
 
 Renders a `<div>`.
 
-- `ratio?: string` — Aspect ratio expressed as a CSS ratio string (e.g. "16 / 9").
+- `ratio?: string | number` — Aspect ratio expressed as a CSS ratio (`"16 / 9"`) or a number (`16 / 9`).
 
 - Wraps a `<div>` that defines the ratio using a CSS custom property.
 
@@ -1782,6 +1784,7 @@ import {Textarea} from 'kinu';
 Renders a `<textarea>`.
 
 - `rows?: number` — Number of visible text rows.
+- `autosize?: boolean` — Grow with the content, where `field-sizing` is supported.
 - `placeholder?: string` — Placeholder text for the textarea.
 - `value?: native textarea.value` — Textarea value.
 - `onInput?: native textarea.onInput` — Change handler for controlled textareas.

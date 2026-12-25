@@ -66,7 +66,6 @@ function ComponentContent({slug, data}: {slug: string; data: Data}) {
         </Card>
       )}
       <div dangerouslySetInnerHTML={{__html: data.remainder}} />
-      {/* {data.example && <CodeBlock code={data.example.code} />} */}
     </section>
   );
 }
@@ -80,7 +79,7 @@ async function load(slug: string): Promise<Data | null> {
     loadExample(entry.slug),
   ]);
 
-  const html = marked.parse(markdown) ?? '';
+  const html = marked.parse(markdown, {async: false}) as string;
 
   return {
     markdown,

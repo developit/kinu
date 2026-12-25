@@ -14,10 +14,10 @@ const types = [
   'fold',
 ] as const;
 
-const variants = [null, 'primary', 'secondary', 'destructive'] as const;
+const variants = [undefined, 'primary', 'secondary', 'destructive'] as const;
 
 export function Demo() {
-  const [variant, setVariant] = useState<(typeof variants)[number]>(null);
+  const [variant, setVariant] = useState<(typeof variants)[number]>();
 
   return (
     <div style={{display: 'grid', gap: '1rem'}}>

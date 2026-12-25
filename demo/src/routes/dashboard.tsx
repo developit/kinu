@@ -47,7 +47,7 @@ import {
   Label,
   toast,
 } from 'kinu';
-import type {JSX} from 'preact';
+import type {TargetedMouseEvent} from 'preact';
 import {useEffect, useState} from 'preact/hooks';
 
 interface Transaction {
@@ -233,7 +233,7 @@ function OverviewTab() {
             gap: '1rem',
           }}
         >
-          <div style={{display: 'flex', alignItems: 'center', gap: '1rem'}}>
+          <div style={{display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1rem'}}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 <Button variant="outline">
@@ -717,7 +717,7 @@ function OverviewTab() {
                 <h3>Savings Rate</h3>
                 <Badge
                   variant={
-                    netIncome / totalIncome > 0.2 ? 'default' : 'destructive'
+                    netIncome / totalIncome > 0.2 ? undefined : 'destructive'
                   }
                 >
                   {netIncome / totalIncome > 0.2 ? (
@@ -1864,13 +1864,12 @@ function TransactionsTab() {
             </DropdownMenu>
 
             <ToggleGroup
-              type="single"
-              value={viewMode}
-              onValueChange={(next: TransactionViewMode | undefined) => {
-                if (next) setViewMode(next);
+              onClick={(e) => {
+                const toggle = (e.target as Element).closest('button');
+                if (toggle) setViewMode(toggle.value as TransactionViewMode);
               }}
             >
-              <Toggle value="table">
+              <Toggle value="table" pressed={viewMode === 'table'}>
                 <iconify-icon
                   icon="lucide:clipboard"
                   width="16"
@@ -1879,7 +1878,7 @@ function TransactionsTab() {
                 />{' '}
                 Table
               </Toggle>
-              <Toggle value="cards">
+              <Toggle value="cards" pressed={viewMode === 'cards'}>
                 <iconify-icon
                   icon="lucide:credit-card"
                   width="16"
@@ -1888,7 +1887,7 @@ function TransactionsTab() {
                 />{' '}
                 Cards
               </Toggle>
-              <Toggle value="timeline">
+              <Toggle value="timeline" pressed={viewMode === 'timeline'}>
                 <iconify-icon
                   icon="lucide:calendar"
                   width="16"
@@ -2348,7 +2347,7 @@ function TransactionsTab() {
                         <Badge
                           variant={
                             transaction.type === 'income'
-                              ? 'default'
+                              ? undefined
                               : 'destructive'
                           }
                         >
@@ -2600,7 +2599,7 @@ function TransactionsTab() {
                       <Badge
                         variant={
                           transaction.type === 'income'
-                            ? 'default'
+                            ? undefined
                             : 'destructive'
                         }
                       >
@@ -2616,7 +2615,7 @@ function TransactionsTab() {
                         size="icon"
                         variant="outline"
                         onClick={(
-                          event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                          event: TargetedMouseEvent<HTMLButtonElement>,
                         ) => {
                           event.stopPropagation();
                           toast.show('Edit opened!');
@@ -2634,7 +2633,7 @@ function TransactionsTab() {
                         size="icon"
                         variant="outline"
                         onClick={(
-                          event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                          event: TargetedMouseEvent<HTMLButtonElement>,
                         ) => {
                           event.stopPropagation();
                           duplicateTransaction(transaction);
@@ -2652,7 +2651,7 @@ function TransactionsTab() {
                         size="icon"
                         variant="outline"
                         onClick={(
-                          event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                          event: TargetedMouseEvent<HTMLButtonElement>,
                         ) => {
                           event.stopPropagation();
                           toast.show('Shared!');
@@ -2672,7 +2671,7 @@ function TransactionsTab() {
                           size="icon"
                           variant="outline"
                           onClick={(
-                            event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                            event: TargetedMouseEvent<HTMLButtonElement>,
                           ) => event.stopPropagation()}
                         >
                           ⋯
@@ -3223,14 +3222,13 @@ function GoalsTab() {
             </DropdownMenu>
 
             <ToggleGroup
-              type="single"
-              value={viewMode}
-              onValueChange={(next: GoalsViewMode | undefined) => {
-                if (next) setViewMode(next);
+              onClick={(e) => {
+                const toggle = (e.target as Element).closest('button');
+                if (toggle) setViewMode(toggle.value as GoalsViewMode);
               }}
             >
-              <Toggle value="grid">🔲 Grid</Toggle>
-              <Toggle value="list">
+              <Toggle value="grid" pressed={viewMode === 'grid'}>🔲 Grid</Toggle>
+              <Toggle value="list" pressed={viewMode === 'list'}>
                 <iconify-icon
                   icon="lucide:clipboard"
                   width="16"
@@ -3239,7 +3237,7 @@ function GoalsTab() {
                 />{' '}
                 List
               </Toggle>
-              <Toggle value="progress">
+              <Toggle value="progress" pressed={viewMode === 'progress'}>
                 <iconify-icon
                   icon="lucide:bar-chart-3"
                   width="16"
@@ -4544,7 +4542,7 @@ export default function Dashboard() {
             <div style={{position: 'relative'}}>
               <Input
                 placeholder="Search... (Cmd+K)"
-                style={{width: '200px', paddingRight: '3rem'}}
+                class="header-search"
                 onFocus={() => setShowCommandPalette(true)}
               />
               <Button
@@ -4667,7 +4665,7 @@ export default function Dashboard() {
                               notif.type === 'warning'
                                 ? 'destructive'
                                 : notif.type === 'success'
-                                  ? 'default'
+                                  ? undefined
                                   : 'secondary'
                             }
                           >

@@ -101,8 +101,8 @@ import 'kinu/style.css';`}
                   code={`import { Button, Card, Input } from 'kinu';`}
                 />
                 <p>
-                  Unused components will be tree-shaken, though frankly at 5kB
-                  who cares.
+                  Unused components are tree-shaken. Button alone adds 260 bytes
+                  of JS; the whole library is under 6 kB gzipped.
                 </p>
 
                 <h4>TypeScript Support</h4>
