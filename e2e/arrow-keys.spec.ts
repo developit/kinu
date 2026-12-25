@@ -83,7 +83,7 @@ test('menubar: Tab leaves it in one step, in both directions', async ({page}) =>
   await press(page, 'Shift+Tab');
   await expect(top('Help')).toBeFocused();
   await press(page, 'Shift+Tab');
-  await expect(page.getByRole('navigation', {name: 'ltr'}).locator(':focus')).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Before'})).toBeFocused();
   // Also after a menu has opened and closed.
   await top('View').focus();
   await press(page, 'ArrowDown', 'Escape', 'Tab');

@@ -15,6 +15,7 @@ import {
 export function Demo() {
   return (
     <>
+      <button type="button">Before</button>
       {(['ltr', 'rtl'] as const).map((dir) => (
         <div key={dir} dir={dir}>
           <Menubar aria-label={dir}>
