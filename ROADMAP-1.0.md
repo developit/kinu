@@ -1,8 +1,7 @@
 # Kinu 1.0
 
 **Draft, 2026-12-25.** Nothing here is agreed until Jason says so. This file covers what has to be true to
-call Kinu 1.0. Which components to build, and which ideas are parked or dropped, stays in `ROADMAP.md`
-(PR #131).
+call Kinu 1.0. Which new components to build is being decided in the review of #131.
 
 ## What Kinu optimizes for
 
@@ -15,6 +14,10 @@ call Kinu 1.0. Which components to build, and which ideas are parked or dropped,
 5. **It should feel native.** Menus, sheets and view stacks are judged against iOS and macOS. Inferred.
 6. **Never render during an animation.** Inferred from the ViewStack discussion on #145.
 7. **Claims are measured, not asserted.** Inferred: "Are you sure?" is the most common review question.
+8. **Component count is not a goal.** Stated: extra components were "dumb ideas in service of increasing component count".
+9. **App behavior belongs in apps**, as functions. Stated as a leaning, about `CopyButton` and `Hotkey`.
+10. **Design lock-in is a cost.** Stated as a concern, about `Message`, `Thread` and `Composer`. Still open.
+11. **Break the API now if it helps.** Stated: Kinu has no real users, so backwards compatibility is unimportant.
 
 ## Metrics
 
@@ -30,7 +33,7 @@ call Kinu 1.0. Which components to build, and which ideas are parked or dropped,
 | Interactive components with a real-browser test | 0 of 15 | 15 of 15 |
 | Browser engines tested in CI | 0 of 3 | 3 of 3 |
 | Published size claims that are correct | 0 of 4 | 4 of 4 |
-| Open pull requests | 49 | 5 or fewer |
+| Open pull requests | 50 | 5 or fewer |
 
 axe finds only some accessibility problems, so 0 is necessary and not sufficient. Some of the 26 are in the
 example rather than the component, such as an input with no label. They count because people and models copy
@@ -46,7 +49,7 @@ In order of impact. Each is done when every line under it is true.
 ### 1. Clear the queue
 
 - Every open pull request is merged, closed, or has a named next step.
-- #131 and #132 agree. #132 moves popovers to the Popover API, which #131's `ROADMAP.md` lists as parked (`PARK-1`).
+- Only the parts of #131 that Jason wants have landed.
 - 0.4.0 is published. It fixes a drawer bug that leaves the page unusable after a swipe.
 
 ### 2. As small as promised
@@ -69,9 +72,13 @@ In order of impact. Each is done when every line under it is true.
 
 ### 4. API settled
 
+- Every component does something a native element or a plain function in the app doesn't. This covers `main` as
+  well as new work. `Calendar` and `DatePicker` are the same `<input type="date">` with the same CSS, and `TimePicker`
+  differs only in its type. `ColorPicker` and `FileUpload` also only preset a type, but style parts of the
+  control that `Input` doesn't.
 - One rule for compound parts. Today `Popover` exports both `Popover.Trigger` and `PopoverTrigger`, and `Dialog` only `Dialog.Trigger`.
 - Every prop Kinu adds is kept or removed on purpose.
-- `llms.txt` is generated, so it can't drift (`FUN-4`).
+- `llms.txt` is generated, so it can't drift.
 - The browser versions Kinu supports are written down.
 - No new components after this point until 1.0 ships.
 
@@ -79,7 +86,6 @@ In order of impact. Each is done when every line under it is true.
 
 - A release candidate has been out for two weeks with no breaking change.
 - Someone has used it on a real iPhone and in desktop Safari and Firefox.
-- A migration note covers every breaking change since 0.3.
 
 ## Who does what (proposed)
 
@@ -88,7 +94,7 @@ opens at most one pull request for it. It opens none while three of its own are 
 
 **Claude does alone:** measure, update the dashboard, fix its own pull requests, and rebase the ones it opened.
 
-**Jason decides:** merging, publishing to npm, any new or changed API, any JS growth, dropping a browser, and
+**Jason decides:** merging, publishing to npm, any new, changed or removed API, any JS growth, dropping a browser, and
 closing someone's pull request.
 
 **What Jason gets:** one message a week with the decisions waiting, each with a recommendation, and nothing
