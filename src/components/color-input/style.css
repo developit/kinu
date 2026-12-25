@@ -1,4 +1,4 @@
-[k="color-picker"] {
+[k="color-input"] {
   appearance: none;
   width: 2.5rem;
   height: 2.5rem;
@@ -9,28 +9,28 @@
   cursor: pointer;
 }
 
-[k="color-picker"]::-webkit-color-swatch-wrapper {
+[k="color-input"]::-webkit-color-swatch-wrapper {
   padding: 0;
   border-radius: var(--k-radius-1);
 }
 
-[k="color-picker"]::-webkit-color-swatch {
+[k="color-input"]::-webkit-color-swatch {
   border: none;
   border-radius: var(--k-radius-1);
 }
 
-[k="color-picker"]::-moz-color-swatch {
+[k="color-input"]::-moz-color-swatch {
   border: none;
   border-radius: var(--k-radius-1);
 }
 
-[k="color-picker"]:focus-visible {
+[k="color-input"]:focus-visible {
   outline: none;
   border-color: var(--k-focus-border);
   box-shadow: var(--k-focus-ring);
 }
 
-[k="color-picker"]:disabled {
+[k="color-input"]:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }

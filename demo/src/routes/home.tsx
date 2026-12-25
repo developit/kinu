@@ -2,24 +2,24 @@ import {
   Avatar,
   Badge,
   Button,
-  Calendar,
   Card,
   Carousel,
   CarouselContent,
   CarouselItem,
   Checkbox,
   Chip,
-  ColorPicker,
+  ColorInput,
   Combobox,
   ComboboxInput,
   ComboboxList,
   ContextMenu,
   ContextMenuContent,
   ContextMenuTrigger,
+  DateInput,
   Drawer,
   DrawerContent,
   Field,
-  FileUpload,
+  FileInput,
   Input,
   InputGroup,
   Item,
@@ -1679,7 +1679,7 @@ function CommandPalettePreview() {
   );
 }
 
-/* ── 6. Trip Booking — two Calendars + Select + computed total ──────────── */
+/* ── 6. Trip Booking — two DateInputs + Select + computed total ──────────── */
 
 const PROPERTY_TYPES = [
   {id: 'home',  label: 'House',     rate: 220},
@@ -1738,7 +1738,7 @@ function DateRangePreview() {
       <div class="kh-trip-dates">
         <Field>
           <Field.Label>Check-in</Field.Label>
-          <Calendar
+          <DateInput
             value={checkIn}
             onInput={(e) =>
               setCheckIn((e.target as HTMLInputElement).value)
@@ -1747,7 +1747,7 @@ function DateRangePreview() {
         </Field>
         <Field>
           <Field.Label>Check-out</Field.Label>
-          <Calendar
+          <DateInput
             value={checkOut}
             onInput={(e) =>
               setCheckOut((e.target as HTMLInputElement).value)
@@ -2111,7 +2111,7 @@ function SettingsProfile() {
         )}
         <Field>
           <Field.Label>Avatar</Field.Label>
-          <FileUpload accept="image/*" onChange={onPickAvatar} />
+          <FileInput accept="image/*" onChange={onPickAvatar} />
         </Field>
       </div>
       <Field>
@@ -2205,7 +2205,7 @@ function SettingsTheme() {
     <TabPanel class="kh-settings-panel">
       <Field>
         <Field.Label>Primary color</Field.Label>
-        <ColorPicker
+        <ColorInput
           value={color}
           onInput={(e) => setColor((e.target as HTMLInputElement).value)}
         />

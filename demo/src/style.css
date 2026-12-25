@@ -2348,7 +2348,7 @@ body .home-nav--marketing + * {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.kh-trip [k="calendar"],
+.kh-trip [k="date-input"],
 .kh-trip [k="select"] {
   width: 100%;
 }
@@ -2751,13 +2751,13 @@ body .home-nav--marketing + * {
   color: hsl(var(--k-muted-foreground));
 }
 
-/* ── 10. File Upload ────────────────────────────────────────────────────── */
+/* ── 10. File Input ────────────────────────────────────────────────────── */
 .kh-upload {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.kinu-home [k="file-upload"].kh-upload-zone {
+.kinu-home [k="file-input"].kh-upload-zone {
   width: 100%;
 }
 .kh-upload-list {
@@ -2866,7 +2866,7 @@ body .home-nav--marketing + * {
   align-items: center;
   gap: 8px;
 }
-.kinu-home [k="color-picker"] {
+.kinu-home [k="color-input"] {
   width: 2.5rem;
   height: 2.5rem;
 }
@@ -2960,7 +2960,7 @@ body .home-nav--marketing + * {
  * the "No file chosen" + file-selector-button content (especially after
  * a long filename is picked on iOS Safari), which overflows narrow
  * grid/flex parents. Force it to live within its column. */
-.kh-settings-avatar [k="file-upload"] {
+.kh-settings-avatar [k="file-input"] {
   min-width: 0;
   max-width: 100%;
   width: 100%;

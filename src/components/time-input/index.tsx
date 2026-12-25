@@ -1,10 +1,10 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
 import type {JSX} from 'preact';
-import type {TimePickerOwnProps} from './types';
+import type {TimeInputOwnProps} from './types';
 import './style.css';
 
-export const TimePicker = createSimpleComponent<'input', TimePickerOwnProps>(
-  'time-picker',
+export const TimeInput = createSimpleComponent<'input', TimeInputOwnProps>(
+  'time-input',
   'input',
   {type: 'time'} as Partial<JSX.IntrinsicElements['input']>,
 );

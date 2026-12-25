@@ -1,6 +1,6 @@
 import type {JSX} from 'preact';
 
-export interface TimePickerOwnProps {
+export interface TimeInputOwnProps {
   /**
    * Current time value in HH:MM or HH:MM:SS format.
    */
@@ -29,5 +29,5 @@ export interface TimePickerOwnProps {
   step?: number;
 }
 
-export type TimePickerProps = TimePickerOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof TimePickerOwnProps>;
+export type TimeInputProps = TimeInputOwnProps &
+  Omit<JSX.IntrinsicElements['input'], keyof TimeInputOwnProps>;

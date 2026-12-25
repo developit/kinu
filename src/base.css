@@ -150,8 +150,8 @@ label[k] {
   [k="table"] th,
   [k="pagination-item"],
   [k="otp"],
-  [k="time-picker"],
-  [k="calendar"],
+  [k="time-input"],
+  [k="date-input"],
   [k="meter"],
   [k="kbd"]
 ) {
@@ -237,10 +237,9 @@ label[k] {
     [k="checkbox"],
     [k="toggle"],
     [k="item"],
-    [k="calendar"],
-    [k="date-picker"],
-    [k="time-picker"],
-    [k="file-upload"],
+    [k="date-input"],
+    [k="time-input"],
+    [k="file-input"],
     [k="navigation-menu"],
     [k="skeleton"],
     [k="pagination-item"]

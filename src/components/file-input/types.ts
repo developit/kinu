@@ -1,6 +1,6 @@
 import type {JSX} from 'preact';
 
-export interface FileUploadOwnProps {
+export interface FileInputOwnProps {
   /**
    * Change handler called when the user selects files.
    */
@@ -27,5 +27,5 @@ export interface FileUploadOwnProps {
   name?: string;
 }
 
-export type FileUploadProps = FileUploadOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof FileUploadOwnProps>;
+export type FileInputProps = FileInputOwnProps &
+  Omit<JSX.IntrinsicElements['input'], keyof FileInputOwnProps>;
