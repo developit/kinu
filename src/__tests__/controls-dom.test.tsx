@@ -5,7 +5,6 @@ import {Dialog} from '../components/dialog';
 import {Item} from '../components/item';
 import {Listbox} from '../components/listbox';
 import {Rating} from '../components/rating';
-import {Stepper} from '../components/stepper';
 import {TagsInput} from '../components/tags-input';
 
 const root = () => document.body.appendChild(document.createElement('div'));
@@ -14,12 +13,6 @@ afterEach(() => {
 });
 
 describe('attribute-driven controls (DOM)', () => {
-  it('Stepper.Step forwards state as a plain attribute', () => {
-    const el = root();
-    render(<Stepper><Stepper.Step state="current">A</Stepper.Step></Stepper>, el);
-    expect(el.querySelector('[k="step"]')!.getAttribute('state')).toBe('current');
-  });
-
   it('Rating is a single range input defaulting to 0 of 5', () => {
     const el = root();
     render(<Rating name="r" />, el);
@@ -69,6 +62,10 @@ describe('attribute-driven controls (DOM)', () => {
     key(b, 'ArrowRight');
     expect(document.activeElement).toBe(c);
     expect(removed).toEqual([]);
+    a.focus();
+    key(a, 'ArrowLeft');
+    expect(document.activeElement).toBe(a);
+    c.focus();
 
     // Removal moves focus to a neighbour and drops the tag from the form.
     key(c, 'Backspace');

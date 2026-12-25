@@ -134,13 +134,7 @@ export type {
   RatingSize,
 } from './components/rating/types';
 export {Stepper} from './components/stepper';
-export type {
-  StepperProps,
-  StepperOwnProps,
-  StepProps,
-  StepOwnProps,
-  StepState,
-} from './components/stepper/types';
+export type {StepperProps, StepperOwnProps} from './components/stepper/types';
 export {Indicator} from './components/indicator';
 export type {
   IndicatorProps,

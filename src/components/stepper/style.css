@@ -1,4 +1,4 @@
-[k="steps"] {
+[k="stepper"] {
   counter-reset: k-step;
   display: flex;
   list-style: none;
@@ -7,7 +7,7 @@
   isolation: isolate; /* keeps the z-index: -1 connectors above any parent background */
 }
 
-[k="step"] {
+[k="stepper"] > li {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -19,8 +19,9 @@
   color: hsl(var(--k-muted-foreground));
 }
 
-[k="step"]::before {
+[k="stepper"] > li::before {
   counter-increment: k-step;
+  box-sizing: border-box;
   content: counter(k-step);
   display: grid;
   place-items: center;
@@ -33,16 +34,17 @@
   color: hsl(var(--k-foreground));
 }
 
-[k="step"][state="current"] {
+[k="stepper"] > [aria-current] {
   color: hsl(var(--k-foreground));
 }
 
-[k="step"][state="current"]::before {
+[k="stepper"] > [aria-current]::before {
   border-color: hsl(var(--k-primary));
   color: hsl(var(--k-primary));
 }
 
-[k="step"][state="complete"]::before {
+/* Complete: every step before the current one, or all of them. */
+[k="stepper"] > li:is([k="stepper"][complete] > *, :has(~ [aria-current]))::before {
   content: "✓";
   background: hsl(var(--k-primary));
   color: hsl(var(--k-primary-foreground));
@@ -50,7 +52,7 @@
 }
 
 /* Connector line from each step back to the previous one */
-[k="step"]:not(:first-child)::after {
+[k="stepper"] > li:not(:first-child)::after {
   content: "";
   position: absolute;
   top: 0.875rem;
@@ -61,7 +63,7 @@
   z-index: -1;
 }
 
-[k="step"][state="complete"]:not(:first-child)::after,
-[k="step"][state="current"]:not(:first-child)::after {
+[k="stepper"] > li:is([k="stepper"][complete] > *, :has(~ [aria-current])):not(:first-child)::after,
+[k="stepper"] > [aria-current]:not(:first-child)::after {
   background: hsl(var(--k-primary));
 }

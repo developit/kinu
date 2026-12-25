@@ -3,18 +3,18 @@ import {Stepper} from 'kinu';
 export function Demo() {
   return (
     <Stepper>
-      <Stepper.Step state="complete">Cart</Stepper.Step>
-      <Stepper.Step state="complete">Shipping</Stepper.Step>
-      <Stepper.Step state="current" aria-current="step">Payment</Stepper.Step>
-      <Stepper.Step>Review</Stepper.Step>
+      <li>Cart</li>
+      <li>Shipping</li>
+      <li aria-current="step">Payment</li>
+      <li>Review</li>
     </Stepper>
   );
 }
 
 export const code = `<Stepper>
-  <Stepper.Step state="complete">Cart</Stepper.Step>
-  <Stepper.Step state="current" aria-current="step">Payment</Stepper.Step>
-  <Stepper.Step>Review</Stepper.Step>
+  <li>Cart</li>
+  <li aria-current="step">Payment</li>
+  <li>Review</li>
 </Stepper>`;
 
 export default {Demo, code};

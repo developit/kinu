@@ -1012,10 +1012,10 @@ export default [
     order: 10,
     folder: 'stepper',
     description: 'Horizontal ordered steps with numbered markers and connectors.',
-    usage: `<Stepper>\n  <Stepper.Step state="complete">Cart</Stepper.Step>\n  <Stepper.Step state="current">Payment</Stepper.Step>\n  <Stepper.Step>Review</Stepper.Step>\n</Stepper>`,
+    usage: `<Stepper>\n  <li>Cart</li>\n  <li aria-current="step">Payment</li>\n  <li>Review</li>\n</Stepper>`,
     notes: [
-      'Pure CSS: renders `<ol k="steps">` + `<li k="step">`. Markers are auto-numbered with CSS counters and joined by line connectors. Zero JavaScript.',
-      '`Stepper.Step` takes `state` (`upcoming` / `current` / `complete`): complete shows a check on a filled marker, current outlines it in the primary color. Add `aria-current="step"` to the current one for screen readers.',
+      'Pure CSS: an `<ol>` whose `<li>` children are the steps, numbered with CSS counters and joined by connectors.',
+      'Mark the current step with `aria-current="step"`. The steps before it show as complete. When they are all done, drop it and pass `complete`.',
       'Distinct from `Timeline` (vertical event feed) and `Progress` (continuous bar).'
     ]
   },

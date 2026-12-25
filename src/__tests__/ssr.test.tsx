@@ -13,10 +13,10 @@ it('renders without a DOM', () => {
         <Rating name="score" defaultValue={3} />
         <TagsInput aria-label="Tags"><TagsInput.Tag name="tags" value="a" /><input form="" /></TagsInput>
       </Grid>
-      <Stepper><Stepper.Step state="complete">Cart</Stepper.Step></Stepper>
+      <Stepper><li aria-current="step">Cart</li></Stepper>
     </Stack>,
   );
-  for (const k of ['stack', 'row', 'indicator', 'badge', 'code', 'grid', 'rating', 'tags-input', 'chip', 'steps', 'step']) {
+  for (const k of ['stack', 'row', 'indicator', 'badge', 'code', 'grid', 'rating', 'tags-input', 'chip', 'stepper']) {
     expect(html).toContain(`k="${k}"`);
   }
 });

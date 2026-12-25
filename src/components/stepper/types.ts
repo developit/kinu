@@ -1,21 +1,10 @@
-import type {JSX} from 'preact';
-import type {BaseProps} from '../../types/component-props';
+import type {BaseProps, SimpleComponentProps} from '../../types/component-props';
 
-/**
- * Progress state of a single step.
- */
-export type StepState = 'upcoming' | 'current' | 'complete';
-
-export interface StepperOwnProps extends BaseProps {}
-export type StepperProps = StepperOwnProps &
-  Omit<JSX.IntrinsicElements['ol'], keyof StepperOwnProps>;
-
-export interface StepOwnProps extends BaseProps {
+export interface StepperOwnProps extends BaseProps {
   /**
-   * Progress state — drives the marker (number / check) and connector color.
-   * @default 'upcoming'
+   * Every step is done, so none is current.
    */
-  state?: StepState | null;
+  complete?: boolean | null;
 }
-export type StepProps = StepOwnProps &
-  Omit<JSX.IntrinsicElements['li'], keyof StepOwnProps>;
+
+export type StepperProps = SimpleComponentProps<'ol', StepperOwnProps>;

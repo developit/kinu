@@ -1,6 +1,6 @@
 # Kinu size benchmarks
 
-Generated at: 2026-12-25T03:56:03.240Z
+Generated at: 2026-12-25T04:12:27.946Z
 
 ## Aggregate scenarios
 
@@ -8,7 +8,7 @@ Generated at: 2026-12-25T03:56:03.240Z
 | --- | ---: | ---: | ---: | ---: | ---: |
 | One component (Button) | 0.51 | 0.31 | 2.76 | 0.76 | 1.07 |
 | A few components (Button + Input + Dialog + Popover + Tabs) | 5.46 | 1.99 | 13.92 | 2.81 | 4.8 |
-| Nearly all components (namespace import) | 24.47 | 6.94 | 78.26 | 13.72 | 20.67 |
+| Nearly all components (namespace import) | 24.34 | 6.88 | 78.39 | 13.75 | 20.62 |
 
 ## Per-component (isolated import)
 
@@ -16,20 +16,20 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 
 | Component | JS raw (KiB) | JS gzip (KiB) | CSS raw (KiB) | CSS gzip (KiB) | Total gzip (KiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| dropdown-menu | 6.6 | 2.42 | 8.94 | 2 | 4.41 |
+| dropdown-menu | 6.57 | 2.41 | 8.94 | 2 | 4.41 |
 | context-menu | 4.79 | 1.79 | 9.89 | 2.13 | 3.93 |
-| combobox | 4.04 | 1.57 | 9.27 | 2.07 | 3.64 |
+| combobox | 4.02 | 1.56 | 9.27 | 2.07 | 3.63 |
 | popover | 4.47 | 1.63 | 7.25 | 1.59 | 3.23 |
 | sidebar | 4.57 | 1.71 | 3.32 | 1.19 | 2.9 |
 | drawer | 4.2 | 1.58 | 2.87 | 0.89 | 2.47 |
 | sheet | 4.26 | 1.59 | 2.04 | 0.68 | 2.28 |
-| listbox | 3.02 | 1.29 | 1.58 | 0.66 | 1.95 |
+| listbox | 2.99 | 1.28 | 1.58 | 0.66 | 1.94 |
 | dialog | 3.28 | 1.34 | 0.94 | 0.38 | 1.72 |
 | alert-dialog | 3.24 | 1.34 | 0.94 | 0.38 | 1.71 |
 | spinner | 0.28 | 0.19 | 7.39 | 1.47 | 1.66 |
 | carousel | 3.25 | 1.29 | 0.67 | 0.36 | 1.65 |
-| list | 2.24 | 1.05 | 1.11 | 0.48 | 1.54 |
-| tags-input | 0.97 | 0.55 | 2.92 | 0.91 | 1.46 |
+| list | 2.21 | 1.04 | 1.11 | 0.48 | 1.52 |
+| tags-input | 0.95 | 0.52 | 2.92 | 0.91 | 1.43 |
 | chip | 0.99 | 0.49 | 1.93 | 0.6 | 1.1 |
 | button | 0.51 | 0.31 | 2.76 | 0.76 | 1.07 |
 | rating | 0.52 | 0.34 | 1.61 | 0.63 | 0.98 |
@@ -45,8 +45,8 @@ Each row is one component built in isolation — its JS plus the CSS its `style.
 | otp | 0.52 | 0.33 | 0.76 | 0.39 | 0.72 |
 | collapsible | 0.97 | 0.5 | 0.45 | 0.22 | 0.71 |
 | accordion | 0.28 | 0.2 | 1.17 | 0.51 | 0.71 |
+| stepper | 0.28 | 0.21 | 1.22 | 0.48 | 0.69 |
 | tooltip | 0.28 | 0.19 | 1.41 | 0.5 | 0.69 |
-| stepper | 0.37 | 0.24 | 1.09 | 0.45 | 0.69 |
 | checkbox | 0.44 | 0.28 | 0.86 | 0.39 | 0.67 |
 | switch | 0.46 | 0.29 | 0.76 | 0.36 | 0.65 |
 | radio-group | 0.48 | 0.3 | 0.69 | 0.35 | 0.65 |

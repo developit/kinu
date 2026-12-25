@@ -8,9 +8,9 @@ Horizontal ordered steps with numbered markers and connectors.
 import {Stepper} from 'kinu';
 
 <Stepper>
-  <Stepper.Step state="complete">Cart</Stepper.Step>
-  <Stepper.Step state="current">Payment</Stepper.Step>
-  <Stepper.Step>Review</Stepper.Step>
+  <li>Cart</li>
+  <li aria-current="step">Payment</li>
+  <li>Review</li>
 </Stepper>
 ```
 
@@ -18,12 +18,18 @@ import {Stepper} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Stepper | Component | — |
+| Stepper | Component | `<ol k="stepper">` |
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| complete | `boolean` | — | Every step is done, so none is current. |
 
 ## Notes
 
-- Pure CSS: renders `<ol k="steps">` + `<li k="step">`. Markers are auto-numbered with CSS counters and joined by line connectors. Zero JavaScript.
-- `Stepper.Step` takes `state` (`upcoming` / `current` / `complete`): complete shows a check on a filled marker, current outlines it in the primary color. Add `aria-current="step"` to the current one for screen readers.
+- Pure CSS: an `<ol>` whose `<li>` children are the steps, numbered with CSS counters and joined by connectors.
+- Mark the current step with `aria-current="step"`. The steps before it show as complete. When they are all done, drop it and pass `complete`.
 - Distinct from `Timeline` (vertical event feed) and `Progress` (continuous bar).
 
 ---
