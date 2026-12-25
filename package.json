@@ -35,7 +35,8 @@
     "prepublishOnly": "pnpm run build",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "metrics": "pnpm build && node scripts/metrics.mjs"
   },
   "peerDependencies": {
     "preact": "^10.26.8 || ^11.0.0"
@@ -45,7 +46,9 @@
     "@changesets/cli": "^2.29.8",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.15.30",
+    "axe-core": "^4.14.1",
     "jsdom": "^30.0.1",
+    "playwright-core": "1.63.0",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",
     "typescript": "^5.8.3",
