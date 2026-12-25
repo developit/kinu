@@ -1,6 +1,6 @@
 import {createContext} from 'preact';
 import {useContext} from 'preact/hooks';
-import {installMenuShortcuts} from '../../lib/commands';
+import {installMenuShortcuts, installPopovers} from '../../lib/commands';
 import {commandChild, overlayRoot} from '../../lib/overlay';
 import {Item} from '../item';
 import type {
@@ -13,7 +13,7 @@ import './style.css';
 const IdCtx = createContext<string | undefined>(undefined);
 
 export const DropdownMenu = /*#__PURE__*/ Object.assign(
-  overlayRoot<DropdownMenuOwnProps>(IdCtx, 'dropdown'),
+  overlayRoot<DropdownMenuOwnProps>(IdCtx, 'dropdown', 'span', installPopovers),
   {Item},
 );
 
