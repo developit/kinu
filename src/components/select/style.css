@@ -59,11 +59,17 @@
     opacity: 0;
     transform: scale(0.94);
     transform-origin: top center;
+    /* Picking an option changes what the picker lines up with, and can resize
+     * the control. The last four hold their old values until it has closed. */
     transition:
       opacity 200ms var(--k-ease),
       transform 200ms var(--k-ease),
       display 200ms allow-discrete,
-      overlay 200ms allow-discrete;
+      overlay 200ms allow-discrete,
+      --k-picker-offset 0s 300ms allow-discrete,
+      left 0s 300ms allow-discrete,
+      right 0s 300ms allow-discrete,
+      min-inline-size 0s 300ms;
   }
 
   [k="select"]:open::picker(select) {
@@ -116,10 +122,6 @@
   [k="select"] {
     --k-option-h: 2rem;
     --k-picker-pad: 0.5rem;
-    --k-picker-offset: calc(
-      var(--k-picker-pad) + 1px + var(--k-option-h) *
-      (0.5 + var(--b0, 0) + var(--b1, 0) + var(--b2, 0) + var(--b3, 0) + var(--b4, 0) + var(--b5, 0))
-    );
   }
   [k="select"]:has(> option:nth-child(2n):checked) { --b0: 1; }
   [k="select"]:has(> option:is(:nth-child(4n), :nth-child(4n + 3)):checked) { --b1: 2; }
@@ -137,6 +139,10 @@
   }
 
   [k="select"]::picker(select) {
+    --k-picker-offset: calc(
+      var(--k-picker-pad) + 1px + var(--k-option-h) *
+      (0.5 + var(--b0, 0) + var(--b1, 0) + var(--b2, 0) + var(--b3, 0) + var(--b4, 0) + var(--b5, 0))
+    );
     position-area: none;
     position-anchor: auto;
     inset: auto;
@@ -170,16 +176,13 @@
       box-shadow: 0 10px 50px hsl(0 0% 0% / 0.2);
       font-weight: 500;
       transform: scale(0.72);
-      transition:
-        opacity 180ms ease-in,
-        transform 180ms ease-in,
-        display 180ms allow-discrete,
-        overlay 180ms allow-discrete;
+      transition-duration: 180ms, 180ms, 180ms, 180ms, 0s, 0s, 0s, 0s;
+      transition-timing-function: ease-in;
     }
 
     [k="select"]:open::picker(select) {
-      transition-duration: 130ms, 360ms, 360ms, 360ms;
-      transition-timing-function: ease-out, var(--k-ease-elastic), linear, linear;
+      transition-duration: 130ms, 360ms, 360ms, 360ms, 0s, 0s, 0s, 0s;
+      transition-timing-function: ease-out, var(--k-ease-elastic);
     }
 
     [k="select"] option {
