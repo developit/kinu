@@ -582,26 +582,6 @@ Renders a `<span>`.
 - Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.
 - Supports size="sm" and size="lg" attributes for dense or prominent loading states.
 
-## Aspect Ratio
-
-Maintains responsive boxes at a fixed ratio using pure CSS.
-
-```tsx
-import {AspectRatio} from 'kinu';
-
-<AspectRatio ratio="16 / 9">
-  <img src="..." alt="Video thumbnail" />
-</AspectRatio>
-```
-
-### AspectRatio
-
-Renders a `<div>`.
-
-- `ratio?: string | number` — Aspect ratio expressed as a CSS ratio (`"16 / 9"`) or a number (`16 / 9`).
-
-- Wraps a `<div>` that defines the ratio using a CSS custom property.
-
 ## Popover
 
 Lightweight popover using native dialog with trigger/content primitives.

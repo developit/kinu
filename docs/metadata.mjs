@@ -83,17 +83,6 @@ export default [
     ]
   },
   {
-    slug: 'aspect-ratio',
-    title: 'Aspect Ratio',
-    section: 'Components',
-    category: 'Layout',
-    order: 2,
-    folder: 'aspect-ratio',
-    description: 'Maintains responsive boxes at a fixed ratio using pure CSS.',
-    usage: `<AspectRatio ratio="16 / 9">\n  <img src="..." alt="Video thumbnail" />\n</AspectRatio>`,
-    notes: ['Wraps a `<div>` that defines the ratio using a CSS custom property.']
-  },
-  {
     slug: 'avatar',
     title: 'Avatar',
     section: 'Components',

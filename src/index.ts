@@ -89,8 +89,6 @@ export {Toggle} from './components/toggle';
 export type {ToggleProps, ToggleOwnProps} from './components/toggle/types';
 export {ToggleGroup} from './components/toggle-group';
 export type {ToggleGroupProps, ToggleGroupOwnProps} from './components/toggle-group/types';
-export {AspectRatio} from './components/aspect-ratio';
-export type {AspectRatioProps, AspectRatioOwnProps} from './components/aspect-ratio/types';
 export {ScrollArea} from './components/scroll-area';
 export type {ScrollAreaProps, ScrollAreaOwnProps} from './components/scroll-area/types';
 export {Popover, PopoverTrigger, PopoverContent, PopoverClose} from './components/popover';

@@ -158,7 +158,6 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 ## Layout
 
-- [AspectRatio](https://kinu.sh/docs/aspect-ratio) Maintains responsive boxes at a fixed ratio using pure CSS.
 - [Popover, PopoverTrigger, PopoverContent, PopoverClose](https://kinu.sh/docs/popover) Lightweight popover using native dialog with trigger/content primitives. `PopoverContent.mobile?: 'drawer'`
 - [ScrollArea](https://kinu.sh/docs/scroll-area) Vertically scrolling container.
 - [Resizable](https://kinu.sh/docs/resizable) Resizable container that exposes native CSS handles.

@@ -3,7 +3,6 @@ import {describe, expect, it} from 'vitest';
 import {render} from 'preact';
 import {useState} from 'preact/hooks';
 import {createSimpleComponent} from '../lib/create-simple-component';
-import {AspectRatio} from '../components/aspect-ratio';
 import {Avatar} from '../components/avatar';
 import {Button} from '../components/button';
 import {
@@ -175,7 +174,6 @@ describe('component ref forwarding', () => {
     ['Item', (ref) => <Item ref={ref} />, 'BUTTON'],
     ['ItemField', (ref) => <ItemField ref={ref} />, 'LABEL'],
     ['ChipButton', (ref) => <ChipButton ref={ref} />, 'BUTTON'],
-    ['AspectRatio', (ref) => <AspectRatio ref={ref} ratio="16 / 9" />, 'DIV'],
     ['Avatar', (ref) => <Avatar ref={ref} alt="a" />, 'IMG'],
     ['DialogContent', (ref) => <DialogContent ref={ref} />, 'DIALOG'],
     ['DrawerContent', (ref) => <DrawerContent ref={ref} />, 'DIALOG'],

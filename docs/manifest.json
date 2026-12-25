@@ -216,15 +216,6 @@
     "description": "Inline loading indicator for compact pending states."
   },
   {
-    "slug": "aspect-ratio",
-    "title": "Aspect Ratio",
-    "section": "Components",
-    "category": "Layout",
-    "order": 2,
-    "file": "components/aspect-ratio.md",
-    "description": "Maintains responsive boxes at a fixed ratio using pure CSS."
-  },
-  {
     "slug": "popover",
     "title": "Popover",
     "section": "Components",

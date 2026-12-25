@@ -100,7 +100,6 @@ export const Button = createSimpleComponent('button', 'button');
 - **Avatar**: Circular user images
 - **Toggle**: Pressable toggle button
 - **ToggleGroup**: Group of toggles
-- **AspectRatio**: Maintain responsive ratios
 - **ScrollArea**: Scrollable container
 - **Popover**: Small overlay menu
 - **Alert**: Inline messages
