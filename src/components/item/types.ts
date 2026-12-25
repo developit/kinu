@@ -21,9 +21,9 @@ export interface ItemOwnProps extends BaseProps {
   shortcut?: string;
 
   /**
-   * Applies destructive styling to the item.
+   * Visual variant for the item.
    */
-  destructive?: boolean;
+  variant?: 'destructive';
 }
 
 export type ItemProps = SimpleComponentProps<'button' | 'a', ItemOwnProps>;

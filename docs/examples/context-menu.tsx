@@ -57,7 +57,7 @@ export function Demo() {
           <Item onClick={() => logText('Reply')}>Reply</Item>
           <Item onClick={() => logText('Forward')}>Forward</Item>
           <Item onClick={() => logText('Star')}>Star</Item>
-          <Item destructive onClick={() => logText('Delete')}>
+          <Item variant="destructive" onClick={() => logText('Delete')}>
             Delete
           </Item>
         </ContextMenuContent>

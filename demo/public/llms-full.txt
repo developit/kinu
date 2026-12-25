@@ -173,7 +173,7 @@ Renders a `<button>` by default, or an `<a>` when `href` is provided.
 - `href?: string` — When provided, renders the item as an anchor element.
 - `selected?: boolean` — Marks the item as selected for styling.
 - `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
+- `variant?: 'destructive'` — Visual variant for the item.
 
 ### ItemField
 

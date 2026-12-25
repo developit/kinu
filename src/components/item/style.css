@@ -44,6 +44,6 @@
   color: inherit;
 }
 
-[k="item"][destructive] {
+[k="item"][variant="destructive"] {
   color: hsl(var(--k-destructive-text));
 }

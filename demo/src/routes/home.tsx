@@ -1952,7 +1952,7 @@ function InboxPreview() {
             </div>
             <Separator />
             <div class="kh-account-list">
-              <Item destructive onClick={() => toast('Signed out')}>
+              <Item variant="destructive" onClick={() => toast('Signed out')}>
                 Sign out
               </Item>
             </div>
@@ -2000,7 +2000,7 @@ function InboxPreview() {
                   <Item onClick={() => toast(`Starred · ${m.from}`)}>
                     Star
                   </Item>
-                  <Item destructive onClick={() => toast(`Deleted · ${m.from}`)}>
+                  <Item variant="destructive" onClick={() => toast(`Deleted · ${m.from}`)}>
                     Delete
                   </Item>
                 </ContextMenuContent>

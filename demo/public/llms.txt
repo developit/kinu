@@ -89,7 +89,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 ## Actions
 
 - [Button](https://kinu.sh/docs/button) Use for actions or pass `href` for navigation. `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input'` `size?: 'sm' | 'md' | 'lg' | 'icon'`
-- [Item, ItemField](https://kinu.sh/docs/item) Generic selectable item for lists, menus, comboboxes, and more.
+- [Item, ItemField](https://kinu.sh/docs/item) Generic selectable item for lists, menus, comboboxes, and more. `variant?: 'destructive'`
 - [Dialog, DialogTrigger, DialogContent, DialogClose](https://kinu.sh/docs/dialog) Composable modal built on the native `<dialog>` element.
 - [Drawer, DrawerTrigger, DrawerContent, DrawerClose](https://kinu.sh/docs/drawer) Bottom sheet style overlay with trigger and close helpers.
 - [DropdownMenu, DropdownMenuTrigger, DropdownMenuContent](https://kinu.sh/docs/dropdown-menu) Command-driven dropdown built on top of `<dialog>`. `DropdownMenuContent.to?: 'left'` `DropdownMenuContent.mobile?: 'drawer'`
