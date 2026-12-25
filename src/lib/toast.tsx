@@ -1,16 +1,15 @@
 import {useEffect, useState} from 'preact/hooks';
 import type {ComponentChild} from 'preact';
-import type {ToastOptions, ToastInternal, ToastApi} from '../components/toast/types';
+import type {ToastOptions, ToastInternal} from '../components/toast/types';
 import './toast.css';
 
 const EVENT_NAME = 'kinu-toast-show';
 let nextId = Date.now();
 
-function dispatchToast(content: ComponentChild, opts?: ToastOptions) {
+/** Shows a toast from anywhere, given a `ToastContainer` on the page. */
+export function toast(content: ComponentChild, opts?: ToastOptions) {
   dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {content, ...opts}}));
 }
-
-export const toast: ToastApi = {show: dispatchToast};
 
 /* The container is a manual popover so toasts join the top layer and render
  * above open modal dialogs/sheets/drawers (z-index can't beat the top layer).

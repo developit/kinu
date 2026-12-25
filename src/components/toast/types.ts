@@ -50,13 +50,3 @@ export interface ToastInternal extends ToastOptions {
    */
   closing?: boolean;
 }
-
-/**
- * Toast dispatch API.
- */
-export interface ToastApi {
-  /**
-   * Show a toast with content and optional configuration.
-   */
-  show: (content: ComponentChild, opts?: ToastOptions) => void;
-}

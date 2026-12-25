@@ -3,7 +3,7 @@
 Import both toast helpers from `kinu`.
 
 - `ToastContainer` — a component you render once near the root to host toast elements.
-- `toast.show(content, options)` — a helper that dispatches a global event to display a toast.
+- `toast(content, options)` — a helper that dispatches a global event to display a toast.
 
 ```tsx
 import {ToastContainer, toast} from 'kinu';
@@ -12,18 +12,18 @@ export function App() {
   return (
     <>
       <ToastContainer />
-      <button onClick={() => toast.show('Settings saved')}>Save</button>
+      <button onClick={() => toast('Settings saved')}>Save</button>
     </>
   );
 }
 ```
 
-`toast.show` accepts an optional options object. The title, icon and action accept Preact children. Duration is in milliseconds and defaults to 3000.
+`toast` accepts an optional options object. The title, icon and action accept Preact children. Duration is in milliseconds and defaults to 3000.
 
 ```tsx
 import {toast} from 'kinu';
 
-toast.show('File uploaded', {
+toast('File uploaded', {
   title: 'Success',
   icon: '✅',
   action: <a href="/files">View files</a>,
@@ -32,7 +32,7 @@ toast.show('File uploaded', {
 ```
 
 The container keeps at most four toasts visible at a time, staggers entrance animations, and removes items automatically after
-the configured duration. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
+the configured duration. Because the system runs entirely through DOM events, you can call `toast` from anywhere in your
 application without prop drilling.
 
 ### Styling

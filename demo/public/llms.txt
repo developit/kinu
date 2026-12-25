@@ -143,7 +143,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Meter](https://kinu.sh/docs/meter) Native `<meter>` wrapper for measurement values (disk quota, password strength, rating summary).
 - [Progress](https://kinu.sh/docs/progress) Styled progress meter with determinate and indeterminate states. `data-state?: 'indeterminate'`
 - [ProgressRing](https://kinu.sh/docs/progress-ring) Circular progress indicator rendered entirely in CSS via conic-gradient and a radial mask. `size?: 'sm' | 'lg'` `variant?: 'primary' | 'secondary' | 'destructive'`
-- [ToastContainer, toast](https://kinu.sh/docs/toast) Mount ToastContainer once and call toast.show(content, options).
+- [ToastContainer, toast](https://kinu.sh/docs/toast) Mount ToastContainer once and call toast(content, options).
 
 ## Navigation
 

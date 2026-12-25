@@ -7,7 +7,7 @@ export function Demo() {
         <Button>Open</Button>
       </DialogTrigger>
       <DialogContent>
-        <Button onClick={() => toast.show('Saved', {duration: 1000})}>Save</Button>
+        <Button onClick={() => toast('Saved', {duration: 1000})}>Save</Button>
       </DialogContent>
     </Dialog>
   );

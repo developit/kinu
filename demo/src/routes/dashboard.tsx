@@ -191,28 +191,28 @@ function OverviewTab() {
       label: 'Quick Add Income',
       icon: 'lucide:plus-circle',
       action: () =>
-        toast.show('Quick income form opened!', {title: 'Feature Demo'}),
+        toast('Quick income form opened!', {title: 'Feature Demo'}),
     },
     {
       id: 'add-expense',
       label: 'Quick Add Expense',
       icon: 'lucide:minus-circle',
       action: () =>
-        toast.show('Quick expense form opened!', {title: 'Feature Demo'}),
+        toast('Quick expense form opened!', {title: 'Feature Demo'}),
     },
     {
       id: 'set-budget',
       label: 'Adjust Budget',
       icon: 'lucide:target',
       action: () =>
-        toast.show('Budget adjustment panel opened!', {title: 'Feature Demo'}),
+        toast('Budget adjustment panel opened!', {title: 'Feature Demo'}),
     },
     {
       id: 'export-data',
       label: 'Export Data',
       icon: 'lucide:download',
       action: () =>
-        toast.show('Data export initiated!', {title: 'Feature Demo'}),
+        toast('Data export initiated!', {title: 'Feature Demo'}),
     },
   ];
 
@@ -257,7 +257,7 @@ function OverviewTab() {
                 <Separator />
                 <Item
                   onClick={() =>
-                    toast.show('Settings opened!', {title: 'Demo'})
+                    toast('Settings opened!', {title: 'Demo'})
                   }
                 >
                   <iconify-icon
@@ -320,7 +320,7 @@ function OverviewTab() {
               <Button
                 size="icon"
                 variant="ghost"
-                onClick={() => toast.show('Data refreshed!', {icon: 'Refresh'})}
+                onClick={() => toast('Data refreshed!', {icon: 'Refresh'})}
               >
                 <iconify-icon icon="lucide:refresh-cw" width="16" height="16" />
               </Button>
@@ -329,7 +329,7 @@ function OverviewTab() {
               <Button
                 size="icon"
                 variant="ghost"
-                onClick={() => toast.show('Share link copied!', {icon: 'Link'})}
+                onClick={() => toast('Share link copied!', {icon: 'Link'})}
               >
                 <iconify-icon icon="lucide:share-2" width="16" height="16" />
               </Button>
@@ -338,7 +338,7 @@ function OverviewTab() {
               <Button
                 size="icon"
                 variant="ghost"
-                onClick={() => toast.show('Report printed!', {icon: 'Print'})}
+                onClick={() => toast('Report printed!', {icon: 'Print'})}
               >
                 <iconify-icon icon="lucide:printer" width="16" height="16" />
               </Button>
@@ -415,7 +415,7 @@ function OverviewTab() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
                     <Item
-                      onClick={() => toast.show('Income details opened!')}
+                      onClick={() => toast('Income details opened!')}
                     >
                       <iconify-icon
                         icon="lucide:list"
@@ -426,7 +426,7 @@ function OverviewTab() {
                       View Details
                     </Item>
                     <Item
-                      onClick={() => toast.show('Income forecast opened!')}
+                      onClick={() => toast('Income forecast opened!')}
                     >
                       <iconify-icon
                         icon="lucide:trending-up"
@@ -437,7 +437,7 @@ function OverviewTab() {
                       Forecast
                     </Item>
                     <Item
-                      onClick={() => toast.show('Income sources opened!')}
+                      onClick={() => toast('Income sources opened!')}
                     >
                       <iconify-icon
                         icon="lucide:building-2"
@@ -472,7 +472,7 @@ function OverviewTab() {
           </ContextMenuTrigger>
           <ContextMenuContent>
             <Item
-              onClick={() => toast.show('Income analysis opened!')}
+              onClick={() => toast('Income analysis opened!')}
             >
               <iconify-icon
                 icon="lucide:bar-chart-3"
@@ -482,7 +482,7 @@ function OverviewTab() {
               />
               Analyze Trends
             </Item>
-            <Item onClick={() => toast.show('Set income goal!')}>
+            <Item onClick={() => toast('Set income goal!')}>
               <iconify-icon
                 icon="lucide:target"
                 width="16"
@@ -492,7 +492,7 @@ function OverviewTab() {
               Set Goal
             </Item>
             <Item
-              onClick={() => toast.show('Income alerts configured!')}
+              onClick={() => toast('Income alerts configured!')}
             >
               <iconify-icon
                 icon="lucide:bell"
@@ -540,7 +540,7 @@ function OverviewTab() {
                   <DropdownMenuContent>
                     <Item
                       onClick={() =>
-                        toast.show('Expense breakdown opened!')
+                        toast('Expense breakdown opened!')
                       }
                     >
                       <iconify-icon
@@ -553,7 +553,7 @@ function OverviewTab() {
                     </Item>
                     <Item
                       onClick={() =>
-                        toast.show('Spending patterns opened!')
+                        toast('Spending patterns opened!')
                       }
                     >
                       <iconify-icon
@@ -565,7 +565,7 @@ function OverviewTab() {
                       Patterns
                     </Item>
                     <Item
-                      onClick={() => toast.show('Budget alerts opened!')}
+                      onClick={() => toast('Budget alerts opened!')}
                     >
                       <iconify-icon
                         icon="lucide:alert-triangle"
@@ -600,7 +600,7 @@ function OverviewTab() {
           </ContextMenuTrigger>
           <ContextMenuContent>
             <Item
-              onClick={() => toast.show('Expense optimization opened!')}
+              onClick={() => toast('Expense optimization opened!')}
             >
               <iconify-icon
                 icon="lucide:zap"
@@ -611,7 +611,7 @@ function OverviewTab() {
               Optimize Spending
             </Item>
             <Item
-              onClick={() => toast.show('Category budgets opened!')}
+              onClick={() => toast('Category budgets opened!')}
             >
               <iconify-icon
                 icon="lucide:tag"
@@ -622,7 +622,7 @@ function OverviewTab() {
               Set Category Budgets
             </Item>
             <Item
-              onClick={() => toast.show('Expense alerts configured!')}
+              onClick={() => toast('Expense alerts configured!')}
             >
               <iconify-icon
                 icon="lucide:bell"
@@ -673,7 +673,7 @@ function OverviewTab() {
           </ContextMenuTrigger>
           <ContextMenuContent>
             <Item
-              onClick={() => toast.show('Net income projections opened!')}
+              onClick={() => toast('Net income projections opened!')}
             >
               <iconify-icon
                 icon="lucide:trending-up"
@@ -683,7 +683,7 @@ function OverviewTab() {
               />
               Project Future
             </Item>
-            <Item onClick={() => toast.show('Savings plan opened!')}>
+            <Item onClick={() => toast('Savings plan opened!')}>
               <iconify-icon
                 icon="lucide:piggy-bank"
                 width="16"
@@ -693,7 +693,7 @@ function OverviewTab() {
               Plan Savings
             </Item>
             <Item
-              onClick={() => toast.show('Investment suggestions opened!')}
+              onClick={() => toast('Investment suggestions opened!')}
             >
               <iconify-icon
                 icon="lucide:bar-chart-3"
@@ -766,7 +766,7 @@ function OverviewTab() {
           </ContextMenuTrigger>
           <ContextMenuContent>
             <Item
-              onClick={() => toast.show('Savings optimizer opened!')}
+              onClick={() => toast('Savings optimizer opened!')}
             >
               <iconify-icon
                 icon="lucide:target"
@@ -777,7 +777,7 @@ function OverviewTab() {
               Optimize Savings
             </Item>
             <Item
-              onClick={() => toast.show('Savings goals opened!')}
+              onClick={() => toast('Savings goals opened!')}
             >
               <iconify-icon
                 icon="lucide:lightbulb"
@@ -788,7 +788,7 @@ function OverviewTab() {
               Set Goals
             </Item>
             <Item
-              onClick={() => toast.show('Auto-save setup opened!')}
+              onClick={() => toast('Auto-save setup opened!')}
             >
               <iconify-icon
                 icon="lucide:bot"
@@ -825,7 +825,7 @@ function OverviewTab() {
               You're spending 30% more on food this month.
               <Button
                 variant="link"
-                onClick={() => toast.show('Food spending analysis opened!')}
+                onClick={() => toast('Food spending analysis opened!')}
               >
                 View details →
               </Button>
@@ -858,7 +858,7 @@ function OverviewTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Add category form opened!')}
+                  onClick={() => toast('Add category form opened!')}
                 >
                   ➕
                 </Button>
@@ -875,7 +875,7 @@ function OverviewTab() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <Item
-                    onClick={() => toast.show('Budget settings opened!')}
+                    onClick={() => toast('Budget settings opened!')}
                   >
                     <iconify-icon
                       icon="lucide:wrench"
@@ -886,7 +886,7 @@ function OverviewTab() {
                     Budget Settings
                   </Item>
                   <Item
-                    onClick={() => toast.show('Reset budgets confirmed!')}
+                    onClick={() => toast('Reset budgets confirmed!')}
                   >
                     <iconify-icon
                       icon="lucide:refresh-cw"
@@ -897,7 +897,7 @@ function OverviewTab() {
                     Reset All
                   </Item>
                   <Item
-                    onClick={() => toast.show('Budget templates opened!')}
+                    onClick={() => toast('Budget templates opened!')}
                   >
                     <iconify-icon
                       icon="lucide:file-text"
@@ -909,7 +909,7 @@ function OverviewTab() {
                   </Item>
                   <Separator />
                   <Item
-                    onClick={() => toast.show('Budget exported!')}
+                    onClick={() => toast('Budget exported!')}
                   >
                     <iconify-icon
                       icon="lucide:download"
@@ -1013,7 +1013,7 @@ function OverviewTab() {
                             <DropdownMenuContent>
                               <Item
                                 onClick={() =>
-                                  toast.show(
+                                  toast(
                                     `${category.name} budget adjusted!`,
                                   )
                                 }
@@ -1028,7 +1028,7 @@ function OverviewTab() {
                               </Item>
                               <Item
                                 onClick={() =>
-                                  toast.show(
+                                  toast(
                                     `${category.name} transactions shown!`,
                                   )
                                 }
@@ -1043,7 +1043,7 @@ function OverviewTab() {
                               </Item>
                               <Item
                                 onClick={() =>
-                                  toast.show(`${category.name} alert set!`)
+                                  toast(`${category.name} alert set!`)
                                 }
                               >
                                 <iconify-icon
@@ -1072,14 +1072,14 @@ function OverviewTab() {
                   <ContextMenuContent>
                     <Item
                       onClick={() =>
-                        toast.show(`Quick expense added to ${category.name}!`)
+                        toast(`Quick expense added to ${category.name}!`)
                       }
                     >
                       ➕ Quick Add Expense
                     </Item>
                     <Item
                       onClick={() =>
-                        toast.show(`${category.name} budget increased!`)
+                        toast(`${category.name} budget increased!`)
                       }
                     >
                       <iconify-icon
@@ -1092,7 +1092,7 @@ function OverviewTab() {
                     </Item>
                     <Item
                       onClick={() =>
-                        toast.show(`${category.name} spending tips shown!`)
+                        toast(`${category.name} spending tips shown!`)
                       }
                     >
                       <iconify-icon
@@ -1106,7 +1106,7 @@ function OverviewTab() {
                     <Separator />
                     <Item
                       onClick={() =>
-                        toast.show(`${category.name} analytics opened!`)
+                        toast(`${category.name} analytics opened!`)
                       }
                     >
                       <iconify-icon
@@ -1139,7 +1139,7 @@ function OverviewTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Transactions refreshed!')}
+                  onClick={() => toast('Transactions refreshed!')}
                 >
                   <iconify-icon
                     icon="lucide:refresh-cw"
@@ -1164,7 +1164,7 @@ function OverviewTab() {
                   <div style={{marginTop: '2rem'}}>
                     <Button
                       variant="outline"
-                      onClick={() => toast.show('Transaction export started!')}
+                      onClick={() => toast('Transaction export started!')}
                     >
                       <iconify-icon
                         icon="lucide:bar-chart-3"
@@ -1285,7 +1285,7 @@ function OverviewTab() {
                         <DropdownMenuContent>
                           <Item
                             onClick={() =>
-                              toast.show('Transaction edited!')
+                              toast('Transaction edited!')
                             }
                           >
                             <iconify-icon
@@ -1298,7 +1298,7 @@ function OverviewTab() {
                           </Item>
                           <Item
                             onClick={() =>
-                              toast.show('Transaction duplicated!')
+                              toast('Transaction duplicated!')
                             }
                           >
                             <iconify-icon
@@ -1311,7 +1311,7 @@ function OverviewTab() {
                           </Item>
                           <Item
                             onClick={() =>
-                              toast.show('Transaction categorized!')
+                              toast('Transaction categorized!')
                             }
                           >
                             <iconify-icon
@@ -1325,7 +1325,7 @@ function OverviewTab() {
                           <Separator />
                           <Item
                             onClick={() =>
-                              toast.show('Transaction deleted!')
+                              toast('Transaction deleted!')
                             }
                           >
                             <iconify-icon
@@ -1343,7 +1343,7 @@ function OverviewTab() {
                 </ContextMenuTrigger>
                 <ContextMenuContent>
                   <Item
-                    onClick={() => toast.show('Similar transactions found!')}
+                    onClick={() => toast('Similar transactions found!')}
                   >
                     <iconify-icon
                       icon="lucide:search"
@@ -1354,7 +1354,7 @@ function OverviewTab() {
                     Find Similar
                   </Item>
                   <Item
-                    onClick={() => toast.show('Transaction rule created!')}
+                    onClick={() => toast('Transaction rule created!')}
                   >
                     <iconify-icon
                       icon="lucide:bot"
@@ -1365,7 +1365,7 @@ function OverviewTab() {
                     Create Rule
                   </Item>
                   <Item
-                    onClick={() => toast.show('Transaction shared!')}
+                    onClick={() => toast('Transaction shared!')}
                   >
                     <iconify-icon
                       icon="lucide:share"
@@ -1377,7 +1377,7 @@ function OverviewTab() {
                   </Item>
                   <Separator />
                   <Item
-                    onClick={() => toast.show('Transaction flagged!')}
+                    onClick={() => toast('Transaction flagged!')}
                   >
                     <iconify-icon
                       icon="lucide:flag"
@@ -1420,7 +1420,7 @@ function TransactionsTab() {
 
   function addTransaction() {
     if (!newTransaction.title || !newTransaction.amount) {
-      toast.show('Please fill in all required fields', {
+      toast('Please fill in all required fields', {
         title: 'Validation Error',
       });
       return;
@@ -1445,7 +1445,7 @@ function TransactionsTab() {
       description: '',
     });
     setShowAddForm(false);
-    toast.show('Transaction added successfully!', {
+    toast('Transaction added successfully!', {
       title: 'Success',
       icon: 'success',
     });
@@ -1453,7 +1453,7 @@ function TransactionsTab() {
 
   function deleteTransaction(id: number) {
     setTransactions(transactions.filter((t) => t.id !== id));
-    toast.show('Transaction deleted', {title: 'Deleted'});
+    toast('Transaction deleted', {title: 'Deleted'});
   }
 
   function bulkDelete() {
@@ -1461,7 +1461,7 @@ function TransactionsTab() {
       transactions.filter((t) => !selectedTransactions.includes(t.id)),
     );
     setSelectedTransactions([]);
-    toast.show(`${selectedTransactions.length} transactions deleted`, {
+    toast(`${selectedTransactions.length} transactions deleted`, {
       title: 'Bulk Delete',
     });
   }
@@ -1473,7 +1473,7 @@ function TransactionsTab() {
       date: new Date().toISOString().split('T')[0],
     };
     setTransactions([newTx, ...transactions]);
-    toast.show('Transaction duplicated!', {title: 'Success'});
+    toast('Transaction duplicated!', {title: 'Success'});
   }
 
   const filteredTransactions = transactions
@@ -1563,7 +1563,7 @@ function TransactionsTab() {
                             type: preset.type as 'income' | 'expense',
                           };
                           setTransactions([transaction, ...transactions]);
-                          toast.show(`${preset.title} added!`, {
+                          toast(`${preset.title} added!`, {
                             title: 'Quick Add',
                           });
                         }}
@@ -1620,7 +1620,7 @@ function TransactionsTab() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <Item
-                  onClick={() => toast.show('Spending trends analysis opened!')}
+                  onClick={() => toast('Spending trends analysis opened!')}
                 >
                   <iconify-icon
                     icon="lucide:trending-up"
@@ -1631,7 +1631,7 @@ function TransactionsTab() {
                   Spending Trends
                 </Item>
                 <Item
-                  onClick={() => toast.show('Category breakdown opened!')}
+                  onClick={() => toast('Category breakdown opened!')}
                 >
                   <iconify-icon
                     icon="lucide:pie-chart"
@@ -1642,7 +1642,7 @@ function TransactionsTab() {
                   Category Breakdown
                 </Item>
                 <Item
-                  onClick={() => toast.show('Monthly comparison opened!')}
+                  onClick={() => toast('Monthly comparison opened!')}
                 >
                   <iconify-icon
                     icon="lucide:calendar"
@@ -1654,7 +1654,7 @@ function TransactionsTab() {
                 </Item>
                 <Separator />
                 <Item
-                  onClick={() => toast.show('Custom report builder opened!')}
+                  onClick={() => toast('Custom report builder opened!')}
                 >
                   <iconify-icon
                     icon="lucide:wrench"
@@ -1899,7 +1899,7 @@ function TransactionsTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Import dialog opened!')}
+                  onClick={() => toast('Import dialog opened!')}
                 >
                   <iconify-icon icon="lucide:download" width="16" height="16" />
                 </Button>
@@ -1908,7 +1908,7 @@ function TransactionsTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Export started!')}
+                  onClick={() => toast('Export started!')}
                 >
                   <iconify-icon
                     icon="lucide:share"
@@ -1976,7 +1976,7 @@ function TransactionsTab() {
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => toast.show('Bulk categorization opened!')}
+                    onClick={() => toast('Bulk categorization opened!')}
                   >
                     <iconify-icon
                       icon="lucide:tag"
@@ -1989,7 +1989,7 @@ function TransactionsTab() {
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => toast.show('Bulk export started!')}
+                    onClick={() => toast('Bulk export started!')}
                   >
                     <iconify-icon
                       icon="lucide:share"
@@ -2376,7 +2376,7 @@ function TransactionsTab() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent>
                             <Item
-                              onClick={() => toast.show('Edit form opened!')}
+                              onClick={() => toast('Edit form opened!')}
                             >
                               <iconify-icon
                                 icon="lucide:edit"
@@ -2398,7 +2398,7 @@ function TransactionsTab() {
                               Duplicate
                             </Item>
                             <Item
-                              onClick={() => toast.show('Transaction split!')}
+                              onClick={() => toast('Transaction split!')}
                             >
                               <iconify-icon
                                 icon="lucide:scissors"
@@ -2410,7 +2410,7 @@ function TransactionsTab() {
                             </Item>
                             <Separator />
                             <Item
-                              onClick={() => toast.show('Receipt attached!')}
+                              onClick={() => toast('Receipt attached!')}
                             >
                               <iconify-icon
                                 icon="lucide:paperclip"
@@ -2421,7 +2421,7 @@ function TransactionsTab() {
                               Attach Receipt
                             </Item>
                             <Item
-                              onClick={() => toast.show('Transaction shared!')}
+                              onClick={() => toast('Transaction shared!')}
                             >
                               <iconify-icon
                                 icon="lucide:share"
@@ -2461,7 +2461,7 @@ function TransactionsTab() {
                       Quick Duplicate
                     </Item>
                     <Item
-                      onClick={() => toast.show('Similar transactions found!')}
+                      onClick={() => toast('Similar transactions found!')}
                     >
                       <iconify-icon
                         icon="lucide:search"
@@ -2472,7 +2472,7 @@ function TransactionsTab() {
                       Find Similar
                     </Item>
                     <Item
-                      onClick={() => toast.show('Rule created!')}
+                      onClick={() => toast('Rule created!')}
                     >
                       <iconify-icon
                         icon="lucide:bot"
@@ -2484,7 +2484,7 @@ function TransactionsTab() {
                     </Item>
                     <Separator />
                     <Item
-                      onClick={() => toast.show('Transaction flagged!')}
+                      onClick={() => toast('Transaction flagged!')}
                     >
                       <iconify-icon
                         icon="lucide:flag"
@@ -2614,7 +2614,7 @@ function TransactionsTab() {
                           event: TargetedMouseEvent<HTMLButtonElement>,
                         ) => {
                           event.stopPropagation();
-                          toast.show('Edit opened!');
+                          toast('Edit opened!');
                         }}
                       >
                         <iconify-icon
@@ -2650,7 +2650,7 @@ function TransactionsTab() {
                           event: TargetedMouseEvent<HTMLButtonElement>,
                         ) => {
                           event.stopPropagation();
-                          toast.show('Shared!');
+                          toast('Shared!');
                         }}
                       >
                         <iconify-icon
@@ -2675,7 +2675,7 @@ function TransactionsTab() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent>
                         <Item
-                          onClick={() => toast.show('Receipt attached!')}
+                          onClick={() => toast('Receipt attached!')}
                         >
                           <iconify-icon
                             icon="lucide:paperclip"
@@ -2686,7 +2686,7 @@ function TransactionsTab() {
                           Receipt
                         </Item>
                         <Item
-                          onClick={() => toast.show('Note added!')}
+                          onClick={() => toast('Note added!')}
                         >
                           <iconify-icon
                             icon="lucide:edit-3"
@@ -2724,7 +2724,7 @@ function TransactionsTab() {
                   />{' '}
                   Duplicate
                 </Item>
-                <Item onClick={() => toast.show('Similar found!')}>
+                <Item onClick={() => toast('Similar found!')}>
                   <iconify-icon
                     icon="lucide:search"
                     width="16"
@@ -2734,7 +2734,7 @@ function TransactionsTab() {
                   Find Similar
                 </Item>
                 <Item
-                  onClick={() => toast.show('Category changed!')}
+                  onClick={() => toast('Category changed!')}
                 >
                   <iconify-icon
                     icon="lucide:tag"
@@ -2842,7 +2842,7 @@ function TransactionsTab() {
                   </ContextMenuTrigger>
                   <ContextMenuContent>
                     <Item
-                      onClick={() => toast.show('Transaction details opened!')}
+                      onClick={() => toast('Transaction details opened!')}
                     >
                       <iconify-icon
                         icon="lucide:eye"
@@ -2864,7 +2864,7 @@ function TransactionsTab() {
                       Duplicate
                     </Item>
                     <Item
-                      onClick={() => toast.show('Similar transactions shown!')}
+                      onClick={() => toast('Similar transactions shown!')}
                     >
                       <iconify-icon
                         icon="lucide:search"
@@ -2914,7 +2914,7 @@ function GoalsTab() {
 
   function addGoal() {
     if (!newGoal.title || !newGoal.target || !newGoal.deadline) {
-      toast.show('Please fill in all required fields', {
+      toast('Please fill in all required fields', {
         title: 'Validation Error',
       });
       return;
@@ -2938,7 +2938,7 @@ function GoalsTab() {
       category: 'Savings',
     });
     setShowAddForm(false);
-    toast.show('Goal created successfully!', {
+    toast('Goal created successfully!', {
       title: 'Success',
       icon: 'success',
     });
@@ -2952,12 +2952,12 @@ function GoalsTab() {
           : g,
       ),
     );
-    toast.show(`Added $${amount} to goal!`, {title: 'Progress Updated'});
+    toast(`Added $${amount} to goal!`, {title: 'Progress Updated'});
   }
 
   function deleteGoal(id: number) {
     setGoals(goals.filter((g) => g.id !== id));
-    toast.show('Goal deleted', {title: 'Deleted'});
+    toast('Goal deleted', {title: 'Deleted'});
   }
 
   function duplicateGoal(goal: Goal) {
@@ -2968,7 +2968,7 @@ function GoalsTab() {
       current: 0,
     };
     setGoals([...goals, newGoal]);
-    toast.show('Goal duplicated!', {title: 'Success'});
+    toast('Goal duplicated!', {title: 'Success'});
   }
 
   const sortedGoals = [...goals].sort((a, b) => {
@@ -3073,7 +3073,7 @@ function GoalsTab() {
                             category: template.category,
                           };
                           setGoals([...goals, goal]);
-                          toast.show(`${template.title} goal created!`, {
+                          toast(`${template.title} goal created!`, {
                             title: 'Template Added',
                           });
                         }}
@@ -3126,7 +3126,7 @@ function GoalsTab() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <Item
-                  onClick={() => toast.show('Goal trends analysis opened!')}
+                  onClick={() => toast('Goal trends analysis opened!')}
                 >
                   <iconify-icon
                     icon="lucide:trending-up"
@@ -3137,12 +3137,12 @@ function GoalsTab() {
                   Goal Trends
                 </Item>
                 <Item
-                  onClick={() => toast.show('Completion forecast opened!')}
+                  onClick={() => toast('Completion forecast opened!')}
                 >
                   🔮 Completion Forecast
                 </Item>
                 <Item
-                  onClick={() => toast.show('Savings optimization opened!')}
+                  onClick={() => toast('Savings optimization opened!')}
                 >
                   <iconify-icon
                     icon="lucide:zap"
@@ -3154,7 +3154,7 @@ function GoalsTab() {
                 </Item>
                 <Separator />
                 <Item
-                  onClick={() => toast.show('Goal report generated!')}
+                  onClick={() => toast('Goal report generated!')}
                 >
                   📄 Generate Report
                 </Item>
@@ -3249,7 +3249,7 @@ function GoalsTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Bulk actions activated!')}
+                  onClick={() => toast('Bulk actions activated!')}
                 >
                   <iconify-icon
                     icon="lucide:zap"
@@ -3263,7 +3263,7 @@ function GoalsTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Goals exported!')}
+                  onClick={() => toast('Goals exported!')}
                 >
                   <iconify-icon
                     icon="lucide:share"
@@ -3277,7 +3277,7 @@ function GoalsTab() {
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => toast.show('Goal insights opened!')}
+                  onClick={() => toast('Goal insights opened!')}
                 >
                   🔬
                 </Button>
@@ -3379,7 +3379,7 @@ function GoalsTab() {
               <Tooltip title="Smart Goal Calculator">
                 <Button
                   variant="outline"
-                  onClick={() => toast.show('Smart calculator opened!')}
+                  onClick={() => toast('Smart calculator opened!')}
                 >
                   🧮
                 </Button>
@@ -3574,7 +3574,7 @@ function GoalsTab() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>
                           <Item
-                            onClick={() => toast.show('Goal editor opened!')}
+                            onClick={() => toast('Goal editor opened!')}
                           >
                             <iconify-icon
                               icon="lucide:edit"
@@ -3595,7 +3595,7 @@ function GoalsTab() {
                           </Item>
                           <Item
                             onClick={() =>
-                              toast.show('Auto-save setup opened!')
+                              toast('Auto-save setup opened!')
                             }
                           >
                             <iconify-icon
@@ -3608,7 +3608,7 @@ function GoalsTab() {
                           </Item>
                           <Separator />
                           <Item
-                            onClick={() => toast.show('Goal shared!')}
+                            onClick={() => toast('Goal shared!')}
                           >
                             <iconify-icon
                               icon="lucide:share"
@@ -3773,7 +3773,7 @@ function GoalsTab() {
                               <Button
                                 size="sm"
                                 onClick={() =>
-                                  toast.show('Custom amount added!')
+                                  toast('Custom amount added!')
                                 }
                               >
                                 Add
@@ -3787,7 +3787,7 @@ function GoalsTab() {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => toast.show('Goal analytics opened!')}
+                          onClick={() => toast('Goal analytics opened!')}
                         >
                           <iconify-icon
                             icon="lucide:bar-chart-3"
@@ -3821,7 +3821,7 @@ function GoalsTab() {
                     Duplicate Goal
                   </Item>
                   <Item
-                    onClick={() => toast.show('Milestone created!')}
+                    onClick={() => toast('Milestone created!')}
                   >
                     <iconify-icon
                       icon="lucide:target"
@@ -3833,7 +3833,7 @@ function GoalsTab() {
                   </Item>
                   <Separator />
                   <Item
-                    onClick={() => toast.show('Savings plan optimized!')}
+                    onClick={() => toast('Savings plan optimized!')}
                   >
                     <iconify-icon
                       icon="lucide:zap"
@@ -3979,7 +3979,7 @@ function GoalsTab() {
                               </DropdownMenuTrigger>
                               <DropdownMenuContent>
                                 <Item
-                                  onClick={() => toast.show('Edit opened!')}
+                                  onClick={() => toast('Edit opened!')}
                                 >
                                   <iconify-icon
                                     icon="lucide:edit"
@@ -4138,7 +4138,7 @@ function GoalsTab() {
                       Quick Add $100
                     </Item>
                     <Item
-                      onClick={() => toast.show('Goal details opened!')}
+                      onClick={() => toast('Goal details opened!')}
                     >
                       <iconify-icon
                         icon="lucide:eye"
@@ -4149,7 +4149,7 @@ function GoalsTab() {
                       View Details
                     </Item>
                     <Item
-                      onClick={() => toast.show('Goal optimized!')}
+                      onClick={() => toast('Goal optimized!')}
                     >
                       <iconify-icon
                         icon="lucide:zap"
@@ -4280,73 +4280,73 @@ function CommandPalette({open, onClose}: {open: boolean; onClose: () => void}) {
       id: 'overview',
       label: 'Go to Overview',
       shortcut: 'Cmd+1',
-      action: () => toast.show('Navigated to Overview'),
+      action: () => toast('Navigated to Overview'),
     },
     {
       id: 'transactions',
       label: 'Go to Transactions',
       shortcut: 'Cmd+2',
-      action: () => toast.show('Navigated to Transactions'),
+      action: () => toast('Navigated to Transactions'),
     },
     {
       id: 'goals',
       label: 'Go to Goals',
       shortcut: 'Cmd+3',
-      action: () => toast.show('Navigated to Goals'),
+      action: () => toast('Navigated to Goals'),
     },
     {
       id: 'settings',
       label: 'Go to Settings',
       shortcut: 'Cmd+4',
-      action: () => toast.show('Navigated to Settings'),
+      action: () => toast('Navigated to Settings'),
     },
     {
       id: 'add-transaction',
       label: 'Add New Transaction',
       shortcut: 'Cmd+T',
-      action: () => toast.show('Add transaction form opened!'),
+      action: () => toast('Add transaction form opened!'),
     },
     {
       id: 'add-goal',
       label: 'Add New Goal',
       shortcut: 'Cmd+G',
-      action: () => toast.show('Add goal form opened!'),
+      action: () => toast('Add goal form opened!'),
     },
     {
       id: 'export-data',
       label: 'Export Data',
       shortcut: 'Cmd+E',
-      action: () => toast.show('Data export started!'),
+      action: () => toast('Data export started!'),
     },
     {
       id: 'search-transactions',
       label: 'Search Transactions',
       shortcut: 'Cmd+F',
-      action: () => toast.show('Transaction search opened!'),
+      action: () => toast('Transaction search opened!'),
     },
     {
       id: 'quick-income',
       label: 'Quick Add Income',
       shortcut: 'Cmd+I',
-      action: () => toast.show('Quick income form opened!'),
+      action: () => toast('Quick income form opened!'),
     },
     {
       id: 'quick-expense',
       label: 'Quick Add Expense',
       shortcut: 'Cmd+X',
-      action: () => toast.show('Quick expense form opened!'),
+      action: () => toast('Quick expense form opened!'),
     },
     {
       id: 'budget-overview',
       label: 'View Budget Overview',
       shortcut: 'Cmd+B',
-      action: () => toast.show('Budget overview opened!'),
+      action: () => toast('Budget overview opened!'),
     },
     {
       id: 'analytics',
       label: 'Open Analytics',
       shortcut: 'Cmd+A',
-      action: () => toast.show('Analytics dashboard opened!'),
+      action: () => toast('Analytics dashboard opened!'),
     },
   ];
 
@@ -4601,7 +4601,7 @@ export default function Dashboard() {
                       size="sm"
                       variant="ghost"
                       onClick={() =>
-                        toast.show('All notifications marked as read!')
+                        toast('All notifications marked as read!')
                       }
                     >
                       Mark all read
@@ -4694,7 +4694,7 @@ export default function Dashboard() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <Item
-                  onClick={() => toast.show('Quick add income opened!')}
+                  onClick={() => toast('Quick add income opened!')}
                 >
                   <iconify-icon
                     icon="lucide:plus-circle"
@@ -4705,7 +4705,7 @@ export default function Dashboard() {
                   Quick Add Income
                 </Item>
                 <Item
-                  onClick={() => toast.show('Quick add expense opened!')}
+                  onClick={() => toast('Quick add expense opened!')}
                 >
                   <iconify-icon
                     icon="lucide:minus-circle"
@@ -4716,7 +4716,7 @@ export default function Dashboard() {
                   Quick Add Expense
                 </Item>
                 <Item
-                  onClick={() => toast.show('Goal progress updated!')}
+                  onClick={() => toast('Goal progress updated!')}
                 >
                   <iconify-icon
                     icon="lucide:target"
@@ -4727,7 +4727,7 @@ export default function Dashboard() {
                   Update Goal
                 </Item>
                 <Separator />
-                <Item onClick={() => toast.show('Data exported!')}>
+                <Item onClick={() => toast('Data exported!')}>
                   <iconify-icon
                     icon="lucide:download"
                     width="16"
@@ -4736,7 +4736,7 @@ export default function Dashboard() {
                   />
                   Export Data
                 </Item>
-                <Item onClick={() => toast.show('Backup created!')}>
+                <Item onClick={() => toast('Backup created!')}>
                   <iconify-icon
                     icon="lucide:hard-drive"
                     width="16"
@@ -4771,7 +4771,7 @@ export default function Dashboard() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <Item
-                  onClick={() => toast.show('Help center opened!')}
+                  onClick={() => toast('Help center opened!')}
                 >
                   <iconify-icon
                     icon="lucide:book-open"
@@ -4791,7 +4791,7 @@ export default function Dashboard() {
                   Keyboard Shortcuts
                 </Item>
                 <Item
-                  onClick={() => toast.show('Tutorial started!')}
+                  onClick={() => toast('Tutorial started!')}
                 >
                   <iconify-icon
                     icon="lucide:graduation-cap"
@@ -4803,7 +4803,7 @@ export default function Dashboard() {
                 </Item>
                 <Separator />
                 <Item
-                  onClick={() => toast.show('Feedback form opened!')}
+                  onClick={() => toast('Feedback form opened!')}
                 >
                   <iconify-icon
                     icon="lucide:message-circle"
@@ -4814,7 +4814,7 @@ export default function Dashboard() {
                   Send Feedback
                 </Item>
                 <Item
-                  onClick={() => toast.show('Feature request form opened!')}
+                  onClick={() => toast('Feature request form opened!')}
                 >
                   <iconify-icon
                     icon="lucide:lightbulb"
@@ -4826,7 +4826,7 @@ export default function Dashboard() {
                 </Item>
                 <Separator />
                 <Item
-                  onClick={() => toast.show('About page opened!')}
+                  onClick={() => toast('About page opened!')}
                 >
                   <iconify-icon
                     icon="lucide:info"
@@ -4849,7 +4849,7 @@ export default function Dashboard() {
                 />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <Item onClick={() => toast.show('Profile opened!')}>
+                <Item onClick={() => toast('Profile opened!')}>
                   <iconify-icon
                     icon="lucide:user"
                     width="16"
@@ -4867,7 +4867,7 @@ export default function Dashboard() {
                   />
                   Settings
                 </Item>
-                <Item onClick={() => toast.show('Billing opened!')}>
+                <Item onClick={() => toast('Billing opened!')}>
                   <iconify-icon
                     icon="lucide:credit-card"
                     width="16"
@@ -4877,7 +4877,7 @@ export default function Dashboard() {
                   Billing
                 </Item>
                 <Separator />
-                <Item onClick={() => toast.show('Theme changed!')}>
+                <Item onClick={() => toast('Theme changed!')}>
                   <iconify-icon
                     icon="lucide:moon"
                     width="16"
@@ -4887,7 +4887,7 @@ export default function Dashboard() {
                   Dark Mode
                 </Item>
                 <Item
-                  onClick={() => toast.show('Language changed!')}
+                  onClick={() => toast('Language changed!')}
                 >
                   <iconify-icon
                     icon="lucide:globe"
@@ -4898,7 +4898,7 @@ export default function Dashboard() {
                   Language
                 </Item>
                 <Separator />
-                <Item onClick={() => toast.show('Logged out!')}>
+                <Item onClick={() => toast('Logged out!')}>
                   <iconify-icon
                     icon="lucide:log-out"
                     width="16"
@@ -5068,7 +5068,7 @@ export default function Dashboard() {
                   <ContextMenuTrigger>
                     <button
                       className="nav-item"
-                      onClick={() => toast.show('Calculator opened!')}
+                      onClick={() => toast('Calculator opened!')}
                     >
                       <iconify-icon
                         icon="lucide:calculator"
@@ -5081,7 +5081,7 @@ export default function Dashboard() {
                   </ContextMenuTrigger>
                   <ContextMenuContent>
                     <Item
-                      onClick={() => toast.show('Basic calculator opened!')}
+                      onClick={() => toast('Basic calculator opened!')}
                     >
                       <iconify-icon
                         icon="lucide:calculator"
@@ -5092,7 +5092,7 @@ export default function Dashboard() {
                       Basic Calculator
                     </Item>
                     <Item
-                      onClick={() => toast.show('Loan calculator opened!')}
+                      onClick={() => toast('Loan calculator opened!')}
                     >
                       <iconify-icon
                         icon="lucide:home"
@@ -5104,7 +5104,7 @@ export default function Dashboard() {
                     </Item>
                     <Item
                       onClick={() =>
-                        toast.show('Investment calculator opened!')
+                        toast('Investment calculator opened!')
                       }
                     >
                       <iconify-icon
@@ -5120,7 +5120,7 @@ export default function Dashboard() {
 
                 <button
                   className="nav-item"
-                  onClick={() => toast.show('Reports opened!')}
+                  onClick={() => toast('Reports opened!')}
                 >
                   <iconify-icon
                     icon="lucide:file-text"
@@ -5132,7 +5132,7 @@ export default function Dashboard() {
                 </button>
                 <button
                   className="nav-item"
-                  onClick={() => toast.show('Insights opened!')}
+                  onClick={() => toast('Insights opened!')}
                 >
                   <iconify-icon
                     icon="lucide:brain"
@@ -5169,7 +5169,7 @@ export default function Dashboard() {
                 </button>
                 <button
                   className="nav-item"
-                  onClick={() => toast.show('Help opened!')}
+                  onClick={() => toast('Help opened!')}
                 >
                   <iconify-icon
                     icon="lucide:help-circle"
