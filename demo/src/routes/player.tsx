@@ -12,7 +12,7 @@ import {
   ContextMenu,
   ContextMenuTrigger,
   ContextMenuContent,
-  ContextMenuItem,
+  Item,
   Separator,
 } from 'kinu';
 import type {TargetedMouseEvent} from 'preact';
@@ -307,15 +307,15 @@ export default function Player() {
                         </div>
                       </ContextMenuTrigger>
                       <ContextMenuContent>
-                        <ContextMenuItem onClick={() => addToQueue(track)}>
+                        <Item onClick={() => addToQueue(track)}>
                           <iconify-icon icon="lucide:plus" />
                           Add to Queue
-                        </ContextMenuItem>
-                        <ContextMenuItem onClick={() => toggleLike(track.id)}>
+                        </Item>
+                        <Item onClick={() => toggleLike(track.id)}>
                           <iconify-icon icon="lucide:heart" />
                           {track.liked ? 'Unlike' : 'Like'}
-                        </ContextMenuItem>
-                        <ContextMenuItem
+                        </Item>
+                        <Item
                           onClick={() => {
                             setCurrentTrack(track);
                             setProgress(0);
@@ -323,7 +323,7 @@ export default function Player() {
                         >
                           <iconify-icon icon="lucide:play" />
                           Play Now
-                        </ContextMenuItem>
+                        </Item>
                       </ContextMenuContent>
                     </ContextMenu>
                   ))}

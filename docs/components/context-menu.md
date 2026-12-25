@@ -23,25 +23,6 @@ Provides context without rendering an element.
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the context menu dialog. If not provided, one will be auto-generated. |
 
-### ContextMenu.Item, ContextMenuItem (deprecated)
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `href?` | `string` | — | When provided, renders the item as an anchor element. |
-| `selected?` | `boolean` | — | Marks the item as selected for styling. |
-| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
-| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
-
-### ContextMenu.Item.Field
-
-Renders a `<label>`.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `selected?` | `boolean` | — | Marks the row as selected for styling. |
-
 ### ContextMenuTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.

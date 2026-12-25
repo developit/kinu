@@ -1,19 +1,19 @@
 # Alert Dialog
 
-Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
+Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on AlertDialogContent.
 
 ## Usage
 
 ```tsx
-import {AlertDialog, Button, Dialog} from 'kinu';
+import {AlertDialog, AlertDialogContent, Button, DialogClose, DialogTrigger} from 'kinu';
 
 <AlertDialog>
-  <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
-  <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
+  <DialogTrigger><Button>Reset</Button></DialogTrigger>
+  <AlertDialogContent role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
     <p id="warning">Unsaved settings will be lost.</p>
-    <Dialog.Close><Button>Cancel</Button></Dialog.Close>
+    <DialogClose><Button>Cancel</Button></DialogClose>
     <Button variant="destructive" onClick={() => location.reload()}>Reset</Button>
-  </Dialog.Content>
+  </AlertDialogContent>
 </AlertDialog>
 ```
 
@@ -25,23 +25,15 @@ import {AlertDialog, Button, Dialog} from 'kinu';
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
 
-### AlertDialog.Trigger
-
-Decorates its child. Pass a single element that accepts the forwarded props.
-
-### AlertDialog.Content
+### AlertDialogContent
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### AlertDialog.Close
-
-Decorates its child. Pass a single element that accepts the forwarded props.
-
 ## Notes
 
-- Use Dialog.Trigger, Dialog.Content and Dialog.Close inside AlertDialog. The AlertDialog type only exposes the root.
+- Open and close it with DialogTrigger and DialogClose.
 - Unlike Dialog, an alert does not close on an outside click. Escape still closes it. Set `closedby="any"` on its content to allow it.
 
 ---

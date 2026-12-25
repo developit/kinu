@@ -1,7 +1,6 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
 import {installMenuShortcuts, placeAt} from '../../lib/commands';
 import {filterItems} from '../../lib/filter';
-import {Item} from '../item';
 import type {
   ComboboxOwnProps,
   ComboboxInputOwnProps,
@@ -9,7 +8,7 @@ import type {
 } from './types';
 import './style.css';
 
-const ComboboxBase = createSimpleComponent<'span', ComboboxOwnProps>(
+export const Combobox = createSimpleComponent<'span', ComboboxOwnProps>(
   'combobox',
   'span',
   {},
@@ -73,21 +72,3 @@ export const ComboboxList = createSimpleComponent<'dialog', ComboboxListOwnProps
     },
   },
 );
-
-/** @deprecated Use `Item` instead. */
-export const ComboboxOption = Item;
-
-type ComboboxComponent = typeof ComboboxBase & {
-  Input: typeof ComboboxInput;
-  List: typeof ComboboxList;
-  Item: typeof Item;
-  /** @deprecated Use `Item` or `Combobox.Item` instead. */
-  Option: typeof Item;
-};
-
-export const Combobox: ComboboxComponent = Object.assign(ComboboxBase, {
-  Input: ComboboxInput,
-  List: ComboboxList,
-  Item,
-  Option: Item,
-});

@@ -6,13 +6,13 @@ Install `kinu` and its peer `preact` with `pnpm add kinu preact`. Use Preact JSX
 
 ```tsx
 import 'kinu/style.css';
-import {Button, Field, Input, Switch} from 'kinu';
+import {Button, Field, Input, Label, Switch} from 'kinu';
 
 export function Settings() {
   return (
     <form method="post" style={{display: 'grid', gap: '1rem'}}>
       <Field>
-        <Field.Label>Email <Input type="email" name="email" required /></Field.Label>
+        <Label>Email <Input type="email" name="email" required /></Label>
       </Field>
       <label><Switch name="updates" /> Product updates</label>
       <Button type="submit">Save settings</Button>
@@ -27,52 +27,52 @@ Use Kinu components in JSX. Kinu adds the `k` attribute internally. Never set it
 
 - Start with semantic HTML. Use native form validation and FormData when values are only needed at submit time. For live text use `onInput={e => setText(e.currentTarget.value)}`. For checkboxes and switches read `e.currentTarget.checked` in `onChange`. Give every control a label.
 - Button defaults to `type="button"`. Pass `type="submit"` explicitly. With `href` it renders an anchor. Omit a variant or size for its default appearance. Use `disabled` as well as `loading` while submitting.
-- Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and Item.Field for an embedded control.
+- Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and ItemField for an embedded control.
 - Use Dialog for modal work, Popover for anchored content, Sheet for a side panel and Drawer for a bottom panel. Let triggers handle opening. Give a trigger or close decorator one actionable child such as Button. Put the close control inside the content. Give dialogs an accessible name.
-- For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use Dialog.Trigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
-- Follow each example's exact names. Import `Dialog` and use `Dialog.Trigger`, but import `PopoverTrigger` directly. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
+- For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use DialogTrigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
+- Follow each example's exact names. Every part has its own import, such as `Dialog`, `DialogTrigger` and `DialogContent`. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
 - Use plain HTML and CSS grid or flex for layout. Scope `--k-*` custom properties to a container. Color tokens hold HSL channels, for example `color: hsl(var(--k-foreground))`. Set `data-color-scheme="dark"` or `"light"` on html, or omit it for the OS preference.
-- In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on Dialog.Content, since Dialog only provides context.
+- In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on DialogContent, since Dialog only provides context.
 
 ## Examples
 
-Each snippet is independent. In the index, dotted names are members and other names are imports. Selected literal props are shown inline.
+Each snippet is independent. Every name is an import. Selected literal props are shown inline.
 
 ```tsx
-import {Button, Dialog} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 <Dialog>
-  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
-  <Dialog.Content aria-labelledby="confirm-title">
+  <DialogTrigger><Button>Delete project</Button></DialogTrigger>
+  <DialogContent aria-labelledby="confirm-title">
     <h2 id="confirm-title">Delete this project?</h2>
-    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <DialogClose><Button variant="outline">Cancel</Button></DialogClose>
     <form method="dialog">
       <Button type="submit" variant="destructive" value="delete">Delete</Button>
     </form>
-  </Dialog.Content>
+  </DialogContent>
 </Dialog>
 ```
 
 ```tsx
-import {Combobox, Item} from 'kinu';
+import {Combobox, ComboboxInput, ComboboxList, Item} from 'kinu';
 
 <Combobox>
-  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
-  <Combobox.List>
+  <ComboboxInput aria-label="City" name="city" placeholder="Find a city" />
+  <ComboboxList>
     <Item>Hamilton</Item>
     <Item>Toronto</Item>
-  </Combobox.List>
+  </ComboboxList>
 </Combobox>
 ```
 
 ```tsx
-import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
+import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item, ItemField} from 'kinu';
 
 <DropdownMenu>
   <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
     <Item href="/settings">Settings</Item>
-    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+    <ItemField><Checkbox name="alerts" /> Alerts</ItemField>
   </DropdownMenuContent>
 </DropdownMenu>
 ```
@@ -89,35 +89,35 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 ## Actions
 
 - [Button](https://kinu.sh/docs/button) Use for actions or pass `href` for navigation. `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input'` `size?: 'sm' | 'md' | 'lg' | 'icon'`
-- [Item, Item.Field](https://kinu.sh/docs/item) Generic selectable item for lists, menus, comboboxes, and more.
-- [Dialog, Dialog.Trigger, Dialog.Content, Dialog.Close](https://kinu.sh/docs/dialog) Composable modal built on the native `<dialog>` element.
-- [AlertDialog, AlertDialog.Trigger, AlertDialog.Content, AlertDialog.Close](https://kinu.sh/docs/alert-dialog) Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
-- [Drawer, Drawer.Trigger, DrawerTrigger, Drawer.Content, DrawerContent, Drawer.Close, DrawerClose](https://kinu.sh/docs/drawer) Bottom sheet style overlay with trigger and close helpers.
-- [DropdownMenu, DropdownMenu.Item, DropdownMenu.Item.Field, DropdownMenuTrigger, DropdownMenuContent](https://kinu.sh/docs/dropdown-menu) Command-driven dropdown built on top of `<dialog>`. `DropdownMenuContent.to?: 'left'` `DropdownMenuContent.mobile?: 'drawer'`
-- [ContextMenu, ContextMenu.Item, ContextMenu.Item.Field, ContextMenuTrigger, ContextMenuContent](https://kinu.sh/docs/context-menu) Right-click context menu powered by the native dialog element. `ContextMenuContent.mobile?: 'drawer'`
-- [Sheet, Sheet.Trigger, SheetTrigger, Sheet.Content, SheetContent, Sheet.Close, SheetClose](https://kinu.sh/docs/sheet) Right-side overlay panel.
+- [Item, ItemField](https://kinu.sh/docs/item) Generic selectable item for lists, menus, comboboxes, and more.
+- [Dialog, DialogTrigger, DialogContent, DialogClose](https://kinu.sh/docs/dialog) Composable modal built on the native `<dialog>` element.
+- [AlertDialog, AlertDialogContent](https://kinu.sh/docs/alert-dialog) Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on AlertDialogContent.
+- [Drawer, DrawerTrigger, DrawerContent, DrawerClose](https://kinu.sh/docs/drawer) Bottom sheet style overlay with trigger and close helpers.
+- [DropdownMenu, DropdownMenuTrigger, DropdownMenuContent](https://kinu.sh/docs/dropdown-menu) Command-driven dropdown built on top of `<dialog>`. `DropdownMenuContent.to?: 'left'` `DropdownMenuContent.mobile?: 'drawer'`
+- [ContextMenu, ContextMenuTrigger, ContextMenuContent](https://kinu.sh/docs/context-menu) Right-click context menu powered by the native dialog element. `ContextMenuContent.mobile?: 'drawer'`
+- [Sheet, SheetTrigger, SheetContent, SheetClose](https://kinu.sh/docs/sheet) Right-side overlay panel.
 
 ## Data Display
 
 - [Badge](https://kinu.sh/docs/badge) Tiny inline status indicator with multiple tone variants. `variant?: 'secondary' | 'destructive' | 'outline'`
-- [Chip, Chip.Button](https://kinu.sh/docs/chip) Badge-like label with an optional inline action button. `variant?: 'primary' | 'destructive' | 'outline'`
+- [Chip, ChipButton](https://kinu.sh/docs/chip) Badge-like label with an optional inline action button. `variant?: 'primary' | 'destructive' | 'outline'`
 - [Accordion](https://kinu.sh/docs/accordion) Disclosure built on the native `<details>` element with smooth open and close animation.
-- [Avatar, Avatar.Group](https://kinu.sh/docs/avatar) Styled `<img>` avatar that falls back to initials from the alt text. `size?: 'sm' | 'md' | 'lg'`
+- [Avatar, AvatarGroup](https://kinu.sh/docs/avatar) Styled `<img>` avatar that falls back to initials from the alt text. `size?: 'sm' | 'md' | 'lg'`
 - [Card](https://kinu.sh/docs/card) Surface container with padding, border, and typography defaults. `padding?: 'none' | 'sm' | 'lg'`
 - [Collapsible](https://kinu.sh/docs/collapsible) Minimal hide/show container built on `<details>` without default markers.
 - [Table](https://kinu.sh/docs/table) Native table with bordered cells and shaded headers.
 - [Empty](https://kinu.sh/docs/empty) Centered placeholder for no-data / no-results states.
 - [Kbd](https://kinu.sh/docs/kbd) Styled `<kbd>` wrapper for keyboard shortcut glyphs.
-- [Tree, Tree.Group, Tree.GroupLabel, Tree.GroupItems, Tree.Item](https://kinu.sh/docs/tree) Composable tree view built from native `<details>` and `<summary>` primitives.
+- [Tree, TreeGroup, TreeGroupLabel, TreeGroupItems, TreeItem](https://kinu.sh/docs/tree) Composable tree view built from native `<details>` and `<summary>` primitives.
 - [Skeleton](https://kinu.sh/docs/skeleton) Animated shimmer placeholder for loading states.
 - [Status](https://kinu.sh/docs/status) Inline status indicator with a colored dot prefix, usable with or without a label. `variant?: 'success' | 'warning' | 'info' | 'destructive'`
-- [Timeline, Timeline.Entry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers.
+- [Timeline, TimelineEntry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers.
 - [Prose](https://kinu.sh/docs/prose) Typography wrapper that styles nested HTML (markdown output, CMS content, article bodies).
 - [Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext](https://kinu.sh/docs/carousel) Scroll snapping carousel with previous/next helpers.
 
 ## Data Input
 
-- [Field, Field.Label, Field.Description, Field.Error](https://kinu.sh/docs/field) Layout wrapper that groups a label, control, description, and error message.
+- [Field, FieldDescription, FieldError](https://kinu.sh/docs/field) Layout wrapper that groups a label, control, description, and error message.
 - [Input](https://kinu.sh/docs/input) Text input with size and invalid states handled in CSS. `size?: 'sm' | 'lg'`
 - [Checkbox](https://kinu.sh/docs/checkbox) Accessible checkbox input with custom visuals. `data-state?: 'indeterminate'`
 - [InputGroup](https://kinu.sh/docs/input-group) Compact fieldset wrapper for joined controls like input and button rows.
@@ -127,8 +127,8 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Slider](https://kinu.sh/docs/slider) Range input with CSS-driven track and thumb styling.
 - [Switch](https://kinu.sh/docs/switch) Accessible toggle switch built from a checkbox input.
 - [ColorInput](https://kinu.sh/docs/color-input) Styled color swatch input that opens the native OS color picker.
-- [Combobox, Combobox.Input, ComboboxInput, Combobox.List, ComboboxList, Combobox.Item, Combobox.Item.Field](https://kinu.sh/docs/combobox) Text suggestions filtered as you type. Read Combobox.Input onInput.
-- [Listbox, Listbox.Input, ListboxInput, Listbox.List, ListboxList, Listbox.Item, Listbox.Item.Field](https://kinu.sh/docs/listbox) Non-modal filterable list for inline search and selection.
+- [Combobox, ComboboxInput, ComboboxList](https://kinu.sh/docs/combobox) Text suggestions filtered as you type. Read ComboboxInput onInput.
+- [Listbox, ListboxInput, ListboxList](https://kinu.sh/docs/listbox) Non-modal filterable list for inline search and selection.
 - [DateInput](https://kinu.sh/docs/date-input) Styled date field that opens the native date picker.
 - [FileInput](https://kinu.sh/docs/file-input) Native file input with a styled button for selecting local files.
 - [Label](https://kinu.sh/docs/label) Typography-aligned label component for form controls.
@@ -149,7 +149,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 ## Navigation
 
-- [List, List.Item, List.Item.Field](https://kinu.sh/docs/list) Interactive selectable list with shared item styling. `variant?: 'nav'`
+- [List](https://kinu.sh/docs/list) Interactive selectable list with shared item styling. `variant?: 'nav'`
 - [TabList, Tab, TabPanel](https://kinu.sh/docs/tabs) TabList, Tab, and TabPanel wrappers using aria attributes. `Tab.aria-selected?: 'true' | 'false' | boolean`
 - [Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink](https://kinu.sh/docs/breadcrumb) Composable breadcrumb trail built from list primitives.
 - [NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink](https://kinu.sh/docs/navigation-menu) Composable navigation with list, item, and link helpers.

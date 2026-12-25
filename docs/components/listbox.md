@@ -5,11 +5,11 @@ Non-modal filterable list for inline search and selection.
 ## Usage
 
 ```tsx
-import {Item, Listbox} from 'kinu';
+import {Item, Listbox, ListboxInput, ListboxList} from 'kinu';
 
 <Listbox>
-  <Listbox.Input aria-label="Filter fruit" />
-  <Listbox.List><Item>Apple</Item><Item>Pear</Item></Listbox.List>
+  <ListboxInput aria-label="Filter fruit" />
+  <ListboxList><Item>Apple</Item><Item>Pear</Item></ListboxList>
 </Listbox>
 ```
 
@@ -19,7 +19,7 @@ import {Item, Listbox} from 'kinu';
 
 Renders a `<div>`.
 
-### Listbox.Input, ListboxInput
+### ListboxInput
 
 Renders an `<input>`.
 
@@ -30,28 +30,9 @@ Renders an `<input>`.
 | `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
 | `disabled?` | `boolean` | — | Disable the input. |
 
-### Listbox.List, ListboxList
+### ListboxList
 
 Renders a `<div>`.
-
-### Listbox.Item, Listbox.Option (deprecated), ListboxOption (deprecated)
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `href?` | `string` | — | When provided, renders the item as an anchor element. |
-| `selected?` | `boolean` | — | Marks the item as selected for styling. |
-| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
-| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
-
-### Listbox.Item.Field
-
-Renders a `<label>`.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `selected?` | `boolean` | — | Marks the row as selected for styling. |
 
 ## Notes
 

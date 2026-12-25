@@ -6,13 +6,13 @@ Install `kinu` and its peer `preact` with `pnpm add kinu preact`. Use Preact JSX
 
 ```tsx
 import 'kinu/style.css';
-import {Button, Field, Input, Switch} from 'kinu';
+import {Button, Field, Input, Label, Switch} from 'kinu';
 
 export function Settings() {
   return (
     <form method="post" style={{display: 'grid', gap: '1rem'}}>
       <Field>
-        <Field.Label>Email <Input type="email" name="email" required /></Field.Label>
+        <Label>Email <Input type="email" name="email" required /></Label>
       </Field>
       <label><Switch name="updates" /> Product updates</label>
       <Button type="submit">Save settings</Button>
@@ -27,12 +27,12 @@ Use Kinu components in JSX. Kinu adds the `k` attribute internally. Never set it
 
 - Start with semantic HTML. Use native form validation and FormData when values are only needed at submit time. For live text use `onInput={e => setText(e.currentTarget.value)}`. For checkboxes and switches read `e.currentTarget.checked` in `onChange`. Give every control a label.
 - Button defaults to `type="button"`. Pass `type="submit"` explicitly. With `href` it renders an anchor. Omit a variant or size for its default appearance. Use `disabled` as well as `loading` while submitting.
-- Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and Item.Field for an embedded control.
+- Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and ItemField for an embedded control.
 - Use Dialog for modal work, Popover for anchored content, Sheet for a side panel and Drawer for a bottom panel. Let triggers handle opening. Give a trigger or close decorator one actionable child such as Button. Put the close control inside the content. Give dialogs an accessible name.
-- For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use Dialog.Trigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
-- Follow each example's exact names. Import `Dialog` and use `Dialog.Trigger`, but import `PopoverTrigger` directly. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
+- For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use DialogTrigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
+- Follow each example's exact names. Every part has its own import, such as `Dialog`, `DialogTrigger` and `DialogContent`. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
 - Use plain HTML and CSS grid or flex for layout. Scope `--k-*` custom properties to a container. Color tokens hold HSL channels, for example `color: hsl(var(--k-foreground))`. Set `data-color-scheme="dark"` or `"light"` on html, or omit it for the OS preference.
-- In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on Dialog.Content, since Dialog only provides context.
+- In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on DialogContent, since Dialog only provides context.
 
 ## Typography
 
@@ -85,23 +85,23 @@ Override `--k-ease` for a custom timing curve. Respect `prefers-reduced-motion` 
 Prefer a component's trigger and close pair. They share the root's generated ID. Set a stable ID on the root if you also need an external button. A command targets the element with that ID, without a leading hash.
 
 ```tsx
-import {Button, Dialog} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 <>
   <Button command="show-modal" commandFor="help">Help</Button>
   <Dialog id="help">
-    <Dialog.Trigger><Button>More help</Button></Dialog.Trigger>
-    <Dialog.Content aria-label="Help">
+    <DialogTrigger><Button>More help</Button></DialogTrigger>
+    <DialogContent aria-label="Help">
       <p>Contact support from your account page.</p>
-      <Dialog.Close><Button>Done</Button></Dialog.Close>
-    </Dialog.Content>
+      <DialogClose><Button>Done</Button></DialogClose>
+    </DialogContent>
   </Dialog>
 </>
 ```
 
 Use `show-modal` and `close` for dialogs. For Popover, DropdownMenu and native popovers use `show-popover`, `hide-popover` or `toggle-popover`.
 
-Kinu installs a click fallback in components such as Dialog.Trigger when the browser lacks command support. Importing Button alone does not install that fallback. A custom command starts with `--` and dispatches a `command` event at the target. Read the event's command and source properties.
+Kinu installs a click fallback in components such as DialogTrigger when the browser lacks command support. Importing Button alone does not install that fallback. A custom command starts with `--` and dispatches a `command` event at the target. Read the event's command and source properties.
 
 For a touch-friendly overlay, use Drawer or set `mobile="drawer"` on PopoverContent, DropdownMenuContent or ContextMenuContent. Keep the dialog's scrolling and snap styles intact for swipe dismissal.
 
@@ -127,7 +127,7 @@ If you already have a global reset, audit it against the defaults in `style.css`
 
 ## Component reference
 
-Import top-level names from `kinu`. Dotted names are properties. Each example stands alone. API lists focus on component props. `?` means optional. Defaults describe omission, not necessarily accepted literal values.
+Import top-level names from `kinu`. Each example stands alone. API lists focus on component props. `?` means optional. Defaults describe omission, not necessarily accepted literal values.
 
 ## Button
 
@@ -175,7 +175,7 @@ Renders a `<button>` by default, or an `<a>` when `href` is provided.
 - `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
 - `destructive?: boolean` — Applies destructive styling to the item.
 
-### Item.Field
+### ItemField
 
 Renders a `<label>`.
 
@@ -183,8 +183,8 @@ Renders a `<label>`.
 
 - Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
-- Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
-- `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
+- Prefer the named Item import in menus. ItemField keeps embedded controls from dismissing the menu on click.
+- `<ItemField>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
 
 ## Badge
 
@@ -207,9 +207,9 @@ Renders a `<span>`.
 Badge-like label with an optional inline action button.
 
 ```tsx
-import {Chip} from 'kinu';
+import {Chip, ChipButton} from 'kinu';
 
-<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>
+<Chip>Preact<ChipButton aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</ChipButton></Chip>
 ```
 
 ### Chip
@@ -219,25 +219,25 @@ Renders a `<span>` by default, or a `<button>` when `onClick` or `commandfor` or
 - `variant?: 'primary' | 'destructive' | 'outline'` — Visual variant for the chip.
 - `selected?: boolean` — Marks the chip as selected for styling.
 
-### Chip.Button
+### ChipButton
 
 Renders a `<button>`.
 
-- Buttons can't nest, so give a chip either `onClick` or a `Chip.Button`, not both.
-- Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.
+- Buttons can't nest, so give a chip either `onClick` or a `ChipButton`, not both.
+- ChipButton is a real `<button>`; give it an `aria-label` that names what it acts on.
 - Use the selected attribute to mark a chip as active.
-- Chip.Button automatically spans the full height and hugs the rounded edge.
+- ChipButton automatically spans the full height and hugs the rounded edge.
 
 ## Field
 
 Layout wrapper that groups a label, control, description, and error message.
 
 ```tsx
-import {Field, Input} from 'kinu';
+import {Field, FieldDescription, Input, Label} from 'kinu';
 
 <Field>
-  <Field.Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Field.Label>
-  <Field.Description id="hint">Use your work email.</Field.Description>
+  <Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Label>
+  <FieldDescription id="hint">Use your work email.</FieldDescription>
 </Field>
 ```
 
@@ -245,24 +245,17 @@ import {Field, Input} from 'kinu';
 
 Renders a `<div>`.
 
-### Field.Label
-
-Renders a `<label>`.
-
-- `htmlFor?: string` — ID of the form element this label describes.
-
-### Field.Description
+### FieldDescription
 
 Renders a `<div>`.
 
-### Field.Error
+### FieldError
 
 Renders a `<div>`.
 
-- Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
-- `Field.Label` is an alias of `Label`, so the regular label styles and props apply.
+- Nests the control inside `Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
 - The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).
-- `Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.
+- `FieldError` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.
 
 ## Accordion
 
@@ -306,13 +299,13 @@ Renders an `<img>`.
 - `children?: string | number | ComponentChildren` — Fallback initials or text rendered via the alt attribute.
 - `size?: 'sm' | 'md' | 'lg'` — Size preset for the avatar.
 
-### Avatar.Group
+### AvatarGroup
 
 Renders a `<div>`.
 
 - Uses the alt attribute content as a CSS-rendered fallback when the image fails.
 - Override dimensions in CSS if you need sizes other than the 2rem default.
-- Wrap several avatars in `<Avatar.Group>` to get the overlapping stacked layout.
+- Wrap several avatars in `<AvatarGroup>` to get the overlapping stacked layout.
 
 ## Card
 
@@ -407,11 +400,11 @@ Renders a `<span>`.
 Interactive selectable list with shared item styling.
 
 ```tsx
-import {List} from 'kinu';
+import {Item, List} from 'kinu';
 
 <List>
-  <List.Item selected>Inbox</List.Item>
-  <List.Item>Drafts</List.Item>
+  <Item selected>Inbox</Item>
+  <Item>Drafts</Item>
 </List>
 ```
 
@@ -421,21 +414,6 @@ Renders a `<div>`.
 
 - `variant?: 'nav'` — Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style).
 - `virtual?: boolean` — Render rows on demand via CSS content-visibility — keeps very long lists fast without a virtualization library, while rows stay in the DOM for find-in-page and assistive tech.
-
-### List.Item
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
-
-### List.Item.Field
-
-Renders a `<label>`.
-
-- `selected?: boolean` — Marks the row as selected for styling.
 
 - The list is one Tab stop, and arrow keys move between items.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
@@ -700,17 +678,17 @@ Renders an `<a>`.
 Composable modal built on the native `<dialog>` element.
 
 ```tsx
-import {Button, Dialog} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 <Dialog>
-  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
-  <Dialog.Content aria-labelledby="confirm-title">
+  <DialogTrigger><Button>Delete project</Button></DialogTrigger>
+  <DialogContent aria-labelledby="confirm-title">
     <h2 id="confirm-title">Delete this project?</h2>
-    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <DialogClose><Button variant="outline">Cancel</Button></DialogClose>
     <form method="dialog">
       <Button type="submit" variant="destructive" value="delete">Delete</Button>
     </form>
-  </Dialog.Content>
+  </DialogContent>
 </Dialog>
 ```
 
@@ -720,23 +698,23 @@ Provides context without rendering an element.
 
 - `id?: string` — Optional ID for the dialog. If not provided, one will be auto-generated.
 
-### Dialog.Trigger
+### DialogTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
-### Dialog.Content
+### DialogContent
 
 Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### Dialog.Close
+### DialogClose
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
-- Use Dialog.Trigger to open the modal. Dialog itself supplies the shared ID and renders no element.
-- Put native dialog props such as onClose on Dialog.Content. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
-- For programmatic control on Preact 11, put a ref on Dialog.Content and call showModal() or close(). The native open attribute alone does not guarantee modality.
+- Use DialogTrigger to open the modal. Dialog itself supplies the shared ID and renders no element.
+- Put native dialog props such as onClose on DialogContent. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
+- For programmatic control on Preact 11, put a ref on DialogContent and call showModal() or close(). The native open attribute alone does not guarantee modality.
 
 ## Empty
 
@@ -781,15 +759,15 @@ Renders a `<kbd>`.
 Composable tree view built from native `<details>` and `<summary>` primitives.
 
 ```tsx
-import {Tree} from 'kinu';
+import {Tree, TreeGroup, TreeGroupItems, TreeGroupLabel, TreeItem} from 'kinu';
 
 <Tree>
-  <Tree.Group open>
-    <Tree.GroupLabel>src</Tree.GroupLabel>
-    <Tree.GroupItems>
-      <Tree.Item>index.ts</Tree.Item>
-    </Tree.GroupItems>
-  </Tree.Group>
+  <TreeGroup open>
+    <TreeGroupLabel>src</TreeGroupLabel>
+    <TreeGroupItems>
+      <TreeItem>index.ts</TreeItem>
+    </TreeGroupItems>
+  </TreeGroup>
 </Tree>
 ```
 
@@ -799,28 +777,28 @@ Renders a `<div>`.
 
 - `virtual?: boolean` — Render nodes on demand via CSS content-visibility — keeps very large trees fast without a virtualization library, while nodes stay in the DOM for find-in-page and assistive tech.
 
-### Tree.Group
+### TreeGroup
 
 Renders a `<details>`.
 
 - `open?: boolean` — Controls the open state of the tree group.
 
-### Tree.GroupLabel
+### TreeGroupLabel
 
 Renders a `<summary>`.
 
-### Tree.GroupItems
+### TreeGroupItems
 
 Renders a `<div>`.
 
-### Tree.Item
+### TreeItem
 
 Renders a `<button>`.
 
 - `disabled?: boolean` — Disable tree item interactions.
 
-- State is native via the `open` attribute on `Tree.Group`.
-- Nest `Tree.Group` inside `Tree.GroupItems` for deeper hierarchies.
+- State is native via the `open` attribute on `TreeGroup`.
+- Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.
 - Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.
 
 ## Radio Group
@@ -969,18 +947,18 @@ Renders an `<a>`.
 
 ## Alert Dialog
 
-Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
+Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on AlertDialogContent.
 
 ```tsx
-import {AlertDialog, Button, Dialog} from 'kinu';
+import {AlertDialog, AlertDialogContent, Button, DialogClose, DialogTrigger} from 'kinu';
 
 <AlertDialog>
-  <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
-  <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
+  <DialogTrigger><Button>Reset</Button></DialogTrigger>
+  <AlertDialogContent role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
     <p id="warning">Unsaved settings will be lost.</p>
-    <Dialog.Close><Button>Cancel</Button></Dialog.Close>
+    <DialogClose><Button>Cancel</Button></DialogClose>
     <Button variant="destructive" onClick={() => location.reload()}>Reset</Button>
-  </Dialog.Content>
+  </AlertDialogContent>
 </AlertDialog>
 ```
 
@@ -988,19 +966,11 @@ import {AlertDialog, Button, Dialog} from 'kinu';
 
 - `id?: string` — Optional ID for the dialog. If not provided, one will be auto-generated.
 
-### AlertDialog.Trigger
-
-Decorates its child. Pass a single element that accepts the forwarded props.
-
-### AlertDialog.Content
+### AlertDialogContent
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### AlertDialog.Close
-
-Decorates its child. Pass a single element that accepts the forwarded props.
-
-- Use Dialog.Trigger, Dialog.Content and Dialog.Close inside AlertDialog. The AlertDialog type only exposes the root.
+- Open and close it with DialogTrigger and DialogClose.
 - Unlike Dialog, an alert does not close on an outside click. Escape still closes it. Set `closedby="any"` on its content to allow it.
 
 ## Skeleton
@@ -1047,13 +1017,13 @@ Renders a `<span>`.
 Vertical sequence of events with connecting line + dot markers.
 
 ```tsx
-import {Timeline} from 'kinu';
+import {Timeline, TimelineEntry} from 'kinu';
 
 <Timeline>
-  <Timeline.Entry>
+  <TimelineEntry>
     Jason pushed 3 commits
     <time>2h ago</time>
-  </Timeline.Entry>
+  </TimelineEntry>
 </Timeline>
 ```
 
@@ -1061,7 +1031,7 @@ import {Timeline} from 'kinu';
 
 Renders an `<ol>`.
 
-### Timeline.Entry
+### TimelineEntry
 
 Renders a `<li>`.
 
@@ -1155,22 +1125,22 @@ Renders a `<div>`.
 
 - `id?: string` — Optional ID for the drawer dialog. If not provided, one will be auto-generated.
 
-### Drawer.Trigger, DrawerTrigger
+### DrawerTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
-### Drawer.Content, DrawerContent
+### DrawerContent
 
 Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### Drawer.Close, DrawerClose
+### DrawerClose
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
 - Positions content with CSS variables so you can change direction.
-- Attach Drawer.Close to any element that should dismiss.
+- Attach DrawerClose to any element that should dismiss.
 - On touch devices the drawer is swipeable — swipe down to dismiss. The gesture uses native CSS scroll-snapping with no wrapper elements.
 - On touch, a sheet dragged tall enough to cover the top of the screen lends its colour to the browser's own chrome (the `theme-color` meta), so the status bar reads as part of the sheet instead of the page underneath. It hands it straight back on the way down or on close, and never touches a `theme-color` the page declared itself. Tune it with `--k-theme-color` on `DrawerContent`, or set that to `initial` to opt out.
 - Set `--k-drawer-height` on `DrawerContent` to open to a detent instead of full height: the sheet opens at that height, expands to fit its content when flicked up, and stops there again on the way down. Scrollable subregions inside stay put while the sheet still has room to grow, so a drag grows the sheet before it scrolls a list — the same hand-off native sheets do. Leave it unset for a single fully-open height.
@@ -1328,13 +1298,13 @@ Renders a `<button>`.
 Command-driven dropdown built on top of `<dialog>`.
 
 ```tsx
-import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
+import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item, ItemField} from 'kinu';
 
 <DropdownMenu>
   <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
     <Item href="/settings">Settings</Item>
-    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+    <ItemField><Checkbox name="alerts" /> Alerts</ItemField>
   </DropdownMenuContent>
 </DropdownMenu>
 ```
@@ -1344,21 +1314,6 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 Renders a `<span>`.
 
 - `id?: string` — Optional ID for the dropdown content. If not provided, one will be auto-generated.
-
-### DropdownMenu.Item
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
-
-### DropdownMenu.Item.Field
-
-Renders a `<label>`.
-
-- `selected?: boolean` — Marks the row as selected for styling.
 
 ### DropdownMenuTrigger
 
@@ -1498,21 +1453,6 @@ Provides context without rendering an element.
 
 - `id?: string` — Optional ID for the context menu dialog. If not provided, one will be auto-generated.
 
-### ContextMenu.Item
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
-
-### ContextMenu.Item.Field
-
-Renders a `<label>`.
-
-- `selected?: boolean` — Marks the row as selected for styling.
-
 ### ContextMenuTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.
@@ -1554,17 +1494,17 @@ Renders an `<input>`.
 
 ## Combobox
 
-Text suggestions filtered as you type. Read Combobox.Input onInput.
+Text suggestions filtered as you type. Read ComboboxInput onInput.
 
 ```tsx
-import {Combobox, Item} from 'kinu';
+import {Combobox, ComboboxInput, ComboboxList, Item} from 'kinu';
 
 <Combobox>
-  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
-  <Combobox.List>
+  <ComboboxInput aria-label="City" name="city" placeholder="Find a city" />
+  <ComboboxList>
     <Item>Hamilton</Item>
     <Item>Toronto</Item>
-  </Combobox.List>
+  </ComboboxList>
 </Combobox>
 ```
 
@@ -1572,7 +1512,7 @@ import {Combobox, Item} from 'kinu';
 
 Renders a `<span>`.
 
-### Combobox.Input, ComboboxInput
+### ComboboxInput
 
 Renders an `<input>`.
 
@@ -1581,27 +1521,12 @@ Renders an `<input>`.
 - `onInput?: native input.onInput` — Change handler for controlled inputs.
 - `disabled?: boolean` — Disable the input.
 
-### Combobox.List, ComboboxList
+### ComboboxList
 
 Renders a `<dialog>`.
 
-### Combobox.Item
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
-
-### Combobox.Item.Field
-
-Renders a `<label>`.
-
-- `selected?: boolean` — Marks the row as selected for styling.
-
 - Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.
-- Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.
+- Read e.currentTarget.value in onInput on ComboboxInput. Use Select when arbitrary text is invalid.
 - Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
 
 ## Listbox
@@ -1609,11 +1534,11 @@ Renders a `<label>`.
 Non-modal filterable list for inline search and selection.
 
 ```tsx
-import {Item, Listbox} from 'kinu';
+import {Item, Listbox, ListboxInput, ListboxList} from 'kinu';
 
 <Listbox>
-  <Listbox.Input aria-label="Filter fruit" />
-  <Listbox.List><Item>Apple</Item><Item>Pear</Item></Listbox.List>
+  <ListboxInput aria-label="Filter fruit" />
+  <ListboxList><Item>Apple</Item><Item>Pear</Item></ListboxList>
 </Listbox>
 ```
 
@@ -1621,7 +1546,7 @@ import {Item, Listbox} from 'kinu';
 
 Renders a `<div>`.
 
-### Listbox.Input, ListboxInput
+### ListboxInput
 
 Renders an `<input>`.
 
@@ -1630,24 +1555,9 @@ Renders an `<input>`.
 - `onInput?: native input.onInput` — Change handler for controlled inputs.
 - `disabled?: boolean` — Disable the input.
 
-### Listbox.List, ListboxList
+### ListboxList
 
 Renders a `<div>`.
-
-### Listbox.Item
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-- `href?: string` — When provided, renders the item as an anchor element.
-- `selected?: boolean` — Marks the item as selected for styling.
-- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
-- `destructive?: boolean` — Applies destructive styling to the item.
-
-### Listbox.Item.Field
-
-Renders a `<label>`.
-
-- `selected?: boolean` — Marks the row as selected for styling.
 
 - Selection is developer-controlled via the selected attribute on options.
 - Shares filtering logic with Combobox via the filterItems utility.
@@ -1721,17 +1631,17 @@ Renders a `<div>`.
 
 - `id?: string` — Optional ID for the sheet dialog. If not provided, one will be auto-generated.
 
-### Sheet.Trigger, SheetTrigger
+### SheetTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
-### Sheet.Content, SheetContent
+### SheetContent
 
 Renders a `<dialog>`.
 
 - `id?: string` — Override the auto-generated dialog ID.
 
-### Sheet.Close, SheetClose
+### SheetClose
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 

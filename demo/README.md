@@ -38,6 +38,8 @@ import {
   Button,
   Card,
   Dialog,
+  DialogContent,
+  DialogTrigger,
   Input,
   Badge,
   Accordion,
@@ -54,7 +56,7 @@ import {
 
 // Platform-native dialog
 <Dialog>
-  <Dialog.Trigger><Button>Open</Button></Dialog.Trigger>
-  <Dialog.Content>Modal content</Dialog.Content>
+  <DialogTrigger><Button>Open</Button></DialogTrigger>
+  <DialogContent>Modal content</DialogContent>
 </Dialog>
 ```

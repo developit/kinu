@@ -5,9 +5,9 @@ Badge-like label with an optional inline action button.
 ## Usage
 
 ```tsx
-import {Chip} from 'kinu';
+import {Chip, ChipButton} from 'kinu';
 
-<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>
+<Chip>Preact<ChipButton aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</ChipButton></Chip>
 ```
 
 ## API
@@ -21,16 +21,16 @@ Renders a `<span>` by default, or a `<button>` when `onClick` or `commandfor` or
 | `variant?` | `'primary' \| 'destructive' \| 'outline'` | — | Visual variant for the chip. |
 | `selected?` | `boolean` | — | Marks the chip as selected for styling. |
 
-### Chip.Button
+### ChipButton
 
 Renders a `<button>`.
 
 ## Notes
 
-- Buttons can't nest, so give a chip either `onClick` or a `Chip.Button`, not both.
-- Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.
+- Buttons can't nest, so give a chip either `onClick` or a `ChipButton`, not both.
+- ChipButton is a real `<button>`; give it an `aria-label` that names what it acts on.
 - Use the selected attribute to mark a chip as active.
-- Chip.Button automatically spans the full height and hugs the rounded edge.
+- ChipButton automatically spans the full height and hugs the rounded edge.
 
 ---
 

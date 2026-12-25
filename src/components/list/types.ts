@@ -18,6 +18,3 @@ export interface ListOwnProps extends BaseProps {
 
 export type ListProps = ListOwnProps &
   Omit<JSX.IntrinsicElements['div'], keyof ListOwnProps>;
-
-// Backward compat re-exports from unified Item types
-export type {ListItemOwnProps, ListItemProps} from '../item/types';

@@ -52,8 +52,8 @@ export const Button = createSimpleComponent('button', 'button');
 ```tsx
 // Uses native <dialog> with minimal enhancements
 <Dialog>
-  <Dialog.Trigger><Button>Open</Button></Dialog.Trigger>
-  <Dialog.Content>Modal content</Dialog.Content>
+  <DialogTrigger><Button>Open</Button></DialogTrigger>
+  <DialogContent>Modal content</DialogContent>
 </Dialog>
 // Renders:
 // <button commandfor="auto-id" command="show-modal">Open</button>

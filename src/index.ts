@@ -1,22 +1,12 @@
 import './base.css';
 import './lib/commands';
-export {Item} from './components/item';
+export {Item, ItemField} from './components/item';
 export type {
   ItemElement,
   ItemProps,
   ItemOwnProps,
   ItemFieldProps,
   ItemFieldOwnProps,
-  DropdownMenuItemProps,
-  DropdownMenuItemOwnProps,
-  ContextMenuItemProps,
-  ContextMenuItemOwnProps,
-  ComboboxItemProps,
-  ComboboxItemOwnProps,
-  ListboxItemProps,
-  ListboxItemOwnProps,
-  ListItemProps,
-  ListItemOwnProps,
 } from './components/item/types';
 export {Badge} from './components/badge';
 export type {
@@ -36,7 +26,7 @@ export {Input} from './components/input';
 export type {InputProps, InputOwnProps, InputSize} from './components/input/types';
 export {Card} from './components/card';
 export type {CardProps, CardOwnProps, CardPadding} from './components/card/types';
-export {Dialog} from './components/dialog';
+export {Dialog, DialogTrigger, DialogContent, DialogClose} from './components/dialog';
 export type {
   DialogProps,
   DialogOwnProps,
@@ -87,7 +77,7 @@ export {Slider} from './components/slider';
 export type {SliderProps, SliderOwnProps} from './components/slider/types';
 export {Separator} from './components/separator';
 export type {SeparatorProps, SeparatorOwnProps} from './components/separator/types';
-export {Avatar} from './components/avatar';
+export {Avatar, AvatarGroup} from './components/avatar';
 export type {
   AvatarProps,
   AvatarOwnProps,
@@ -116,7 +106,7 @@ export type {
 } from './components/popover/types';
 export {Alert} from './components/alert';
 export type {AlertProps, AlertOwnProps, AlertVariant} from './components/alert/types';
-export {AlertDialog} from './components/alert-dialog';
+export {AlertDialog, AlertDialogContent} from './components/alert-dialog';
 export type {AlertDialogProps} from './components/alert-dialog/types';
 export {Table} from './components/table';
 export type {TableProps, TableOwnProps} from './components/table/types';
@@ -126,12 +116,7 @@ export {Collapsible} from './components/collapsible';
 export type {CollapsibleProps, CollapsibleOwnProps} from './components/collapsible/types';
 export {Resizable} from './components/resizable';
 export type {ResizableProps, ResizableOwnProps} from './components/resizable/types';
-export {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetClose,
-} from './components/sheet';
+export {Sheet, SheetTrigger, SheetContent, SheetClose} from './components/sheet';
 export type {
   SheetProps,
   SheetOwnProps,
@@ -149,12 +134,7 @@ export type {
   SidebarTriggerProps,
   SidebarTriggerOwnProps,
 } from './components/sidebar/types';
-export {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-} from './components/breadcrumb';
+export {Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink} from './components/breadcrumb';
 export type {
   BreadcrumbProps,
   BreadcrumbOwnProps,
@@ -188,12 +168,7 @@ export type {
   NavigationMenuLinkProps,
   NavigationMenuLinkOwnProps,
 } from './components/navigation-menu/types';
-export {
-  Pagination,
-  PaginationList,
-  PaginationItem,
-  PaginationLink,
-} from './components/pagination';
+export {Pagination, PaginationList, PaginationItem, PaginationLink} from './components/pagination';
 export type {
   PaginationProps,
   PaginationOwnProps,
@@ -204,12 +179,7 @@ export type {
   PaginationLinkProps,
   PaginationLinkOwnProps,
 } from './components/pagination/types';
-export {
-  Combobox,
-  ComboboxInput,
-  ComboboxList,
-  ComboboxOption,
-} from './components/combobox';
+export {Combobox, ComboboxInput, ComboboxList} from './components/combobox';
 export type {
   ComboboxProps,
   ComboboxOwnProps,
@@ -217,15 +187,8 @@ export type {
   ComboboxInputOwnProps,
   ComboboxListProps,
   ComboboxListOwnProps,
-  ComboboxOptionProps,
-  ComboboxOptionOwnProps,
 } from './components/combobox/types';
-export {
-  ContextMenu,
-  ContextMenuTrigger,
-  ContextMenuContent,
-  ContextMenuItem,
-} from './components/context-menu';
+export {ContextMenu, ContextMenuTrigger, ContextMenuContent} from './components/context-menu';
 export type {
   ContextMenuProps,
   ContextMenuOwnProps,
@@ -234,12 +197,7 @@ export type {
   ContextMenuContentProps,
   ContextMenuContentOwnProps,
 } from './components/context-menu/types';
-export {
-  Drawer,
-  DrawerTrigger,
-  DrawerContent,
-  DrawerClose,
-} from './components/drawer';
+export {Drawer, DrawerTrigger, DrawerContent, DrawerClose} from './components/drawer';
 export type {
   DrawerProps,
   DrawerOwnProps,
@@ -250,12 +208,7 @@ export type {
   DrawerCloseProps,
   DrawerCloseOwnProps,
 } from './components/drawer/types';
-export {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from './components/dropdown-menu';
+export {DropdownMenu, DropdownMenuTrigger, DropdownMenuContent} from './components/dropdown-menu';
 export type {
   DropdownMenuProps,
   DropdownMenuOwnProps,
@@ -299,7 +252,7 @@ export {Kbd} from './components/kbd';
 export type {KbdProps, KbdOwnProps} from './components/kbd/types';
 export {Empty} from './components/empty';
 export type {EmptyProps, EmptyOwnProps} from './components/empty/types';
-export {Field} from './components/field';
+export {Field, FieldDescription, FieldError} from './components/field';
 export type {
   FieldProps,
   FieldOwnProps,
@@ -310,17 +263,17 @@ export type {
 } from './components/field/types';
 export {OTPInput} from './components/otp';
 export type {OTPInputProps, OTPInputOwnProps} from './components/otp/types';
-export {Timeline} from './components/timeline';
+export {Timeline, TimelineEntry} from './components/timeline';
 export type {
   TimelineProps,
   TimelineOwnProps,
   TimelineEntryProps,
   TimelineEntryOwnProps,
 } from './components/timeline/types';
-export {Tree} from './components/tree';
+export {Tree, TreeGroup, TreeGroupLabel, TreeGroupItems, TreeItem} from './components/tree';
 export type {
-  TreeRootProps,
-  TreeRootOwnProps,
+  TreeProps,
+  TreeOwnProps,
   TreeGroupProps,
   TreeGroupOwnProps,
   TreeGroupLabelProps,
@@ -335,12 +288,7 @@ export type {
   ListProps,
   ListOwnProps,
 } from './components/list/types';
-export {
-  Listbox,
-  ListboxInput,
-  ListboxList,
-  ListboxOption,
-} from './components/listbox';
+export {Listbox, ListboxInput, ListboxList} from './components/listbox';
 export type {
   ListboxProps,
   ListboxOwnProps,
@@ -349,7 +297,7 @@ export type {
   ListboxListProps,
   ListboxListOwnProps,
 } from './components/listbox/types';
-export {Chip} from './components/chip';
+export {Chip, ChipButton} from './components/chip';
 export type {
   ChipProps,
   ChipOwnProps,

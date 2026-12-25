@@ -1,7 +1,6 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
 import {installMenuShortcuts} from '../../lib/commands';
 import {filterItems} from '../../lib/filter';
-import {Item} from '../item';
 import type {
   ListboxOwnProps,
   ListboxInputOwnProps,
@@ -9,7 +8,7 @@ import type {
 } from './types';
 import './style.css';
 
-const ListboxBase = createSimpleComponent<'div', ListboxOwnProps>(
+export const Listbox = createSimpleComponent<'div', ListboxOwnProps>(
   'listbox',
   'div',
   {},
@@ -29,21 +28,3 @@ export const ListboxList = createSimpleComponent<'div', ListboxListOwnProps>(
   'listbox-list',
   'div',
 );
-
-/** @deprecated Use `Item` instead. */
-export const ListboxOption = Item;
-
-type ListboxComponent = typeof ListboxBase & {
-  Input: typeof ListboxInput;
-  List: typeof ListboxList;
-  Item: typeof Item;
-  /** @deprecated Use `Item` or `Listbox.Item` instead. */
-  Option: typeof Item;
-};
-
-export const Listbox: ListboxComponent = Object.assign(ListboxBase, {
-  Input: ListboxInput,
-  List: ListboxList,
-  Item,
-  Option: Item,
-});

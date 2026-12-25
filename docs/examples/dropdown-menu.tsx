@@ -5,6 +5,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
   Item,
+  ItemField,
   Separator,
   Slider,
   Switch,
@@ -79,7 +80,7 @@ export function Demo() {
           <Button variant="outline">Preferences ▼</Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent aria-label="Preferences">
-          <Item.Field>
+          <ItemField>
             <Checkbox
               checked={darkMode}
               onChange={(e: Event) =>
@@ -87,8 +88,8 @@ export function Demo() {
               }
             />
             Dark mode
-          </Item.Field>
-          <Item.Field>
+          </ItemField>
+          <ItemField>
             <Checkbox
               checked={autosave}
               onChange={(e: Event) =>
@@ -96,8 +97,8 @@ export function Demo() {
               }
             />
             Autosave
-          </Item.Field>
-          <Item.Field>
+          </ItemField>
+          <ItemField>
             <Switch
               checked={notifications}
               onChange={(e: Event) =>
@@ -105,9 +106,9 @@ export function Demo() {
               }
             />
             Notifications
-          </Item.Field>
+          </ItemField>
           <Separator />
-          <Item.Field>
+          <ItemField>
             Volume
             <Slider
               min={0}
@@ -118,7 +119,7 @@ export function Demo() {
               }
               style={{flex: 1}}
             />
-          </Item.Field>
+          </ItemField>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
@@ -130,16 +131,16 @@ export const code = `{/* Actions */}
   <Item onClick={...}>Edit</Item>
 </DropdownMenuContent>
 
-{/* Form-control rows via Item.Field */}
+{/* Form-control rows via ItemField */}
 <DropdownMenuContent>
-  <Item.Field>
+  <ItemField>
     <Checkbox checked={darkMode} onChange={...} />
     Dark mode
-  </Item.Field>
-  <Item.Field>
+  </ItemField>
+  <ItemField>
     Volume
     <Slider min={0} max={100} value={volume} style={{flex: 1}} />
-  </Item.Field>
+  </ItemField>
 </DropdownMenuContent>`;
 
 export default {Demo, code};

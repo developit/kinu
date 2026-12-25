@@ -12,13 +12,13 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '../components/carousel';
-import {Chip} from '../components/chip';
-import {Dialog} from '../components/dialog';
-import {Drawer} from '../components/drawer';
+import {ChipButton} from '../components/chip';
+import {DialogContent} from '../components/dialog';
+import {DrawerContent} from '../components/drawer';
 import {Input} from '../components/input';
-import {Item} from '../components/item';
+import {Item, ItemField} from '../components/item';
 import {Popover, PopoverContent, PopoverTrigger} from '../components/popover';
-import {Sheet} from '../components/sheet';
+import {SheetContent} from '../components/sheet';
 
 type Obj<T> = {current: T | null};
 
@@ -173,14 +173,14 @@ describe('component ref forwarding', () => {
   const cases: Array<[string, (ref: Obj<any>) => any, string]> = [
     ['Input', (ref) => <Input ref={ref} />, 'INPUT'],
     ['Item', (ref) => <Item ref={ref} />, 'BUTTON'],
-    ['Item.Field', (ref) => <Item.Field ref={ref} />, 'LABEL'],
-    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'BUTTON'],
+    ['ItemField', (ref) => <ItemField ref={ref} />, 'LABEL'],
+    ['ChipButton', (ref) => <ChipButton ref={ref} />, 'BUTTON'],
     ['AspectRatio', (ref) => <AspectRatio ref={ref} ratio="16 / 9" />, 'DIV'],
     ['Avatar', (ref) => <Avatar ref={ref} alt="a" />, 'IMG'],
-    ['Dialog.Content', (ref) => <Dialog.Content ref={ref} />, 'DIALOG'],
-    ['Drawer.Content', (ref) => <Drawer.Content ref={ref} />, 'DIALOG'],
-    ['Sheet.Content', (ref) => <Sheet.Content ref={ref} />, 'DIALOG'],
-    ['Popover.Content', (ref) => <PopoverContent ref={ref} />, 'DIALOG'],
+    ['DialogContent', (ref) => <DialogContent ref={ref} />, 'DIALOG'],
+    ['DrawerContent', (ref) => <DrawerContent ref={ref} />, 'DIALOG'],
+    ['SheetContent', (ref) => <SheetContent ref={ref} />, 'DIALOG'],
+    ['PopoverContent', (ref) => <PopoverContent ref={ref} />, 'DIALOG'],
     ['CarouselPrevious', (ref) => <CarouselPrevious ref={ref} />, 'BUTTON'],
     ['CarouselNext', (ref) => <CarouselNext ref={ref} />, 'BUTTON'],
     [

@@ -13,8 +13,7 @@ const checker = program.getTypeChecker();
 const root = program.getSourceFile(entry);
 const modules = new Map();
 
-// Group by public re-export path, not by local declaration. For example,
-// ComboboxOption is an alias of Item but belongs on the Combobox page.
+// Group by public re-export path, not by local declaration.
 for (const node of root.statements) {
   if (!ts.isExportDeclaration(node) || node.isTypeOnly) continue;
   const path = node.moduleSpecifier?.text;
@@ -157,9 +156,8 @@ export function apiFor(folder) {
   const entries = modules.get(folder);
   if (!entries) throw Error('Missing exports for ' + folder);
   const groups = new Map();
-  function visit(name, symbol, ancestors = []) {
+  for (const {name, symbol} of entries) {
     const type = checker.getTypeOfSymbolAtLocation(symbol, root);
-    if (ancestors.includes(type)) return;
     const signature = type.getCallSignatures()[0];
     const param = signature?.parameters[0];
     const props = param && checker.getTypeOfSymbolAtLocation(param, root);
@@ -177,16 +175,7 @@ export function apiFor(folder) {
       });
     }
     groups.get(key).names.push({name, deprecated: deprecated(symbol)});
-    if (!signature || deprecated(symbol)) return;
-    for (const child of type.getProperties()) {
-      if (
-        checker.getTypeOfSymbolAtLocation(child, root).getCallSignatures()
-          .length
-      )
-        visit(name + '.' + child.name, child, [...ancestors, type]);
-    }
   }
-  for (const {name, symbol} of entries) visit(name, symbol);
   return [...groups.values()];
 }
 

@@ -1,4 +1,4 @@
-import {Chip} from 'kinu';
+import {Chip, ChipButton} from 'kinu';
 import {useState} from 'preact/hooks';
 
 const initial = ['React', 'Preact', 'Vue', 'Svelte'];
@@ -11,9 +11,9 @@ export function Demo() {
       {tags.map((tag) => (
         <Chip key={tag}>
           {tag}
-          <Chip.Button aria-label={`Remove ${tag}`} onClick={() => setTags(tags.filter((t) => t !== tag))}>
+          <ChipButton aria-label={`Remove ${tag}`} onClick={() => setTags(tags.filter((t) => t !== tag))}>
             ×
-          </Chip.Button>
+          </ChipButton>
         </Chip>
       ))}
       <Chip selected={unread} aria-pressed={unread} onClick={() => setUnread(!unread)}>
@@ -28,7 +28,7 @@ export function Demo() {
 
 export const code = `<Chip>
   React
-  <Chip.Button aria-label="Remove React" onClick={onRemove}>×</Chip.Button>
+  <ChipButton aria-label="Remove React" onClick={onRemove}>×</ChipButton>
 </Chip>
 
 <Chip selected={on} aria-pressed={on} onClick={toggle}>Unread</Chip>`;

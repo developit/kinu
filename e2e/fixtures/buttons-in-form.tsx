@@ -10,6 +10,7 @@ import {
   TabList,
   Toggle,
   Tree,
+  TreeItem,
 } from 'kinu';
 import {useState} from 'preact/hooks';
 
@@ -36,7 +37,7 @@ export function Demo() {
         </TabList>
         <Toggle>Toggle</Toggle>
         <Tree>
-          <Tree.Item>Tree.Item</Tree.Item>
+          <TreeItem>TreeItem</TreeItem>
         </Tree>
         <SidebarTrigger>SidebarTrigger</SidebarTrigger>
       </main>

@@ -86,7 +86,7 @@ In order of impact. Each is done when every line under it is true.
   well as new work.
 - Names say what a component is: `*Input` is a form field, which may open a picker, and `*Picker` is the picker UI
   rendered inline. Done in #156, which also removed `Calendar` until it can be a real schedule view.
-- One rule for compound parts. Today `Popover` exports both `Popover.Trigger` and `PopoverTrigger`, and `Dialog` only `Dialog.Trigger`.
+- One rule for compound parts: every part is its own flat export, such as `DialogTrigger`. Done in #160.
 - Every prop Kinu adds is kept or removed on purpose.
 - `llms.txt` is generated, so it can't drift.
 - The browser versions Kinu supports are written down.

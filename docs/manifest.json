@@ -339,7 +339,7 @@
     "category": "Actions",
     "order": 4,
     "file": "components/alert-dialog.md",
-    "description": "Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content."
+    "description": "Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on AlertDialogContent."
   },
   {
     "slug": "skeleton",
@@ -510,7 +510,7 @@
     "category": "Data Input",
     "order": 7,
     "file": "components/combobox.md",
-    "description": "Text suggestions filtered as you type. Read Combobox.Input onInput."
+    "description": "Text suggestions filtered as you type. Read ComboboxInput onInput."
   },
   {
     "slug": "listbox",

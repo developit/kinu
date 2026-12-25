@@ -1,5 +1,6 @@
 import {
   Avatar,
+  AvatarGroup,
   Badge,
   Button,
   Card,
@@ -8,6 +9,7 @@ import {
   CarouselItem,
   Checkbox,
   Chip,
+  ChipButton,
   ColorInput,
   Combobox,
   ComboboxInput,
@@ -1107,9 +1109,9 @@ function ActivityPreview() {
         {tags.map((t) => (
           <Chip key={t} variant="primary">
             {t}
-            <Chip.Button onClick={() => removeTag(t)} aria-label={`Remove ${t}`}>
+            <ChipButton onClick={() => removeTag(t)} aria-label={`Remove ${t}`}>
               ×
-            </Chip.Button>
+            </ChipButton>
           </Chip>
         ))}
         <Combobox class="kh-activity-add">
@@ -1143,12 +1145,12 @@ function ActivityPreview() {
       <Separator />
 
       <header class="kh-activity-head">
-        <Avatar.Group>
+        <AvatarGroup>
           <Avatar size="sm">JM</Avatar>
           <Avatar size="sm">AS</Avatar>
           <Avatar size="sm">KM</Avatar>
           <Avatar size="sm">+4</Avatar>
-        </Avatar.Group>
+        </AvatarGroup>
         <Status pulse variant="success" class="kh-activity-live">
           Live
         </Status>
@@ -1192,18 +1194,18 @@ import {Dialog, Field, Input, Button} from 'kinu';
 export function EditProfile() {
   return (
     <Dialog>
-      <Dialog.Trigger>
+      <DialogTrigger>
         <Button>Edit profile</Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
+      </DialogTrigger>
+      <DialogContent>
         <Field>
-          <Field.Label htmlFor="display-name">Display name</Field.Label>
+          <Label htmlFor="display-name">Display name</Label>
           <Input id="display-name" defaultValue="Jason" required />
         </Field>
-        <Dialog.Close>
+        <DialogClose>
           <Button>Save</Button>
-        </Dialog.Close>
-      </Dialog.Content>
+        </DialogClose>
+      </DialogContent>
     </Dialog>
   );
 }`;
@@ -1230,11 +1232,11 @@ export function NewPost() {
       toast.show('Post published', {icon: '✓'});
     }}>
       <Field>
-        <Field.Label htmlFor="post-title">Title</Field.Label>
+        <Label htmlFor="post-title">Title</Label>
         <Input id="post-title" name="title" placeholder="On silk and software" required />
       </Field>
       <Field>
-        <Field.Label htmlFor="post-audience">Audience</Field.Label>
+        <Label htmlFor="post-audience">Audience</Label>
         <Select id="post-audience" name="audience" defaultValue="subscribers">
           <option value="subscribers">Subscribers</option>
           <option value="team">Team only</option>
@@ -1298,11 +1300,11 @@ function NewPost() {
       }}
     >
       <Field>
-        <Field.Label htmlFor="post-title">Title</Field.Label>
+        <Label htmlFor="post-title">Title</Label>
         <Input id="post-title" name="title" placeholder="On silk and software" required />
       </Field>
       <Field>
-        <Field.Label htmlFor="post-audience">Audience</Field.Label>
+        <Label htmlFor="post-audience">Audience</Label>
         <Select id="post-audience" name="audience" defaultValue="subscribers">
           <option value="subscribers">Subscribers</option>
           <option value="team">Team only</option>
@@ -1728,7 +1730,7 @@ function DateRangePreview() {
 
       <div class="kh-trip-dates">
         <Field>
-          <Field.Label htmlFor="check-in">Check-in</Field.Label>
+          <Label htmlFor="check-in">Check-in</Label>
           <DateInput id="check-in"
             value={checkIn}
             onInput={(e) =>
@@ -1737,7 +1739,7 @@ function DateRangePreview() {
           />
         </Field>
         <Field>
-          <Field.Label htmlFor="check-out">Check-out</Field.Label>
+          <Label htmlFor="check-out">Check-out</Label>
           <DateInput id="check-out"
             value={checkOut}
             onInput={(e) =>
@@ -1748,7 +1750,7 @@ function DateRangePreview() {
       </div>
 
       <Field>
-        <Field.Label htmlFor="guests">Guests</Field.Label>
+        <Label htmlFor="guests">Guests</Label>
         <Input id="guests"
           type="number"
           min={1}
@@ -1763,17 +1765,17 @@ function DateRangePreview() {
       </Field>
 
       <Field>
-        <Field.Label>Property features</Field.Label>
+        <Label>Property features</Label>
         <div class="kh-trip-features">
           {features.map((f) => (
             <Chip key={f} variant="primary">
               {f}
-              <Chip.Button
+              <ChipButton
                 onClick={() => removeFeature(f)}
                 aria-label={`Remove ${f}`}
               >
                 ×
-              </Chip.Button>
+              </ChipButton>
             </Chip>
           ))}
           <Combobox class="kh-trip-feature-add">
@@ -2100,12 +2102,12 @@ function SettingsProfile() {
           <Avatar size="lg">JM</Avatar>
         )}
         <Field>
-          <Field.Label htmlFor="avatar">Avatar</Field.Label>
+          <Label htmlFor="avatar">Avatar</Label>
           <FileInput id="avatar" accept="image/*" onChange={onPickAvatar} />
         </Field>
       </div>
       <Field>
-        <Field.Label htmlFor="email">Email</Field.Label>
+        <Label htmlFor="email">Email</Label>
         <InputGroup>
           <Input id="email" value={email} disabled />
           <Button type="button" variant="outline">
@@ -2194,14 +2196,14 @@ function SettingsTheme() {
   return (
     <TabPanel class="kh-settings-panel">
       <Field>
-        <Field.Label htmlFor="primary-color">Primary color</Field.Label>
+        <Label htmlFor="primary-color">Primary color</Label>
         <ColorInput id="primary-color"
           value={color}
           onInput={(e) => setColor((e.target as HTMLInputElement).value)}
         />
       </Field>
       <Field>
-        <Field.Label>Corner radius</Field.Label>
+        <Label>Corner radius</Label>
         <ToggleGroup
           onClick={(e) => pick(e, setRadius)}
         >
@@ -2253,9 +2255,9 @@ function SettingsPlan() {
         {annual && <Badge variant="outline">15% off</Badge>}
       </Label>
       <Field>
-        <Field.Label htmlFor="seats">
+        <Label htmlFor="seats">
           Seats: <strong>{seats}</strong>
-        </Field.Label>
+        </Label>
         <Slider
           id="seats"
           min={1}

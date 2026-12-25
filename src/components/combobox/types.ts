@@ -35,6 +35,3 @@ export type ComboboxInputProps = ComboboxInputOwnProps &
 
 export type ComboboxListProps = ComboboxListOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof ComboboxListOwnProps>;
-
-// Backward compat re-exports from unified Item types
-export type {ComboboxItemOwnProps as ComboboxOptionOwnProps, ComboboxItemProps as ComboboxOptionProps} from '../item/types';

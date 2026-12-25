@@ -1,14 +1,14 @@
-import {Button, Dialog, toast} from 'kinu';
+import {Button, Dialog, DialogContent, DialogTrigger, toast} from 'kinu';
 
 export function Demo() {
   return (
     <Dialog>
-      <Dialog.Trigger>
+      <DialogTrigger>
         <Button>Open</Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
+      </DialogTrigger>
+      <DialogContent>
         <Button onClick={() => toast.show('Saved', {duration: 1000})}>Save</Button>
-      </Dialog.Content>
+      </DialogContent>
     </Dialog>
   );
 }

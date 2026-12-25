@@ -1,6 +1,6 @@
 import {
   Button,
-  DropdownMenuItem,
+  Item,
   Input,
   Label,
   Popover,
@@ -41,7 +41,7 @@ export function Demo() {
             </p>
             <Separator />
             {['Red', 'Orange', 'Green', 'Blue', 'Purple'].map((color) => (
-              <DropdownMenuItem key={color}>{color}</DropdownMenuItem>
+              <Item key={color}>{color}</Item>
             ))}
             <Separator />
             <div style={{padding: '0.25rem'}}>

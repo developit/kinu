@@ -1,18 +1,18 @@
 # Combobox
 
-Text suggestions filtered as you type. Read Combobox.Input onInput.
+Text suggestions filtered as you type. Read ComboboxInput onInput.
 
 ## Usage
 
 ```tsx
-import {Combobox, Item} from 'kinu';
+import {Combobox, ComboboxInput, ComboboxList, Item} from 'kinu';
 
 <Combobox>
-  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
-  <Combobox.List>
+  <ComboboxInput aria-label="City" name="city" placeholder="Find a city" />
+  <ComboboxList>
     <Item>Hamilton</Item>
     <Item>Toronto</Item>
-  </Combobox.List>
+  </ComboboxList>
 </Combobox>
 ```
 
@@ -22,7 +22,7 @@ import {Combobox, Item} from 'kinu';
 
 Renders a `<span>`.
 
-### Combobox.Input, ComboboxInput
+### ComboboxInput
 
 Renders an `<input>`.
 
@@ -33,33 +33,14 @@ Renders an `<input>`.
 | `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
 | `disabled?` | `boolean` | — | Disable the input. |
 
-### Combobox.List, ComboboxList
+### ComboboxList
 
 Renders a `<dialog>`.
-
-### Combobox.Item, Combobox.Option (deprecated), ComboboxOption (deprecated)
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `href?` | `string` | — | When provided, renders the item as an anchor element. |
-| `selected?` | `boolean` | — | Marks the item as selected for styling. |
-| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
-| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
-
-### Combobox.Item.Field
-
-Renders a `<label>`.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `selected?` | `boolean` | — | Marks the row as selected for styling. |
 
 ## Notes
 
 - Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.
-- Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.
+- Read e.currentTarget.value in onInput on ComboboxInput. Use Select when arbitrary text is invalid.
 - Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
 
 ---

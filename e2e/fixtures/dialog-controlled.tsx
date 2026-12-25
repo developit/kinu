@@ -1,4 +1,4 @@
-import {Button, Dialog} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent} from 'kinu';
 import {useState} from 'preact/hooks';
 
 export function Demo() {
@@ -6,11 +6,11 @@ export function Demo() {
   return (
     <Dialog>
       <Button onClick={() => setOpen(true)}>Controlled ({open ? 'open' : 'closed'})</Button>
-      <Dialog.Content open={open} onClose={() => setOpen(false)} aria-label="Controlled">
-        <Dialog.Close>
+      <DialogContent open={open} onClose={() => setOpen(false)} aria-label="Controlled">
+        <DialogClose>
           <Button>Close</Button>
-        </Dialog.Close>
-      </Dialog.Content>
+        </DialogClose>
+      </DialogContent>
     </Dialog>
   );
 }

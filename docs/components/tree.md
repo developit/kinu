@@ -5,15 +5,15 @@ Composable tree view built from native `<details>` and `<summary>` primitives.
 ## Usage
 
 ```tsx
-import {Tree} from 'kinu';
+import {Tree, TreeGroup, TreeGroupItems, TreeGroupLabel, TreeItem} from 'kinu';
 
 <Tree>
-  <Tree.Group open>
-    <Tree.GroupLabel>src</Tree.GroupLabel>
-    <Tree.GroupItems>
-      <Tree.Item>index.ts</Tree.Item>
-    </Tree.GroupItems>
-  </Tree.Group>
+  <TreeGroup open>
+    <TreeGroupLabel>src</TreeGroupLabel>
+    <TreeGroupItems>
+      <TreeItem>index.ts</TreeItem>
+    </TreeGroupItems>
+  </TreeGroup>
 </Tree>
 ```
 
@@ -27,7 +27,7 @@ Renders a `<div>`.
 | --- | --- | --- | --- |
 | `virtual?` | `boolean` | — | Render nodes on demand via CSS content-visibility — keeps very large trees fast without a virtualization library, while nodes stay in the DOM for find-in-page and assistive tech. |
 
-### Tree.Group
+### TreeGroup
 
 Renders a `<details>`.
 
@@ -35,15 +35,15 @@ Renders a `<details>`.
 | --- | --- | --- | --- |
 | `open?` | `boolean` | — | Controls the open state of the tree group. |
 
-### Tree.GroupLabel
+### TreeGroupLabel
 
 Renders a `<summary>`.
 
-### Tree.GroupItems
+### TreeGroupItems
 
 Renders a `<div>`.
 
-### Tree.Item
+### TreeItem
 
 Renders a `<button>`.
 
@@ -53,8 +53,8 @@ Renders a `<button>`.
 
 ## Notes
 
-- State is native via the `open` attribute on `Tree.Group`.
-- Nest `Tree.Group` inside `Tree.GroupItems` for deeper hierarchies.
+- State is native via the `open` attribute on `TreeGroup`.
+- Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.
 - Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.
 
 ---

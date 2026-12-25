@@ -2,7 +2,6 @@ import {createContext} from 'preact';
 import {useContext} from 'preact/hooks';
 import {installMenuShortcuts, installPopovers} from '../../lib/commands';
 import {commandChild, overlayRoot} from '../../lib/overlay';
-import {Item} from '../item';
 import type {
   DropdownMenuOwnProps,
   DropdownMenuTriggerProps,
@@ -12,10 +11,7 @@ import './style.css';
 
 const IdCtx = createContext<string | undefined>(undefined);
 
-export const DropdownMenu = /*#__PURE__*/ Object.assign(
-  overlayRoot<DropdownMenuOwnProps>(IdCtx, 'dropdown', 'span', installPopovers),
-  {Item},
-);
+export const DropdownMenu = /*#__PURE__*/ overlayRoot<DropdownMenuOwnProps>(IdCtx, 'dropdown', 'span', installPopovers);
 
 export const DropdownMenuTrigger = /*#__PURE__*/ commandChild<DropdownMenuTriggerProps>(IdCtx, 'toggle-popover');
 
@@ -51,6 +47,3 @@ export function DropdownMenuContent({
     </dialog>
   );
 }
-
-/** @deprecated Use `Item` instead. */
-export const DropdownMenuItem = Item;

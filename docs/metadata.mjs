@@ -68,17 +68,17 @@ export default [
     category: 'Actions',
     order: 4,
     folder: 'alert-dialog',
-    description: 'Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.',
+    description: 'Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on AlertDialogContent.',
     usage: `<AlertDialog>
-  <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
-  <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
+  <DialogTrigger><Button>Reset</Button></DialogTrigger>
+  <AlertDialogContent role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
     <p id="warning">Unsaved settings will be lost.</p>
-    <Dialog.Close><Button>Cancel</Button></Dialog.Close>
+    <DialogClose><Button>Cancel</Button></DialogClose>
     <Button variant="destructive" onClick={() => location.reload()}>Reset</Button>
-  </Dialog.Content>
+  </AlertDialogContent>
 </AlertDialog>`,
     notes: [
-      'Use Dialog.Trigger, Dialog.Content and Dialog.Close inside AlertDialog. The AlertDialog type only exposes the root.',
+      'Open and close it with DialogTrigger and DialogClose.',
       'Unlike Dialog, an alert does not close on an outside click. Escape still closes it. Set `closedby="any"` on its content to allow it.'
     ]
   },
@@ -105,7 +105,7 @@ export default [
     notes: [
       'Uses the alt attribute content as a CSS-rendered fallback when the image fails.',
       'Override dimensions in CSS if you need sizes other than the 2rem default.',
-      'Wrap several avatars in `<Avatar.Group>` to get the overlapping stacked layout.'
+      'Wrap several avatars in `<AvatarGroup>` to get the overlapping stacked layout.'
     ]
   },
   {
@@ -126,12 +126,12 @@ export default [
     order: 0,
     folder: 'chip',
     description: 'Badge-like label with an optional inline action button.',
-    usage: `<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>`,
+    usage: `<Chip>Preact<ChipButton aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</ChipButton></Chip>`,
     notes: [
-      'Buttons can\'t nest, so give a chip either `onClick` or a `Chip.Button`, not both.',
-      'Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.',
+      'Buttons can\'t nest, so give a chip either `onClick` or a `ChipButton`, not both.',
+      'ChipButton is a real `<button>`; give it an `aria-label` that names what it acts on.',
       'Use the selected attribute to mark a chip as active.',
-      'Chip.Button automatically spans the full height and hugs the rounded edge.'
+      'ChipButton automatically spans the full height and hugs the rounded edge.'
     ]
   },
   {
@@ -160,8 +160,8 @@ export default [
     notes: [
       'Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.',
       'The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.',
-      'Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.',
-      '`<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.'
+      'Prefer the named Item import in menus. ItemField keeps embedded controls from dismissing the menu on click.',
+      '`<ItemField>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.'
     ]
   },
   {
@@ -240,17 +240,17 @@ export default [
     category: 'Data Input',
     order: 7,
     folder: 'combobox',
-    description: 'Text suggestions filtered as you type. Read Combobox.Input onInput.',
+    description: 'Text suggestions filtered as you type. Read ComboboxInput onInput.',
     usage: `<Combobox>
-  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
-  <Combobox.List>
+  <ComboboxInput aria-label="City" name="city" placeholder="Find a city" />
+  <ComboboxList>
     <Item>Hamilton</Item>
     <Item>Toronto</Item>
-  </Combobox.List>
+  </ComboboxList>
 </Combobox>`,
     notes: [
       'Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.',
-      'Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.',
+      'Read e.currentTarget.value in onInput on ComboboxInput. Use Select when arbitrary text is invalid.',
       'Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.'
     ]
   },
@@ -263,8 +263,8 @@ export default [
     folder: 'listbox',
     description: 'Non-modal filterable list for inline search and selection.',
     usage: `<Listbox>
-  <Listbox.Input aria-label="Filter fruit" />
-  <Listbox.List><Item>Apple</Item><Item>Pear</Item></Listbox.List>
+  <ListboxInput aria-label="Filter fruit" />
+  <ListboxList><Item>Apple</Item><Item>Pear</Item></ListboxList>
 </Listbox>`,
     notes: [
       'Selection is developer-controlled via the selected attribute on options.',
@@ -358,19 +358,19 @@ export default [
     folder: 'dialog',
     description: 'Composable modal built on the native `<dialog>` element.',
     usage: `<Dialog>
-  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
-  <Dialog.Content aria-labelledby="confirm-title">
+  <DialogTrigger><Button>Delete project</Button></DialogTrigger>
+  <DialogContent aria-labelledby="confirm-title">
     <h2 id="confirm-title">Delete this project?</h2>
-    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <DialogClose><Button variant="outline">Cancel</Button></DialogClose>
     <form method="dialog">
       <Button type="submit" variant="destructive" value="delete">Delete</Button>
     </form>
-  </Dialog.Content>
+  </DialogContent>
 </Dialog>`,
     notes: [
-      'Use Dialog.Trigger to open the modal. Dialog itself supplies the shared ID and renders no element.',
-      'Put native dialog props such as onClose on Dialog.Content. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.',
-      'For programmatic control on Preact 11, put a ref on Dialog.Content and call showModal() or close(). The native open attribute alone does not guarantee modality.'
+      'Use DialogTrigger to open the modal. Dialog itself supplies the shared ID and renders no element.',
+      'Put native dialog props such as onClose on DialogContent. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.',
+      'For programmatic control on Preact 11, put a ref on DialogContent and call showModal() or close(). The native open attribute alone does not guarantee modality.'
     ]
   },
   {
@@ -390,7 +390,7 @@ export default [
 </Drawer>`,
     notes: [
       'Positions content with CSS variables so you can change direction.',
-      'Attach Drawer.Close to any element that should dismiss.',
+      'Attach DrawerClose to any element that should dismiss.',
       'On touch devices the drawer is swipeable — swipe down to dismiss. The gesture uses native CSS scroll-snapping with no wrapper elements.',
       'On touch, a sheet dragged tall enough to cover the top of the screen lends its colour to the browser\'s own chrome (the `theme-color` meta), so the status bar reads as part of the sheet instead of the page underneath. It hands it straight back on the way down or on close, and never touches a `theme-color` the page declared itself. Tune it with `--k-theme-color` on `DrawerContent`, or set that to `initial` to opt out.',
       'Set `--k-drawer-height` on `DrawerContent` to open to a detent instead of full height: the sheet opens at that height, expands to fit its content when flicked up, and stops there again on the way down. Scrollable subregions inside stay put while the sheet still has room to grow, so a drag grows the sheet before it scrolls a list — the same hand-off native sheets do. Leave it unset for a single fully-open height.'
@@ -408,7 +408,7 @@ export default [
   <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
     <Item href="/settings">Settings</Item>
-    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+    <ItemField><Checkbox name="alerts" /> Alerts</ItemField>
   </DropdownMenuContent>
 </DropdownMenu>`,
     notes: [
@@ -769,7 +769,7 @@ export default [
     order: 1,
     folder: 'list',
     description: 'Interactive selectable list with shared item styling.',
-    usage: `<List>\n  <List.Item selected>Inbox</List.Item>\n  <List.Item>Drafts</List.Item>\n</List>`,
+    usage: `<List>\n  <Item selected>Inbox</Item>\n  <Item>Drafts</Item>\n</List>`,
     notes: [
       'The list is one Tab stop, and arrow keys move between items.',
       'Use variant="nav" for sidebar-style navigation with softer accent colors.',
@@ -887,14 +887,13 @@ export default [
     folder: 'field',
     description: 'Layout wrapper that groups a label, control, description, and error message.',
     usage: `<Field>
-  <Field.Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Field.Label>
-  <Field.Description id="hint">Use your work email.</Field.Description>
+  <Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Label>
+  <FieldDescription id="hint">Use your work email.</FieldDescription>
 </Field>`,
     notes: [
-      'Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
-      '`Field.Label` is an alias of `Label`, so the regular label styles and props apply.',
+      'Nests the control inside `Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
       'The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).',
-      '`Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.'
+      '`FieldError` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.'
     ]
   },
   {
@@ -920,7 +919,7 @@ export default [
     order: 4,
     folder: 'timeline',
     description: 'Vertical sequence of events with connecting line + dot markers.',
-    usage: `<Timeline>\n  <Timeline.Entry>\n    Jason pushed 3 commits\n    <time>2h ago</time>\n  </Timeline.Entry>\n</Timeline>`,
+    usage: `<Timeline>\n  <TimelineEntry>\n    Jason pushed 3 commits\n    <time>2h ago</time>\n  </TimelineEntry>\n</Timeline>`,
     notes: [
       'Renders as `<ol>` + `<li>` so activity feeds and audit logs stay semantic.',
       'Dot and connector line are both drawn on each entry from one `--k-timeline-x` variable (the dot radius), so they can\'t drift out of alignment.',
@@ -935,10 +934,10 @@ export default [
     order: 3,
     folder: 'tree',
     description: 'Composable tree view built from native `<details>` and `<summary>` primitives.',
-    usage: `<Tree>\n  <Tree.Group open>\n    <Tree.GroupLabel>src</Tree.GroupLabel>\n    <Tree.GroupItems>\n      <Tree.Item>index.ts</Tree.Item>\n    </Tree.GroupItems>\n  </Tree.Group>\n</Tree>`,
+    usage: `<Tree>\n  <TreeGroup open>\n    <TreeGroupLabel>src</TreeGroupLabel>\n    <TreeGroupItems>\n      <TreeItem>index.ts</TreeItem>\n    </TreeGroupItems>\n  </TreeGroup>\n</Tree>`,
     notes: [
-      'State is native via the `open` attribute on `Tree.Group`.',
-      'Nest `Tree.Group` inside `Tree.GroupItems` for deeper hierarchies.',
+      'State is native via the `open` attribute on `TreeGroup`.',
+      'Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.',
       'Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.'
     ]
   },
