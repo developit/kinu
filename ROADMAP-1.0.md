@@ -67,7 +67,9 @@ In order of impact. Each is done when every line under it is true.
 
 - CI runs lint and tests on every pull request.
 - Each interactive component has a keyboard, focus and dismissal test in Chromium, Firefox and WebKit.
+  #82, now closed, has tests to reuse.
 - axe reports 0 failures, in light and dark, and CI keeps it there.
+- Components stay usable in Windows high contrast mode. #81, now closed, has a start.
 - The dialog docs work as written. They import names the package doesn't export (#123).
 
 ### 4. API settled
@@ -87,6 +89,15 @@ In order of impact. Each is done when every line under it is true.
 
 - A release candidate has been out for two weeks with no breaking change.
 - Someone has used it on a real iPhone and in desktop Safari and Firefox.
+
+## Ideas for after 1.0
+
+Not commitments. Each closed pull request below has a starting point.
+
+- Inline pickers, such as a `DatePicker` that shows a month grid (#53).
+- `Calendar` as a real schedule view.
+- One token that scales every control (#109).
+- Arrow keys that move by position on screen (#114).
 
 ## Who does what (proposed)
 
