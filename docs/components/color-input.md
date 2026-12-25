@@ -1,20 +1,20 @@
-# Color Picker
+# Color Input
 
 Styled color swatch input that opens the native OS color picker.
 
 ## Usage
 
 ```tsx
-import {ColorPicker} from 'kinu';
+import {ColorInput} from 'kinu';
 
-<ColorPicker />
+<ColorInput />
 ```
 
 ## Exports
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| ColorPicker | Component | `<input k="color-picker">` |
+| ColorInput | Component | `<input k="color-input">` |
 
 ## Props
 
@@ -32,4 +32,4 @@ import {ColorPicker} from 'kinu';
 
 ---
 
-_Source: `src/components/color-picker/index.tsx`
+_Source: `src/components/color-input/index.tsx`

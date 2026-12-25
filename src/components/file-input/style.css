@@ -1,9 +1,9 @@
-[k="file-upload"] {
+[k="file-input"] {
   font: inherit;
   font-size: 0.875rem;
 }
 
-[k="file-upload"]::file-selector-button {
+[k="file-input"]::file-selector-button {
   margin-right: 0.75rem;
   padding: 0.25rem 0.75rem;
   border: 1px solid hsl(var(--k-input));
@@ -14,11 +14,11 @@
   cursor: pointer;
 }
 
-[k="file-upload"]::file-selector-button:hover {
+[k="file-input"]::file-selector-button:hover {
   background-color: hsl(var(--k-accent));
 }
 
-[k="file-upload"]:disabled {
+[k="file-input"]:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

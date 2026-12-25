@@ -1,20 +1,20 @@
-# File Upload
+# File Input
 
 Native file input with a styled button for selecting local files.
 
 ## Usage
 
 ```tsx
-import {FileUpload} from 'kinu';
+import {FileInput} from 'kinu';
 
-<FileUpload accept="image/*" />
+<FileInput accept="image/*" />
 ```
 
 ## Exports
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| FileUpload | Component | `<input k="file-upload">` |
+| FileInput | Component | `<input k="file-input">` |
 
 ## Props
 
@@ -34,4 +34,4 @@ import {FileUpload} from 'kinu';
 
 ---
 
-_Source: `src/components/file-upload/index.tsx`
+_Source: `src/components/file-input/index.tsx`

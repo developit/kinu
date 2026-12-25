@@ -20,7 +20,7 @@ import {
   PopoverContent,
   Tooltip,
   Separator,
-  DatePicker,
+  DateInput,
   Table,
   ScrollArea,
   Sheet,
@@ -3471,7 +3471,7 @@ function GoalsTab() {
             </div>
             <div className="form-field">
               <Label>Target Date</Label>
-              <DatePicker
+              <DateInput
                 value={newGoal.deadline}
                 onInput={(e) =>
                   setNewGoal({

@@ -172,20 +172,6 @@ export default [
     ]
   },
   {
-    slug: 'calendar',
-    title: 'Calendar',
-    section: 'Components',
-    category: 'Data Input',
-    order: 6,
-    folder: 'calendar',
-    description: 'Styled wrapper around the native `<input type="date">` element.',
-    usage: '<Calendar />',
-    notes: [
-      'Forwards every standard input attribute, defaulting type to "date".',
-      'Uses the browser\'s native date picker UI for accessibility and localisation.'
-    ]
-  },
-  {
     slug: 'card',
     title: 'Card',
     section: 'Components',
@@ -284,14 +270,14 @@ export default [
     ]
   },
   {
-    slug: 'file-upload',
-    title: 'File Upload',
+    slug: 'file-input',
+    title: 'File Input',
     section: 'Components',
     category: 'Data Input',
     order: 8,
-    folder: 'file-upload',
+    folder: 'file-input',
     description: 'Native file input with a styled button for selecting local files.',
-    usage: '<FileUpload accept="image/*" />',
+    usage: '<FileInput accept="image/*" />',
     notes: [
       'Sets type="file" for you and forwards all native input props.',
       'Use the accept prop to restrict selectable file types.',
@@ -299,42 +285,41 @@ export default [
     ]
   },
   {
-    slug: 'color-picker',
-    title: 'Color Picker',
+    slug: 'color-input',
+    title: 'Color Input',
     section: 'Components',
     category: 'Data Input',
     order: 7,
-    folder: 'color-picker',
+    folder: 'color-input',
     description: 'Styled color swatch input that opens the native OS color picker.',
-    usage: '<ColorPicker />',
+    usage: '<ColorInput />',
     notes: [
       'Sets type="color" for you and forwards all native input props.',
       'Pairs naturally with `Input` inside an `InputGroup` to show an editable hex value alongside the swatch.',
     ]
   },
   {
-    slug: 'date-picker',
-    title: 'Date Picker',
+    slug: 'date-input',
+    title: 'Date Input',
     section: 'Components',
     category: 'Data Input',
     order: 8,
-    folder: 'date-picker',
-    description: 'Styled date input that shares the same foundation as Calendar.',
-    usage: '<DatePicker />',
+    folder: 'date-input',
+    description: 'Styled date field that opens the native date picker.',
+    usage: '<DateInput />',
     notes: [
-      'Sets type="date" for you and forwards all native input props.',
-      'Pairs nicely with popovers if you need a custom calendar shell.'
+      'Sets type="date" for you and forwards all native input props.'
     ]
   },
   {
-    slug: 'time-picker',
-    title: 'Time Picker',
+    slug: 'time-input',
+    title: 'Time Input',
     section: 'Components',
     category: 'Data Input',
     order: 9,
-    folder: 'time-picker',
-    description: 'Styled time input that shares the same foundation as Date Picker.',
-    usage: '<TimePicker />',
+    folder: 'time-input',
+    description: 'Styled time input that shares the same foundation as Date Input.',
+    usage: '<TimeInput />',
     notes: [
       'Sets type="time" for you and forwards all native input props.',
       'Use the step prop to constrain selectable intervals, e.g. step={1800} for 30-minute increments.',

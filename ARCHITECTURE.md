@@ -123,9 +123,8 @@ export const Button = createSimpleComponent('button', 'button');
 - **Drawer**: Bottom sliding panel (swipe-to-dismiss on touch)
 - **DropdownMenu**: Triggered action list
 - **HoverCard**: Card shown on hover
-- **Calendar**: Date selection input
 - **Carousel**: Horizontally scrollable list
-- **DatePicker**: Simple date input
+- **DateInput**: Simple date input
 - **Typography**: Base text styles
 
 ## Philosophy

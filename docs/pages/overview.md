@@ -9,7 +9,7 @@ state, variants, and animation; JavaScript only wires up the parts the platform 
 - **Platform first.** Components wrap native elements like `<button>`, `<dialog>`, and `<details>` instead of rebuilding them.
 - **CSS as logic.** Props map to attributes that selectors read, eliminating runtime prop filtering and branching.
 - **Tiny runtime.** The entire kit ships as ~1.2 KB of JavaScript with 4 KB of CSS. There is no client-side router, store, or theme engine.
-- **Composable primitives.** Complex widgets like Dialog, Dropdown Menu, and Date Picker stitch together smaller building blocks.
+- **Composable primitives.** Complex widgets like Dialog, Dropdown Menu, and Date Input stitch together smaller building blocks.
 - **Tree-shakeable.** Import only what you need; everything is exported individually from `kinu`.
 
 ## Installing

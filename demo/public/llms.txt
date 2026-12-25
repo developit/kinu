@@ -450,16 +450,10 @@ Renders as: `<div>`
 </Carousel>
 ```
 
-#### Calendar
-Renders as: `<div>`
+#### DateInput
+Renders as: `<input type="date">`
 ```tsx
-<Calendar />
-```
-
-#### DatePicker
-Renders as: `<div>`
-```tsx
-<DatePicker />
+<DateInput />
 ```
 
 #### Combobox

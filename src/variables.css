@@ -85,7 +85,7 @@
   --k-radius-4: calc(var(--k-radius) + 4px);
 
   /* Focus appearance — used by input, textarea, select, switch, radio,
-     otp, toggle, color-picker (and the input-group wrapper):
+     otp, toggle, color-input (and the input-group wrapper):
        --k-focus-ring     box-shadow on :focus-visible
        --k-focus-border   border-color on :focus-visible
      Themes override these to restyle every input-like component at
