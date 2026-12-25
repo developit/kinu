@@ -7,10 +7,11 @@
   --k-rating-star: 1.5rem;
   --k-rating-empty: hsl(var(--k-muted-foreground) / 0.35);
   --k-rating-fill: hsl(var(--k-warning));
+  --k-rating-start: 0%;
   --k-rating-shift: -100vw;
   --k-rating-clip: inset(0 0 0 var(--k-rating-star));
   --k-rating-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.7 7.1-.6z'/%3E%3C/svg%3E")
-    0 0 / var(--k-rating-star) var(--k-rating-star) repeat-x;
+    var(--k-rating-start) 0 / var(--k-rating-star) var(--k-rating-star) repeat-x;
   -webkit-appearance: none;
   appearance: none;
   flex: none;
@@ -24,6 +25,7 @@
 }
 
 [k="rating"]:dir(rtl) {
+  --k-rating-start: 100%;
   --k-rating-shift: 100vw;
   --k-rating-clip: inset(0 var(--k-rating-star) 0 0);
 }
