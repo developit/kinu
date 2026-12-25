@@ -8,6 +8,11 @@ type RefCallbackWithCleanup<T> = (el: T) => (() => void) | void;
 type AnyRefCallback<T> = (el: T | null) => RefCleanup;
 
 declare global {
+  interface Element {
+    // Not in TypeScript's DOM library yet.
+    ariaActiveDescendantElement?: Element | null;
+    ariaControlsElements?: Element[] | null;
+  }
   interface ComponentInstance extends Component {
     /** Ref callback handed to the DOM element, bound to `$_user`. */
     $_ref?: (el: any) => void;

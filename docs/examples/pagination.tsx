@@ -7,7 +7,7 @@ import {
 
 export function Demo() {
   return (
-    <Pagination>
+    <Pagination aria-label="Pagination">
       <PaginationList>
         <PaginationItem>
           <PaginationLink aria-current="page">1</PaginationLink>

@@ -10,6 +10,9 @@ const ItemBase = createSimpleComponent<'button' | 'a', ItemOwnProps>(
     get type() {
       return this.href ? undefined : 'button';
     },
+    get 'aria-current'() {
+      return this.selected;
+    },
   },
 );
 

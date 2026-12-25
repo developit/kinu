@@ -9,7 +9,7 @@ import {
 export function Demo() {
   return (
     <Carousel>
-      <CarouselContent>
+      <CarouselContent role="region" aria-label="Slides">
         <CarouselItem
           style={{
             padding: '2rem',
@@ -59,21 +59,21 @@ export function Demo() {
           Slide 4
         </CarouselItem>
       </CarouselContent>
-      <CarouselPrevious>‹</CarouselPrevious>
-      <CarouselNext>›</CarouselNext>
+      <CarouselPrevious aria-label="Previous slide">‹</CarouselPrevious>
+      <CarouselNext aria-label="Next slide">›</CarouselNext>
     </Carousel>
   );
 }
 
 export const code = `<Carousel>
-  <CarouselContent>
+  <CarouselContent role="region" aria-label="Slides">
     <CarouselItem>Slide 1</CarouselItem>
     <CarouselItem>Slide 2</CarouselItem>
     <CarouselItem>Slide 3</CarouselItem>
     <CarouselItem>Slide 4</CarouselItem>
   </CarouselContent>
-  <CarouselPrevious>‹</CarouselPrevious>
-  <CarouselNext>›</CarouselNext>
+  <CarouselPrevious aria-label="Previous slide">‹</CarouselPrevious>
+  <CarouselNext aria-label="Next slide">›</CarouselNext>
 </Carousel>`;
 
 export default {Demo, code};

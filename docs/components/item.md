@@ -36,6 +36,7 @@ import {Item} from 'kinu';
 
 ## Notes
 
+- Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.
 - Renders as `<button>` by default, or `<a>` when href is provided.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
 - Also available as `.Item` on parent components (e.g. `DropdownMenu.Item`).

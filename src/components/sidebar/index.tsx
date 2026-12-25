@@ -7,6 +7,7 @@ import './style.css';
  * ancestor. Modally at small sizes (CSS sets --modal there), otherwise by
  * flipping `hidden`. Capture phase, so a consumer's own onClick stays theirs. */
 export const SidebarTrigger = createSimpleComponent<'button', SidebarTriggerOwnProps>('sidebar-trigger', 'button', {
+  type: 'button',
   onClickCapture(e) {
     const id = e.currentTarget.getAttribute('commandfor');
     let sidebar = id ? document.getElementById(id) : null;

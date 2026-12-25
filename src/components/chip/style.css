@@ -15,17 +15,15 @@
   border: 1px solid transparent;
   background-color: hsl(var(--k-secondary));
   color: hsl(var(--k-secondary-foreground));
-  cursor: pointer;
   user-select: none;
+}
+
+button[k="chip"] {
+  cursor: pointer;
 }
 
 [k="chip"]:hover {
   background-color: hsl(var(--k-secondary-hover));
-}
-
-[k="chip"]:focus-visible {
-  outline: 2px solid hsl(var(--k-ring));
-  outline-offset: 2px;
 }
 
 [k="chip"][selected] {
@@ -72,8 +70,13 @@
 
 /* Chip button: small inline circular icon respecting chip padding + gap */
 [k="chip-button"] {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
   background: hsl(0 0% 0% / 0.15);
-  font-size: 1em;
+  font: inherit;
   line-height: normal;
   width: 1.5em;
   height: 1.5em;

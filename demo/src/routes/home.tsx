@@ -180,7 +180,7 @@ export default function Home() {
             <Badge variant="outline" class="kh-code-label">
               You write
             </Badge>
-            <ScrollArea class="kh-code-scroll">
+            <ScrollArea class="kh-code-scroll" role="region" aria-label="Code" tabIndex={0}>
               <pre class="kh-hljs">
                 <code
                   dangerouslySetInnerHTML={{
@@ -194,7 +194,7 @@ export default function Home() {
             <Badge variant="outline" class="kh-code-label">
               The browser sees
             </Badge>
-            <ScrollArea class="kh-code-scroll">
+            <ScrollArea class="kh-code-scroll" role="region" aria-label="Code" tabIndex={0}>
               <pre class="kh-hljs">
                 <code
                   dangerouslySetInnerHTML={{
@@ -1204,8 +1204,8 @@ export function EditProfile() {
       </Dialog.Trigger>
       <Dialog.Content>
         <Field>
-          <Field.Label>Display name</Field.Label>
-          <Input defaultValue="Jason" required />
+          <Field.Label htmlFor="display-name">Display name</Field.Label>
+          <Input id="display-name" defaultValue="Jason" required />
         </Field>
         <Dialog.Close>
           <Button>Save</Button>
@@ -1237,12 +1237,12 @@ export function NewPost() {
       toast.show('Post published', {icon: '✓'});
     }}>
       <Field>
-        <Field.Label>Title</Field.Label>
-        <Input name="title" placeholder="On silk and software" required />
+        <Field.Label htmlFor="post-title">Title</Field.Label>
+        <Input id="post-title" name="title" placeholder="On silk and software" required />
       </Field>
       <Field>
-        <Field.Label>Audience</Field.Label>
-        <Select name="audience" defaultValue="subscribers">
+        <Field.Label htmlFor="post-audience">Audience</Field.Label>
+        <Select id="post-audience" name="audience" defaultValue="subscribers">
           <option value="subscribers">Subscribers</option>
           <option value="team">Team only</option>
           <option value="public">Public</option>
@@ -1272,7 +1272,7 @@ function HeroPlayground() {
             {lineCount} lines
           </Badge>
         </header>
-        <ScrollArea class="kh-playground-code">
+        <ScrollArea class="kh-playground-code" role="region" aria-label="Code" tabIndex={0}>
           <pre class="kh-hljs">
             <code
               dangerouslySetInnerHTML={{__html: highlighted}}
@@ -1305,12 +1305,12 @@ function NewPost() {
       }}
     >
       <Field>
-        <Field.Label>Title</Field.Label>
-        <Input name="title" placeholder="On silk and software" required />
+        <Field.Label htmlFor="post-title">Title</Field.Label>
+        <Input id="post-title" name="title" placeholder="On silk and software" required />
       </Field>
       <Field>
-        <Field.Label>Audience</Field.Label>
-        <Select name="audience" defaultValue="subscribers">
+        <Field.Label htmlFor="post-audience">Audience</Field.Label>
+        <Select id="post-audience" name="audience" defaultValue="subscribers">
           <option value="subscribers">Subscribers</option>
           <option value="team">Team only</option>
           <option value="public">Public</option>
@@ -1737,8 +1737,8 @@ function DateRangePreview() {
 
       <div class="kh-trip-dates">
         <Field>
-          <Field.Label>Check-in</Field.Label>
-          <DateInput
+          <Field.Label htmlFor="check-in">Check-in</Field.Label>
+          <DateInput id="check-in"
             value={checkIn}
             onInput={(e) =>
               setCheckIn((e.target as HTMLInputElement).value)
@@ -1746,8 +1746,8 @@ function DateRangePreview() {
           />
         </Field>
         <Field>
-          <Field.Label>Check-out</Field.Label>
-          <DateInput
+          <Field.Label htmlFor="check-out">Check-out</Field.Label>
+          <DateInput id="check-out"
             value={checkOut}
             onInput={(e) =>
               setCheckOut((e.target as HTMLInputElement).value)
@@ -1757,8 +1757,8 @@ function DateRangePreview() {
       </div>
 
       <Field>
-        <Field.Label>Guests</Field.Label>
-        <Input
+        <Field.Label htmlFor="guests">Guests</Field.Label>
+        <Input id="guests"
           type="number"
           min={1}
           max={12}
@@ -1929,7 +1929,7 @@ function InboxPreview() {
         </span>
         <Popover>
           <PopoverTrigger>
-            <button class="kh-account-trigger" type="button" aria-label="Account">
+            <button class="kh-account-trigger" type="button">
               <Avatar size="sm">JM</Avatar>
               <span class="kh-account-name">Jason</span>
               <span class="kh-account-chev" aria-hidden>▾</span>
@@ -2110,14 +2110,14 @@ function SettingsProfile() {
           <Avatar size="lg">JM</Avatar>
         )}
         <Field>
-          <Field.Label>Avatar</Field.Label>
-          <FileInput accept="image/*" onChange={onPickAvatar} />
+          <Field.Label htmlFor="avatar">Avatar</Field.Label>
+          <FileInput id="avatar" accept="image/*" onChange={onPickAvatar} />
         </Field>
       </div>
       <Field>
-        <Field.Label>Email</Field.Label>
+        <Field.Label htmlFor="email">Email</Field.Label>
         <InputGroup>
-          <Input value={email} disabled />
+          <Input id="email" value={email} disabled />
           <Button type="button" variant="outline">
             Verify
           </Button>
@@ -2204,8 +2204,8 @@ function SettingsTheme() {
   return (
     <TabPanel class="kh-settings-panel">
       <Field>
-        <Field.Label>Primary color</Field.Label>
-        <ColorInput
+        <Field.Label htmlFor="primary-color">Primary color</Field.Label>
+        <ColorInput id="primary-color"
           value={color}
           onInput={(e) => setColor((e.target as HTMLInputElement).value)}
         />
@@ -2257,6 +2257,7 @@ function SettingsPlan() {
       </ToggleGroup>
       <Label class="kh-settings-annual">
         <Switch
+          aria-label="Annual billing"
           checked={annual}
           onInput={(e) =>
             setAnnual((e.target as HTMLInputElement).checked)
@@ -2266,10 +2267,11 @@ function SettingsPlan() {
         {annual && <Badge variant="outline">15% off</Badge>}
       </Label>
       <Field>
-        <Field.Label>
+        <Field.Label htmlFor="seats">
           Seats: <strong>{seats}</strong>
         </Field.Label>
         <Slider
+          id="seats"
           min={1}
           max={50}
           value={seats}
