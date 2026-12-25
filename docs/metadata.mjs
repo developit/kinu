@@ -143,7 +143,7 @@ export default [
     usage: '<Button variant="outline">Action</Button>',
     notes: [
       'Buttons default to type="button". Set type="submit" for form submission. Pair loading with disabled to prevent keyboard activation too.',
-      'Supports size attributes (sm, md, lg, icon) controlled purely with CSS.'
+      'Supports size attributes (sm, lg, icon) controlled purely with CSS.'
     ]
   },
   {

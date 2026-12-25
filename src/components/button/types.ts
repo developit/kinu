@@ -21,7 +21,7 @@ export type ButtonVariant =
 /**
  * Size presets supported by Button.
  */
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+export type ButtonSize = 'sm' | 'lg' | 'icon';
 
 export interface ButtonOwnProps extends BaseProps {
   /**
@@ -31,8 +31,7 @@ export interface ButtonOwnProps extends BaseProps {
   variant?: ButtonVariant | null;
 
   /**
-   * Size preset for the button.
-   * @default 'md'
+   * Size preset for the button. Omit it for the default size.
    */
   size?: ButtonSize | null;
 

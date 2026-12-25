@@ -88,7 +88,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 ## Actions
 
-- [Button](https://kinu.sh/docs/button) Use for actions or pass `href` for navigation. `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input'` `size?: 'sm' | 'md' | 'lg' | 'icon'`
+- [Button](https://kinu.sh/docs/button) Use for actions or pass `href` for navigation. `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input'` `size?: 'sm' | 'lg' | 'icon'`
 - [Item, ItemField](https://kinu.sh/docs/item) Generic selectable item for lists, menus, comboboxes, and more. `variant?: 'destructive'`
 - [Dialog, DialogTrigger, DialogContent, DialogClose](https://kinu.sh/docs/dialog) Composable modal built on the native `<dialog>` element.
 - [Drawer, DrawerTrigger, DrawerContent, DrawerClose](https://kinu.sh/docs/drawer) Bottom sheet style overlay with trigger and close helpers.
@@ -132,7 +132,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Label](https://kinu.sh/docs/label) Typography-aligned label component for form controls.
 - [TimeInput](https://kinu.sh/docs/time-input) Styled time input that shares the same foundation as Date Input.
 - [Textarea](https://kinu.sh/docs/textarea) Native multiline text input.
-- [Toggle](https://kinu.sh/docs/toggle) ARIA-pressed aware button for on/off interactions. `size?: 'sm' | 'md' | 'lg'`
+- [Toggle](https://kinu.sh/docs/toggle) ARIA-pressed aware button for on/off interactions. `size?: 'sm' | 'lg'`
 - [ToggleGroup](https://kinu.sh/docs/toggle-group) Container that lets Toggle buttons coordinate pressed state.
 
 ## Feedback
