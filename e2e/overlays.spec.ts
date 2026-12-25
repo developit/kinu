@@ -70,7 +70,7 @@ test('dialog: `open` controls it, and closing it reports back', async ({page}) =
 test('alert dialog: needs an answer, but Escape is one', async ({page}) => {
   await open(page, 'alert-dialog');
   const trigger = button(page, 'Open Alert Dialog');
-  const dialog = page.getByRole('dialog');
+  const dialog = page.locator('[k="dialog-content"]');
   await trigger.click();
   await page.mouse.click(5, 5);
   await expect(dialog).toBeVisible();

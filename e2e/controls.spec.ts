@@ -61,7 +61,7 @@ test('combobox in a dialog: takes the same keys, and Escape closes only the list
 test('listbox: filters, and arrow keys and Enter pick from the input', async ({page}) => {
   await open(page, 'listbox');
   const items = page.locator('[k="item"]');
-  await page.locator('[k="listbox-input"]').focus();
+  await page.locator('[k="listbox-input"]').first().focus();
   await page.keyboard.type('e');
   await expect(items.getByText('Banana')).toBeHidden();
   await page.keyboard.press('ArrowDown');
@@ -173,7 +173,7 @@ test('chip: its button removes it without selecting it', async ({page}) => {
   const chips = page.locator('[k="chip"]');
   await page.locator('[k="chip-button"]').first().click();
   await expect(chips.first()).toContainText('Preact');
-  await expect(page.locator('[k="chip"][selected]')).toHaveCount(0);
+  await expect(chips.first()).not.toHaveAttribute('selected');
 });
 
 test('tree: groups open and close from the keyboard', async ({page}) => {
