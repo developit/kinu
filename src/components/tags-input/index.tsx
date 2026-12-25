@@ -17,12 +17,10 @@ import './style.css';
 // - ←/→ move between Tags; Backspace, Delete and Space remove one.
 function onKeyDown(e: KeyboardEvent) {
   const t = e.target as HTMLInputElement;
-  // Shorthand for the key names: Backspace or ArrowLeft here, Delete,
-  // ArrowRight or Space below, then any arrow.
-  const back = /ksp|wL/.test(e.key);
-  if (t.checked ? back || /ete|wR| /.test(e.key) : back && !t.value && !e.repeat) {
+  const back = /Backspace|ArrowLeft/.test(e.key);
+  if (t.checked ? back || /Delete|ArrowRight| /.test(e.key) : back && !t.value && !e.repeat) {
     e.preventDefault();
-    const remove = t.checked && !/w/.test(e.key);
+    const remove = t.checked && !/Arrow/.test(e.key);
     (((back ? t.previousElementSibling : t.nextElementSibling) || (remove && t.nextElementSibling) || t) as HTMLElement).focus();
     if (remove) t.click();
   }
