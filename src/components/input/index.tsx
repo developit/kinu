@@ -1,19 +1,15 @@
-import type {JSX} from 'preact';
-import {createSimpleComponent} from '../../lib/create-simple-component';
-import type {InputOwnProps} from './types';
+import type {InputProps} from './types';
 import './style.css';
 
-export const Input = createSimpleComponent<'input', InputOwnProps>(
-  'input',
-  'input',
-  {
-    get autoComplete() {
-      const t = (this as {type?: string}).type;
-      return t === 'email' || t === 'tel'
-        ? t
-        : t === 'password'
-          ? 'current-password'
-          : undefined;
-    },
-  } as Partial<JSX.IntrinsicElements['input']>,
-);
+export const Input = (props: InputProps) => {
+  const {type} = props;
+  return (
+    <input
+      autoComplete={
+        type === 'email' || type === 'tel' ? type : type === 'password' ? 'current-password' : undefined
+      }
+      {...(props as object)}
+      k="input"
+    />
+  );
+};

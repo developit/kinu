@@ -4,10 +4,10 @@ A hyper-minimal UI toolkit that feels like a Preact UI toolkit, but is actually 
 
 ## Why kinu?
 
-- **🚀 Tiny Bundle**: ~5KB JS + ~6KB CSS for all components
+- **🚀 Tiny Bundle**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **⚡ Zero Re-renders**: No state, direct DOM reactions via native `commandFor` (polyfill included!)
 - **🌐 Platform-Native**: Uses `<dialog>`, anchor positioning, form validation, etc
-- **📦 Tree-Shakeable**: Import only what you use (though at 5kb who cares)
+- **📦 Tree-Shakeable**: Import only what you use (`Button` alone is 142 bytes of JS)
 - **🎨 Beautiful and themeable**: Override styles for components or define your own
 
 ## Screenshots
@@ -27,6 +27,7 @@ pnpm add kinu
 ```
 
 ```tsx
+import 'kinu/style.css';
 import { Button, Dialog, Input } from 'kinu';
 
 function App() {
@@ -40,9 +41,10 @@ function App() {
         <Dialog.Trigger>
           <Button>Open Dialog</Button>
         </Dialog.Trigger>
-        <Dialog.Content>
+        <Dialog.Content aria-label="Hello World">
           <h2>Hello World</h2>
-          <Input placeholder="Type something..." />
+          <Input aria-label="Message" placeholder="Type something..." />
+          <Dialog.Close><Button>Close</Button></Dialog.Close>
         </Dialog.Content>
       </Dialog>
     </>
@@ -57,7 +59,22 @@ Check out the [live demo](https://kinu.sh) to see all components in action.
 ## Documentation
 
 - [Architecture Overview](./ARCHITECTURE.md) - Technical details and design decisions
-- [Component Reference](./docs/components.md) - Complete component API documentation
+- [Component reference](https://kinu.sh/docs)
+- [llms.txt](./demo/public/llms.txt) for setup, common patterns and a linked index
+- [llms-full.txt](./demo/public/llms-full.txt) for offline use with examples, props and styling
+
+### Updating docs
+
+Edit descriptions, example JSX and usage notes in [docs/metadata.mjs](./docs/metadata.mjs).
+Edit foundation guides and Toast in [docs/pages](./docs/pages). The generator reads
+public imports from `src/index.ts`, attached components from their TypeScript signatures
+and prop descriptions and defaults from JSDoc. Keep each TSX block self-contained.
+The demo's interactive examples live separately in `docs/examples`.
+
+Run `pnpm run docs` and commit the resulting component pages, manifest and both text files.
+`pnpm docs:check` checks examples against source and fails on stale files without writing.
+After `pnpm build`, run `pnpm docs:check --dist` to check against the built package.
+The demo regenerates docs at startup and before production builds.
 
 ## Development
 

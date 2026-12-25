@@ -1,35 +1,33 @@
 # Input
 
-Text input with size, tone, and invalid states handled in CSS.
+Text input with size and invalid states handled in CSS.
 
 ## Usage
 
 ```tsx
 import {Input} from 'kinu';
 
-<Input placeholder="Email" type="email" />
+<Input aria-label="Email" placeholder="Email" type="email" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Input | Text input field | `<input k="input">` |
+### Input
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | `InputSize` | 'md' | Size preset for the input field. |
-| invalid | `boolean` | — | Marks the input as invalid for styling purposes. |
-| value | `string | number | readonly string[] | undefined` | — | Input value. |
-| type | `string | undefined` | — | Input type attribute. |
-| placeholder | `string` | — | Placeholder text for the input. |
-| onInput | `(event: InputEvent) => void` | — | Change handler for controlled inputs. |
-| onBlur | `(event: FocusEvent) => void` | — | Blur handler. |
-| onFocus | `(event: FocusEvent) => void` | — | Focus handler. |
-| disabled | `boolean` | — | Disables interactions and applies disabled styling. |
-| name | `string` | — | Input name attribute used for form submissions. |
+| `size?` | `'sm' \| 'lg'` | 'md' | Size preset for the input field. |
+| `invalid?` | `boolean` | — | Marks the input as invalid for styling purposes. |
+| `value?` | `native input.value` | — | Input value. |
+| `type?` | `native input.type` | — | Input type attribute. |
+| `placeholder?` | `string` | — | Placeholder text for the input. |
+| `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
+| `onBlur?` | `native input.onBlur` | — | Blur handler. |
+| `onFocus?` | `native input.onFocus` | — | Focus handler. |
+| `disabled?` | `boolean` | — | Disables interactions and applies disabled styling. |
+| `name?` | `string` | — | Input name attribute used for form submissions. |
 
 ## Notes
 
@@ -38,4 +36,4 @@ import {Input} from 'kinu';
 
 ---
 
-_Source: `src/components/input/index.tsx`
+_Source: `src/components/input/index.tsx`_

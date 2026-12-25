@@ -1,38 +1,36 @@
 # Select
 
-Styled native `<select>` element with size variants.
+Native select with option children.
 
 ## Usage
 
 ```tsx
 import {Select} from 'kinu';
 
-<Select>
+<Select aria-label="Quantity">
   <option>One</option>
 </Select>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Select | Dropdown selection | `<select k="select">` |
+### Select
 
-## Props
+Renders a `<select>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Current selected value. |
-| onChange | `(event: Event) => void` | — | Change handler for controlled selects. |
-| disabled | `boolean` | — | Disable the select input. |
-| multiple | `boolean` | — | Native multiple selection toggle. |
-| size | `number` | — | Number of visible options when using native size. |
+| `value?` | `native select.value` | — | Current selected value. |
+| `onChange?` | `native select.onChange` | — | Change handler for controlled selects. |
+| `disabled?` | `boolean` | — | Disable the select input. |
+| `multiple?` | `boolean` | — | Native multiple selection toggle. |
+| `size?` | `number` | — | Number of visible options when using native size. |
 
 ## Notes
 
-- Leverages the platform picker on touch devices; where `appearance: base-select` is supported, kinu themes the picker itself and renders it as a bottom sheet on screens ≤640px.
+- Leverages the platform picker on touch devices; where `appearance: base-select` is supported, Kinu themes the picker, opens it with the selected option over the control and uses large rows on phones.
 - Supports native multiple and size attributes.
 
 ---
 
-_Source: `src/components/select/index.tsx`
+_Source: `src/components/select/index.tsx`_

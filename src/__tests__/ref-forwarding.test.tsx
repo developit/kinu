@@ -28,35 +28,15 @@ function scratch() {
   return el;
 }
 
-/** No defaults, no internal ref: the caller's ref goes straight to the DOM. */
 const Plain = createSimpleComponent<'div', object>('plain', 'div');
-/** Defaults, but still no internal ref of its own. */
 const WithDefaults = createSimpleComponent<'div', object>('with-defaults', 'div', {
   tabIndex: -1,
 });
-
-const internal: {attached: unknown[]; detached: number} = {attached: [], detached: 0};
-/** The proxying path: the component has a ref handler of its own to merge. */
-const WithInternalRef = createSimpleComponent<'div', object>(
-  'with-internal',
-  'div',
-  undefined,
-  (el) => {
-    // Component-internal refs are typed `(el: T) => …` and dereference `el`
-    // freely, so they must never be handed null.
-    if (!el) throw new Error('internal ref called without an element');
-    internal.attached.push(el);
-    return () => {
-      internal.detached++;
-    };
-  },
-);
 
 describe('createSimpleComponent ref forwarding', () => {
   const variants: Array<[string, typeof Plain]> = [
     ['plain', Plain],
     ['with defaultProps', WithDefaults],
-    ['with an internal ref', WithInternalRef],
   ];
   for (const [label, C] of variants) {
     describe(label, () => {
@@ -165,44 +145,6 @@ describe('createSimpleComponent ref forwarding', () => {
     });
   }
 
-  it('runs the component internal ref alongside the caller ref', () => {
-    const root = scratch();
-    internal.attached = [];
-    internal.detached = 0;
-    const ref: Obj<HTMLDivElement> = {current: null};
-    render(<WithInternalRef ref={ref} />, root);
-    expect(internal.attached).toHaveLength(1);
-    expect(internal.attached[0]).toBe(ref.current);
-    render(null, root);
-    expect(internal.detached).toBe(1);
-    expect(ref.current).toBe(null);
-  });
-
-  it('runs the internal ref even when the caller passes none', () => {
-    const root = scratch();
-    internal.attached = [];
-    internal.detached = 0;
-    render(<WithInternalRef />, root);
-    expect(internal.attached).toHaveLength(1);
-    render(null, root);
-    expect(internal.detached).toBe(1);
-  });
-
-  it('gives each instance its own ref plumbing', () => {
-    const a: Obj<HTMLDivElement> = {current: null};
-    const b: Obj<HTMLDivElement> = {current: null};
-    render(
-      <div>
-        <WithInternalRef ref={a} />
-        <WithInternalRef ref={b} />
-      </div>,
-      scratch(),
-    );
-    expect(a.current).toBeInstanceOf(HTMLDivElement);
-    expect(b.current).toBeInstanceOf(HTMLDivElement);
-    expect(a.current).not.toBe(b.current);
-  });
-
   it('follows a polymorphic tag swap', () => {
     const root = scratch();
     const ref: Obj<any> = {current: null};
@@ -231,10 +173,8 @@ describe('component ref forwarding', () => {
   const cases: Array<[string, (ref: Obj<any>) => any, string]> = [
     ['Input', (ref) => <Input ref={ref} />, 'INPUT'],
     ['Item', (ref) => <Item ref={ref} />, 'BUTTON'],
-    // Item.Field and Chip.Button both install an internal ref that writes to
-    // el.onclick, so they exercise the proxying path against a real element.
     ['Item.Field', (ref) => <Item.Field ref={ref} />, 'LABEL'],
-    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'SPAN'],
+    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'BUTTON'],
     ['AspectRatio', (ref) => <AspectRatio ref={ref} ratio="16 / 9" />, 'DIV'],
     ['Avatar', (ref) => <Avatar ref={ref} alt="a" />, 'IMG'],
     ['Dialog.Content', (ref) => <Dialog.Content ref={ref} />, 'DIALOG'],

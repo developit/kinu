@@ -1,25 +1,12 @@
 # Typography
 
-Typography in kinu is delivered as CSS utility classes rather than components. Import the stylesheet once and use native HTML
-elements for headings, paragraphs, and muted text.
+The shared `kinu/style.css` stylesheet includes heading weights, paragraph margins and list spacing. Use semantic headings in document order. Wrap long-form content in Prose for richer article styles.
 
-```ts
-import 'kinu/components/typography/style.css';
+```tsx
+import {Prose} from 'kinu';
+
+<Prose>
+  <h1>Release notes</h1>
+  <p style={{color: 'hsl(var(--k-muted-foreground))'}}>Updated today</p>
+</Prose>
 ```
-
-The stylesheet defines attribute selectors and utility classes such as:
-
-- `[k="lead"]` — larger paragraph text for intros.
-- `[k="muted"]` — subdued foreground color for secondary text.
-- `[k="small"]` — small print text.
-
-Because the CSS targets attributes, you can opt in without extra JavaScript:
-
-```html
-<h1 k="h1">Page title</h1>
-<p k="lead">Short blurb that introduces the section.</p>
-<p k="muted">Secondary information.</p>
-```
-
-Use semantic HTML elements wherever possible. The typography CSS simply layers design tokens and spacing on top of the elements
-you already write.

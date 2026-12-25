@@ -1,33 +1,33 @@
-import {createSimpleComponent} from '../../lib/create-simple-component';
-import type {ItemFieldOwnProps, ItemOwnProps} from './types';
+import type {ItemFieldProps, ItemProps} from './types';
 import './style.css';
 
-const ItemBase = createSimpleComponent<'button' | 'a', ItemOwnProps>(
-  'item',
-  (props) => (props.href ? 'a' : 'button'),
-  {
-    tabIndex: -1,
-    get type() {
-      return this.href ? undefined : 'button';
-    },
-  },
-);
+const ItemBase = (props: ItemProps) => {
+  const Tag = (props.href ? 'a' : 'button') as 'button';
+  return (
+    <Tag
+      type={props.href ? undefined : 'button'}
+      tabIndex={-1}
+      aria-current={props.selected}
+      {...(props as object)}
+      k="item"
+    />
+  );
+};
 
-function stop(e: MouseEvent) {
-  e.stopPropagation();
-}
-
-const ItemField = createSimpleComponent<'label', ItemFieldOwnProps>(
-  'item',
-  'label',
-  {tabIndex: -1},
-  (el: HTMLLabelElement) => {
-    // Prevent clicks from reaching document-level commandClickHandler,
-    // which would otherwise close the surrounding DropdownMenu/ContextMenu
-    // (the dialog has command="close" on itself). Native label→control
-    // activation runs on the same click event and is unaffected.
-    el.onclick = stop;
-  },
+/* The surrounding menu closes on any click that reaches the document, because
+ * its dialog has command="close". Native label→control activation runs on the
+ * same click and is unaffected. */
+const ItemField = (props: ItemFieldProps) => (
+  // biome-ignore lint/a11y/noLabelWithoutControl: the control is one of its children
+  <label
+    tabIndex={-1}
+    {...props}
+    k="item"
+    onClick={(e) => {
+      e.stopPropagation();
+      props.onClick?.(e);
+    }}
+  />
 );
 
 type ItemComponent = typeof ItemBase & {Field: typeof ItemField};

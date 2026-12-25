@@ -15,12 +15,15 @@ import {Timeline} from 'kinu';
 </Timeline>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Timeline | Timeline container | — |
-| Timeline.Entry | Timeline event | `<li k="timeline-entry">` |
+### Timeline
+
+Renders an `<ol>`.
+
+### Timeline.Entry
+
+Renders a `<li>`.
 
 ## Notes
 
@@ -30,4 +33,4 @@ import {Timeline} from 'kinu';
 
 ---
 
-_Source: `src/components/timeline/index.tsx`
+_Source: `src/components/timeline/index.tsx`_

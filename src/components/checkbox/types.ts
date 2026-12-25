@@ -7,7 +7,7 @@ export interface CheckboxOwnProps {
   checked?: boolean;
 
   /**
-   * Marks the checkbox as indeterminate for styling.
+   * Optional styling hook. Set the native indeterminate DOM property separately.
    */
   'data-state'?: 'indeterminate';
 
