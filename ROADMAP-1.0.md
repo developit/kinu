@@ -19,6 +19,17 @@ call Kinu 1.0. Which new components to build is being decided in the review of #
 10. **Design lock-in is a cost.** Stated as a concern, about `Message`, `Thread` and `Composer`. Still open.
 11. **Break the API now if it helps.** Stated: Kinu has no real users, so backwards compatibility is unimportant.
 
+## Before a pull request reaches Jason
+
+Jason sets direction. Claude scrutinizes the bytes, so Jason doesn't have to reject work for them.
+
+1. **Measure.** The pull request shows gzipped JS against `main`, from the built package, for the whole library and
+   for importing one component.
+2. **Defend.** Each added byte of JS is traced to a behavior Jason wants, after a serious attempt to get it from CSS or the browser.
+3. **Delete.** A skeptical pass over the diff looks for code, props and components to remove.
+
+If the bytes can't be defended, Claude reworks or drops the change instead of asking. CSS size is reported but secondary.
+
 ## Metrics
 
 `pnpm metrics` measures the first five from the built package. Baseline is `main` at `b3961b3`.
@@ -26,7 +37,7 @@ call Kinu 1.0. Which new components to build is being decided in the review of #
 | Metric | Baseline | 1.0 target |
 | --- | ---: | ---: |
 | JS added by importing one `Button` (gzip) | 3,757 B | 350 B or less |
-| JS for every component (gzip) | 5,837 B | Grows only with Jason's approval |
+| JS for every component (gzip) | 5,837 B | Grows only for a behavior Jason wants |
 | CSS for every component (gzip) | 12,514 B | Tracked, no limit proposed |
 | WCAG A/AA failures axe finds in the docs examples | 26, in 24 of 63 examples | 0 |
 | Components missing from `llms.txt` | 18 of 64 | 0 |
@@ -34,6 +45,7 @@ call Kinu 1.0. Which new components to build is being decided in the review of #
 | Browser engines tested in CI | 0 of 3 | 3 of 3 |
 | Published size claims that are correct | 0 of 4 | 4 of 4 |
 | Open pull requests | 50 | 5 or fewer |
+| Jason's review time | Not measured | As little as possible; merged with no change requests |
 
 axe finds only some accessibility problems, so 0 is necessary and not sufficient. Some of the 26 are in the
 example rather than the component, such as an input with no label. They count because people and models copy
@@ -59,7 +71,7 @@ In order of impact. Each is done when every line under it is true.
   In a prototype, publishing one file per module and marking only CSS as having side effects took `Button`
   from 3,757 to 260 B.
 - The size benchmark measures the package, fully minified. Today it measures `src`, so it missed this.
-- CI fails when JS grows without approval.
+- CI fails when JS grows and the pull request doesn't say why.
 - Size claims in the README, architecture page, overview page and homepage come from the benchmark. They say 1.2 to 5 kB of JS
   and 4 to 6 kB of CSS. The real numbers are 5.8 and 12.5 kB.
 
@@ -78,7 +90,7 @@ In order of impact. Each is done when every line under it is true.
   well as new work.
 - Names say what a component is: `*Input` is a form field, which may open a picker, and `*Picker` is the picker UI
   rendered inline. Today `DatePicker`, `TimePicker` and `ColorPicker` are all form fields, and nothing renders inline.
-- `Calendar` is a real schedule view (month, week, day, agenda) or isn't exported. Today it is a date input.
+- `Calendar` isn't exported until it is a real schedule view (month, week, day, agenda), after 1.0. Today it is a date input.
 - One rule for compound parts. Today `Popover` exports both `Popover.Trigger` and `PopoverTrigger`, and `Dialog` only `Dialog.Trigger`.
 - Every prop Kinu adds is kept or removed on purpose.
 - `llms.txt` is generated, so it can't drift.
@@ -104,10 +116,10 @@ Not commitments. Each closed pull request below has a starting point.
 Once a week, Claude measures the metrics, updates the dashboard, takes the top unblocked item above, and
 opens at most one pull request for it. It opens none while three of its own are waiting for review.
 
-**Claude does alone:** measure, update the dashboard, fix its own pull requests, and rebase the ones it opened.
+**Claude does alone:** make choices that are easy to reverse and note them in the pull request, measure, update the dashboard, fix its own pull requests, and rebase the ones it opened.
 
-**Jason decides:** merging, publishing to npm, any new, changed or removed API, any JS growth, dropping a browser, and
-closing someone's pull request.
+**Jason decides:** merging, publishing to npm, major API or design direction, dropping a browser, and closing someone's
+pull request.
 
 **What Jason gets:** one message a week with the decisions waiting, each with a recommendation, and nothing
 when there are none.
