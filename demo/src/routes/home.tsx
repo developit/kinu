@@ -483,9 +483,6 @@ function NowPlayingPreview() {
           min={0}
           max={total}
           value={position}
-          // Slider only updates its --progress CSS var on the input event;
-          // pin it from React so auto-progress repaints the green fill too.
-          style={`--progress: ${(position / total) * 100}%`}
           onInput={(e) =>
             setPosition(Number((e.target as HTMLInputElement).value))
           }
