@@ -67,7 +67,7 @@ In order of impact. Each is done when every line under it is true.
 ### 2. As small as promised
 
 - Importing one component from the published package brings in only that component. Done on `main` in #157, which took
-  `Button` from 3,757 to 260 B. It reaches npm with 0.4.0.
+  `Button` from 3,757 to 260 B, and #160 takes it to 142 B. It reaches npm with 0.4.0.
 - Published sizes are measured from the package, fully minified. `pnpm metrics` does this; `benchmarks/size` measures `src`.
 - CI fails when the built package's JS grows. Raising the limit is part of the diff, so it has to be explained.
 - Size claims in the README, docs and homepage come from the built package: about 6 kB of JS and 16 kB of CSS. Done in #162.

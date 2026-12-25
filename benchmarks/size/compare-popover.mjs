@@ -25,13 +25,14 @@ async function measure(name, code, external) {
       rollupOptions: {input, preserveEntrySignatures: 'strict', external},
     },
   });
-  const packages = new Set(
+  const dependencies = new Set(
     Object.keys(output[0].modules)
       .map((id) => id.match(/.*node_modules\/((?:@[^/]+\/)?[^/]+)/)?.[1])
       .filter(Boolean),
   );
+  dependencies.delete('@radix-ui/react-popover');
   const {length} = gzipSync(output[0].code, {level: 9});
-  console.log(`${name}: ${length} B gzip, ${packages.size} npm packages`);
+  console.log(`${name}: ${length} B gzip, ${dependencies.size} dependencies`);
 }
 
 try {

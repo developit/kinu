@@ -19,7 +19,7 @@ demo/               # Demo application
 
 ## Key Features
 
-- **Tiny Bundle**: ~1.2KB JS + 4KB CSS for all components
+- **Tiny Bundle**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **Zero Runtime Overhead**: Pure prop forwarding, no abstractions
 - **Platform-Native**: Uses HTML5 `<dialog>`, form validation, CSS custom properties
 - **Tree-Shakeable**: Import only what you use
