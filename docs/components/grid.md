@@ -31,7 +31,7 @@ with the `--k-grid-min` custom property for arbitrary values. |
 ## Notes
 
 - CSS-only: renders a `<div k="grid">` using `repeat(auto-fit, minmax(...))`. Zero JavaScript.
-- By default it fits as many columns as will hold the `min` width (presets `xs`–`xl`, default `md` = 16rem); override arbitrarily with the `--k-grid-min` custom property.
+- By default it fits as many columns as will hold the `min` width (presets `xs`–`xl`, default `md` = 16rem); for any other width, set `--k-grid-min` on the Grid itself.
 - Pass `cols={3}` for a fixed equal-column grid instead of the responsive behaviour.
 
 ---

@@ -85,7 +85,7 @@ kinu deliberately adopts cutting-edge platform features (native `command`/`comma
 2. **Detect, then enhance.** Prefer native capability detection over version sniffing. The commands polyfill is the model: `installCommands()` no-ops when the browser already implements the API (`if ('commandFor' in HTMLButtonElement.prototype) return;`), so native support wins and the shim contributes nothing.
 3. **SSR-safe by construction.** No module-level access to `document`/`window`; guard any DOM work with `typeof document === 'undefined'` (as `installCommands()` does). Every component must pass the SSR smoke test — render under `preact-render-to-string` without throwing.
 4. **Document the baseline.** When a component depends on a feature newer than Baseline, state the minimum browser versions in its docs `notes` (see ProgressRing's typed-`attr()` note and Textarea's `field-sizing` fallback note).
-5. **No polyfill bloat by default.** The only shipped shim is the tiny, on-demand `command`/`commandfor` polyfill. Do not add JavaScript to back-fill a CSS feature; prefer an `@supports` fallback. Any new platform shim must be justified against the size budget in [`ROADMAP.md`](./ROADMAP.md).
+5. **No polyfill bloat by default.** The only shipped shim is the tiny, on-demand `command`/`commandfor` polyfill. Do not add JavaScript to back-fill a CSS feature; prefer an `@supports` fallback. Any new platform shim must be justified by behaviour that CSS can't provide.
 
 ### Singletons & the Command Model
 

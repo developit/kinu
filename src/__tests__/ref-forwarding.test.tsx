@@ -13,14 +13,10 @@ import {
   CarouselPrevious,
 } from '../components/carousel';
 import {Chip} from '../components/chip';
-import {Command} from '../components/command';
 import {Dialog} from '../components/dialog';
 import {Drawer} from '../components/drawer';
-import {Form} from '../components/form';
 import {Input} from '../components/input';
 import {Item} from '../components/item';
-import {NumberField} from '../components/number-field';
-import {PasswordInput} from '../components/password-input';
 import {Popover, PopoverContent, PopoverTrigger} from '../components/popover';
 import {Sheet} from '../components/sheet';
 
@@ -245,10 +241,6 @@ describe('component ref forwarding', () => {
     ['Drawer.Content', (ref) => <Drawer.Content ref={ref} />, 'DIALOG'],
     ['Sheet.Content', (ref) => <Sheet.Content ref={ref} />, 'DIALOG'],
     ['Popover.Content', (ref) => <PopoverContent ref={ref} />, 'DIALOG'],
-    ['Command', (ref) => <Command ref={ref} />, 'DIALOG'],
-    ['Form', (ref) => <Form ref={ref} />, 'FORM'],
-    ['NumberField', (ref) => <NumberField ref={ref} />, 'INPUT'],
-    ['PasswordInput', (ref) => <PasswordInput ref={ref} />, 'INPUT'],
     ['CarouselPrevious', (ref) => <CarouselPrevious ref={ref} />, 'BUTTON'],
     ['CarouselNext', (ref) => <CarouselNext ref={ref} />, 'BUTTON'],
     [

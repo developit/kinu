@@ -23,7 +23,7 @@ import {Stepper} from 'kinu';
 ## Notes
 
 - Pure CSS: renders `<ol k="steps">` + `<li k="step">`. Markers are auto-numbered with CSS counters and joined by line connectors. Zero JavaScript.
-- `Stepper.Step` takes `state` (`upcoming` / `current` / `complete`): complete shows a check on a filled marker, current outlines it in the primary color.
+- `Stepper.Step` takes `state` (`upcoming` / `current` / `complete`): complete shows a check on a filled marker, current outlines it in the primary color. Add `aria-current="step"` to the current one for screen readers.
 - Distinct from `Timeline` (vertical event feed) and `Progress` (continuous bar).
 
 ---

@@ -109,22 +109,6 @@ Colors are stored as space-separated `h s l` triplets (not finished colors) so c
 `hsl(var(--k-primary) / 0.15)`. Keep that format when overriding, and derive related shades from a base where it helps —
 e.g. `--k-primary-soft: var(--k-primary) / 0.15`.
 
-## Preset Themes
-
-Two ready-made brand palettes ship as standalone stylesheets. Import one after the base styles to recolor the whole library
-(light and dark both covered):
-
-```ts
-import 'kinu/style.css';
-import 'kinu/themes/violet.css'; // or 'kinu/themes/emerald.css'
-```
-
-Then opt in with `<html data-theme="violet">` (or on any subtree).
-
-Each preset overrides only the brand tokens (`--k-primary*`, `--k-ring`), so everything else — surfaces, semantic colors,
-spacing — stays consistent. Copy one as a starting point for your own brand: it is just a handful of token declarations across
-the light, system-dark, and explicit-dark scopes.
-
 ## Density, RTL & High Contrast
 
 **Density.** Control and row sizes come from the density tokens (`--k-control-h`, `--k-row-h`, …). Switch ramps with `<html data-kinu-density="sm|md|lg">`; touch devices get `lg` automatically.

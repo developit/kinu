@@ -133,50 +133,37 @@ export function installMenuShortcuts() {
 
 function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   const el = elementTarget(e.target!);
-  let container = el.closest('dialog[k]') || el.closest('[k="list"]');
-  let useFocus = true;
-  if (!container) {
-    container = el.parentNode!.querySelector('dialog[k][open]')
-      || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]')
-      || null;
-    useFocus = false;
-  }
+  // Inside a menu or list, items take real focus; from outside (a combobox or
+  // listbox input) the open list's [selected] item is a pseudo-focus.
+  let container = el.closest('dialog[k],[k="list"]');
+  const useFocus = !!container;
+  container ||=
+    (el.parentNode || el).querySelector('dialog[k][open]') || el.closest('[k="listbox"]');
   if (!container) return;
-  const selected = container.querySelector<HTMLElement>(
-    useFocus ? '[k="item"]:focus' : '[k="item"][selected]',
+  // Only the items that can be reached: not disabled, not filtered out.
+  const items = Array.from(
+    container.querySelectorAll<HTMLElement>('[k="item"]:not([disabled])'),
+  ).filter((item) => item.style.display !== 'none');
+  const index = items.findIndex((item) =>
+    useFocus ? item === document.activeElement : item.hasAttribute('selected'),
   );
-  // emulate button enter key behavior for pseudo-focused selection
-  if (e.key === 'Enter' && !useFocus) {
-    e.preventDefault();
-    selected?.click();
+  if (e.key === 'Enter') {
+    // Pseudo-focus has to emulate a button's Enter key. A Listbox input in a
+    // Dialog (a command palette) runs the first match.
+    const item = useFocus ? el.matches('[k="listbox-input"]') && items[0] : items[index];
+    if (item || !useFocus) e.preventDefault();
+    if (item) item.click();
     return;
   }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
   if (!dir) return;
   e.preventDefault();
-  if (!selected) {
-    const items = container.querySelectorAll<HTMLElement>('[k="item"]');
-    const item = items[dir > 0 ? 0 : items.length - 1];
-    if (useFocus) item?.focus();
-    else item?.toggleAttribute('selected', true);
-    return;
-  }
-  const type = selected.getAttribute('k');
-  if (!selected) return;
-  let next = selected;
-  while (
-    (next = next[
-      dir > 0 ? 'nextElementSibling' : 'previousElementSibling'
-    ] as HTMLElement)
-  ) {
-    if (next.getAttribute('k') !== type) continue;
-    if (useFocus) next.focus();
-    else {
-      selected.toggleAttribute('selected', false);
-      next!.toggleAttribute('selected', true);
-    }
-    e.preventDefault();
-    break;
+  const next = items[index < 0 && dir < 0 ? items.length - 1 : index + dir];
+  if (!next) return;
+  if (useFocus) next.focus();
+  else {
+    container.querySelector('[k="item"][selected]')?.toggleAttribute('selected', false);
+    next.toggleAttribute('selected', true);
   }
 }
 

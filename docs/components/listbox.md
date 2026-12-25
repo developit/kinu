@@ -44,7 +44,7 @@ import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
 - Selection is developer-controlled via the selected attribute on options.
 - Shares filtering logic with Combobox via the filterItems utility.
 - Unlike Combobox, the list is always visible with no dialog or popover.
-- Compose with Dialog to build a command palette.
+- Put it directly inside `Dialog.Content` for a command palette: the input gets focus, Enter runs the first match, and the arrow keys move through the rest.
 
 ---
 

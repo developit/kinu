@@ -7,22 +7,18 @@ export default () => <Button>Click me</Button>;`;
 export function Demo() {
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: '1rem'}}>
-      <Code language="tsx">
-        {snippet}
-        <Code.Copy />
-      </Code>
+      <pre>
+        <Code>{snippet}</Code>
+      </pre>
       <p>
-        Install with <Code inline>npm i kinu</Code> and import what you need.
+        Install with <Code>npm i kinu</Code> and import what you need.
       </p>
     </div>
   );
 }
 
-export const code = `<Code language="tsx">
-  {snippet}
-  <Code.Copy />
-</Code>
+export const code = `<pre><Code>{snippet}</Code></pre>
 
-Install with <Code inline>npm i kinu</Code>.`;
+Install with <Code>npm i kinu</Code>.`;
 
 export default {Demo, code};

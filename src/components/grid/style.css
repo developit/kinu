@@ -1,30 +1,12 @@
 [k="grid"] {
   display: grid;
-  gap: var(--k-gap, var(--k-space-md));
+  gap: var(--k-space-md);
+  /* Set here so a nested Grid starts from the default, not its parent's. */
+  --k-grid-min: 16rem;
   grid-template-columns: repeat(
     auto-fit,
-    minmax(var(--k-grid-min, 16rem), 1fr)
+    minmax(min(var(--k-grid-min), 100%), 1fr)
   );
-}
-
-/* Gap scale */
-[k="grid"][gap="0"] {
-  --k-gap: var(--k-space-0);
-}
-[k="grid"][gap="xs"] {
-  --k-gap: var(--k-space-xs);
-}
-[k="grid"][gap="sm"] {
-  --k-gap: var(--k-space-sm);
-}
-[k="grid"][gap="md"] {
-  --k-gap: var(--k-space-md);
-}
-[k="grid"][gap="lg"] {
-  --k-gap: var(--k-space-lg);
-}
-[k="grid"][gap="xl"] {
-  --k-gap: var(--k-space-xl);
 }
 
 /* Minimum column width for the responsive auto-fit grid */
@@ -33,9 +15,6 @@
 }
 [k="grid"][min="sm"] {
   --k-grid-min: 12rem;
-}
-[k="grid"][min="md"] {
-  --k-grid-min: 16rem;
 }
 [k="grid"][min="lg"] {
   --k-grid-min: 20rem;
@@ -46,20 +25,20 @@
 
 /* Fixed column counts (override auto-fit) */
 [k="grid"][cols="1"] {
-  grid-template-columns: repeat(1, 1fr);
+  grid-template-columns: repeat(1, minmax(0, 1fr));
 }
 [k="grid"][cols="2"] {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 [k="grid"][cols="3"] {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 [k="grid"][cols="4"] {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 [k="grid"][cols="5"] {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 [k="grid"][cols="6"] {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }

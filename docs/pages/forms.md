@@ -18,7 +18,7 @@ user has interacted with it** (edited and blurred, or attempted to submit). It's
 Every kinu input wires its error styling to `:user-invalid` (and to an explicit `[invalid]` attribute,
 for server-side errors you set yourself):
 
-- `Input`, `Textarea`, `Select`, `Checkbox`, `NumberField`, and `OTPInput` turn their border
+- `Input`, `Textarea`, `Select`, `Checkbox`, and `OTPInput` turn their border
   `destructive` when invalid post-interaction.
 - The `:user-valid` pseudo-class is also available if you want to style the *valid* state in your own
   CSS — kinu leaves it unstyled by default to avoid visual noise.
@@ -69,6 +69,4 @@ native invalidity does.
 ## Submitting
 
 The contract is **"bring your own submit, the platform owns validity."** A form won't submit while a
-control is invalid; the browser focuses and reports the first offender. The forthcoming `Form`
-composition adds a thin convenience wrapper that, on submit, calls `checkValidity()`, focuses the
-first `:invalid` control, and otherwise hands you valid data — still with no validation engine.
+control is invalid; the browser focuses and reports the first offender.

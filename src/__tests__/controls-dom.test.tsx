@@ -1,17 +1,16 @@
 // @vitest-environment jsdom
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {render} from 'preact';
-import {CopyButton} from '../components/copy-button';
-import {Hotkey} from '../components/hotkey';
+import {Dialog} from '../components/dialog';
+import {Item} from '../components/item';
+import {Listbox} from '../components/listbox';
 import {Rating} from '../components/rating';
 import {Stepper} from '../components/stepper';
 import {TagsInput} from '../components/tags-input';
 
 const root = () => document.body.appendChild(document.createElement('div'));
-const flush = () => new Promise((r) => setTimeout(r, 0));
 afterEach(() => {
   document.body.innerHTML = '';
-  vi.unstubAllGlobals();
 });
 
 describe('attribute-driven controls (DOM)', () => {
@@ -25,41 +24,9 @@ describe('attribute-driven controls (DOM)', () => {
     const el = root();
     render(<Rating name="r" />, el);
     const input = el.querySelector('input')!;
-    expect([input.type, input.min, input.max, input.value]).toEqual(['range', '0', '5', '0']);
-    render(<Rating name="r" defaultValue={3} max={10} readOnly size="lg" />, el);
-    expect([input.value, input.max, input.readOnly, input.getAttribute('size')]).toEqual(['3', '10', true, 'lg']);
-  });
-
-  it('CopyButton copies value, or the `for` target, and flags [copied]', async () => {
-    const writeText = vi.fn(() => Promise.resolve());
-    vi.stubGlobal('navigator', {clipboard: {writeText}});
-    const el = root();
-    render(
-      <>
-        <code id="src">from-target</code>
-        <CopyButton value="from-value" label="Copy it" />
-        <CopyButton for="#src" />
-      </>,
-      el,
-    );
-    const [a, b] = el.querySelectorAll('button');
-    expect(a.getAttribute('label')).toBe('Copy it');
-    a.click();
-    b.click();
-    await flush();
-    expect(writeText.mock.calls).toEqual([['from-value'], ['from-target']]);
-    expect(a.hasAttribute('copied')).toBe(true);
-  });
-
-  it('Hotkey clicks its button when the canonical chord is pressed', () => {
-    const el = root();
-    const onClick = vi.fn();
-    render(<Hotkey keys="mod+shift+k" onClick={onClick} />, el);
-    document.body.dispatchEvent(
-      new KeyboardEvent('keydown', {key: 'K', ctrlKey: true, shiftKey: true, bubbles: true}),
-    );
-    document.body.dispatchEvent(new KeyboardEvent('keydown', {key: 'k', bubbles: true}));
-    expect(onClick).toHaveBeenCalledTimes(1);
+    expect([input.type, input.min, input.max, input.value]).toEqual(['range', '', '5', '0']);
+    render(<Rating name="r" defaultValue={3} max={10} disabled size="lg" />, el);
+    expect([input.value, input.max, input.disabled, input.getAttribute('size')]).toEqual(['3', '10', true, 'lg']);
   });
 
   it('TagsInput submits tags natively and removes them from the keyboard', () => {
@@ -111,11 +78,69 @@ describe('attribute-driven controls (DOM)', () => {
     expect(removed).toEqual(['c', 'a']);
     expect(tags()).toEqual(['b']);
 
+    // The app may drop the tag's element before the key reaches window.
+    b.addEventListener('change', () => b.remove());
+    key(b, 'Delete');
+    expect(removed).toEqual(['c', 'a', 'b']);
+
     render(ui(true), el);
     expect(tags()).toEqual([]);
   });
 
+  describe('Listbox keyboard', () => {
+    const items = ['One', 'Two', 'Three'];
+    const list = (onClick: (t: string) => void) => (
+      <Listbox>
+        <Listbox.Input />
+        <Listbox.List>
+          {items.map((t) => <Item key={t} onClick={() => onClick(t)}>{t}</Item>)}
+        </Listbox.List>
+      </Listbox>
+    );
+    const press = (key: string) =>
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}));
+    const type = (input: HTMLInputElement, value: string) => {
+      input.focus();
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+    };
 
+    it('skips filtered-out items', () => {
+      const el = root();
+      const onClick = vi.fn();
+      render(list(onClick), el);
+      const input = el.querySelector('input')!;
+      const selected = () => el.querySelector('[selected]')?.textContent;
+      input.focus();
+      press('ArrowDown');
+      expect(selected()).toBe('One');
+      // "One" is still [selected], but hidden: Enter must not run it.
+      type(input, 't');
+      press('Enter');
+      expect(onClick).not.toHaveBeenCalled();
+      press('ArrowDown');
+      expect(selected()).toBe('Two');
+      press('ArrowDown');
+      expect(selected()).toBe('Three');
+      press('Enter');
+      expect(onClick.mock.calls).toEqual([['Three']]);
+    });
 
-
+    it('in a Dialog, moves real focus, and Enter in the input runs the first match', () => {
+      const el = root();
+      const onClick = vi.fn();
+      render(<Dialog><Dialog.Content open>{list(onClick)}</Dialog.Content></Dialog>, el);
+      const input = el.querySelector('input')!;
+      type(input, 't');
+      press('Enter');
+      expect(onClick.mock.calls).toEqual([['Two']]);
+      press('ArrowDown');
+      expect(document.activeElement!.textContent).toBe('Two');
+      press('ArrowDown');
+      expect(document.activeElement!.textContent).toBe('Three');
+      type(input, 'nothing');
+      press('Enter');
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+  });
 });

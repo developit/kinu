@@ -26,3 +26,37 @@
   padding: 0.5rem;
   overflow-y: auto;
 }
+
+/* Command palette: a Listbox directly inside Dialog.Content. */
+[k="dialog-content"]:has(> [k="listbox"]) {
+  width: min(92vw, 34rem);
+  padding: 0;
+  overflow: hidden;
+}
+
+[k="dialog-content"] > [k="listbox"] {
+  border: none;
+  border-radius: 0;
+
+  & > [k="listbox-input"] {
+    height: 3rem;
+    padding-inline: 1rem;
+    font-size: 1rem;
+  }
+
+  & > [k="listbox-input"]:focus-visible {
+    box-shadow: none;
+  }
+
+  & > [k="listbox-list"] {
+    max-height: 18rem;
+  }
+
+  /* Enter in the input runs the first match, so show which one that is. */
+  &
+    > [k="listbox-input"]:focus
+    ~ [k="listbox-list"]
+    > :nth-child(1 of [k="item"]:not([disabled], [style*="display: none"])) {
+    background-color: hsl(var(--k-primary-soft));
+  }
+}

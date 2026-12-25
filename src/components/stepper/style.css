@@ -4,6 +4,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
+  isolation: isolate; /* keeps the z-index: -1 connectors above any parent background */
 }
 
 [k="step"] {
@@ -53,7 +54,7 @@
   content: "";
   position: absolute;
   top: 0.875rem;
-  right: 50%;
+  inset-inline-end: 50%;
   width: 100%;
   height: 1px;
   background: hsl(var(--k-border));

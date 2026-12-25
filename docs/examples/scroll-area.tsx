@@ -1,24 +1,50 @@
-import {ScrollArea} from 'kinu';
+import {Button, ScrollArea, Stack} from 'kinu';
+import {useState} from 'preact/hooks';
 
 export function Demo() {
+  const [lines, setLines] = useState([1, 2, 3, 4, 5]);
   return (
-    <ScrollArea
-      style={{
-        height: '100px',
-        border: '1px solid hsl(var(--k-border))',
-        padding: '0.5rem',
-      }}
-    >
-      <p>Scrollable content</p>
-      <p>Line 2</p>
-      <p>Line 3</p>
-      <p>Line 4</p>
-      <p>Line 5</p>
-      <p>Line 6</p>
-    </ScrollArea>
+    <Stack>
+      <ScrollArea
+        style={{
+          height: '100px',
+          border: '1px solid hsl(var(--k-border))',
+          padding: '0.5rem',
+        }}
+      >
+        <p>Scrollable content</p>
+        <p>Line 2</p>
+        <p>Line 3</p>
+        <p>Line 4</p>
+        <p>Line 5</p>
+        <p>Line 6</p>
+      </ScrollArea>
+      <ScrollArea
+        stick
+        style={{
+          height: '100px',
+          border: '1px solid hsl(var(--k-border))',
+          padding: '0.5rem',
+        }}
+      >
+        <div>
+          {lines.map((n) => (
+            <p key={n}>Log line {n}</p>
+          ))}
+        </div>
+      </ScrollArea>
+      <Button onClick={() => setLines([...lines, lines.length + 1])}>
+        Add a line
+      </Button>
+    </Stack>
   );
 }
 
-export const code = `<ScrollArea style={{height:100}}>...</ScrollArea>`;
+export const code = `<ScrollArea style={{height: "100px"}}>...</ScrollArea>
+
+// Stays at the bottom as content grows
+<ScrollArea stick style={{height: "100px"}}>
+  <div>{lines.map((l) => <p key={l.id}>{l.text}</p>)}</div>
+</ScrollArea>`;
 
 export default {Demo, code};

@@ -243,7 +243,7 @@ async function main() {
     sections.push(
       '## Per-component (isolated import)',
       '',
-      'Each row is one component built in isolation — its JS plus the CSS its `style.css` pulls in. Use it to attribute size regressions and to check a component against its budget in `ROADMAP.md`. Run with `BENCH_QUICK=1` to skip this matrix.',
+      'Each row is one component built in isolation — its JS plus the CSS its `style.css` pulls in. Use it to attribute size regressions. Run with `BENCH_QUICK=1` to skip this matrix.',
       '',
       splitTable('Component', components),
       '',

@@ -32,7 +32,7 @@ function onKeyDown(e: KeyboardEvent) {
 
 // `aria-label` is needed because the visible label is generated content, which
 // doesn't name a checkbox.
-const Tag = createSimpleComponent<'input', TagsInputTagOwnProps>('chip', 'input', {
+const Tag = /*#__PURE__*/ createSimpleComponent<'input', TagsInputTagOwnProps>('chip', 'input', {
   type: 'checkbox',
   checked: true,
   get 'aria-label'() {
@@ -40,7 +40,7 @@ const Tag = createSimpleComponent<'input', TagsInputTagOwnProps>('chip', 'input'
   },
 });
 
-export const TagsInput = Object.assign(
-  createSimpleComponent<'fieldset', TagsInputOwnProps>('tags-input', 'fieldset', {onKeyDown}),
+export const TagsInput = /*#__PURE__*/ Object.assign(
+  /*#__PURE__*/ createSimpleComponent<'fieldset', TagsInputOwnProps>('tags-input', 'fieldset', {onKeyDown}),
   {Tag},
 );

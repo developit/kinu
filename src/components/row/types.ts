@@ -41,8 +41,7 @@ export interface RowOwnProps extends BaseProps {
   justify?: RowJustify | null;
 
   /**
-   * Allow children to wrap onto multiple lines. (Row does not wrap by default —
-   * reach for `Cluster` when wrapping is the point.)
+   * Allow children to wrap onto multiple lines.
    */
   wrap?: boolean | null;
 }

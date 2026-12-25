@@ -5,7 +5,7 @@ export function Demo() {
     <Stepper>
       <Stepper.Step state="complete">Cart</Stepper.Step>
       <Stepper.Step state="complete">Shipping</Stepper.Step>
-      <Stepper.Step state="current">Payment</Stepper.Step>
+      <Stepper.Step state="current" aria-current="step">Payment</Stepper.Step>
       <Stepper.Step>Review</Stepper.Step>
     </Stepper>
   );
@@ -13,7 +13,7 @@ export function Demo() {
 
 export const code = `<Stepper>
   <Stepper.Step state="complete">Cart</Stepper.Step>
-  <Stepper.Step state="current">Payment</Stepper.Step>
+  <Stepper.Step state="current" aria-current="step">Payment</Stepper.Step>
   <Stepper.Step>Review</Stepper.Step>
 </Stepper>`;
 

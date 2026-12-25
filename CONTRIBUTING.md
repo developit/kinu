@@ -5,8 +5,7 @@ new component is structurally consistent and the project's size-first discipline
 process rather than memory. Read it once before your first component; skim the checklist every time
 after.
 
-For the *why* behind these conventions see [`ARCHITECTURE.md`](./ARCHITECTURE.md); for *what to build
-next* and the per-component size budgets see [`ROADMAP.md`](./ROADMAP.md).
+For the *why* behind these conventions see [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## The prime directive
 
@@ -99,7 +98,7 @@ A component is done when **all** of these pass:
 | --- | --- | --- |
 | Types | `pnpm lint` | `tsc` clean, biome (JS/TS) clean |
 | Tests | `pnpm test` | green — must render under SSR without throwing |
-| Size | `pnpm build:size` | within the component's budget in `ROADMAP.md` |
+| Size | `pnpm build:size` | every added JS byte buys behaviour that CSS and the platform can't provide |
 
 Tests live in `src/__tests__/`. At minimum a component must survive the SSR smoke test
 (`preact-render-to-string` must not throw without a DOM); add focused tests for any real behaviour.
@@ -116,8 +115,8 @@ CSS-only flex stack with gap/direction/align/justify via --k-* tokens.
 JS Δ +0 B · CSS Δ +180 B (gzip, dist/)
 ```
 
-Run `pnpm build:size` before and after your change to get the numbers. If a component blows its
-budget, that is a design signal — find the native/CSS path that costs less, don't merge the bloat.
+Run `pnpm build:size` before and after your change to get the numbers. If JS
+grows, that is a design signal — find the native/CSS path that costs less, don't merge the bloat.
 Non-bundle changes (docs, demo, config, benchmarks) are `JS Δ 0 B · CSS Δ 0 B`; say so explicitly.
 
 ## Commits

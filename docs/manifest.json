@@ -54,15 +54,6 @@
     "description": ""
   },
   {
-    "slug": "motion",
-    "title": "Motion & View Transitions",
-    "section": "Foundations",
-    "category": "Styling",
-    "order": 5,
-    "file": "pages/motion.md",
-    "description": ""
-  },
-  {
     "slug": "button",
     "title": "Button",
     "section": "Components",
@@ -79,15 +70,6 @@
     "order": 0,
     "file": "components/item.md",
     "description": "Generic selectable item for lists, menus, comboboxes, and more."
-  },
-  {
-    "slug": "message",
-    "title": "Message",
-    "section": "Components",
-    "category": "Conversation",
-    "order": 0,
-    "file": "components/message.md",
-    "description": "Chat message bubble with author-driven color and alignment."
   },
   {
     "slug": "badge",
@@ -124,15 +106,6 @@
     "order": 0,
     "file": "components/stack.md",
     "description": "Vertical flow layout — a flex column with a token-based gap."
-  },
-  {
-    "slug": "thread",
-    "title": "Thread",
-    "section": "Components",
-    "category": "Conversation",
-    "order": 1,
-    "file": "components/thread.md",
-    "description": "Message list that sticks to the bottom as new messages arrive."
   },
   {
     "slug": "accordion",
@@ -189,15 +162,6 @@
     "description": "Hover/focus tooltip with placement attributes and CSS timing."
   },
   {
-    "slug": "cluster",
-    "title": "Cluster",
-    "section": "Components",
-    "category": "Layout",
-    "order": 1,
-    "file": "components/cluster.md",
-    "description": "Horizontal wrap row with a token-based gap — chip rows, button rows, toolbars."
-  },
-  {
     "slug": "list",
     "title": "List",
     "section": "Components",
@@ -214,15 +178,6 @@
     "order": 1,
     "file": "components/tabs.md",
     "description": "TabList, Tab, and TabPanel wrappers using aria attributes."
-  },
-  {
-    "slug": "composer",
-    "title": "Composer",
-    "section": "Components",
-    "category": "Conversation",
-    "order": 2,
-    "file": "components/composer.md",
-    "description": "Chat input form — autosizing textarea with Enter-to-send."
   },
   {
     "slug": "collapsible",
@@ -387,15 +342,6 @@
     "description": "Circular progress indicator rendered entirely in CSS via conic-gradient and a radial mask."
   },
   {
-    "slug": "app-shell",
-    "title": "App Shell",
-    "section": "Components",
-    "category": "Layout",
-    "order": 3,
-    "file": "components/app-shell.md",
-    "description": "Full-page application scaffold — header, sidebar, main, and footer in a CSS grid."
-  },
-  {
     "slug": "scroll-area",
     "title": "Scroll Area",
     "section": "Components",
@@ -522,15 +468,6 @@
     "description": ""
   },
   {
-    "slug": "center",
-    "title": "Center",
-    "section": "Components",
-    "category": "Layout",
-    "order": 5,
-    "file": "components/center.md",
-    "description": "Centers its content horizontally and vertically with CSS grid."
-  },
-  {
     "slug": "separator",
     "title": "Separator",
     "section": "Components",
@@ -592,15 +529,6 @@
     "order": 6,
     "file": "components/sidebar.md",
     "description": "Responsive sidebar dialog that collapses on mobile."
-  },
-  {
-    "slug": "spacer",
-    "title": "Spacer",
-    "section": "Components",
-    "category": "Layout",
-    "order": 6,
-    "file": "components/spacer.md",
-    "description": "Flexible spacer that pushes siblings apart, or a fixed gap block."
   },
   {
     "slug": "context-menu",
@@ -675,15 +603,6 @@
     "description": "Side or bottom sheet overlay with directional variants."
   },
   {
-    "slug": "stat",
-    "title": "Stat",
-    "section": "Components",
-    "category": "Data Display",
-    "order": 9,
-    "file": "components/stat.md",
-    "description": "Metric block with a label, large value, and a trend-colored delta."
-  },
-  {
     "slug": "label",
     "title": "Label",
     "section": "Components",
@@ -700,15 +619,6 @@
     "order": 9,
     "file": "components/time-picker.md",
     "description": "Styled time input that shares the same foundation as Date Picker."
-  },
-  {
-    "slug": "copy-button",
-    "title": "Copy Button",
-    "section": "Components",
-    "category": "Actions",
-    "order": 10,
-    "file": "components/copy-button.md",
-    "description": "One-tap copy-to-clipboard button with a CSS-only copied state."
   },
   {
     "slug": "stepper",
@@ -729,15 +639,6 @@
     "description": "Text area with matching input styling, variants, and sizes."
   },
   {
-    "slug": "command",
-    "title": "Command",
-    "section": "Components",
-    "category": "Actions",
-    "order": 11,
-    "file": "components/command.md",
-    "description": "Command palette — a modal Dialog hosting a filterable Listbox."
-  },
-  {
     "slug": "indicator",
     "title": "Indicator",
     "section": "Components",
@@ -756,22 +657,13 @@
     "description": "ARIA-pressed aware button for on/off interactions."
   },
   {
-    "slug": "hotkey",
-    "title": "Hotkey",
-    "section": "Components",
-    "category": "Actions",
-    "order": 12,
-    "file": "components/hotkey.md",
-    "description": "Bind a keyboard shortcut to a command — declaratively, no handlers."
-  },
-  {
     "slug": "code",
     "title": "Code",
     "section": "Components",
     "category": "Data Display",
     "order": 12,
     "file": "components/code.md",
-    "description": "Styled code block and inline code with an optional copy button."
+    "description": "Inline code and code blocks."
   },
   {
     "slug": "toggle-group",
@@ -789,25 +681,7 @@
     "category": "Data Input",
     "order": 13,
     "file": "components/rating.md",
-    "description": "Star rating built from a native radio group — form-associated, zero JavaScript."
-  },
-  {
-    "slug": "number-field",
-    "title": "Number Field",
-    "section": "Components",
-    "category": "Data Input",
-    "order": 14,
-    "file": "components/number-field.md",
-    "description": "Native number input with stepper buttons driven by the command bus."
-  },
-  {
-    "slug": "form",
-    "title": "Form",
-    "section": "Components",
-    "category": "Data Input",
-    "order": 15,
-    "file": "components/form.md",
-    "description": "Form wrapper that runs native validation before your submit handler."
+    "description": "Star rating built on a native range input."
   },
   {
     "slug": "tags-input",
@@ -817,14 +691,5 @@
     "order": 16,
     "file": "components/tags-input.md",
     "description": "Tags and a text input that look and act like one field. Bring your own input; tags submit natively."
-  },
-  {
-    "slug": "password-input",
-    "title": "Password Input",
-    "section": "Components",
-    "category": "Data Input",
-    "order": 17,
-    "file": "components/password-input.md",
-    "description": "Native password input with a Show/Hide reveal toggle."
   }
 ]
