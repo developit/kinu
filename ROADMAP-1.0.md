@@ -73,9 +73,10 @@ In order of impact. Each is done when every line under it is true.
 ### 4. API settled
 
 - Every component does something a native element or a plain function in the app doesn't. This covers `main` as
-  well as new work. `Calendar` and `DatePicker` are the same `<input type="date">` with the same CSS, and `TimePicker`
-  differs only in its type. `ColorPicker` and `FileUpload` also only preset a type, but style parts of the
-  control that `Input` doesn't.
+  well as new work.
+- Names say what a component is: `*Input` is a form field, which may open a picker, and `*Picker` is the picker UI
+  rendered inline. Today `DatePicker`, `TimePicker` and `ColorPicker` are all form fields, and nothing renders inline.
+- `Calendar` is a real schedule view (month, week, day, agenda) or isn't exported. Today it is a date input.
 - One rule for compound parts. Today `Popover` exports both `Popover.Trigger` and `PopoverTrigger`, and `Dialog` only `Dialog.Trigger`.
 - Every prop Kinu adds is kept or removed on purpose.
 - `llms.txt` is generated, so it can't drift.
