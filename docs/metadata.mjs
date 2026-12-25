@@ -282,7 +282,10 @@ export default [
     notes: [
       'Installs the commands polyfill when rendered.',
       'Menu content is focus-trapped via `<dialog>`.',
-      'Set `mobile="drawer"` on `ContextMenuContent` to render as a bottom-sheet on narrow viewports (≤640px).'
+      'Set `mobile="drawer"` on `ContextMenuContent` to render as a bottom-sheet on narrow viewports (≤640px).',
+      'On phones (≤640px) the menu opens over what was tapped, with large rows. An explicit `data-kinu-density` still controls row density.',
+      'For a submenu, nest a `DropdownMenu` and use an `Item` as its trigger. It opens beside the item on desktop and over it on phones, where the content\'s `aria-label` becomes a title row that goes back. Picking an item closes every level.',
+      'An item with `aria-checked="true"` gets a checkmark, and a `<small>` inside an item becomes a second line.'
     ]
   },
   {
@@ -386,7 +389,10 @@ export default [
     notes: [
       'Menu items render as `<button>` elements by default.',
       'Automatically closes when an item dispatches the close command.',
-      'Set `mobile="drawer"` on `DropdownMenuContent` to adapt to a bottom-sheet on narrow viewports (≤640px).'
+      'Set `mobile="drawer"` on `DropdownMenuContent` to adapt to a bottom-sheet on narrow viewports (≤640px).',
+      'On phones (≤640px) the menu opens over what was tapped, with large rows. An explicit `data-kinu-density` still controls row density.',
+      'For a submenu, nest a `DropdownMenu` and use an `Item` as its trigger. It opens beside the item on desktop and over it on phones, where the content\'s `aria-label` becomes a title row that goes back. Picking an item closes every level.',
+      'An item with `aria-checked="true"` gets a checkmark, and a `<small>` inside an item becomes a second line.'
     ]
   },
   {

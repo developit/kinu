@@ -4,9 +4,9 @@
 [k="dropdown-content"],
 [k="context-menu"],
 [k="combobox-list"] {
-  border-radius: var(--k-radius-4);
+  border-radius: var(--k-menu-radius, var(--k-radius-4));
   border-color: hsl(var(--k-border));
-  padding: 0.5rem;
+  padding: var(--k-menu-padding, 0.5rem);
   box-shadow: var(--k-shadow-2);
   overflow: hidden auto;
 }
@@ -25,6 +25,7 @@
 [k="listbox-list"] [k="separator"] {
   border: 0;
   border-top: 1px solid hsl(var(--k-border));
+  width: auto;
   height: 0;
   margin: 0.5rem 0.25rem;
 }
@@ -43,5 +44,219 @@
     right: anchor(right);
     --tf-x: 0;
     min-width: max(13.5rem, anchor-size(width));
+  }
+}
+
+/* Submenus: a DropdownMenu inside a menu opens beside the item that holds it.
+ * Flipping keeps the edges aligned: past the right edge it moves to the left of
+ * the parent, past the bottom it lines up with the bottom of the item. */
+@supports (position-anchor: --k-trigger) and (position-try-fallbacks: flip-inline) {
+  :is([k="dropdown-content"], [k="context-menu"]) [k="dropdown-content"] {
+    left: anchor(right);
+    top: calc(anchor(top) - var(--k-menu-padding, 0.5rem) - 1px);
+    margin: 0;
+    min-width: 10rem;
+    transform-origin: top left;
+    position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block;
+  }
+}
+
+/* Drawn with borders so they take the text colour without an icon font or SVG. */
+:is([k="dropdown-content"], [k="context-menu"]) :is(
+  [k="dropdown"] > [commandfor]:where(:not(dialog)),
+  [k="menu-back"],
+  [k="item"][aria-checked="true"]
+)::after {
+  content: "";
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-start: auto;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
+:is([k="dropdown-content"], [k="context-menu"]) [k="item"][aria-checked="true"]::after {
+  width: 0.35em;
+  height: 0.7em;
+  margin-inline-end: 0.25em;
+  border-width: 0 2px 2px 0;
+}
+
+:is([k="dropdown-content"], [k="context-menu"]) [k="item"]:has(+ :popover-open) {
+  background-color: hsl(var(--k-primary-soft));
+}
+
+:is([k="dropdown-content"], [k="context-menu"]) [k="item"] small {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.85em;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+:is([k="dropdown-content"], [k="context-menu"]) [k="item"]:has(small) {
+  padding-block: 0.375rem;
+}
+
+[k="menu-back"] {
+  display: none;
+}
+
+/* Phones: large rows, and the menu opens over what was tapped instead of beside
+ * it. mobile="drawer" opts out. */
+@media (max-width: 640px) {
+  :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]) {
+    --k-menu-radius: calc(var(--k-corner-radius) + 0.875rem);
+    --k-menu-padding: 0.375rem;
+    /* Centred on the trigger, whose box lib/commands hands over (--k-x is its
+     * left, --k-y its bottom), lined up with whichever of its edges is nearer
+     * the side of the screen, and kept inside the viewport. Percentages are of
+     * the menu itself. The inner clamp is a switch: 0 while the trigger's middle
+     * is in the left half, all the way to its right edge once past it. */
+    --x: clamp(
+      8px,
+      var(--k-x) - clamp(0px, (var(--k-x) + var(--k-w) / 2 - 50vw) * 999, 100% - var(--k-w)),
+      100vw - 100% - 8px
+    );
+    --y: clamp(12px, var(--k-y) - var(--k-h) / 2 - 50%, 100dvh - 100% - 12px);
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    position-anchor: none;
+    position-try-fallbacks: none;
+    width: max-content;
+    min-inline-size: min(max(12rem, var(--k-w)), 100vw - 1rem);
+    max-inline-size: calc(100vw - 1rem);
+    max-block-size: min(32rem, 100dvh - 24px);
+    translate: var(--x) var(--y);
+    /* Grow from the trigger, wherever the menu ended up. */
+    transform-origin:
+      calc(var(--k-x) + var(--k-w) / 2 - var(--x))
+      calc(var(--k-y) - var(--k-h) / 2 - var(--y));
+    transform: scale(0.72);
+    border-color: transparent;
+    /* Opaque: stacked menus would show each other's text through. */
+    background-color: hsl(var(--k-popover));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 10px 50px hsl(0 0% 0% / 0.2);
+    font-weight: 500;
+    transition:
+      opacity 180ms ease-in,
+      transform 180ms ease-in,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  [k="dropdown-content"][to="left"]:not([mobile="drawer"]) {
+    --x: clamp(8px, var(--k-x) + var(--k-w) - 100%, 100vw - 100% - 8px);
+  }
+
+  [k="context-menu"]:not([mobile="drawer"]) {
+    --k-x: var(--k-context-menu-client-x, 0px);
+    --k-w: 0px;
+    --y: clamp(12px, var(--k-context-menu-client-y, 0px), 100dvh - 100% - 12px);
+    --k-y: var(--k-context-menu-client-y, 0px);
+    --k-h: 0px;
+  }
+
+  /* A submenu is as wide as its parent and its title row covers the item. */
+  :is([k="dropdown-content"], [k="context-menu"]) [k="dropdown-content"]:not([mobile="drawer"]) {
+    --y: clamp(12px, var(--k-y) - var(--k-h) - var(--k-menu-padding), 100dvh - 100% - 12px);
+    min-inline-size: min(var(--k-w) + 2 * var(--k-menu-padding), 100vw - 1rem);
+  }
+
+  :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]):is([open], :popover-open) {
+    transform: none;
+    transition-duration: 130ms, 360ms, 360ms, 360ms;
+    transition-timing-function: ease-out, var(--k-ease-elastic), linear, linear;
+  }
+
+  /* While a submenu is open its parent steps back, and a tap on it only closes
+   * the submenu. */
+  :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]):has(:popover-open) {
+    color: hsl(var(--k-popover-foreground) / 0.45);
+    transform: scale(0.97);
+
+    & > * {
+      pointer-events: none;
+    }
+  }
+
+  /* A tap outside closes the menu without also landing on the page. */
+  :root:has([k="dropdown-content"]:popover-open) {
+    overflow: hidden;
+
+    & body {
+      pointer-events: none;
+    }
+  }
+
+  /* Menus only: lists, comboboxes and form controls keep their own density, and
+   * data-kinu-density still opts out. */
+  :root:not([data-kinu-density]) :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]) {
+    --k-row-h: 44px;
+    --k-row-font: 17px;
+    --k-row-px: 12px;
+    --k-row-gap: 10px;
+  }
+
+  :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]) {
+    & [k="item"] {
+      padding-block: 0.25rem;
+      border-radius: calc(var(--k-menu-radius) - var(--k-menu-padding));
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    & [k="item"][shortcut]::after {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 0.8em;
+    }
+
+    & :is(hr, [role="separator"], [k="separator"]) {
+      margin: 0.375rem calc(-1 * var(--k-menu-padding));
+    }
+
+    & [k="menu-back"] {
+      position: sticky;
+      top: calc(-1 * var(--k-menu-padding));
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: var(--k-row-h);
+      margin-bottom: var(--k-menu-padding);
+      padding: 0 var(--k-row-px);
+      border: 0;
+      border-bottom: 1px solid hsl(var(--k-border));
+      background: hsl(var(--k-popover));
+      color: inherit;
+      font: inherit;
+      font-size: var(--k-row-font);
+      font-weight: 600;
+
+      &::after {
+        rotate: 135deg;
+      }
+    }
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]) {
+    transform: none !important;
+  }
+}
+
+/* Top level: Biome can't parse @starting-style inside a group rule. */
+@starting-style {
+  @media (max-width: 640px) {
+    :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]):is([open], :popover-open) {
+      transform: scale(0.72);
+    }
   }
 }

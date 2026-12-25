@@ -297,7 +297,7 @@
   [k="combobox-list"]
 ) {
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--k-menu-radius, 8px);
 }
 
 /* claw deliberately does not declare density tokens — it's a pure
@@ -414,8 +414,8 @@
   [k="combobox-list"],
   [k="listbox-list"]
 ) {
-  padding: 6px;
-  border-radius: 8px;
+  padding: var(--k-menu-padding, 6px);
+  border-radius: var(--k-menu-radius, 8px);
 }
 
 /* Input-group legend — visually align with sibling inputs. Density

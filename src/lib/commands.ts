@@ -40,15 +40,16 @@ export const installOverlays = /*#__PURE__*/ once(() => {
 });
 
 /**
- * Hands CSS the box of the element an overlay opens from. Only engines without
- * anchor positioning read it (popover/style.css), so nothing here has to ask
- * which kind this is.
+ * Hands CSS the box of the element an overlay opens from. Menus on phones read
+ * it (dropdown-menu/style.css), as do engines without anchor positioning
+ * (popover/style.css), so nothing here has to ask which kind this is.
  */
 export function placeAt(el: HTMLElement, trigger: Element) {
-  const {left, bottom, width} = trigger.getBoundingClientRect();
+  const {left, bottom, width, height} = trigger.getBoundingClientRect();
   el.style.setProperty('--k-x', `${left}px`);
   el.style.setProperty('--k-y', `${bottom}px`);
   el.style.setProperty('--k-w', `${width}px`);
+  el.style.setProperty('--k-h', `${height}px`);
 }
 
 function elementTarget(node: EventTarget) {
@@ -60,7 +61,8 @@ function elementTarget(node: EventTarget) {
 function commandClickHandler(e: MouseEvent) {
   const el = elementTarget(e.target!);
   const trigger = el.closest<Element>('[command]');
-  if (!trigger || e.defaultPrevented) return;
+  // A menu carries `command` for its items; its own padding isn't one.
+  if (!trigger || e.defaultPrevented || (el === trigger && el.matches('dialog'))) return;
 
   const commandFor = trigger.getAttribute('commandfor');
   const target = commandFor ? document.getElementById(commandFor) : el;
@@ -81,6 +83,9 @@ function commandClickHandler(e: MouseEvent) {
   // would take Dialog's own close button down with it.)
   if (method === 'close' && (target as HTMLElement).popover && !(target as HTMLDialogElement).open) {
     method = 'hidePopover';
+  } else if (method === 'close' && 'popover' in target) {
+    // Unlike hidePopover(), close() leaves submenus open.
+    target.querySelector<HTMLElement>(':popover-open')?.hidePopover();
   }
   // Only on the way in, or closing from a button inside would move it.
   if (/(show|toggle)Popover/.test(method) && !target.matches(':popover-open')) {
@@ -150,6 +155,12 @@ export const installMenuShortcuts = /*#__PURE__*/ once(() =>
   addEventListener('keydown', handleMenuShortcutsKeydown),
 );
 
+/** The items a menu or list can reach: not a submenu's, disabled or filtered out. */
+const menuItems = (menu: Element) =>
+  Array.from(menu.querySelectorAll<HTMLElement>('[k="item"]:not([disabled])')).filter(
+    (item) => item.closest('dialog[k]') === menu.closest('dialog[k]') && item.style.display !== 'none',
+  );
+
 function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   const el = elementTarget(e.target!);
   // Inside a menu or list, items take real focus; from outside (a combobox or
@@ -168,17 +179,22 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
     selected?.click();
     return;
   }
+  if (useFocus && e.key === 'ArrowRight' && selected?.parentElement!.matches('[k="dropdown"]')) {
+    e.preventDefault();
+    selected.click();
+    menuItems(document.activeElement!)[0]?.focus();
+    return;
+  }
+  if (e.key === 'ArrowLeft' && (selected || el === container) && container.parentElement?.closest('dialog[k]')) {
+    e.preventDefault();
+    (container as HTMLElement).hidePopover();
+    return;
+  }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
   if (!dir) return;
   e.preventDefault();
-  let next = selected;
-  if (next) {
-    do next = next[dir > 0 ? 'nextElementSibling' : 'previousElementSibling'] as HTMLElement | null;
-    while (next && next.getAttribute('k') !== 'item');
-  } else {
-    const items = container.querySelectorAll<HTMLElement>('[k="item"]');
-    next = items[dir > 0 ? 0 : items.length - 1];
-  }
+  const items = menuItems(container);
+  const next = items[selected ? items.indexOf(selected) + dir : dir > 0 ? 0 : items.length - 1];
   if (!next) return;
   if (useFocus) next.focus();
   else {

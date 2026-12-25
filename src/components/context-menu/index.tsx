@@ -1,7 +1,7 @@
 import {type JSX, createContext} from 'preact';
 import {useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {overlayContent, overlayRoot} from '../../lib/overlay';
+import {MenuCtx, overlayContent, overlayRoot} from '../../lib/overlay';
 import {Item} from '../item';
 import type {
   ContextMenuOwnProps,
@@ -61,7 +61,8 @@ export function ContextMenuTrigger({
 }
 
 function click(e: MouseEvent) {
-  if (e.defaultPrevented) return;
+  // Submenus open and close through commands.
+  if (e.defaultPrevented || (e.target as Element).closest('[k="dropdown"]')) return;
   e.preventDefault();
   (e.currentTarget as HTMLDialogElement).close();
 }
@@ -71,10 +72,19 @@ export const ContextMenu = /*#__PURE__*/ Object.assign(
   {Item},
 );
 
-export const ContextMenuContent = /*#__PURE__*/ overlayContent<ContextMenuContentProps>(IdCtx, 'context-menu', {
+const Content = /*#__PURE__*/ overlayContent<ContextMenuContentProps>(IdCtx, 'context-menu', {
   onClickCapture: click,
   onContextMenuCapture: click,
 });
+
+export function ContextMenuContent(props: ContextMenuContentProps) {
+  const id = useContext(IdCtx);
+  return (
+    <MenuCtx.Provider value={props.id || id}>
+      <Content {...props} />
+    </MenuCtx.Provider>
+  );
+}
 
 /** @deprecated Use `Item` instead. */
 export const ContextMenuItem = Item;

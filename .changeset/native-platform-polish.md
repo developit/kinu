@@ -83,15 +83,9 @@ Behaviour changes worth knowing if you relied on the old behaviour:
   filter drops and the tint gets stronger instead.
 - Fully themed `<select>` drop-down where `appearance: base-select` is
   supported: kinu's overlay treatment, item-styled options and a tinted
-  `::checkmark`, with no JavaScript. Other engines keep the native popup. On
-  screens 640px and under the picker opens as a bottom sheet with thumb-sized
-  rows, which is what the native mobile picker was doing before
-  `appearance: base-select` opted out of it — surface, radius, scrim, padding
-  and slide are Drawer's, down to the grab pill on touch, so it reads as the
-  same kind of object as every other kinu sheet. Swipe-to-dismiss is the one
-  thing it can't borrow: `::picker(select)` is a UA pseudo-element with no box
-  to script, and its scroll offset can neither be read nor set. Tap-outside and
-  Escape dismiss it natively.
+  `::checkmark`, with no JavaScript. On phones the picker is the same large menu
+  DropdownMenu shows, centred on the control. Other engines keep the native
+  popup.
 - **Tooltips answer a long press on touch.** `:hover` is emulated and sticky
   there, so a tap used to pin a tooltip open until you tapped elsewhere. On
   coarse pointers the tooltip is driven by `:active` instead and gated behind a
