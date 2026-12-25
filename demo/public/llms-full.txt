@@ -1,0 +1,1850 @@
+# Kinu 0.3.0
+
+> Preact UI toolkit for `preact@^10.26.8 || ^11.0.0`.
+
+Install `kinu` and its peer `preact` with `pnpm add kinu preact`. Use Preact JSX and import `kinu/style.css` once at the application entry. Import components by name from `kinu`. There is no provider or component-specific stylesheet to install.
+
+```tsx
+import 'kinu/style.css';
+import {Button, Field, Input, Switch} from 'kinu';
+
+export function Settings() {
+  return (
+    <form method="post" style={{display: 'grid', gap: '1rem'}}>
+      <Field>
+        <Field.Label>Email <Input type="email" name="email" required /></Field.Label>
+      </Field>
+      <label><Switch name="updates" /> Product updates</label>
+      <Button type="submit">Save settings</Button>
+    </form>
+  );
+}
+```
+
+## Building with Kinu
+
+Use Kinu components in JSX. Kinu adds the `k` attribute internally. Never set it yourself. The native elements described below explain browser behavior and which props to use. Use native HTML directly for elements Kinu does not provide.
+
+- Start with semantic HTML. Use native form validation and FormData when values are only needed at submit time. For live text use `onInput={e => setText(e.currentTarget.value)}`. For checkboxes and switches read `e.currentTarget.checked` in `onChange`. Give every control a label.
+- Button defaults to `type="button"`. Pass `type="submit"` explicitly. With `href` it renders an anchor. Omit a variant or size for its default appearance. Use `disabled` as well as `loading` while submitting.
+- Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and Item.Field for an embedded control.
+- Use Dialog for modal work, Popover for anchored content, Sheet for a side panel and Drawer for a bottom panel. Let triggers handle opening. Give a trigger or close decorator one actionable child such as Button. Put the close control inside the content. Give dialogs an accessible name.
+- For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use Dialog.Trigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
+- Follow each example's exact names. Import `Dialog` and use `Dialog.Trigger`, but import `PopoverTrigger` directly. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
+- Use plain HTML and CSS grid or flex for layout. Scope `--k-*` custom properties to a container. Color tokens hold HSL channels, for example `color: hsl(var(--k-foreground))`. Set `data-color-scheme="dark"` or `"light"` on html, or omit it for the OS preference.
+- In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on Dialog.Content, since Dialog only provides context.
+
+## Typography
+
+The shared `kinu/style.css` stylesheet includes heading weights, paragraph margins and list spacing. Use semantic headings in document order. Wrap long-form content in Prose for richer article styles.
+
+```tsx
+import {Prose} from 'kinu';
+
+<Prose>
+  <h1>Release notes</h1>
+  <p style={{color: 'hsl(var(--k-muted-foreground))'}}>Updated today</p>
+</Prose>
+```
+
+## Theming and tokens
+
+Kinu defines defaults in the CSS `tokens` layer. Load application CSS after `kinu/style.css`. Unlayered overrides can set tokens on the root or a subtree. Colors are space-separated HSL channels.
+
+```css
+.workspace {
+  --k-primary: 221 83% 46%;
+  --k-primary-hover: 221 83% 38%;
+  --k-primary-foreground: 0 0% 100%;
+  --k-radius: 0.625rem;
+  background: hsl(var(--k-background));
+  color: hsl(var(--k-foreground));
+}
+
+.workspace [k="button"][variant="outline"] {
+  border-color: hsl(var(--k-primary));
+}
+```
+
+### Scheme, theme and density
+
+- The root follows the OS color preference by default. Set `data-color-scheme="dark"` or `data-color-scheme="light"` to override it. Remove the attribute to follow the OS again.
+- For the bundled Claw theme, import `kinu/themes/claw.css` after the base stylesheet and set `data-theme="claw"` on html. Choose its color scheme separately.
+- Set `data-kinu-density` on html to `sm`, `md` or `lg` for an explicit size scale. Leave it unset for adaptive density.
+
+### Motion
+
+Override `--k-ease` for a custom timing curve. Respect `prefers-reduced-motion` in additional animations.
+
+### Global token names
+
+`--k-background`, `--k-foreground`, `--k-card`, `--k-card-foreground`, `--k-popover`, `--k-popover-foreground`, `--k-sidebar`, `--k-primary`, `--k-primary-foreground`, `--k-primary-hover`, `--k-primary-soft`, `--k-secondary`, `--k-secondary-foreground`, `--k-secondary-hover`, `--k-muted`, `--k-muted-foreground`, `--k-accent`, `--k-accent-foreground`, `--k-destructive`, `--k-destructive-foreground`, `--k-destructive-hover`, `--k-destructive-text`, `--k-success`, `--k-success-foreground`, `--k-warning`, `--k-warning-foreground`, `--k-info`, `--k-info-foreground`, `--k-border`, `--k-input`, `--k-ring`, `--k-radius`, `--k-corner-radius`, `--k-radius-1`, `--k-radius-2`, `--k-radius-3`, `--k-radius-4`, `--k-focus-ring`, `--k-focus-border`, `--k-shadow-hsl`, `--k-shadow-color`, `--k-shadow-1`, `--k-shadow-2`, `--k-shadow-3`, `--k-font-mono`, `--k-tab-indicator-bg`, `--k-avatar-font-size`, `--k-scrollbar-size`, `--k-scrollbar-thumb`, `--k-scrollbar-thumb-hover`, `--k-selection-bg`, `--k-row-h`, `--k-row-font`, `--k-row-px`, `--k-row-gap`, `--k-control-h`, `--k-control-h-sm`, `--k-control-h-lg`, `--k-control-h-icon`, `--k-control-font`, `--k-control-px`, `--k-icon`, `--k-corner-shape`, `--k-material-blur`, `--k-material-opacity`, `--k-scrim-alpha`, `--k-scrim-filter`, `--k-ease-fallback`, `--k-ease-out`, `--k-ease-elastic`, `--k-ease-spring`, `--k-ease`
+
+## Command attributes
+
+Prefer a component's trigger and close pair. They share the root's generated ID. Set a stable ID on the root if you also need an external button. A command targets the element with that ID, without a leading hash.
+
+```tsx
+import {Button, Dialog} from 'kinu';
+
+<>
+  <Button command="show-modal" commandFor="help">Help</Button>
+  <Dialog id="help">
+    <Dialog.Trigger><Button>More help</Button></Dialog.Trigger>
+    <Dialog.Content aria-label="Help">
+      <p>Contact support from your account page.</p>
+      <Dialog.Close><Button>Done</Button></Dialog.Close>
+    </Dialog.Content>
+  </Dialog>
+</>
+```
+
+Use `show-modal` and `close` for dialogs. For Popover, DropdownMenu and native popovers use `show-popover`, `hide-popover` or `toggle-popover`.
+
+Kinu installs a click fallback in components such as Dialog.Trigger when the browser lacks command support. Importing Button alone does not install that fallback. A custom command starts with `--` and dispatches a `command` event at the target. Read the event's command and source properties.
+
+For a touch-friendly overlay, use Drawer or set `mobile="drawer"` on PopoverContent, DropdownMenuContent or ContextMenuContent. Keep the dialog's scrolling and snap styles intact for swipe dismissal.
+
+## Base Styles
+
+`kinu/style.css` ships the entire styling surface for the toolkit. Import it once near your application root to get:
+
+- A modern reset that normalises box-sizing, typography smoothing, and dialog/backdrop defaults.
+- Design tokens for light and dark themes exposed as `--k-*` custom properties.
+- Component styling keyed off its `k` attribute so variants render immediately on first paint.
+
+The file intentionally avoids opinionated typography or layout decisions. Layer your own fonts, spacing scale, and page chrome on top—kinu only ensures components start from a consistent baseline.
+
+### Import Order
+
+Load `kinu/style.css` before any custom overrides so the shared tokens cascade correctly:
+
+```ts
+import 'kinu/style.css';
+```
+
+If you already have a global reset, audit it against the defaults in `style.css`. Keep the root-level tokens and dialog/backdrop rules so overlay components remain functional.
+
+## Component reference
+
+Import top-level names from `kinu`. Dotted names are properties. Each example stands alone. API lists focus on component props. `?` means optional. Defaults describe omission, not necessarily accepted literal values.
+
+## Button
+
+Use for actions or pass `href` for navigation.
+
+```tsx
+import {Button} from 'kinu';
+
+<Button variant="outline">Action</Button>
+```
+
+### Button
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input' | null` (default 'default') — Visual style variant.
+- `size?: 'sm' | 'md' | 'lg' | 'icon' | null` (default 'md') — Size preset for the button.
+- `loading?: boolean | null` — Shows pending styling and blocks pointer clicks. Add disabled to prevent keyboard activation.
+- `href?: string | null` — When provided, renders the Button as an anchor element.
+- `target?: native a.target | null` — Target for anchor elements.
+- `rel?: native a.rel | null` — Relationship between the current page and the linked resource.
+- `onClick?: native button.onClick | null` — Click handler for the button.
+- `disabled?: boolean | null` — Disables interactions and applies disabled styling.
+- `type?: native button.type | null` — Button type attribute.
+
+- Buttons default to type="button". Set type="submit" for form submission. Pair loading with disabled to prevent keyboard activation too.
+- Supports size attributes (sm, md, lg, icon) controlled purely with CSS.
+
+## Item
+
+Generic selectable item for lists, menus, comboboxes, and more.
+
+```tsx
+import {Item} from 'kinu';
+
+<Item selected>Inbox</Item>
+```
+
+### Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `href?: string` — When provided, renders the item as an anchor element.
+- `selected?: boolean` — Marks the item as selected for styling.
+- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
+- `destructive?: boolean` — Applies destructive styling to the item.
+
+### Item.Field
+
+Renders a `<label>`.
+
+- `selected?: boolean` — Marks the row as selected for styling.
+
+- Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.
+- The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
+- Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
+- `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
+
+## Badge
+
+Tiny inline status indicator with multiple tone variants.
+
+```tsx
+import {Badge} from 'kinu';
+
+<Badge variant="secondary">New</Badge>
+```
+
+### Badge
+
+Renders a `<span>`.
+
+- `variant?: 'secondary' | 'destructive' | 'outline'` (default 'default') — Visual style variant.
+
+## Chip
+
+Badge-like label with an optional inline action button.
+
+```tsx
+import {Chip} from 'kinu';
+
+<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>
+```
+
+### Chip
+
+Renders a `<span>` by default, or a `<button>` when `onClick` or `commandfor` or `commandFor` is provided.
+
+- `variant?: 'primary' | 'destructive' | 'outline'` — Visual variant for the chip.
+- `selected?: boolean` — Marks the chip as selected for styling.
+
+### Chip.Button
+
+Renders a `<button>`.
+
+- Buttons can't nest, so give a chip either `onClick` or a `Chip.Button`, not both.
+- Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.
+- Use the selected attribute to mark a chip as active.
+- Chip.Button automatically spans the full height and hugs the rounded edge.
+
+## Field
+
+Layout wrapper that groups a label, control, description, and error message.
+
+```tsx
+import {Field, Input} from 'kinu';
+
+<Field>
+  <Field.Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Field.Label>
+  <Field.Description id="hint">Use your work email.</Field.Description>
+</Field>
+```
+
+### Field
+
+Renders a `<div>`.
+
+### Field.Label
+
+Renders a `<label>`.
+
+- `htmlFor?: string` — ID of the form element this label describes.
+
+### Field.Description
+
+Renders a `<div>`.
+
+### Field.Error
+
+Renders a `<div>`.
+
+- Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
+- `Field.Label` is an alias of `Label`, so the regular label styles and props apply.
+- The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).
+- `Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.
+
+## Accordion
+
+Disclosure built on the native `<details>` element with smooth open and close animation.
+
+```tsx
+import {Accordion} from 'kinu';
+
+<Accordion open>
+  <summary>Details</summary>
+  <p>Hidden content</p>
+</Accordion>
+```
+
+### Accordion
+
+Renders a `<details>`.
+
+- `open?: boolean` — Controls the open state of the details element.
+
+- Forwards every native `<details>` attribute so you can control open state.
+- Provide your own `<summary>` element to define the trigger.
+- Pass the same `name` to multiple accordions to make them mutually exclusive — only one can be open at a time in a group (HTML 2024 `<details name>`).
+
+## Avatar
+
+Styled `<img>` avatar that falls back to initials from the alt text.
+
+```tsx
+import {Avatar} from 'kinu';
+
+<Avatar alt="JM" src="/user.jpg" />
+```
+
+### Avatar
+
+Renders an `<img>`.
+
+- `src?: string` — Image source for the avatar.
+- `alt?: string` — Alt text used by the image and for fallback initials.
+- `children?: string | number | ComponentChildren` — Fallback initials or text rendered via the alt attribute.
+- `size?: 'sm' | 'md' | 'lg'` — Size preset for the avatar.
+
+### Avatar.Group
+
+Renders a `<div>`.
+
+- Uses the alt attribute content as a CSS-rendered fallback when the image fails.
+- Override dimensions in CSS if you need sizes other than the 2rem default.
+- Wrap several avatars in `<Avatar.Group>` to get the overlapping stacked layout.
+
+## Card
+
+Surface container with padding, border, and typography defaults.
+
+```tsx
+import {Card} from 'kinu';
+
+<Card>
+  <h3>Title</h3>
+  <p>Content</p>
+</Card>
+```
+
+### Card
+
+Renders a `<div>`.
+
+- `padding?: 'none' | 'sm' | 'lg'` (default 'md') — Padding preset for the card content.
+
+- Wraps a `<div>` and exposes padding control via attributes.
+
+## Input
+
+Text input with size and invalid states handled in CSS.
+
+```tsx
+import {Input} from 'kinu';
+
+<Input aria-label="Email" placeholder="Email" type="email" />
+```
+
+### Input
+
+Renders an `<input>`.
+
+- `size?: 'sm' | 'lg'` (default 'md') — Size preset for the input field.
+- `invalid?: boolean` — Marks the input as invalid for styling purposes.
+- `value?: native input.value` — Input value.
+- `type?: native input.type` — Input type attribute.
+- `placeholder?: string` — Placeholder text for the input.
+- `onInput?: native input.onInput` — Change handler for controlled inputs.
+- `onBlur?: native input.onBlur` — Blur handler.
+- `onFocus?: native input.onFocus` — Focus handler.
+- `disabled?: boolean` — Disables interactions and applies disabled styling.
+- `name?: string` — Input name attribute used for form submissions.
+
+- Wraps the native `<input>` element so forms behave as expected.
+- Supports size="sm" and size="lg" for compact or spacious layouts.
+
+## Alert
+
+Inline status message with tone variants.
+
+```tsx
+import {Alert} from 'kinu';
+
+<Alert variant="info">Heads up!</Alert>
+```
+
+### Alert
+
+Renders a `<div>`.
+
+- `variant?: 'destructive' | 'info' | 'success' | 'warning'` (default 'default') — Visual style variant.
+
+- Renders a `<div>` so you can include any markup you need.
+- Supports `destructive`, `info`, `success`, and `warning` tone variants.
+
+## Tooltip
+
+CSS tooltip using the title attribute.
+
+```tsx
+import {Button, Tooltip} from 'kinu';
+
+<Tooltip title="Save changes" side="bottom"><Button>Save</Button></Tooltip>
+```
+
+### Tooltip
+
+Renders a `<span>`.
+
+- `title?: string` — Tooltip text provided via the title attribute.
+- `side?: 'left' | 'right' | 'top' | 'bottom' | null` — The direction the tooltip should open towards.
+
+- Set side to top, right, bottom or left. Give the control its own accessible name.
+- On touch, hold for 500ms to show the tooltip and lift to dismiss it.
+
+## List
+
+Interactive selectable list with shared item styling.
+
+```tsx
+import {List} from 'kinu';
+
+<List>
+  <List.Item selected>Inbox</List.Item>
+  <List.Item>Drafts</List.Item>
+</List>
+```
+
+### List
+
+Renders a `<div>`.
+
+- `variant?: 'nav'` — Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style).
+- `virtual?: boolean` — Render rows on demand via CSS content-visibility — keeps very long lists fast without a virtualization library, while rows stay in the DOM for find-in-page and assistive tech.
+
+### List.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `href?: string` — When provided, renders the item as an anchor element.
+- `selected?: boolean` — Marks the item as selected for styling.
+- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
+- `destructive?: boolean` — Applies destructive styling to the item.
+
+### List.Item.Field
+
+Renders a `<label>`.
+
+- `selected?: boolean` — Marks the row as selected for styling.
+
+- The list is one Tab stop, and arrow keys move between items.
+- Use variant="nav" for sidebar-style navigation with softer accent colors.
+- Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.
+- Use Item for rows in lists, menus and comboboxes.
+
+## Tabs
+
+TabList, Tab, and TabPanel wrappers using aria attributes.
+
+```tsx
+import {Tab, TabList, TabPanel} from 'kinu';
+
+<>
+  <TabList aria-label="Settings">
+    <Tab id="account" aria-selected="true" aria-controls="profile">Account</Tab>
+    <Tab id="billing" aria-selected="false" aria-controls="plan">Billing</Tab>
+  </TabList>
+  <TabPanel id="profile" aria-labelledby="account">Profile</TabPanel>
+  <TabPanel id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
+</>
+```
+
+### TabList
+
+Renders a `<div>`.
+
+### Tab
+
+Renders a `<button>`.
+
+- `aria-selected?: 'true' | 'false' | boolean` — Marks the tab as selected.
+- `disabled?: boolean` — Disable tab interactions.
+
+### TabPanel
+
+Renders a `<div>`.
+
+- `hidden?: boolean` — Hide the panel when inactive.
+
+- Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
+- Selection is yours: on click, update aria-selected and the hidden state of the matching panel.
+
+## Collapsible
+
+Minimal hide/show container built on `<details>` without default markers.
+
+```tsx
+import {Collapsible} from 'kinu';
+
+<Collapsible open>Extra details</Collapsible>
+```
+
+### Collapsible
+
+Renders a `<details>`.
+
+- `open?: boolean` — Controls the open state of the details element.
+
+- Renders a details element with an empty summary inserted on mount. Supply open from your app. Use Accordion for a visible summary.
+
+## Table
+
+Native table with bordered cells and shaded headers.
+
+```tsx
+import {Table} from 'kinu';
+
+<Table>
+  <thead><tr><th scope="col">City</th></tr></thead>
+  <tbody><tr><td>Hamilton</td></tr></tbody>
+</Table>
+```
+
+### Table
+
+Renders a `<table>`.
+
+- `sticky?: boolean` — Keep the header visible while the table's container scrolls.
+
+- Uses native `<table>` markup so semantics stay intact.
+- For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.
+
+## Checkbox
+
+Accessible checkbox input with custom visuals.
+
+```tsx
+import {Checkbox} from 'kinu';
+
+<Checkbox checked aria-label="Accept" />
+```
+
+### Checkbox
+
+Renders an `<input>`.
+
+- `checked?: boolean` — Controls the checked state.
+- `data-state?: 'indeterminate'` — Optional styling hook. Set the native indeterminate DOM property separately.
+- `onChange?: native input.onChange` — Change handler for the checkbox.
+- `disabled?: boolean` — Disable the checkbox.
+- `name?: string` — Input name used for form submissions.
+- `value?: native input.value` — Input value used for form submissions.
+
+- Wraps `<input type="checkbox">` so forms just work.
+- For a mixed checkbox, set the indeterminate property on the input and supply your own mixed-state styling.
+
+## Input Group
+
+Compact fieldset wrapper for joined controls like input and button rows.
+
+```tsx
+import {Button, Input, InputGroup} from 'kinu';
+
+<InputGroup>
+  <Input aria-label="Search" placeholder="Search" />
+  <Button variant="outline">Go</Button>
+</InputGroup>
+```
+
+### InputGroup
+
+Renders a `<fieldset>`.
+
+- Uses CSS-only border and radius joining for grouped controls.
+- Works with both kinu primitives and native form elements.
+
+## OTP Input
+
+Single `<input>` styled as N segmented one-time-code cells.
+
+```tsx
+import {OTPInput} from 'kinu';
+
+<OTPInput aria-label="Verification code" maxLength={6} />
+```
+
+### OTPInput
+
+Renders an `<input>`.
+
+- Defaults to `type="password"`, `inputMode="numeric"`, `autoComplete="one-time-code"`, and `pattern="\\d*"` — iOS SMS autofill, paste, and password managers just work.
+- The visual cell count reads directly from the `maxlength` HTML attribute via CSS `attr()`, so just set `maxLength` and the cells follow.
+- Each cell is `--k-otp-cell` wide (defaults to `2.5rem`); total input width is `maxLength × --k-otp-cell`. Override the variable to resize.
+
+## Spinner
+
+Inline loading indicator for compact pending states.
+
+```tsx
+import {Spinner} from 'kinu';
+
+<Spinner role="img" aria-label="Loading" />
+```
+
+### Spinner
+
+Renders a `<span>`.
+
+- `size?: 'sm' | 'lg'` — Size preset for the spinner.
+- `type?: 'turn' | 'concentric' | 'ripple' | 'light' | 'radar' | 'bubble' | 'fold' | 'circle' | 'dots'` — Visual style preset for the spinner.
+- `variant?: 'primary' | 'secondary' | 'destructive'` — Optional semantic color override. Defaults to inherited text color.
+
+- Wraps a `<span>` and animates purely in CSS.
+- Give it `role="img"` and an `aria-label`, or `aria-hidden` beside text that already says it.
+- Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.
+- Supports size="sm" and size="lg" attributes for dense or prominent loading states.
+
+## Aspect Ratio
+
+Maintains responsive boxes at a fixed ratio using pure CSS.
+
+```tsx
+import {AspectRatio} from 'kinu';
+
+<AspectRatio ratio="16 / 9">
+  <img src="..." alt="Video thumbnail" />
+</AspectRatio>
+```
+
+### AspectRatio
+
+Renders a `<div>`.
+
+- `ratio?: string | number` — Aspect ratio expressed as a CSS ratio (`"16 / 9"`) or a number (`16 / 9`).
+
+- Wraps a `<div>` that defines the ratio using a CSS custom property.
+
+## Popover
+
+Lightweight popover using native dialog with trigger/content primitives.
+
+```tsx
+import {Button, Popover, PopoverClose, PopoverContent, PopoverTrigger} from 'kinu';
+
+<Popover>
+  <PopoverTrigger><Button>Details</Button></PopoverTrigger>
+  <PopoverContent aria-label="Details">
+    <p>More information</p>
+    <PopoverClose><Button>Close</Button></PopoverClose>
+  </PopoverContent>
+</Popover>
+```
+
+### Popover
+
+- `id?: string` — Optional ID for the popover content. If not provided, one will be auto-generated.
+- `interest?: boolean` — Make it a hover card: open on interest — hover, keyboard focus, or a touch long-press on the trigger — instead of on click, and close when interest moves away. The trigger's child must be a link or a button (the elements that can be interest invokers), and the content renders as a `<div popover="hint">` rather than a `<dialog>`, so showing it never moves focus. Where Interest Invokers are unsupported, the content is revealed on `:hover` / `:focus-within` instead.
+
+### PopoverTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### PopoverContent
+
+- `id?: string` — Override the auto-generated dialog ID.
+- `mobile?: 'drawer'` — When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping popover behavior on larger screens.
+
+### PopoverClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+- Use PopoverTrigger and PopoverContent as named imports.
+- Set `mobile="drawer"` on PopoverContent to render as a bottom-sheet drawer on small screens (≤640px). It takes `--k-drawer-height` for a detent and `--k-theme-color` for the browser chrome at full height, same as Drawer.
+- For a hover card, add `interest`: `<Popover interest><PopoverTrigger><a href="/u/ada">@ada</a></PopoverTrigger><PopoverContent>…</PopoverContent></Popover>`. The trigger gets `interestfor` instead of a click command, so hover, keyboard focus or a touch long-press opens the content and leaving dismisses it. The trigger must be a link or a button. Content renders as `<div popover="hint">`, not a `<dialog>`, so it never takes focus. Interest Invokers ship in Chromium 142+; elsewhere CSS alone reveals the content on `:hover` / `:focus-within` (no touch long-press, and it is not in the top layer).
+
+## Breadcrumb
+
+Composable breadcrumb trail built from list primitives.
+
+```tsx
+import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList} from 'kinu';
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+### Breadcrumb
+
+Renders a `<nav>`.
+
+### BreadcrumbList
+
+Renders an `<ol>`.
+
+### BreadcrumbItem
+
+Renders a `<li>`.
+
+### BreadcrumbLink
+
+Renders an `<a>`.
+
+- Ships structural wrappers so you can supply router-aware links.
+- Uses semantic list markup for accessibility.
+
+## Dialog
+
+Composable modal built on the native `<dialog>` element.
+
+```tsx
+import {Button, Dialog} from 'kinu';
+
+<Dialog>
+  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
+  <Dialog.Content aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete this project?</h2>
+    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <form method="dialog">
+      <Button type="submit" variant="destructive" value="delete">Delete</Button>
+    </form>
+  </Dialog.Content>
+</Dialog>
+```
+
+### Dialog
+
+Provides context without rendering an element.
+
+- `id?: string` — Optional ID for the dialog. If not provided, one will be auto-generated.
+
+### Dialog.Trigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Dialog.Content
+
+Renders a `<dialog>`.
+
+- `id?: string` — Override the auto-generated dialog ID.
+
+### Dialog.Close
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+- Use Dialog.Trigger to open the modal. Dialog itself supplies the shared ID and renders no element.
+- Put native dialog props such as onClose on Dialog.Content. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
+- For programmatic control on Preact 11, put a ref on Dialog.Content and call showModal() or close(). The native open attribute alone does not guarantee modality.
+
+## Empty
+
+Centered placeholder for no-data / no-results states.
+
+```tsx
+import {Empty} from 'kinu';
+
+<Empty>
+  <h3>No results</h3>
+  <p>Try a different search.</p>
+</Empty>
+```
+
+### Empty
+
+Renders a `<div>`.
+
+- Centers heading, body text, and optional actions in a flex column.
+- Headings inherit the foreground color; body text defaults to muted foreground.
+
+## Kbd
+
+Styled `<kbd>` wrapper for keyboard shortcut glyphs.
+
+```tsx
+import {Kbd} from 'kinu';
+
+<Kbd>⌘K</Kbd>
+```
+
+### Kbd
+
+Renders a `<kbd>`.
+
+- Wraps the native `<kbd>` element so semantics stay intact.
+- Combine multiple keys in a single `<Kbd>` (e.g. `⌘S`) to render them as one keycap.
+- Pairs naturally with `Item` rows — drop a `<Kbd style={{marginLeft: 'auto'}}>` inside an item to show the shortcut on the trailing edge.
+
+## Tree
+
+Composable tree view built from native `<details>` and `<summary>` primitives.
+
+```tsx
+import {Tree} from 'kinu';
+
+<Tree>
+  <Tree.Group open>
+    <Tree.GroupLabel>src</Tree.GroupLabel>
+    <Tree.GroupItems>
+      <Tree.Item>index.ts</Tree.Item>
+    </Tree.GroupItems>
+  </Tree.Group>
+</Tree>
+```
+
+### Tree
+
+Renders a `<div>`.
+
+- `virtual?: boolean` — Render nodes on demand via CSS content-visibility — keeps very large trees fast without a virtualization library, while nodes stay in the DOM for find-in-page and assistive tech.
+
+### Tree.Group
+
+Renders a `<details>`.
+
+- `open?: boolean` — Controls the open state of the tree group.
+
+### Tree.GroupLabel
+
+Renders a `<summary>`.
+
+### Tree.GroupItems
+
+Renders a `<div>`.
+
+### Tree.Item
+
+Renders a `<button>`.
+
+- `disabled?: boolean` — Disable tree item interactions.
+
+- State is native via the `open` attribute on `Tree.Group`.
+- Nest `Tree.Group` inside `Tree.GroupItems` for deeper hierarchies.
+- Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.
+
+## Radio Group
+
+Container that styles a set of native radio inputs.
+
+```tsx
+import {Radio, RadioGroup} from 'kinu';
+
+<RadioGroup>
+  <label><Radio name="plan" value="basic" /> Basic</label>
+  <label><Radio name="plan" value="pro" /> Pro</label>
+</RadioGroup>
+```
+
+### RadioGroup
+
+Renders a `<div>`.
+
+### Radio
+
+Renders an `<input>`.
+
+- `checked?: boolean` — Controls the checked state.
+- `name?: string` — Radio group name.
+- `value?: native input.value` — Radio value used for form submissions.
+- `onChange?: native input.onChange` — Change handler for the radio.
+- `disabled?: boolean` — Disable the radio input.
+
+- Radio renders an `<input type="radio">` so browser form behavior stays intact.
+- Use the native name/value model or controlled props to manage selection.
+
+## Meter
+
+Native `<meter>` wrapper for measurement values (disk quota, password strength, rating summary).
+
+```tsx
+import {Meter} from 'kinu';
+
+<Meter aria-label="Capacity" value={0.7} min={0} max={1} low={0.3} high={0.8} optimum={0.9} />
+```
+
+### Meter
+
+Renders a `<meter>`.
+
+- Forwards every native `<meter>` attribute.
+- Fill color reflects the value range: primary when in the optimum band, warning in the suboptimum band, destructive outside.
+
+## Progress
+
+Styled progress meter with determinate and indeterminate states.
+
+```tsx
+import {Progress} from 'kinu';
+
+<Progress aria-label="Upload" value={60} max={100} />
+```
+
+### Progress
+
+Renders a `<progress>`.
+
+- `value?: number` — Current progress value.
+- `max?: number` — Maximum progress value.
+- `data-state?: 'indeterminate'` — Optional styling hook. Omit value for native indeterminate semantics.
+
+- Wraps the native `<progress>` element for semantics.
+- Omit value for an indeterminate progress bar.
+
+## Progress Ring
+
+Circular progress indicator rendered entirely in CSS via conic-gradient and a radial mask.
+
+```tsx
+import {ProgressRing} from 'kinu';
+
+<ProgressRing aria-label="Download" value={60} max={100} />
+```
+
+### ProgressRing
+
+Renders a `<progress>`.
+
+- `value?: number` — Current progress value. Omit (or pass `undefined`) to render as indeterminate.
+- `max?: number` — Maximum progress value. Defaults to 100.
+- `size?: 'sm' | 'lg'` — Preset size.
+- `variant?: 'primary' | 'secondary' | 'destructive'` — Optional semantic color override. Defaults to inherited text color.
+
+- Pure CSS: uses typed `attr()` to read `value`/`max` directly from the DOM (Chrome 133+, Safari 18.4+, Firefox 140+).
+- Omit `value` (or pass `undefined`) to render an indeterminate spinning ring, matching native `<progress>` semantics.
+- Override `--k-progress-ring-size` and `--k-progress-ring-thickness` to customise dimensions.
+
+## Scroll Area
+
+Vertically scrolling container.
+
+```tsx
+import {ScrollArea} from 'kinu';
+
+<ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>
+```
+
+### ScrollArea
+
+Renders a `<div>`.
+
+- Set a height or max-height to constrain the scroll area.
+- If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.
+- Use CSS to customize overflow.
+
+## Navigation Menu
+
+Composable navigation with list, item, and link helpers.
+
+```tsx
+import {NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList} from 'kinu';
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+### NavigationMenu
+
+Renders a `<nav>`.
+
+### NavigationMenuList
+
+Renders an `<ul>`.
+
+### NavigationMenuItem
+
+Renders a `<li>`.
+
+### NavigationMenuLink
+
+Renders an `<a>`.
+
+- Zero runtime state; rely on CSS for active styling.
+- Ideal for top-level navigation bars.
+- Left and Right move between links, and every link is still a Tab stop.
+
+## Alert Dialog
+
+Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
+
+```tsx
+import {AlertDialog, Button, Dialog} from 'kinu';
+
+<AlertDialog>
+  <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
+  <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
+    <p id="warning">Unsaved settings will be lost.</p>
+    <Dialog.Close><Button>Cancel</Button></Dialog.Close>
+    <Button variant="destructive" onClick={() => location.reload()}>Reset</Button>
+  </Dialog.Content>
+</AlertDialog>
+```
+
+### AlertDialog
+
+- `id?: string` — Optional ID for the dialog. If not provided, one will be auto-generated.
+
+### AlertDialog.Trigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### AlertDialog.Content
+
+- `id?: string` — Override the auto-generated dialog ID.
+
+### AlertDialog.Close
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+- Use Dialog.Trigger, Dialog.Content and Dialog.Close inside AlertDialog. The AlertDialog type only exposes the root.
+- Unlike Dialog, an alert does not close on an outside click. Escape still closes it. Set `closedby="any"` on its content to allow it.
+
+## Skeleton
+
+Animated shimmer placeholder for loading states.
+
+```tsx
+import {Skeleton} from 'kinu';
+
+<Skeleton style={{height: "1.5rem"}} />
+```
+
+### Skeleton
+
+Renders a `<div>`.
+
+- Wraps a `<div>` so you can size it however you want.
+- Set borderRadius in style for a pill shape.
+
+## Status
+
+Inline status indicator with a colored dot prefix, usable with or without a label.
+
+```tsx
+import {Status} from 'kinu';
+
+<Status variant="success">Online</Status>
+```
+
+### Status
+
+Renders a `<span>`.
+
+- `variant?: 'success' | 'warning' | 'info' | 'destructive'`
+- `pulse?: boolean` — Animate the dot with a pulsing "ping" ring.
+
+- Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `role="img"` and an `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.
+- Variants mirror the semantic color tokens and match `Alert`: `success`, `warning`, `info`, `destructive`. Omit the variant for a neutral muted dot.
+- The dot and gap are sized in `em`, so everything scales with the surrounding font-size — drop a Status inside a heading or a small footer and it follows.
+- Pass `pulse` to animate a "ping" ring for live/loading states. Honors `prefers-reduced-motion` via the base stylesheet.
+
+## Timeline
+
+Vertical sequence of events with connecting line + dot markers.
+
+```tsx
+import {Timeline} from 'kinu';
+
+<Timeline>
+  <Timeline.Entry>
+    Jason pushed 3 commits
+    <time>2h ago</time>
+  </Timeline.Entry>
+</Timeline>
+```
+
+### Timeline
+
+Renders an `<ol>`.
+
+### Timeline.Entry
+
+Renders a `<li>`.
+
+- Renders as `<ol>` + `<li>` so activity feeds and audit logs stay semantic.
+- Dot and connector line are both drawn on each entry from one `--k-timeline-x` variable (the dot radius), so they can't drift out of alignment.
+- Drop a native `<time>` element inside an entry for the trailing timestamp — add `dateTime="..."` for machine-readable semantics.
+
+## Select
+
+Native select with option children.
+
+```tsx
+import {Select} from 'kinu';
+
+<Select aria-label="Quantity">
+  <option>One</option>
+</Select>
+```
+
+### Select
+
+Renders a `<select>`.
+
+- `value?: native select.value` — Current selected value.
+- `onChange?: native select.onChange` — Change handler for controlled selects.
+- `disabled?: boolean` — Disable the select input.
+- `multiple?: boolean` — Native multiple selection toggle.
+- `size?: number` — Number of visible options when using native size.
+
+- Leverages the platform picker on touch devices; where `appearance: base-select` is supported, Kinu themes the picker, opens it with the selected option over the control and uses large rows on phones.
+- Supports native multiple and size attributes.
+
+## Resizable
+
+Resizable container that exposes native CSS handles.
+
+```tsx
+import {Resizable} from 'kinu';
+
+<Resizable style={{width: "20rem", height: "12rem"}} />
+```
+
+### Resizable
+
+Renders a `<div>`.
+
+- Wraps a `<div>` with resize: both so the browser handles drag gestures.
+- Perfect for scratchpads, preview panes, or demos where users adjust size.
+
+## Menubar
+
+Horizontal command bar composed of styled buttons.
+
+```tsx
+import {Menubar, MenubarItem} from 'kinu';
+
+<Menubar>
+  <MenubarItem>File</MenubarItem>
+</Menubar>
+```
+
+### Menubar
+
+Renders a `<nav>`.
+
+### MenubarItem
+
+Renders a `<button>`.
+
+- Put a `DropdownMenu` around an item to give it a menu.
+- Left and Right move between items, and with a menu open they open the next one. Down opens an item’s menu, and Escape closes it. The bar is one Tab stop.
+
+## Drawer
+
+Bottom sheet style overlay with trigger and close helpers.
+
+```tsx
+import {Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
+
+<Drawer>
+  <DrawerTrigger><Button>Details</Button></DrawerTrigger>
+  <DrawerContent aria-label="Details">
+    <p>More information</p>
+    <DrawerClose><Button>Close</Button></DrawerClose>
+  </DrawerContent>
+</Drawer>
+```
+
+### Drawer
+
+Renders a `<div>`.
+
+- `id?: string` — Optional ID for the drawer dialog. If not provided, one will be auto-generated.
+
+### Drawer.Trigger, DrawerTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Drawer.Content, DrawerContent
+
+Renders a `<dialog>`.
+
+- `id?: string` — Override the auto-generated dialog ID.
+
+### Drawer.Close, DrawerClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+- Positions content with CSS variables so you can change direction.
+- Attach Drawer.Close to any element that should dismiss.
+- On touch devices the drawer is swipeable — swipe down to dismiss. The gesture uses native CSS scroll-snapping with no wrapper elements.
+- On touch, a sheet dragged tall enough to cover the top of the screen lends its colour to the browser's own chrome (the `theme-color` meta), so the status bar reads as part of the sheet instead of the page underneath. It hands it straight back on the way down or on close, and never touches a `theme-color` the page declared itself. Tune it with `--k-theme-color` on `DrawerContent`, or set that to `initial` to opt out.
+- Set `--k-drawer-height` on `DrawerContent` to open to a detent instead of full height: the sheet opens at that height, expands to fit its content when flicked up, and stops there again on the way down. Scrollable subregions inside stay put while the sheet still has room to grow, so a drag grows the sheet before it scrolls a list — the same hand-off native sheets do. Leave it unset for a single fully-open height.
+
+## Prose
+
+Typography wrapper that styles nested HTML (markdown output, CMS content, article bodies).
+
+```tsx
+import {Prose} from 'kinu';
+
+<Prose><h1>Title</h1><p>Body...</p></Prose>
+```
+
+### Prose
+
+Renders a `<div>`.
+
+- Tune spacing, font, and heading weight via CSS variables: `--k-prose-spacing`, `--k-prose-font`, `--k-prose-heading-weight`.
+- Only styles direct and nested standard elements; does not touch Kinu components used inside.
+- First/last child margins are zeroed so the wrapper can drop into any layout without margin collapse.
+
+## Slider
+
+Range input with CSS-driven track and thumb styling.
+
+```tsx
+import {Slider} from 'kinu';
+
+<Slider aria-label="Volume" min={0} max={100} value={50} />
+```
+
+### Slider
+
+Renders an `<input>`.
+
+- `min?: number` — Minimum slider value.
+- `max?: number` — Maximum slider value.
+- `value?: number` — Current slider value.
+- `step?: number` — Step granularity for the slider.
+- `onInput?: native input.onInput` — Change handler for the slider input.
+- `disabled?: boolean` — Disable the slider.
+
+- Wraps `<input type="range">` for seamless form integration.
+- Read the number via event.currentTarget.valueAsNumber.
+
+## Toast
+
+Import both toast helpers from `kinu`.
+
+- `ToastContainer` — a component you render once near the root to host toast elements.
+- `toast.show(content, options)` — a helper that dispatches a global event to display a toast.
+
+```tsx
+import {ToastContainer, toast} from 'kinu';
+
+export function App() {
+  return (
+    <>
+      <ToastContainer />
+      <button onClick={() => toast.show('Settings saved')}>Save</button>
+    </>
+  );
+}
+```
+
+`toast.show` accepts an optional options object. The title, icon and action accept Preact children. Duration is in milliseconds and defaults to 3000.
+
+```tsx
+import {toast} from 'kinu';
+
+toast.show('File uploaded', {
+  title: 'Success',
+  icon: '✅',
+  action: <a href="/files">View files</a>,
+  duration: 4000
+});
+```
+
+The container keeps at most four toasts visible at a time, staggers entrance animations, and removes items automatically after
+the configured duration. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
+application without prop drilling.
+
+### Styling
+
+Use CSS to customize toast layout and colors.
+
+```css
+[k="toast"] {
+  background: hsl(var(--k-background));
+  border: 1px solid hsl(var(--k-border));
+}
+
+[k="toast"][data-closing] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+```
+
+Animations rely on the `data-mounted` and `data-closing` attributes, so keep those selectors intact when customising.
+
+## Separator
+
+Horizontal divider.
+
+```tsx
+import {Separator} from 'kinu';
+
+<Separator />
+```
+
+### Separator
+
+Renders a `<div>`.
+
+- Use role="separator" for a meaningful boundary or aria-hidden="true" for decoration.
+
+## Pagination
+
+Page navigation using button controls.
+
+```tsx
+import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
+
+<Pagination>
+  <PaginationList>
+    <PaginationItem><PaginationLink aria-current="page">1</PaginationLink></PaginationItem>
+  </PaginationList>
+</Pagination>
+```
+
+### Pagination
+
+Renders a `<nav>`.
+
+### PaginationList
+
+Renders an `<ul>`.
+
+### PaginationItem
+
+Renders a `<li>`.
+
+### PaginationLink
+
+Renders a `<button>`.
+
+- `aria-current?: 'page' | 'true' | 'false' | boolean` — Marks the current page for styling.
+
+- Renders `<nav>` and list markup for accessibility.
+- Use aria-current on the active page link.
+
+## Dropdown Menu
+
+Command-driven dropdown built on top of `<dialog>`.
+
+```tsx
+import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
+
+<DropdownMenu>
+  <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <Item href="/settings">Settings</Item>
+    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+### DropdownMenu
+
+Renders a `<span>`.
+
+- `id?: string` — Optional ID for the dropdown content. If not provided, one will be auto-generated.
+
+### DropdownMenu.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `href?: string` — When provided, renders the item as an anchor element.
+- `selected?: boolean` — Marks the item as selected for styling.
+- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
+- `destructive?: boolean` — Applies destructive styling to the item.
+
+### DropdownMenu.Item.Field
+
+Renders a `<label>`.
+
+- `selected?: boolean` — Marks the row as selected for styling.
+
+### DropdownMenuTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### DropdownMenuContent
+
+Renders a `<dialog>`.
+
+- `id?: string` — Override the auto-generated dialog ID.
+- `command?: string` (default 'close') — Command dispatched when the dialog receives the command event.
+- `commandFor?: string` — Target dialog identifier for the command dispatch.
+- `to?: 'left'` — Align the menu panel to the trigger's left or right edge.
+- `mobile?: 'drawer'` — When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping menu behavior on larger screens.
+
+- Menu items render as `<button>` elements by default.
+- Automatically closes when an item dispatches the close command.
+- Set `mobile="drawer"` on `DropdownMenuContent` to adapt to a bottom-sheet on narrow viewports (≤640px).
+- On phones (≤640px) the menu opens over what was tapped, with large rows. An explicit `data-kinu-density` still controls row density.
+- For a submenu, nest a `DropdownMenu` and use an `Item` as its trigger. It opens beside the item on desktop and over it on phones, where the content's `aria-label` becomes a title row that goes back. Picking an item closes every level.
+- An item with `aria-checked="true"` gets a checkmark, and a `<small>` inside an item becomes a second line.
+
+## Carousel
+
+Scroll snapping carousel with previous/next helpers.
+
+```tsx
+import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from 'kinu';
+
+<Carousel>
+  <CarouselContent>
+    <CarouselItem>Slide</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious>Previous</CarouselPrevious>
+  <CarouselNext>Next</CarouselNext>
+</Carousel>
+```
+
+### Carousel
+
+Renders a `<div>`.
+
+- `id?: string` — Optional ID for the carousel content. If not provided, one will be auto-generated.
+
+### CarouselContent
+
+Renders a `<div>`.
+
+- `dots?: boolean` — Render native CSS pagination dots beneath the carousel. Progressive enhancement — the prev/next buttons remain the baseline control, and dots only appear where `::scroll-marker` is supported.
+
+### CarouselItem
+
+Renders a `<div>`.
+
+### CarouselPrevious
+
+Renders a `<button>`.
+
+### CarouselNext
+
+Renders a `<button>`.
+
+- Leverages CSS scroll snap for buttery momentum.
+- Content remains fully declarative.
+- Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.
+- Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.
+
+## Switch
+
+Accessible toggle switch built from a checkbox input.
+
+```tsx
+import {Switch} from 'kinu';
+
+<Switch aria-label="Notifications" />
+```
+
+### Switch
+
+Renders an `<input>`.
+
+- `checked?: boolean` — Controls the checked state.
+- `onChange?: native input.onChange` — Change handler for the switch.
+- `disabled?: boolean` — Disable the switch.
+- `name?: string` — Input name used for form submissions.
+- `value?: native input.value` — Input value used for form submissions.
+
+- It is just a checkbox under the hood so forms stay in sync.
+- Use aria-label or pair with `<Label>` for accessible naming.
+
+## Sidebar
+
+Responsive sidebar dialog that collapses on mobile.
+
+```tsx
+import {Sidebar, SidebarTrigger} from 'kinu';
+
+<>
+  <SidebarTrigger commandFor="app-sidebar">Toggle</SidebarTrigger>
+  <Sidebar id="app-sidebar"><nav><a href="/">Home</a></nav></Sidebar>
+</>
+```
+
+### Sidebar
+
+Renders a `<dialog>`.
+
+- `id?: string` — Optional ID for the sidebar dialog.
+
+### SidebarTrigger
+
+Renders a `<button>`.
+
+- `commandFor?: string` — Target sidebar ID to control.
+
+- Renders a `<dialog>` so it can slide in as a modal on small screens.
+- Match SidebarTrigger commandFor to the Sidebar id.
+- In its mobile modal mode on touch devices the sidebar is swipeable — swipe left to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.
+- Lays out as a grid, so direct children stack as rows. In the swipe mode the last child fills the remaining height and scrolls, which suits a fixed header followed by scrolling navigation.
+
+## Context Menu
+
+Right-click context menu powered by the native dialog element.
+
+```tsx
+import {Button, ContextMenu, ContextMenuContent, ContextMenuTrigger, Item} from 'kinu';
+
+<ContextMenu>
+  <ContextMenuTrigger><Button>Right click here</Button></ContextMenuTrigger>
+  <ContextMenuContent><Item>Copy</Item></ContextMenuContent>
+</ContextMenu>
+```
+
+### ContextMenu
+
+Provides context without rendering an element.
+
+- `id?: string` — Optional ID for the context menu dialog. If not provided, one will be auto-generated.
+
+### ContextMenu.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `href?: string` — When provided, renders the item as an anchor element.
+- `selected?: boolean` — Marks the item as selected for styling.
+- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
+- `destructive?: boolean` — Applies destructive styling to the item.
+
+### ContextMenu.Item.Field
+
+Renders a `<label>`.
+
+- `selected?: boolean` — Marks the row as selected for styling.
+
+### ContextMenuTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### ContextMenuContent
+
+Renders a `<dialog>`.
+
+- `id?: string` — Override the auto-generated dialog ID.
+- `mobile?: 'drawer'` — When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping context-menu behavior on larger screens.
+
+- The trigger decorates its child. Make actions available to keyboard users through a visible menu too.
+- Set mobile="drawer" on ContextMenuContent for a bottom sheet on small screens.
+- On phones (≤640px) the menu opens over what was tapped, with large rows. An explicit `data-kinu-density` still controls row density.
+- For a submenu, nest a `DropdownMenu` and use an `Item` as its trigger. It opens beside the item on desktop and over it on phones, where the content's `aria-label` becomes a title row that goes back. Picking an item closes every level.
+- An item with `aria-checked="true"` gets a checkmark, and a `<small>` inside an item becomes a second line.
+
+## Color Input
+
+Styled color swatch input that opens the native OS color picker.
+
+```tsx
+import {ColorInput} from 'kinu';
+
+<ColorInput aria-label="Color" />
+```
+
+### ColorInput
+
+Renders an `<input>`.
+
+- `value?: native input.value` — Current color value as a hex string (e.g. "#ff0000").
+- `onChange?: native input.onChange` — Change handler for the color input.
+- `disabled?: boolean` — Disable the input.
+- `name?: string` — Input name used for form submissions.
+
+- Sets type="color" for you and forwards all native input props.
+- Pairs naturally with `Input` inside an `InputGroup` to show an editable hex value alongside the swatch.
+
+## Combobox
+
+Text suggestions filtered as you type. Read Combobox.Input onInput.
+
+```tsx
+import {Combobox, Item} from 'kinu';
+
+<Combobox>
+  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
+  <Combobox.List>
+    <Item>Hamilton</Item>
+    <Item>Toronto</Item>
+  </Combobox.List>
+</Combobox>
+```
+
+### Combobox
+
+Renders a `<span>`.
+
+### Combobox.Input, ComboboxInput
+
+Renders an `<input>`.
+
+- `value?: native input.value` — Input value for controlled usage.
+- `placeholder?: string` — Placeholder text for the input.
+- `onInput?: native input.onInput` — Change handler for controlled inputs.
+- `disabled?: boolean` — Disable the input.
+
+### Combobox.List, ComboboxList
+
+Renders a `<dialog>`.
+
+### Combobox.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `href?: string` — When provided, renders the item as an anchor element.
+- `selected?: boolean` — Marks the item as selected for styling.
+- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
+- `destructive?: boolean` — Applies destructive styling to the item.
+
+### Combobox.Item.Field
+
+Renders a `<label>`.
+
+- `selected?: boolean` — Marks the row as selected for styling.
+
+- Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.
+- Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.
+- Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
+
+## Listbox
+
+Non-modal filterable list for inline search and selection.
+
+```tsx
+import {Item, Listbox} from 'kinu';
+
+<Listbox>
+  <Listbox.Input aria-label="Filter fruit" />
+  <Listbox.List><Item>Apple</Item><Item>Pear</Item></Listbox.List>
+</Listbox>
+```
+
+### Listbox
+
+Renders a `<div>`.
+
+### Listbox.Input, ListboxInput
+
+Renders an `<input>`.
+
+- `value?: native input.value` — Input value for controlled usage.
+- `placeholder?: string` — Placeholder text for the input.
+- `onInput?: native input.onInput` — Change handler for controlled inputs.
+- `disabled?: boolean` — Disable the input.
+
+### Listbox.List, ListboxList
+
+Renders a `<div>`.
+
+### Listbox.Item
+
+Renders a `<button>` by default, or an `<a>` when `href` is provided.
+
+- `href?: string` — When provided, renders the item as an anchor element.
+- `selected?: boolean` — Marks the item as selected for styling.
+- `shortcut?: string` — Optional shortcut hint rendered on the trailing edge.
+- `destructive?: boolean` — Applies destructive styling to the item.
+
+### Listbox.Item.Field
+
+Renders a `<label>`.
+
+- `selected?: boolean` — Marks the row as selected for styling.
+
+- Selection is developer-controlled via the selected attribute on options.
+- Shares filtering logic with Combobox via the filterItems utility.
+- Unlike Combobox, the list is always visible with no dialog or popover.
+- Compose with Dialog to build a command palette.
+
+## Date Input
+
+Styled date field that opens the native date picker.
+
+```tsx
+import {DateInput} from 'kinu';
+
+<DateInput aria-label="Date" />
+```
+
+### DateInput
+
+Renders an `<input>`.
+
+- `value?: native input.value` — Current date value.
+- `onChange?: native input.onChange` — Change handler for date input.
+- `disabled?: boolean` — Disable the input.
+- `name?: string` — Input name used for form submissions.
+
+- Sets type="date" for you and forwards all native input props.
+
+## File Input
+
+Native file input with a styled button for selecting local files.
+
+```tsx
+import {FileInput} from 'kinu';
+
+<FileInput aria-label="Photo" accept="image/*" />
+```
+
+### FileInput
+
+Renders an `<input>`.
+
+- `onChange?: native input.onChange` — Change handler called when the user selects files.
+- `accept?: string` — Allowed file types as MIME types or extensions (e.g. "image/*" or ".pdf").
+- `multiple?: boolean` — Allow selecting multiple files.
+- `disabled?: boolean` — Disable the input.
+- `name?: string` — Input name used for form submissions.
+
+- Sets type="file" for you and forwards all native input props.
+- Use the accept prop to restrict selectable file types.
+- Use capture="user" or capture="environment" to invoke the camera on mobile.
+
+## Sheet
+
+Right-side overlay panel.
+
+```tsx
+import {Button, Sheet, SheetClose, SheetContent, SheetTrigger} from 'kinu';
+
+<Sheet>
+  <SheetTrigger><Button>Details</Button></SheetTrigger>
+  <SheetContent aria-label="Details">
+    <p>More information</p>
+    <SheetClose><Button>Close</Button></SheetClose>
+  </SheetContent>
+</Sheet>
+```
+
+### Sheet
+
+Renders a `<div>`.
+
+- `id?: string` — Optional ID for the sheet dialog. If not provided, one will be auto-generated.
+
+### Sheet.Trigger, SheetTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Sheet.Content, SheetContent
+
+Renders a `<dialog>`.
+
+- `id?: string` — Override the auto-generated dialog ID.
+
+### Sheet.Close, SheetClose
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+- Sheet opens from the right. Use Drawer for a bottom panel.
+- SheetClose attaches the close command to any child element.
+- On touch devices the sheet is swipeable — swipe it back toward the edge it came from to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.
+- SheetContent wraps its children in a panel inside the scrollable dialog. Use descendant selectors when styling the contents.
+
+## Label
+
+Typography-aligned label component for form controls.
+
+```tsx
+import {Label} from 'kinu';
+
+<Label htmlFor="name">Name</Label>
+```
+
+### Label
+
+Renders a `<label>`.
+
+- `htmlFor?: string` — ID of the form element this label describes.
+
+- Wraps the native `<label>` element and forwards htmlFor.
+- Pair with controls to provide accessible names.
+
+## Time Input
+
+Styled time input that shares the same foundation as Date Input.
+
+```tsx
+import {TimeInput} from 'kinu';
+
+<TimeInput aria-label="Time" />
+```
+
+### TimeInput
+
+Renders an `<input>`.
+
+- `value?: native input.value` — Current time value in HH:MM or HH:MM:SS format.
+- `onChange?: native input.onChange` — Change handler for time input.
+- `disabled?: boolean` — Disable the input.
+- `name?: string` — Input name used for form submissions.
+- `step?: number` (default 60) — Granularity of the time value in seconds. Common values: 60 (1 min), 900 (15 min), 1800 (30 min).
+
+- Sets type="time" for you and forwards all native input props.
+- Use the step prop to constrain selectable intervals, e.g. step={1800} for 30-minute increments.
+
+## Textarea
+
+Native multiline text input.
+
+```tsx
+import {Textarea} from 'kinu';
+
+<Textarea aria-label="Notes" rows={4} placeholder="Write here" />
+```
+
+### Textarea
+
+Renders a `<textarea>`.
+
+- `rows?: number` — Number of visible text rows.
+- `autosize?: boolean` — Grow with the content, where `field-sizing` is supported.
+- `placeholder?: string` — Placeholder text for the textarea.
+- `value?: native textarea.value` — Textarea value.
+- `onInput?: native textarea.onInput` — Change handler for controlled textareas.
+- `disabled?: boolean` — Disables interactions and applies disabled styling.
+
+- Use rows for initial height and CSS resize for user resizing. The stylesheet supports [autosize] but the public TypeScript props omit it.
+
+## Toggle
+
+ARIA-pressed aware button for on/off interactions.
+
+```tsx
+import {Toggle} from 'kinu';
+
+<Toggle pressed>Bold</Toggle>
+```
+
+### Toggle
+
+Renders a `<button>`.
+
+- `size?: 'sm' | 'md' | 'lg'` (default 'md') — Size preset for the toggle.
+- `pressed?: boolean` — Controls the pressed state and maps to `aria-pressed` on the DOM element.
+- `onClick?: native button.onClick` — Click handler for toggling state.
+- `disabled?: boolean` — Disable the toggle.
+
+- Wraps `<button>` so keyboard support comes for free.
+- Use the `pressed` prop for state; it maps to `aria-pressed` on the DOM.
+
+## Toggle Group
+
+Container that lets Toggle buttons coordinate pressed state.
+
+```tsx
+import {Toggle, ToggleGroup} from 'kinu';
+
+<ToggleGroup>
+  <Toggle>Bold</Toggle>
+  <Toggle>Italic</Toggle>
+</ToggleGroup>
+```
+
+### ToggleGroup
+
+Renders a `<div>`.
+
+- Each Toggle toggles aria-pressed and clears other toggles in the same group.
+- Pass props like disabled or value straight to the underlying `<button>`.

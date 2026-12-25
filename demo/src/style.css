@@ -44,7 +44,7 @@
   --k-secondary-foreground: 24 10% 18%;
   --k-secondary-hover: 40 22% 87%;
   --k-muted: 40 22% 93%;
-  --k-muted-foreground: 25 6% 42%;
+  --k-muted-foreground: 25 6% 39%;
 
   /* Accent — whispered sage. Ghost-button + nav-link hover backgrounds. */
   --k-accent: 135 18% 90%;
@@ -61,7 +61,7 @@
   --k-destructive-hover: 6 60% 38%;
   --k-success: 145 40% 32%;
   --k-success-foreground: 0 0% 100%;
-  --k-warning: 32 76% 44%;
+  --k-warning: 32 76% 36%;
   --k-warning-foreground: 0 0% 100%;
   --k-info: 200 52% 38%;
   --k-info-foreground: 0 0% 100%;
@@ -87,7 +87,7 @@
 
 /* OS-level dark mode */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-color-scheme="light"]) {
     color-scheme: dark;
 
     --k-background: 132 10% 7%;
@@ -116,10 +116,14 @@
     --k-input: 132 6% 18%;
     --k-ring: 135 32% 62%;
 
-    --k-destructive: 6 55% 56%;
+    --k-destructive: 6 55% 52%;
     --k-success: 145 36% 50%;
     --k-warning: 32 70% 56%;
     --k-info: 200 50% 60%;
+    --k-destructive-text: 6 55% 68%;
+    --k-success-foreground: 132 18% 8%;
+    --k-warning-foreground: 132 18% 8%;
+    --k-info-foreground: 132 18% 8%;
   }
 }
 
@@ -156,10 +160,14 @@
   --k-input: 132 6% 18%;
   --k-ring: 135 32% 62%;
 
-  --k-destructive: 6 55% 56%;
+  --k-destructive: 6 55% 52%;
   --k-success: 145 36% 50%;
   --k-warning: 32 70% 56%;
   --k-info: 200 50% 60%;
+  --k-destructive-text: 6 55% 68%;
+  --k-success-foreground: 132 18% 8%;
+  --k-warning-foreground: 132 18% 8%;
+  --k-info-foreground: 132 18% 8%;
 }
 
 html,
@@ -544,7 +552,7 @@ body .home-nav--marketing + * {
 /* ─────────────────────────────────────────────────────────────────────────
  * Brand-aware syntax highlighting.
  *
- * Tokens are CSS variables so the same .kh-hljs class can adapt to:
+ * Tokens are CSS variables so the same .hljs class can adapt to:
  *   • light mode (cream paper)         → :root values
  *   • dark mode (dark sage page)       → [data-color-scheme="dark"] values
  *   • always-dark surfaces (the hero playground pane and the dark
@@ -558,8 +566,8 @@ body .home-nav--marketing + * {
   --kh-hl-tag:     200 30% 38%;    /* deep muted blue for tags / names */
   --kh-hl-attr:    14 35% 42%;     /* muted brown for attributes */
   --kh-hl-number:  220 30% 40%;    /* deep slate for numbers */
-  --kh-hl-comment: 60 5% 50%;      /* warm muted grey, italic */
-  --kh-hl-punct:   95 8% 42%;
+  --kh-hl-comment: 60 5% 38%;      /* warm muted grey, italic */
+  --kh-hl-punct:   95 8% 36%;
 }
 
 [data-color-scheme="dark"] {
@@ -576,7 +584,7 @@ body .home-nav--marketing + * {
  * (which inherits page-level tokens) keeps the light highlighter
  * palette while sitting on the dark surface in @media-dark. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-color-scheme="light"]) {
     --kh-hl-text:    40 18% 84%;
     --kh-hl-keyword: 18 60% 76%;
     --kh-hl-string:  140 28% 76%;
@@ -601,28 +609,28 @@ body .home-nav--marketing + * {
   --kh-hl-punct:   40 12% 70%;
 }
 
-.kh-hljs                                          { color: hsl(var(--kh-hl-text)); }
-.kh-hljs .hljs-keyword,
-.kh-hljs .hljs-built_in,
-.kh-hljs .hljs-literal,
-.kh-hljs .hljs-variable.language_                  { color: hsl(var(--kh-hl-keyword)); font-weight: 500; }
-.kh-hljs .hljs-string,
-.kh-hljs .hljs-regexp                             { color: hsl(var(--kh-hl-string)); }
-.kh-hljs .hljs-name,
-.kh-hljs .hljs-tag,
-.kh-hljs .hljs-selector-tag,
-.kh-hljs .hljs-title,
-.kh-hljs .hljs-title.class_,
-.kh-hljs .hljs-title.function_                    { color: hsl(var(--kh-hl-tag)); }
-.kh-hljs .hljs-attr,
-.kh-hljs .hljs-attribute                          { color: hsl(var(--kh-hl-attr)); }
-.kh-hljs .hljs-number,
-.kh-hljs .hljs-meta                               { color: hsl(var(--kh-hl-number)); }
-.kh-hljs .hljs-comment,
-.kh-hljs .hljs-quote                              { color: hsl(var(--kh-hl-comment)); font-style: italic; }
-.kh-hljs .hljs-property,
-.kh-hljs .hljs-params,
-.kh-hljs .hljs-punctuation                        { color: hsl(var(--kh-hl-punct)); }
+.hljs                                          { color: hsl(var(--kh-hl-text)); }
+.hljs .hljs-keyword,
+.hljs .hljs-built_in,
+.hljs .hljs-literal,
+.hljs .hljs-variable.language_                  { color: hsl(var(--kh-hl-keyword)); font-weight: 500; }
+.hljs .hljs-string,
+.hljs .hljs-regexp                             { color: hsl(var(--kh-hl-string)); }
+.hljs .hljs-name,
+.hljs .hljs-tag,
+.hljs .hljs-selector-tag,
+.hljs .hljs-title,
+.hljs .hljs-title.class_,
+.hljs .hljs-title.function_                    { color: hsl(var(--kh-hl-tag)); }
+.hljs .hljs-attr,
+.hljs .hljs-attribute                          { color: hsl(var(--kh-hl-attr)); }
+.hljs .hljs-number,
+.hljs .hljs-meta                               { color: hsl(var(--kh-hl-number)); }
+.hljs .hljs-comment,
+.hljs .hljs-quote                              { color: hsl(var(--kh-hl-comment)); font-style: italic; }
+.hljs .hljs-property,
+.hljs .hljs-params,
+.hljs .hljs-punctuation                        { color: hsl(var(--kh-hl-punct)); }
 
 /* Demo pane — the actual rendered NewPost form */
 .kh-playground-stage {
@@ -998,20 +1006,6 @@ body .home-nav--marketing + * {
   color: var(--kh-cream-muted);
   border-radius: 3px;
 }
-.kh-race-stage-cost {
-  flex: 0 0 auto;
-  align-self: center;
-  font-family: var(--kh-font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: #e9d999;
-  white-space: nowrap;
-  padding: 3px 8px;
-  border: 1px solid rgba(218, 209, 168, 0.32);
-  border-radius: 999px;
-  background: rgba(218, 209, 168, 0.07);
-  letter-spacing: 0.01em;
-}
 
 /* ── play-once animation gating ─────────────────────────────────────────── */
 /* Animations only run when the .kh-race--playing class is on the parent.
@@ -1222,6 +1216,18 @@ body .home-nav--marketing + * {
 }
 
 /* replay control */
+.kh-race-method {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(232, 228, 213, 0.65);
+}
+
+.kh-race-method a {
+  color: inherit;
+}
+
 .kh-race-controls {
   display: flex;
   justify-content: center;
@@ -2186,7 +2192,7 @@ body .home-nav--marketing + * {
   border-color: var(--kh-dark-band);
 }
 @media (prefers-color-scheme: dark) {
-  .kinu-home [k="card"].kh-code--light {
+  :root:not([data-color-scheme="light"]) .kinu-home [k="card"].kh-code--light {
     background: var(--kh-dark-band);
     color: #e8e4d5;
     border-color: var(--kh-dark-band);
@@ -2207,7 +2213,7 @@ body .home-nav--marketing + * {
   border-color: rgba(251, 249, 242, 0.2);
 }
 @media (prefers-color-scheme: dark) {
-  .kinu-home [k="card"].kh-code--light [k="badge"].kh-code-label {
+  :root:not([data-color-scheme="light"]) .kinu-home [k="card"].kh-code--light [k="badge"].kh-code-label {
     color: var(--kh-cream-muted);
     border-color: rgba(251, 249, 242, 0.2);
   }
@@ -2327,7 +2333,7 @@ body .home-nav--marketing + * {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: hsl(var(--k-muted-foreground) / 0.85);
+  color: hsl(var(--k-muted-foreground));
 }
 .kh-cmd-empty {
   margin: 0;
@@ -3306,11 +3312,6 @@ body .home-nav--marketing + * {
     /* hide the secondary description on phones — labels alone carry it */
     display: none;
   }
-  .kh-race-stage-cost {
-    font-size: 9.5px;
-    padding: 2px 5px;
-    letter-spacing: 0;
-  }
   .kh-race-col-foot {
     gap: 12px;
     padding-top: 14px;
@@ -3433,6 +3434,7 @@ body .home-nav--marketing + * {
   font-size: 0.75rem;
 }
 .linear-priority {
+  color: #1f2937;
   padding: 0.1rem 0.25rem;
   border-radius: 0.25rem;
 }
@@ -3599,7 +3601,7 @@ body .home-nav--marketing + * {
 .chat-window {
   width: 100%;
   max-width: 500px;
-  background: white;
+  background: hsl(var(--k-card));
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   display: flex;
@@ -3614,7 +3616,7 @@ body .home-nav--marketing + * {
   justify-content: space-between;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid hsl(var(--k-border));
-  background: white;
+  background: hsl(var(--k-card));
 }
 
 .chat-contact {
@@ -3627,12 +3629,12 @@ body .home-nav--marketing + * {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: hsl(var(--k-muted));
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  color: #475569;
+  color: hsl(var(--k-muted-foreground));
 }
 
 .contact-info {
@@ -3644,13 +3646,13 @@ body .home-nav--marketing + * {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #1e293b;
+  color: hsl(var(--k-foreground));
 }
 
 .contact-email {
   margin: 0;
   font-size: 0.875rem;
-  color: #64748b;
+  color: hsl(var(--k-muted-foreground));
 }
 
 .chat-attachment-btn {
@@ -3661,9 +3663,9 @@ body .home-nav--marketing + * {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f1f5f9;
+  background: hsl(var(--k-muted));
   border: none;
-  color: #475569;
+  color: hsl(var(--k-muted-foreground));
 }
 
 .attachment-icon {
@@ -3701,14 +3703,14 @@ body .home-nav--marketing + * {
 }
 
 .chat-message.incoming .message-bubble {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: hsl(var(--k-muted));
+  color: hsl(var(--k-foreground));
   border-bottom-left-radius: 6px;
 }
 
 .chat-message.outgoing .message-bubble {
-  background: #1e293b;
-  color: white;
+  background: hsl(var(--k-primary));
+  color: hsl(var(--k-primary-foreground));
   border-bottom-right-radius: 6px;
 }
 
@@ -3729,22 +3731,22 @@ body .home-nav--marketing + * {
   gap: 0.75rem;
   padding: 1rem 1.5rem;
   border-top: 1px solid hsl(var(--k-border));
-  background: white;
+  background: hsl(var(--k-card));
 }
 
 .chat-input {
   flex: 1;
   border-radius: 24px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid hsl(var(--k-border));
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
-  background: #f8fafc;
+  background: hsl(var(--k-background));
 }
 
 .chat-input:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: white;
+  border-color: hsl(var(--k-ring));
+  background: hsl(var(--k-card));
 }
 
 .chat-send-btn {
@@ -3755,15 +3757,15 @@ body .home-nav--marketing + * {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f1f5f9;
+  background: hsl(var(--k-muted));
   border: none;
-  color: #475569;
+  color: hsl(var(--k-muted-foreground));
   transition: all 0.2s ease;
 }
 
 .chat-send-btn:hover:not(:disabled) {
-  background: #e2e8f0;
-  color: #1e293b;
+  background: hsl(var(--k-accent));
+  color: hsl(var(--k-foreground));
 }
 
 .chat-send-btn:disabled {
@@ -4023,11 +4025,11 @@ body .home-nav--marketing + * {
 }
 
 .heart-button.liked iconify-icon {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }
 
 .heart-button:hover iconify-icon {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }
 
 .context-menu-trigger {
@@ -4349,6 +4351,8 @@ body .example-demo {
 
 .header-content {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   justify-content: space-between;
   align-items: center;
   max-width: 1400px;
@@ -4359,6 +4363,11 @@ body .example-demo {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.header-search {
+  width: 200px;
+  padding-right: 3rem;
 }
 
 .header-actions {
@@ -5251,27 +5260,27 @@ body .example-demo {
   overflow-x: auto;
 }
 
-body .docs-content pre > code {
+.docs-content pre > code {
   padding: 0;
-  margin: 0;
+  background: none;
+  color: inherit;
 }
 
-.docs-content table {
+.docs-content table:not([k]) {
   width: 100%;
   border-collapse: collapse;
   margin: 1.75rem 0;
   font-size: 0.95rem;
 }
 
-.docs-content th,
-.docs-content td {
+.docs-content table:not([k]) :is(th, td) {
   border: 1px solid hsl(var(--k-border));
   padding: 0.75rem 0.85rem;
   text-align: left;
   vertical-align: top;
 }
 
-.docs-content th {
+.docs-content table:not([k]) th {
   background: hsl(var(--k-muted) / 0.4);
   font-weight: 600;
 }
@@ -5282,8 +5291,7 @@ body .docs-content pre > code {
   border-top: 1px solid hsl(var(--k-border));
 }
 
-.docs-content ul,
-.docs-content ol {
+.docs-content :is(ul, ol):not([k]) {
   padding-left: 1.5rem;
 }
 
@@ -5314,10 +5322,10 @@ body .docs-content pre > code {
   .docs-sidebar-mobile-header {
     visibility: visible;
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  body .hljs {
-    color: #bbc9d7;
+  .docs-content table:not([k]) {
+    display: block;
+    overflow-x: auto;
   }
 }
+

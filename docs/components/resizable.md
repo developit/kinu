@@ -10,11 +10,11 @@ import {Resizable} from 'kinu';
 <Resizable style={{width: "20rem", height: "12rem"}} />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Resizable | Resizable panel | `<div k="resizable">` |
+### Resizable
+
+Renders a `<div>`.
 
 ## Notes
 
@@ -23,4 +23,4 @@ import {Resizable} from 'kinu';
 
 ---
 
-_Source: `src/components/resizable/index.tsx`
+_Source: `src/components/resizable/index.tsx`_

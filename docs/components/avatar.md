@@ -10,21 +10,22 @@ import {Avatar} from 'kinu';
 <Avatar alt="JM" src="/user.jpg" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Avatar | User profile image | — |
-| Avatar.Group | Stacked avatar group | `<div k="avatar-group">` |
+### Avatar
 
-## Props
+Renders an `<img>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| src | `string` | — | Image source for the avatar. |
-| alt | `string` | — | Alt text used by the image and for fallback initials. |
-| children | `element.children` | — | Fallback initials or text rendered via the alt attribute. |
-| size | `AvatarSize` | — | Size preset for the avatar. |
+| `src?` | `string` | — | Image source for the avatar. |
+| `alt?` | `string` | — | Alt text used by the image and for fallback initials. |
+| `children?` | `string \| number \| ComponentChildren` | — | Fallback initials or text rendered via the alt attribute. |
+| `size?` | `'sm' \| 'md' \| 'lg'` | — | Size preset for the avatar. |
+
+### Avatar.Group
+
+Renders a `<div>`.
 
 ## Notes
 
@@ -34,4 +35,4 @@ import {Avatar} from 'kinu';
 
 ---
 
-_Source: `src/components/avatar/index.tsx`
+_Source: `src/components/avatar/index.tsx`_

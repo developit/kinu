@@ -27,7 +27,7 @@
 }
 
 [k="spinner"][variant="destructive"] {
-  --k-spinner-color: hsl(var(--k-destructive));
+  --k-spinner-color: hsl(var(--k-destructive-text));
 }
 
 [k="spinner"][size="sm"] {

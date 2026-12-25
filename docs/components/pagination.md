@@ -1,6 +1,6 @@
 # Pagination
 
-Semantic pagination list with previous/next helpers.
+Page navigation using button controls.
 
 ## Usage
 
@@ -14,20 +14,27 @@ import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
 </Pagination>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Pagination | Page navigation | `<nav k="pagination">` |
-| PaginationList | Page list | `<ul k="pagination-list">` |
-| PaginationItem | Page item | `<li k="pagination-item">` |
-| PaginationLink | Page link | `<button k="pagination-link">` |
+### Pagination
 
-## Props
+Renders a `<nav>`.
+
+### PaginationList
+
+Renders an `<ul>`.
+
+### PaginationItem
+
+Renders a `<li>`.
+
+### PaginationLink
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| aria-current | `boolean | "page" | "true" | "false"` | — | Marks the current page for styling. |
+| `aria-current?` | `'page' \| 'true' \| 'false' \| boolean` | — | Marks the current page for styling. |
 
 ## Notes
 
@@ -36,4 +43,4 @@ import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
 
 ---
 
-_Source: `src/components/pagination/index.tsx`
+_Source: `src/components/pagination/index.tsx`_

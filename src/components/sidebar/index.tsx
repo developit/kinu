@@ -7,12 +7,12 @@ import './style.css';
  * ancestor. Modally at small sizes (CSS sets --modal there), otherwise by
  * flipping `hidden`. Capture phase, so a consumer's own onClick stays theirs. */
 export const SidebarTrigger = createSimpleComponent<'button', SidebarTriggerOwnProps>('sidebar-trigger', 'button', {
+  type: 'button',
   onClickCapture(e) {
     const id = e.currentTarget.getAttribute('commandfor');
-    let sidebar = id ? document.getElementById(id) : null;
-    for (let node: Node | null = e.currentTarget; !sidebar && node; node = node.parentNode) {
-      sidebar = (node as Element).querySelector?.('[k="sidebar"]');
-    }
+    const sidebar =
+      (id && document.getElementById(id)) ||
+      e.currentTarget.closest(':has([k="sidebar"])')?.querySelector<HTMLElement>('[k="sidebar"]');
     if (!sidebar) return;
     if (getComputedStyle(sidebar).getPropertyValue('--modal')) {
       sidebar.hidden = false;

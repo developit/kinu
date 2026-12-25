@@ -5,33 +5,43 @@ Layout wrapper that groups a label, control, description, and error message.
 ## Usage
 
 ```tsx
-import {Field} from 'kinu';
+import {Field, Input} from 'kinu';
 
 <Field>
-  <Field.Label>
-    Email
-    <Input type="email" required />
-  </Field.Label>
-  <Field.Description>We'll never share it</Field.Description>
-  <Field.Error>Please enter a valid email</Field.Error>
+  <Field.Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Field.Label>
+  <Field.Description id="hint">Use your work email.</Field.Description>
 </Field>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Field | Form field group | — |
-| Field.Description | Supporting helper text | `<div k="field-description">` |
-| Field.Error | Validation error message | `<div k="field-error">` |
+### Field
+
+Renders a `<div>`.
+
+### Field.Label
+
+Renders a `<label>`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `htmlFor?` | `string` | — | ID of the form element this label describes. |
+
+### Field.Description
+
+Renders a `<div>`.
+
+### Field.Error
+
+Renders a `<div>`.
 
 ## Notes
 
 - Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
 - `Field.Label` is an alias of `Label`, so the regular label styles and props apply.
-- `:has(:invalid)` turns the label destructive when any descendant control fails validation.
-- `Field.Error` renders with `role="alert"` so assistive tech announces it when shown.
+- The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).
+- `Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.
 
 ---
 
-_Source: `src/components/field/index.tsx`
+_Source: `src/components/field/index.tsx`_
