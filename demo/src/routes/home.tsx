@@ -1326,7 +1326,6 @@ function NewPost() {
 type RaceStage = {
   label: ComponentChildren;
   note?: ComponentChildren;
-  cost?: string;
 };
 
 const TYPICAL_STAGES: RaceStage[] = [
@@ -1337,7 +1336,6 @@ const TYPICAL_STAGES: RaceStage[] = [
       </>
     ),
     note: 'open, focus, dismiss state',
-    cost: '+7 KB',
   },
   {
     label: <code>createPortal()</code>,
@@ -1346,7 +1344,6 @@ const TYPICAL_STAGES: RaceStage[] = [
   {
     label: 'Floating UI',
     note: 'positioning, collisions, arrow',
-    cost: '+10 KB',
   },
   {
     label: 'Focus trap + scroll lock',
@@ -1355,17 +1352,14 @@ const TYPICAL_STAGES: RaceStage[] = [
         <code>FocusScope</code> + body bookkeeping
       </>
     ),
-    cost: '+5 KB',
   },
   {
     label: 'Click-outside · ESC',
     note: 'dismissable layer + ARIA',
-    cost: '+3 KB',
   },
   {
     label: 'Mount / exit animations',
     note: 'choreographed in JS (Presence)',
-    cost: '+1 KB',
   },
 ];
 
@@ -1411,9 +1405,6 @@ function RaceStageItem({
           <span class="kh-race-stage-note">{stage.note}</span>
         )}
       </span>
-      {stage.cost && (
-        <span class="kh-race-stage-cost">{stage.cost}</span>
-      )}
     </li>
   );
 }
@@ -1497,7 +1488,7 @@ function PipelineRace() {
       <div
         class="kh-race-diagram"
         role="img"
-        aria-label="The same JSX renders to pixels through two pipelines. A typical React popover library (such as Radix or Base UI) chains six layers of JavaScript — positioning, focus trap, scroll lock, dismiss, animation coordination, and wrappers — that together ship about 26 kilobytes gzipped and spend roughly 50 milliseconds running JavaScript the first time the popover opens on a slow device. Kinu's pipeline is two native steps — a native dialog element opened declaratively by the commandfor attribute, and CSS for anchor positioning and animation — adding 1.6 kilobytes and roughly 6 milliseconds. The browser does the open, the positioning, and the animation — the work a browser is built to do."
+        aria-label="The same JSX renders to pixels through two pipelines. A typical React popover library (such as Radix or Base UI) chains six layers of JavaScript — positioning, focus trap, scroll lock, dismiss, animation coordination, and wrappers — that together ship about 27 kilobytes gzipped from 29 npm packages. Kinu's pipeline is two native steps — a native dialog element opened declaratively by the commandfor attribute, and CSS for anchor positioning and animation — adding 1.7 kilobytes and no dependencies. The browser does the open, the positioning, and the animation — the work a browser is built to do."
       >
       <div class="kh-race-source">
         <span class="kh-race-source-tag">You write</span>
@@ -1552,8 +1543,8 @@ function PipelineRace() {
             <RacePixels />
             <RaceBudgets
               budgets={[
-                {num: '+26 KB', label: 'JS'},
-                {num: '~50 ms', label: 'JS on first open'},
+                {num: '27 KB', label: 'JS'},
+                {num: '29', label: 'npm packages'},
               ]}
             />
           </footer>
@@ -1582,8 +1573,8 @@ function PipelineRace() {
             <RacePixels />
             <RaceBudgets
               budgets={[
-                {num: '1.6 KB', label: 'JS', tone: 'zero'},
-                {num: '~6 ms', label: 'JS on first open', tone: 'zero'},
+                {num: '1.7 KB', label: 'JS', tone: 'zero'},
+                {num: '0', label: 'dependencies', tone: 'zero'},
               ]}
             />
           </footer>
@@ -1592,8 +1583,11 @@ function PipelineRace() {
       </div>
 
       <p class="kh-race-method">
-        Measured with Radix Popover 1.4.1: gzipped, without React or Preact.
-        Opening time in Chromium at 4× CPU slowdown.
+        Radix Popover 1.4.1 against Kinu, minified and gzipped, without React or
+        Preact.{' '}
+        <a href="https://github.com/developit/kinu/blob/main/benchmarks/size/compare-popover.mjs">
+          Run it yourself
+        </a>
       </p>
 
       <div class="kh-race-controls">

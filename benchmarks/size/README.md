@@ -23,3 +23,8 @@ The script emits:
 - `benchmarks/size/results/latest.md` for quick human review
 
 Sizes include all generated `.js` and `.css` assets and report raw, gzip, and brotli bytes.
+
+## Popover comparison
+
+`node benchmarks/size/compare-popover.mjs` prints the Radix and Kinu sizes that the home page quotes. Rerun it before
+a release, along with the size claims in `README.md` and `demo/src/routes`.
