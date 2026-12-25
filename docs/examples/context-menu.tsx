@@ -33,7 +33,7 @@ export function Demo() {
     <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}>
       <ContextMenu>
         <ContextMenuTrigger>
-          <div style={zoneStyle}>Right-click me</div>
+          <div style={zoneStyle} role="group" tabIndex={0}>Right-click me</div>
         </ContextMenuTrigger>
         <ContextMenuContent>
           <Item onClick={() => logText('Cut')}>Cut</Item>
@@ -51,7 +51,7 @@ export function Demo() {
 
       <ContextMenu>
         <ContextMenuTrigger>
-          <div style={zoneStyle}>Long-press (mobile) ↕</div>
+          <div style={zoneStyle} role="group" tabIndex={0}>Long-press (mobile) ↕</div>
         </ContextMenuTrigger>
         <ContextMenuContent mobile="drawer">
           <Item onClick={() => logText('Reply')}>Reply</Item>

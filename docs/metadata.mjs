@@ -120,9 +120,10 @@ export default [
     order: 0,
     folder: 'chip',
     description: 'Badge-like label with an optional inline action button.',
-    usage: '<Chip>Tag<Chip.Button onClick={remove}>×</Chip.Button></Chip>',
+    usage: '<Chip>Tag<Chip.Button aria-label="Remove Tag" onClick={remove}>×</Chip.Button></Chip>',
     notes: [
-      'Chip.Button fires standard click events with no custom event wiring.',
+      'Renders a `<button>` when given `onClick` (or as a trigger\'s child), otherwise a `<span>`. Buttons can\'t nest, so give a chip either `onClick` or a `Chip.Button`, not both.',
+      'Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.',
       'Use the selected attribute to mark a chip as active.',
       'Chip.Button automatically spans the full height and hugs the rounded edge.'
     ]
@@ -151,6 +152,7 @@ export default [
     description: 'Generic selectable item for lists, menus, comboboxes, and more.',
     usage: '<Item selected>Inbox</Item>',
     notes: [
+      'Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.',
       'Renders as `<button>` by default, or `<a>` when href is provided.',
       'The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.',
       'Also available as `.Item` on parent components (e.g. `DropdownMenu.Item`).',
@@ -195,6 +197,7 @@ export default [
     notes: [
       'Leverages CSS scroll snap for buttery momentum.',
       'Content remains fully declarative.',
+      'Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.',
       'Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.'
     ]
   },
@@ -236,7 +239,7 @@ export default [
     description: 'Autocomplete input with trigger, list, and option primitives.',
     usage: `<Combobox>\n  <ComboboxInput placeholder="Search" />\n  <ComboboxList>\n    <ComboboxOption>One</ComboboxOption>\n  </ComboboxList>\n</Combobox>`,
     notes: [
-      'Uses command/commandFor attributes for disclosure logic.',
+      'Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.',
       'Keep option counts manageable for usability.'
     ]
   },
@@ -548,6 +551,7 @@ export default [
     usage: `<ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>`,
     notes: [
       'Applies scroll shadows using CSS masks.',
+      'If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.',
       'Forwards native overflow attributes for flexibility.'
     ]
   },
@@ -619,9 +623,11 @@ export default [
     order: 2,
     folder: 'spinner',
     description: 'Inline loading indicator for compact pending states.',
-    usage: '<Spinner aria-label="Loading" />',
+    usage: '<Spinner role="img" aria-label="Loading" />',
     notes: [
       'Wraps a <span> and animates purely in CSS.',
+      'Give it `role="img"` and an `aria-label`, or `aria-hidden` beside text that already says it.',
+      'Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.',
       'Supports size="sm" and size="lg" attributes for dense or prominent loading states.'
     ]
   },
@@ -689,9 +695,10 @@ export default [
     order: 1,
     folder: 'tabs',
     description: 'TabList, Tab, and TabPanel wrappers using aria attributes.',
-    usage: `<TabList role="tablist">\n  <Tab role="tab" aria-selected="true">Account</Tab>\n  <Tab role="tab" aria-selected="false">Password</Tab>\n</TabList>\n<TabPanel role="tabpanel">Account settings</TabPanel>`,
+    usage: `<TabList>\n  <Tab aria-selected="true">Account</Tab>\n  <Tab aria-selected="false">Password</Tab>\n</TabList>\n<TabPanel aria-label="Account">Account settings</TabPanel>`,
     notes: [
       'Control selection state by toggling aria-selected.',
+      'Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.',
       'TabPanel toggles the hidden attribute so CSS handles transitions.'
     ]
   },
@@ -705,6 +712,7 @@ export default [
     description: 'Interactive selectable list with shared item styling.',
     usage: `<List>\n  <List.Item selected>Inbox</List.Item>\n  <List.Item>Drafts</List.Item>\n</List>`,
     notes: [
+      'The list is one Tab stop, and arrow keys move between items.',
       'Items render as `<button>` by default, or `<a>` when href is provided.',
       'Use variant="nav" for sidebar-style navigation with softer accent colors.',
       'Shares the same item styles as DropdownMenuItem and ComboboxOption.',
@@ -826,8 +834,8 @@ export default [
     notes: [
       'Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
       '`Field.Label` is an alias of `Label`, so the regular label styles and props apply.',
-      '`:has(:invalid)` turns the label destructive when any descendant control fails validation.',
-      '`Field.Error` renders with `role="alert"` so assistive tech announces it when shown.'
+      'The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).',
+      '`Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears.'
     ]
   },
   {
@@ -885,7 +893,7 @@ export default [
     description: 'Inline status indicator with a colored dot prefix, usable with or without a label.',
     usage: '<Status variant="success">Online</Status>',
     notes: [
-      'Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.',
+      'Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `role="img"` and an `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.',
       'Variants mirror the semantic color tokens and match `Alert`: `success`, `warning`, `info`, `destructive`. Omit the variant for a neutral muted dot.',
       'The dot and gap are sized in `em`, so everything scales with the surrounding font-size — drop a Status inside a heading or a small footer and it follows.',
       'Pass `pulse` to animate a "ping" ring for live/loading states. Honors `prefers-reduced-motion` via the base stylesheet.'

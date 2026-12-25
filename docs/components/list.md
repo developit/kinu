@@ -35,6 +35,7 @@ find-in-page and assistive tech. |
 
 ## Notes
 
+- The list is one Tab stop, and arrow keys move between items.
 - Items render as `<button>` by default, or `<a>` when href is provided.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
 - Shares the same item styles as DropdownMenuItem and ComboboxOption.

@@ -1,16 +1,16 @@
-import {Item} from 'kinu';
+import {Item, List} from 'kinu';
 import {useState} from 'preact/hooks';
 
 export function Demo() {
   const [selected, setSelected] = useState<string | null>(null);
   return (
-    <div style={{display: 'flex', flexDirection: 'column', gap: '0.125rem', width: '14rem'}}>
+    <List role="group" aria-label="Items" style={{width: '14rem'}}>
       <Item selected={selected === 'a'} onClick={() => setSelected('a')}>Default</Item>
       <Item selected={selected === 'b'} onClick={() => setSelected('b')} shortcut="⌘K">With shortcut</Item>
       <Item href="/docs">Link item</Item>
       <Item destructive>Destructive</Item>
       <Item disabled>Disabled</Item>
-    </div>
+    </List>
   );
 }
 

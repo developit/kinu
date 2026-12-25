@@ -41,7 +41,7 @@ import {Combobox, ComboboxInput, ComboboxList, ComboboxOption} from 'kinu';
 
 ## Notes
 
-- Uses command/commandFor attributes for disclosure logic.
+- Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
 - Keep option counts manageable for usability.
 
 ---

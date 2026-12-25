@@ -22,9 +22,9 @@ export function Demo() {
   return (
     <div style={{display: 'grid', gap: '1rem'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap'}}>
-        <Spinner aria-label="Loading" />
-        <Spinner size="sm" aria-label="Loading small" />
-        <Spinner size="lg" aria-label="Loading large" />
+        <Spinner role="img" aria-label="Loading" />
+        <Spinner size="sm" role="img" aria-label="Loading small" />
+        <Spinner size="lg" role="img" aria-label="Loading large" />
         <Button loading>
           <Spinner size="sm" aria-hidden="true" />
           Saving
@@ -33,7 +33,7 @@ export function Demo() {
 
       <div style={{display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap'}}>
         <strong style={{fontSize: '0.8rem'}}>Variant:</strong>
-        <ToggleGroup>
+        <ToggleGroup role="group" aria-label="Variant">
           {variants.map((v) => (
             <Toggle pressed={variant === v} onClick={() => setVariant(v)}>
               {v || 'default'}
@@ -64,9 +64,9 @@ export function Demo() {
             }}
           >
             {type === 'default' ? (
-              <Spinner variant={variant} aria-label="default loading" />
+              <Spinner variant={variant} role="img" aria-label="default loading" />
             ) : (
-              <Spinner type={type} variant={variant} aria-label={`${type} loading`} />
+              <Spinner type={type} variant={variant} role="img" aria-label={`${type} loading`} />
             )}
             {type === 'default' ? (
               <span style={{fontSize: '0.75rem'}}>default</span>
@@ -80,6 +80,6 @@ export function Demo() {
   );
 }
 
-export const code = `<Spinner type="turn" variant="primary" aria-label="Loading" />`;
+export const code = `<Spinner type="turn" variant="primary" role="img" aria-label="Loading" />`;
 
 export default {Demo, code};

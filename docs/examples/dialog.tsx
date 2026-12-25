@@ -9,8 +9,8 @@ export function Demo() {
         <Dialog.Trigger>
           <Button variant="outline">Open Dialog</Button>
         </Dialog.Trigger>
-        <Dialog.Content>
-          <h3 style={{margin: '0 0 1rem 0'}}>Confirm Action</h3>
+        <Dialog.Content aria-labelledby="confirm-title">
+          <h3 id="confirm-title" style={{margin: '0 0 1rem 0'}}>Confirm Action</h3>
           <p
             style={{
               margin: '0 0 1rem 0',
@@ -37,8 +37,8 @@ export function Demo() {
         <Button variant="outline" onClick={() => setOpen(true)}>
           Controlled ({open ? 'open' : 'closed'})
         </Button>
-        <Dialog.Content open={open} onClose={() => setOpen(false)}>
-          <h3 style={{margin: '0 0 1rem 0'}}>Controlled</h3>
+        <Dialog.Content open={open} onClose={() => setOpen(false)} aria-labelledby="controlled-title">
+          <h3 id="controlled-title" style={{margin: '0 0 1rem 0'}}>Controlled</h3>
           <p
             style={{
               margin: '0 0 1rem 0',

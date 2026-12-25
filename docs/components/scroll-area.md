@@ -19,6 +19,7 @@ import {ScrollArea} from 'kinu';
 ## Notes
 
 - Applies scroll shadows using CSS masks.
+- If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.
 - Forwards native overflow attributes for flexibility.
 
 ---

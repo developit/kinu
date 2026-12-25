@@ -25,7 +25,7 @@ export function Nav({
     <NavigationMenu class={className ?? 'home-nav'}>
       {left}
       {brand && (
-        <a class="home-nav-brand" href="/" aria-label="Kinu home">
+        <a class="home-nav-brand" href="/">
           <KinuLogo size={20} />
         </a>
       )}

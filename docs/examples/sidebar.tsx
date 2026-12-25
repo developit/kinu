@@ -12,7 +12,7 @@ export function Demo() {
         overflow: 'hidden',
       }}
     >
-      <Sidebar style={{position: 'relative', width: '16rem', height: '100%'}}>
+      <Sidebar aria-label="Project" style={{position: 'relative', width: '16rem', height: '100%'}}>
         <div
           style={{
             display: 'flex',

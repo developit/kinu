@@ -46,6 +46,7 @@ only appear where `::scroll-marker` is supported. |
 
 - Leverages CSS scroll snap for buttery momentum.
 - Content remains fully declarative.
+- Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.
 - Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.
 
 ---

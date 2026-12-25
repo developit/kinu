@@ -7,11 +7,11 @@ TabList, Tab, and TabPanel wrappers using aria attributes.
 ```tsx
 import {Tab, TabList, TabPanel} from 'kinu';
 
-<TabList role="tablist">
-  <Tab role="tab" aria-selected="true">Account</Tab>
-  <Tab role="tab" aria-selected="false">Password</Tab>
+<TabList>
+  <Tab aria-selected="true">Account</Tab>
+  <Tab aria-selected="false">Password</Tab>
 </TabList>
-<TabPanel role="tabpanel">Account settings</TabPanel>
+<TabPanel aria-label="Account">Account settings</TabPanel>
 ```
 
 ## Exports
@@ -40,6 +40,7 @@ import {Tab, TabList, TabPanel} from 'kinu';
 ## Notes
 
 - Control selection state by toggling aria-selected.
+- Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
 - TabPanel toggles the hidden attribute so CSS handles transitions.
 
 ---

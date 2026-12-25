@@ -29,8 +29,8 @@ import {Field} from 'kinu';
 
 - Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
 - `Field.Label` is an alias of `Label`, so the regular label styles and props apply.
-- `:has(:invalid)` turns the label destructive when any descendant control fails validation.
-- `Field.Error` renders with `role="alert"` so assistive tech announces it when shown.
+- The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).
+- `Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears.
 
 ---
 
