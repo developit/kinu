@@ -16,7 +16,7 @@ import {installOverlays} from './commands';
 type Ctx = Context<string | undefined>;
 
 /**
- * The Root: installs the overlay document listeners, then publishes
+ * The Root: installs the document listeners its family needs, then publishes
  * the overlay's id — the caller's, or a generated one — to its parts. `k`
  * renders a wrapper element carrying that name, for families whose CSS keys
  * off one (Popover and DropdownMenu anchor their trigger through it); any
@@ -26,9 +26,10 @@ export function overlayRoot<P extends {id?: string; children?: ComponentChildren
   ctx: Ctx,
   k?: string,
   tag = 'span',
+  install = installOverlays,
 ) {
   return function Root({id, children, ...rest}: P): VNode<any> {
-    installOverlays();
+    install();
     const gen = useId();
     return h(ctx.Provider, {value: id || gen}, k ? h(tag, {k, ...rest}, children) : children);
   };

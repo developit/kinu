@@ -1,5 +1,5 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {installOverlays} from '../../lib/commands';
+import {installSwipe} from '../../lib/commands';
 import type {SidebarOwnProps, SidebarTriggerOwnProps} from './types';
 import './style.css';
 
@@ -33,5 +33,5 @@ export const Sidebar = createSimpleComponent<'dialog', SidebarOwnProps>(
     // it on engines where native closedby supersedes the JS backdrop hit-test.
     closedby: 'any',
   },
-  installOverlays,
+  installSwipe,
 );
