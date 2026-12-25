@@ -8,12 +8,12 @@ import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
-import {chromium} from 'playwright-core';
+import {chromium} from '@playwright/test';
 import {build, transformWithEsbuild} from 'vite';
 
 // `--check` fails above these. Lower them when a change improves one. To raise
 // one, say in the pull request what the extra bytes buy.
-const limits = {jsButton: 260, jsAll: 5803, a11yFailures: 25};
+const limits = {jsButton: 260, jsAll: 5817, a11yFailures: 25};
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
@@ -68,7 +68,7 @@ async function importSizes(imports) {
 
 /** Distinct (example, axe rule) failures over light, dark and open overlays. */
 async function accessibility() {
-  const {js, css} = await bundle(join(root, 'benchmarks/a11y/page.ts'), {
+  const {js, css} = await bundle(join(root, 'e2e/page.tsx'), {
     root,
     esbuild: {jsx: 'automatic', jsxImportSource: 'preact'},
   });

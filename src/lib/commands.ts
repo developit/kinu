@@ -173,13 +173,20 @@ const menuItems = (menu: Element) =>
 
 function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   const el = elementTarget(e.target!);
-  // Inside a menu or list, items take real focus; from outside (a combobox or
-  // listbox input) the open list's [selected] item is a pseudo-focus.
-  let container: Element | null | undefined = el.closest('dialog[k]') || el.closest('[k="list"]');
-  const useFocus = !!container;
-  container ||=
-    (el.parentNode || el).querySelector('dialog[k]:is([open], :popover-open)') || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]');
+  // A menu or list's items take real focus. A combobox or listbox keeps it in
+  // the input, and its [selected] item is a pseudo-focus.
+  const box = el.closest('[k="combobox"],[k="listbox"]');
+  const useFocus = !box;
+  const container = box
+    ? box.querySelector<HTMLElement>(':popover-open,[k="listbox-list"]')
+    : el.closest<HTMLElement>('dialog[k],[k="list"]');
   if (!container) return;
+  // A combobox's list is a manual popover, which Escape doesn't close by itself.
+  // Claim the key, so a dialog around it stays open.
+  if (e.key === 'Escape' && box && container.popover) {
+    e.preventDefault();
+    container.hidePopover();
+  }
   const items = menuItems(container);
   const selected = items.find((item) => item.matches(useFocus ? ':focus' : '[selected]'));
   // emulate button enter key behavior for pseudo-focused selection
@@ -191,7 +198,7 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
   // Left closes a submenu. Right opens the focused item's, on its first item.
   if (e.key === 'ArrowLeft' && (selected || el === container) && menuTrigger(container)?.matches('[k="item"]')) {
-    (container as HTMLElement).hidePopover();
+    container.hidePopover();
   }
   if (e.key === 'ArrowRight' && selected && menuTrigger(selected) === selected) {
     selected.click();

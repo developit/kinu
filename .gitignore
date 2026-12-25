@@ -6,3 +6,4 @@ dist/
 memory/
 .playwright-mcp
 package-lock.json
+test-results/

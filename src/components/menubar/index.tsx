@@ -13,7 +13,7 @@ export const MenubarItem = createSimpleComponent<'button', MenubarItemOwnProps>(
     onMouseEnterCapture(e) {
       const el = e.currentTarget
         .closest('[k="menubar"]')
-        ?.querySelector<HTMLDialogElement>('[k="dropdown-content"][open]');
+        ?.querySelector('[k="dropdown"]:not(:hover) > :popover-open');
       if (el) e.currentTarget.click();
     },
   },

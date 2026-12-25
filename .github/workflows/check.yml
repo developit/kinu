@@ -21,5 +21,17 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm lint
       - run: pnpm test
-      - run: pnpm exec playwright-core install --with-deps --only-shell chromium
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm metrics --check
+
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm test:e2e --project ${{ matrix.browser }}
