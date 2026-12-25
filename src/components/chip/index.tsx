@@ -2,25 +2,18 @@ import {createSimpleComponent} from '../../lib/create-simple-component';
 import type {ChipOwnProps, ChipButtonOwnProps} from './types';
 import './style.css';
 
-const ChipBase = createSimpleComponent<'button', ChipOwnProps>('chip', 'button', {type: 'button'});
+/* A <button> only when it does something, so it can hold a Chip.Button: buttons
+ * can't nest. */
+const ChipBase = createSimpleComponent<'button' | 'span', ChipOwnProps>(
+  'chip',
+  (props) => (props.onClick || props.commandfor ? 'button' : 'span'),
+  {type: 'button'},
+);
 
-function stop(e: MouseEvent) {
-  e.stopPropagation();
-}
-
-const ChipButton = createSimpleComponent<'span', ChipButtonOwnProps>(
+const ChipButton = createSimpleComponent<'button', ChipButtonOwnProps>(
   'chip-button',
-  'span',
-  {
-    role: 'button',
-    tabIndex: 0,
-  },
-  (el: HTMLSpanElement) => {
-    // Attached via addEventListener so it runs AFTER the user's onClick prop
-    // (Preact applies prop listeners before invoking refs). Prevents the
-    // Chip's main click handler from also firing when the button is clicked.
-    el.onclick = stop;
-  },
+  'button',
+  {type: 'button'},
 );
 
 type ChipComponent = typeof ChipBase & {

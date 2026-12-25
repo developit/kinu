@@ -60,7 +60,7 @@ export function ToastContainer() {
   }, []);
 
   return (
-    <div k="toast-container" popover="manual" ref={topLayer}>
+    <div k="toast-container" aria-live="polite" popover="manual" ref={topLayer}>
       {toasts.map((t) => (
         <div
           key={t.id}

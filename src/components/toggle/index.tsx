@@ -8,16 +8,14 @@ export const Toggle = createSimpleComponent<'button', ToggleOwnProps>(
   {
     type: 'button',
     get 'aria-pressed'() {
-      return this.pressed;
+      return !!this.pressed;
     },
     onClickCapture(e: MouseEvent) {
       const el = e.currentTarget as HTMLButtonElement;
       el.closest('[k="toggle-group"]')
-        ?.querySelector('[aria-pressed]')
-        ?.removeAttribute('aria-pressed');
-      el.hasAttribute('aria-pressed')
-        ? el.removeAttribute('aria-pressed')
-        : el.setAttribute('aria-pressed', 'true');
+        ?.querySelector('[aria-pressed=true]')
+        ?.setAttribute('aria-pressed', 'false');
+      el.setAttribute('aria-pressed', `${el.getAttribute('aria-pressed') !== 'true'}`);
     },
   },
 );

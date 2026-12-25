@@ -231,10 +231,10 @@ describe('component ref forwarding', () => {
   const cases: Array<[string, (ref: Obj<any>) => any, string]> = [
     ['Input', (ref) => <Input ref={ref} />, 'INPUT'],
     ['Item', (ref) => <Item ref={ref} />, 'BUTTON'],
-    // Item.Field and Chip.Button both install an internal ref that writes to
-    // el.onclick, so they exercise the proxying path against a real element.
+    // Item.Field installs an internal ref that writes to el.onclick, so it
+    // exercises the proxying path against a real element.
     ['Item.Field', (ref) => <Item.Field ref={ref} />, 'LABEL'],
-    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'SPAN'],
+    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'BUTTON'],
     ['AspectRatio', (ref) => <AspectRatio ref={ref} ratio="16 / 9" />, 'DIV'],
     ['Avatar', (ref) => <Avatar ref={ref} alt="a" />, 'IMG'],
     ['Dialog.Content', (ref) => <Dialog.Content ref={ref} />, 'DIALOG'],
