@@ -1,20 +1,20 @@
-# Time Picker
+# Time Input
 
-Styled time input that shares the same foundation as Date Picker.
+Styled time input that shares the same foundation as Date Input.
 
 ## Usage
 
 ```tsx
-import {TimePicker} from 'kinu';
+import {TimeInput} from 'kinu';
 
-<TimePicker />
+<TimeInput />
 ```
 
 ## Exports
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| TimePicker | Component | `<input k="time-picker">` |
+| TimeInput | Component | `<input k="time-input">` |
 
 ## Props
 
@@ -34,4 +34,4 @@ Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
 
 ---
 
-_Source: `src/components/time-picker/index.tsx`
+_Source: `src/components/time-input/index.tsx`

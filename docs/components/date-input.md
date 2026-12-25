@@ -1,20 +1,20 @@
-# Calendar
+# Date Input
 
-Styled wrapper around the native `<input type="date">` element.
+Styled date field that opens the native date picker.
 
 ## Usage
 
 ```tsx
-import {Calendar} from 'kinu';
+import {DateInput} from 'kinu';
 
-<Calendar />
+<DateInput />
 ```
 
 ## Exports
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Calendar | Date picker | `<input k="calendar">` |
+| DateInput | Date input | `<input k="date-input">` |
 
 ## Props
 
@@ -27,9 +27,8 @@ import {Calendar} from 'kinu';
 
 ## Notes
 
-- Forwards every standard input attribute, defaulting type to "date".
-- Uses the browser's native date picker UI for accessibility and localisation.
+- Sets type="date" for you and forwards all native input props.
 
 ---
 
-_Source: `src/components/calendar/index.tsx`
+_Source: `src/components/date-input/index.tsx`

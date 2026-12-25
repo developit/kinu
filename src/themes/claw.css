@@ -103,7 +103,7 @@
   --k-shadow-color: hsl(0 0% 4% / 0.08); /* used by kinu tab indicator */
   /* Soft monochromatic focus appearance — replaces kinu's solid 2px
      ring across every input-like component (input, textarea, select,
-     switch, radio, otp, toggle, color-picker, input-group). The
+     switch, radio, otp, toggle, color-input, input-group). The
      border-colour darken pairs with the soft halo for a polished
      active-control feel. Button, slider, tab, etc. keep their
      bespoke focus styles. */

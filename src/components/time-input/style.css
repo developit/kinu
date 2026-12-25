@@ -1,4 +1,4 @@
-[k="time-picker"] {
+[k="time-input"] {
   padding: 0.25rem 0.5rem;
   border: 1px solid hsl(var(--k-input));
   /* Capped — the native time input is ~30px tall. */
