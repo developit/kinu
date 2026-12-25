@@ -126,17 +126,8 @@ export type {
   SidebarTriggerProps,
   SidebarTriggerOwnProps,
 } from './components/sidebar/types';
-export {Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink} from './components/breadcrumb';
-export type {
-  BreadcrumbProps,
-  BreadcrumbOwnProps,
-  BreadcrumbListProps,
-  BreadcrumbListOwnProps,
-  BreadcrumbItemProps,
-  BreadcrumbItemOwnProps,
-  BreadcrumbLinkProps,
-  BreadcrumbLinkOwnProps,
-} from './components/breadcrumb/types';
+export {Breadcrumb} from './components/breadcrumb';
+export type {BreadcrumbProps, BreadcrumbOwnProps} from './components/breadcrumb/types';
 export {Menubar, MenubarItem} from './components/menubar';
 export type {
   MenubarProps,
@@ -160,17 +151,8 @@ export type {
   NavigationMenuLinkProps,
   NavigationMenuLinkOwnProps,
 } from './components/navigation-menu/types';
-export {Pagination, PaginationList, PaginationItem, PaginationLink} from './components/pagination';
-export type {
-  PaginationProps,
-  PaginationOwnProps,
-  PaginationListProps,
-  PaginationListOwnProps,
-  PaginationItemProps,
-  PaginationItemOwnProps,
-  PaginationLinkProps,
-  PaginationLinkOwnProps,
-} from './components/pagination/types';
+export {Pagination} from './components/pagination';
+export type {PaginationProps, PaginationOwnProps} from './components/pagination/types';
 export {Combobox, ComboboxInput, ComboboxList} from './components/combobox';
 export type {
   ComboboxProps,

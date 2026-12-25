@@ -149,10 +149,10 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 - [List](https://kinu.sh/docs/list) Interactive selectable list with shared item styling. `variant?: 'nav'`
 - [TabList, Tab, TabPanel](https://kinu.sh/docs/tabs) TabList, Tab, and TabPanel wrappers using aria attributes. `Tab.aria-selected?: 'true' | 'false' | boolean`
-- [Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink](https://kinu.sh/docs/breadcrumb) Composable breadcrumb trail built from list primitives.
+- [Breadcrumb](https://kinu.sh/docs/breadcrumb) Styles a plain list of links as a breadcrumb trail.
 - [NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink](https://kinu.sh/docs/navigation-menu) Composable navigation with list, item, and link helpers.
 - [Menubar, MenubarItem](https://kinu.sh/docs/menubar) Horizontal command bar composed of styled buttons.
-- [Pagination, PaginationList, PaginationItem, PaginationLink](https://kinu.sh/docs/pagination) Page navigation using button controls. `PaginationLink.aria-current?: 'page' | 'true' | 'false' | boolean`
+- [Pagination](https://kinu.sh/docs/pagination) Styles a plain list of links or buttons as page navigation.
 
 ## Layout
 

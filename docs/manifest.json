@@ -222,7 +222,7 @@
     "category": "Navigation",
     "order": 2,
     "file": "components/breadcrumb.md",
-    "description": "Composable breadcrumb trail built from list primitives."
+    "description": "Styles a plain list of links as a breadcrumb trail."
   },
   {
     "slug": "dialog",
@@ -411,7 +411,7 @@
     "category": "Navigation",
     "order": 5,
     "file": "components/pagination.md",
-    "description": "Page navigation using button controls."
+    "description": "Styles a plain list of links or buttons as page navigation."
   },
   {
     "slug": "dropdown-menu",

@@ -61,9 +61,6 @@ button[k] {
   [k="avatar"],
   [k="badge"],
   [k="breadcrumb"],
-  [k="breadcrumb-list"],
-  [k="breadcrumb-item"],
-  [k="breadcrumb-link"],
   [k="dropdown-menu-item"],
   [k="menubar"],
   [k="navigation-menu"],
@@ -71,8 +68,6 @@ button[k] {
   [k="navigation-menu-item"],
   [k="navigation-menu-link"],
   [k="pagination"],
-  [k="pagination-list"],
-  [k="pagination-item"],
   [k="progress"],
   [k="separator"],
   [k="skeleton"],
@@ -174,7 +169,7 @@ label[k] {
 :where(
   [k="table"] td,
   [k="table"] th,
-  [k="pagination-item"],
+  [k="pagination"],
   [k="otp"],
   [k="time-input"],
   [k="date-input"],
@@ -268,7 +263,7 @@ label[k] {
     [k="file-input"],
     [k="navigation-menu"],
     [k="skeleton"],
-    [k="pagination-item"]
+    [k="pagination"] :is(a, button)
   ) {
     corner-shape: var(--k-corner-shape);
   }
@@ -347,9 +342,9 @@ label[k] {
   [k]:is(
       [selected],
       [aria-selected="true"],
-      [aria-pressed="true"],
-      [k="pagination-link"][aria-current]
+      [aria-pressed="true"]
     ),
+  [k="pagination"] [aria-current],
   [k="sidebar"] nav [aria-current] {
     forced-color-adjust: none;
     background: Highlight !important;

@@ -109,11 +109,10 @@ export default [
     category: 'Navigation',
     order: 2,
     folder: 'breadcrumb',
-    description: 'Composable breadcrumb trail built from list primitives.',
-    usage: `<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>`,
+    description: 'Styles a plain list of links as a breadcrumb trail.',
+    usage: `<Breadcrumb aria-label="Breadcrumb">\n  <ol>\n    <li><a href="/">Home</a></li>\n    <li aria-current="page">Settings</li>\n  </ol>\n</Breadcrumb>`,
     notes: [
-      'Ships structural wrappers so you can supply router-aware links.',
-      'Uses semantic list markup for accessibility.'
+      'Put an `<ol>` inside. Links can be plain or from your router.'
     ]
   },
   {
@@ -453,11 +452,11 @@ export default [
     category: 'Navigation',
     order: 5,
     folder: 'pagination',
-    description: 'Page navigation using button controls.',
-    usage: `<Pagination>\n  <PaginationList>\n    <PaginationItem><PaginationLink aria-current="page">1</PaginationLink></PaginationItem>\n  </PaginationList>\n</Pagination>`,
+    description: 'Styles a plain list of links or buttons as page navigation.',
+    usage: `<Pagination aria-label="Pages">\n  <ul>\n    <li><a href="?page=1" aria-current="page">1</a></li>\n    <li><a href="?page=2">2</a></li>\n  </ul>\n</Pagination>`,
     notes: [
-      'Renders `<nav>` and list markup for accessibility.',
-      'Use aria-current on the active page link.'
+      'Use links, or `<button type="button">` when the page changes without a new URL.',
+      'Set `aria-current="page"` on the active one.'
     ]
   },
   {

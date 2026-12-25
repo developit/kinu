@@ -35,9 +35,6 @@ import {
   ContextMenuTrigger,
   ContextMenuContent,
   Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
   Toggle,
   ToggleGroup,
   Checkbox,
@@ -4925,14 +4922,14 @@ export default function Dashboard() {
         }}
       >
         <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/dashboard">Dashboard</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
+          <ol>
+            <li>
+              <a href="/dashboard">Dashboard</a>
+            </li>
+            <li>
               <span style={{textTransform: 'capitalize'}}>{activeTab}</span>
-            </BreadcrumbItem>
-          </BreadcrumbList>
+            </li>
+          </ol>
         </Breadcrumb>
       </div>
 
