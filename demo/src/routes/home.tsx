@@ -1544,7 +1544,7 @@ function PipelineRace() {
             <RaceBudgets
               budgets={[
                 {num: '27 KB', label: 'JS'},
-                {num: '29', label: 'npm packages'},
+                {num: '29', label: 'packages'},
               ]}
             />
           </footer>
@@ -1574,7 +1574,7 @@ function PipelineRace() {
             <RaceBudgets
               budgets={[
                 {num: '1.7 KB', label: 'JS', tone: 'zero'},
-                {num: '0', label: 'dependencies', tone: 'zero'},
+                {num: '0', label: 'packages', tone: 'zero'},
               ]}
             />
           </footer>
