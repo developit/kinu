@@ -1,5 +1,5 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {installMenuShortcuts} from '../../lib/commands';
+import {installMenuShortcuts, placeAt} from '../../lib/commands';
 import {filterItems} from '../../lib/filter';
 import {Item} from '../item';
 import type {
@@ -13,52 +13,36 @@ const ComboboxBase = createSimpleComponent<'span', ComboboxOwnProps>(
   'combobox',
   'span',
   {},
-  () => {
-    installMenuShortcuts();
-  },
+  installMenuShortcuts,
 );
 
+const getList = (el: Element) =>
+  el.closest('[k="combobox"]')!.querySelector<HTMLDialogElement>('[k="combobox-list"]')!;
+
+/* The list opens in the top layer; popover="manual" because dismissal is driven
+ * by input blur. */
+function openList(e: Event) {
+  const el = e.currentTarget as HTMLInputElement;
+  const list = getList(el);
+  filterItems(el.value, list.querySelectorAll<HTMLElement>('[k="item"]'), e.type !== 'input');
+  placeAt(list, el);
+  list.togglePopover(true);
+  el.focus();
+}
+
+/* Capture-phase handlers, so a consumer's own onInput/onClick/onFocus/onBlur
+ * don't replace them. */
 export const ComboboxInput = createSimpleComponent<'input', ComboboxInputOwnProps>(
   'combobox-input',
   'input',
-  {},
-  (el: HTMLInputElement) => {
-    const getList = () =>
-      el
-        .closest('[k="combobox"]')
-        ?.querySelector<HTMLDialogElement>('[k="combobox-list"]')!;
-
-    function onInputFocusClick(e: Event) {
-      filter(e.type !== 'input');
-      getList().show();
-      el.focus();
-    }
-
-    function onBlur(e: FocusEvent) {
-      const rel = e.relatedTarget as Node | null;
-      const list = getList();
-      if (rel && list?.contains(rel)) return;
-      list.close();
-    }
-
-    function filter(select?: boolean) {
-      const items = getList().querySelectorAll<HTMLElement>(
-        '[k="item"]',
-      );
-      filterItems(el.value, items, select);
-    }
-
-    el.addEventListener('input', onInputFocusClick);
-    el.addEventListener('click', onInputFocusClick);
-    el.addEventListener('focus', onInputFocusClick);
-    el.addEventListener('blur', onBlur);
-
-    return () => {
-      el.removeEventListener('input', onInputFocusClick);
-      el.removeEventListener('click', onInputFocusClick);
-      el.removeEventListener('focus', onInputFocusClick);
-      el.removeEventListener('blur', onBlur);
-    };
+  {
+    onInputCapture: openList,
+    onClickCapture: openList,
+    onFocusCapture: openList,
+    onBlurCapture: (e) => {
+      const list = getList(e.currentTarget);
+      if (!list.contains(e.relatedTarget as Node | null)) list.togglePopover(false);
+    },
   },
 );
 
@@ -66,6 +50,7 @@ export const ComboboxList = createSimpleComponent<'dialog', ComboboxListOwnProps
   'combobox-list',
   'dialog',
   {
+    popover: 'manual',
     onMouseDown: (e) => e.preventDefault(),
     onClick: (e) => {
       const item = (e.target as Element).closest?.('[k="item"]');
@@ -79,7 +64,7 @@ export const ComboboxList = createSimpleComponent<'dialog', ComboboxListOwnProps
           input.focus();
         }
       }
-      e.currentTarget.close();
+      (e.currentTarget as HTMLDialogElement).togglePopover(false);
     },
   },
 );

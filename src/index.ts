@@ -264,19 +264,6 @@ export type {
   DropdownMenuContentProps,
   DropdownMenuContentOwnProps,
 } from './components/dropdown-menu/types';
-export {
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent,
-} from './components/hover-card';
-export type {
-  HoverCardProps,
-  HoverCardOwnProps,
-  HoverCardTriggerProps,
-  HoverCardTriggerOwnProps,
-  HoverCardContentProps,
-  HoverCardContentOwnProps,
-} from './components/hover-card/types';
 export {Calendar} from './components/calendar';
 export type {CalendarProps, CalendarOwnProps} from './components/calendar/types';
 export {

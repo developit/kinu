@@ -286,15 +286,14 @@ Renders as: `<dialog>` (PopoverContent)
 </Popover>
 ```
 
-#### HoverCard
-Renders as: `<dialog>` (HoverCardContent)
+Hover card: `interest` on the root opens it on hover, focus or long-press instead of click (the child must be a link or button).
 ```tsx
-<HoverCard>
-  <HoverCardTrigger>
-    <Button>Hover me</Button>
-  </HoverCardTrigger>
-  <HoverCardContent>Hover content</HoverCardContent>
-</HoverCard>
+<Popover interest>
+  <PopoverTrigger>
+    <a href="/u/ada">@ada</a>
+  </PopoverTrigger>
+  <PopoverContent>Profile preview</PopoverContent>
+</Popover>
 ```
 
 #### Tooltip
