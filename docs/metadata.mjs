@@ -562,7 +562,7 @@ export default [
     description: 'Horizontal divider.',
     usage: '<Separator />',
     notes: [
-      'Use role="separator" for a meaningful boundary or aria-hidden="true" for decoration.'
+      'Announced as a separator. Add aria-hidden="true" when it is only decoration.'
     ]
   },
   {

@@ -11,18 +11,7 @@
   overflow: hidden auto;
 }
 
-[k="dropdown-content"] hr,
-[k="context-menu"] hr,
-[k="combobox-list"] hr,
-[k="listbox-list"] hr,
-[k="dropdown-content"] [role="separator"],
-[k="context-menu"] [role="separator"],
-[k="combobox-list"] [role="separator"],
-[k="listbox-list"] [role="separator"],
-[k="dropdown-content"] [k="separator"],
-[k="context-menu"] [k="separator"],
-[k="combobox-list"] [k="separator"],
-[k="listbox-list"] [k="separator"] {
+:is([k="dropdown-content"], [k="context-menu"], [k="combobox-list"], [k="listbox-list"]) :is(hr, [role="separator"]) {
   border: 0;
   border-top: 1px solid hsl(var(--k-border));
   width: auto;
@@ -213,7 +202,7 @@
       font-size: 0.8em;
     }
 
-    & :is(hr, [role="separator"], [k="separator"]) {
+    & :is(hr, [role="separator"]) {
       margin: 0.375rem calc(-1 * var(--k-menu-padding));
     }
 
