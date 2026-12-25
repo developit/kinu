@@ -125,15 +125,14 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [RadioGroup, Radio](https://kinu.sh/docs/radio-group) Container that styles a set of native radio inputs.
 - [Select](https://kinu.sh/docs/select) Native select with option children.
 - [Slider](https://kinu.sh/docs/slider) Range input with CSS-driven track and thumb styling.
-- [Calendar](https://kinu.sh/docs/calendar) Styled wrapper around the native `<input type="date">` element.
 - [Switch](https://kinu.sh/docs/switch) Accessible toggle switch built from a checkbox input.
-- [ColorPicker](https://kinu.sh/docs/color-picker) Styled color swatch input that opens the native OS color picker.
+- [ColorInput](https://kinu.sh/docs/color-input) Styled color swatch input that opens the native OS color picker.
 - [Combobox, Combobox.Input, ComboboxInput, Combobox.List, ComboboxList, Combobox.Item, Combobox.Item.Field](https://kinu.sh/docs/combobox) Text suggestions filtered as you type. Read Combobox.Input onInput.
 - [Listbox, Listbox.Input, ListboxInput, Listbox.List, ListboxList, Listbox.Item, Listbox.Item.Field](https://kinu.sh/docs/listbox) Non-modal filterable list for inline search and selection.
-- [DatePicker](https://kinu.sh/docs/date-picker) Styled date input that shares the same foundation as Calendar.
-- [FileUpload](https://kinu.sh/docs/file-upload) Native file input with a styled button for selecting local files.
+- [DateInput](https://kinu.sh/docs/date-input) Styled date field that opens the native date picker.
+- [FileInput](https://kinu.sh/docs/file-input) Native file input with a styled button for selecting local files.
 - [Label](https://kinu.sh/docs/label) Typography-aligned label component for form controls.
-- [TimePicker](https://kinu.sh/docs/time-picker) Styled time input that shares the same foundation as Date Picker.
+- [TimeInput](https://kinu.sh/docs/time-input) Styled time input that shares the same foundation as Date Input.
 - [Textarea](https://kinu.sh/docs/textarea) Native multiline text input.
 - [Toggle](https://kinu.sh/docs/toggle) ARIA-pressed aware button for on/off interactions. `size?: 'sm' | 'md' | 'lg'`
 - [ToggleGroup](https://kinu.sh/docs/toggle-group) Container that lets Toggle buttons coordinate pressed state.

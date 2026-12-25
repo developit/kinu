@@ -1,18 +1,18 @@
-# Color Picker
+# Color Input
 
 Styled color swatch input that opens the native OS color picker.
 
 ## Usage
 
 ```tsx
-import {ColorPicker} from 'kinu';
+import {ColorInput} from 'kinu';
 
-<ColorPicker aria-label="Color" />
+<ColorInput aria-label="Color" />
 ```
 
 ## API
 
-### ColorPicker
+### ColorInput
 
 Renders an `<input>`.
 
@@ -30,4 +30,4 @@ Renders an `<input>`.
 
 ---
 
-_Source: `src/components/color-picker/index.tsx`_
+_Source: `src/components/color-input/index.tsx`_

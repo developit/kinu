@@ -1,18 +1,18 @@
-# Time Picker
+# Time Input
 
-Styled time input that shares the same foundation as Date Picker.
+Styled time input that shares the same foundation as Date Input.
 
 ## Usage
 
 ```tsx
-import {TimePicker} from 'kinu';
+import {TimeInput} from 'kinu';
 
-<TimePicker aria-label="Time" />
+<TimeInput aria-label="Time" />
 ```
 
 ## API
 
-### TimePicker
+### TimeInput
 
 Renders an `<input>`.
 
@@ -31,4 +31,4 @@ Renders an `<input>`.
 
 ---
 
-_Source: `src/components/time-picker/index.tsx`_
+_Source: `src/components/time-input/index.tsx`_

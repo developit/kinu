@@ -1,18 +1,18 @@
-# Date Picker
+# Date Input
 
-Styled date input that shares the same foundation as Calendar.
+Styled date field that opens the native date picker.
 
 ## Usage
 
 ```tsx
-import {DatePicker} from 'kinu';
+import {DateInput} from 'kinu';
 
-<DatePicker aria-label="Date" />
+<DateInput aria-label="Date" />
 ```
 
 ## API
 
-### DatePicker
+### DateInput
 
 Renders an `<input>`.
 
@@ -26,8 +26,7 @@ Renders an `<input>`.
 ## Notes
 
 - Sets type="date" for you and forwards all native input props.
-- Pairs nicely with popovers if you need a custom calendar shell.
 
 ---
 
-_Source: `src/components/date-picker/index.tsx`_
+_Source: `src/components/date-input/index.tsx`_

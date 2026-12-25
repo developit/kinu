@@ -1,6 +1,6 @@
 import type {JSX} from 'preact';
 
-export interface DatePickerOwnProps {
+export interface DateInputOwnProps {
   /**
    * Current date value.
    */
@@ -23,5 +23,5 @@ export interface DatePickerOwnProps {
 
 }
 
-export type DatePickerProps = DatePickerOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof DatePickerOwnProps>;
+export type DateInputProps = DateInputOwnProps &
+  Omit<JSX.IntrinsicElements['input'], keyof DateInputOwnProps>;

@@ -1,18 +1,18 @@
-# File Upload
+# File Input
 
 Native file input with a styled button for selecting local files.
 
 ## Usage
 
 ```tsx
-import {FileUpload} from 'kinu';
+import {FileInput} from 'kinu';
 
-<FileUpload aria-label="Photo" accept="image/*" />
+<FileInput aria-label="Photo" accept="image/*" />
 ```
 
 ## API
 
-### FileUpload
+### FileInput
 
 Renders an `<input>`.
 
@@ -32,4 +32,4 @@ Renders an `<input>`.
 
 ---
 
-_Source: `src/components/file-upload/index.tsx`_
+_Source: `src/components/file-input/index.tsx`_

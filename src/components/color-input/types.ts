@@ -1,13 +1,13 @@
 import type {JSX} from 'preact';
 
-export interface CalendarOwnProps {
+export interface ColorInputOwnProps {
   /**
-   * Current date value.
+   * Current color value as a hex string (e.g. "#ff0000").
    */
   value?: JSX.IntrinsicElements['input']['value'];
 
   /**
-   * Change handler for date input.
+   * Change handler for the color input.
    */
   onChange?: JSX.IntrinsicElements['input']['onChange'];
 
@@ -20,8 +20,7 @@ export interface CalendarOwnProps {
    * Input name used for form submissions.
    */
   name?: string;
-
 }
 
-export type CalendarProps = CalendarOwnProps &
-  Omit<JSX.IntrinsicElements['input'], keyof CalendarOwnProps>;
+export type ColorInputProps = ColorInputOwnProps &
+  Omit<JSX.IntrinsicElements['input'], keyof ColorInputOwnProps>;
