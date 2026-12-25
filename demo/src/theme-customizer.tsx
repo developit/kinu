@@ -1,5 +1,5 @@
 import {useState} from 'preact/hooks';
-import {Dialog, DialogClose, DialogContent, Button, Label, toast, Collapsible} from 'kinu';
+import {Dialog, DialogClose, DialogContent, Button, Label, toast, Accordion} from 'kinu';
 
 const CUSTOM_THEME_STORAGE_KEY = 'kinu-custom-theme';
 const CUSTOM_THEME_STYLE_ID = 'kinu-custom-style';
@@ -466,24 +466,24 @@ export function ThemeCustomizer() {
           </div>
 
           {/* Preview */}
-          <Collapsible id="theme-css">
+          <Accordion>
+            <summary>Generated CSS</summary>
             <pre style={{
               fontSize: '0.6875rem',
               fontFamily: 'monospace',
               background: 'hsl(var(--k-muted))',
               borderRadius: 'var(--k-radius)',
               padding: '0.5rem',
-              margin: '0.5rem 0 0',
+              margin: 0,
               overflow: 'auto',
               maxHeight: '200px',
             }}>
               {generateCSS(settings)}
             </pre>
-          </Collapsible>
+          </Accordion>
 
           {/* Actions */}
           <div style="display:flex; gap:0.5rem; justifyContent:flex-end;">
-            <Button variant="outline" command="--toggle" commandFor="theme-css" style="margin-right:auto;">Generated CSS</Button>
             <Button variant="outline" onClick={handleClear}>
               Reset
             </Button>

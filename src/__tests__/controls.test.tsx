@@ -3,7 +3,6 @@ import {render} from 'preact';
 import {renderToString} from 'preact-render-to-string';
 import {afterEach, expect, it} from 'vitest';
 import {Chip} from '../components/chip';
-import {Collapsible} from '../components/collapsible';
 import {ItemField} from '../components/item';
 import {Slider} from '../components/slider';
 import {Toggle} from '../components/toggle';
@@ -30,14 +29,6 @@ it('Slider follows a value set from outside, and one set by dragging', () => {
 
 it('Slider renders its fill on the server and keeps the caller’s style', () => {
   expect(renderToString(<Slider value={25} style="color:red" />)).toContain('style="--progress:25%;color:red"');
-});
-
-it('Collapsible toggles on any command and has no visible summary of its own', () => {
-  render(<Collapsible>Body</Collapsible>, root);
-  const details = root.querySelector('details')!;
-  expect(details.querySelector('summary')!.textContent).toBe('');
-  details.dispatchEvent(new Event('command'));
-  expect(details.open).toBe(true);
 });
 
 it('ItemField runs the caller’s onClick but stops the click there', () => {

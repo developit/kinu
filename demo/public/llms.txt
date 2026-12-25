@@ -103,7 +103,6 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Accordion](https://kinu.sh/docs/accordion) Disclosure built on the native `<details>` element with smooth open and close animation.
 - [Avatar, AvatarGroup](https://kinu.sh/docs/avatar) Styled `<img>` avatar that falls back to initials from the alt text. `size?: 'sm' | 'md' | 'lg'`
 - [Card](https://kinu.sh/docs/card) Surface container with padding, border, and typography defaults. `padding?: 'none' | 'sm' | 'lg'`
-- [Collapsible](https://kinu.sh/docs/collapsible) Minimal hide/show container built on `<details>` without default markers.
 - [Table](https://kinu.sh/docs/table) Native table with bordered cells and shaded headers.
 - [Empty](https://kinu.sh/docs/empty) Centered placeholder for no-data / no-results states.
 - [Kbd](https://kinu.sh/docs/kbd) Styled `<kbd>` wrapper for keyboard shortcut glyphs.

@@ -150,16 +150,6 @@ test('accordion: opens from the keyboard, one at a time', async ({page}) => {
   await expect(page.getByText(/^Hidden content/)).toBeHidden();
 });
 
-test('collapsible: follows `open`', async ({page}) => {
-  await open(page, 'collapsible');
-  const content = page.getByText('This content can be');
-  await expect(content).toBeVisible();
-  await page.getByRole('button', {name: 'Hide Details'}).click();
-  await expect(content).toBeHidden();
-  await page.getByRole('button', {name: 'Show Details'}).click();
-  await expect(content).toBeVisible();
-});
-
 test('carousel: Next and Previous move one slide', async ({page}) => {
   await open(page, 'carousel');
   const slide = (n: number) => page.getByText(`Slide ${n}`);
