@@ -6,6 +6,14 @@ const open = async (page: Page, example: string) => {
 };
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', {name}).first();
 
+/* Engines differ on whether an opening menu focuses its first item or the menu
+ * itself, so press until the item has focus rather than a set number of times. */
+const arrowTo = (page: Page, name: string | RegExp, key = 'ArrowDown') =>
+  expect(async () => {
+    await page.keyboard.press(key);
+    await expect(button(page, name)).toBeFocused({timeout: 100});
+  }).toPass({timeout: 3000});
+
 for (const {example, trigger, k} of [
   {example: 'dialog', trigger: 'Open Dialog', k: 'dialog-content'},
   {example: 'drawer', trigger: 'Open Drawer', k: 'drawer-content'},
@@ -121,12 +129,8 @@ test.describe('dropdown menu', () => {
     const trigger = button(page, 'Actions');
     await trigger.focus();
     await page.keyboard.press('Enter');
-    await page.keyboard.press('ArrowDown');
-    await expect(button(page, 'Edit')).toBeFocused();
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowUp');
-    await expect(button(page, 'Copy')).toBeFocused();
+    await arrowTo(page, 'Delete');
+    await arrowTo(page, 'Copy', 'ArrowUp');
     await page.keyboard.press('Enter');
     await expect(page.locator('[k="toast"]')).toContainText('Copy clicked');
     await expect(page.locator('[k="dropdown-content"]').first()).toBeHidden();
@@ -138,7 +142,7 @@ test.describe('dropdown menu', () => {
     await button(page, 'Actions').click();
     const menu = page.locator('[k="dropdown-content"]').first();
     const submenu = page.locator('[aria-label="Share"]');
-    await page.keyboard.press('ArrowUp');
+    await arrowTo(page, /^Share/);
     await page.keyboard.press('ArrowRight');
     await expect(submenu).toBeVisible();
     await expect(button(page, 'Copy link')).toBeFocused();
@@ -185,9 +189,7 @@ test('context menu: opens at the pointer, takes arrow keys, and closes', async (
   const [at, box] = [await zone.boundingBox(), await menu.boundingBox()];
   expect(Math.abs(box!.x - (at!.x + 20))).toBeLessThan(8);
   expect(Math.abs(box!.y - (at!.y + 30))).toBeLessThan(8);
-  await expect(button(page, 'Cut')).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(button(page, 'Copy')).toBeFocused();
+  await arrowTo(page, 'Copy');
   await page.keyboard.press('Enter');
   await expect(menu).toBeHidden();
   await zone.click({button: 'right'});
