@@ -51,6 +51,7 @@
   }
 
   & > [k="listbox-input"]:focus-visible {
+    outline: none;
     box-shadow: none;
   }
 

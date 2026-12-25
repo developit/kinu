@@ -6,6 +6,9 @@ export function Demo() {
   return (
     <div style={{display: 'grid', gap: '1rem'}}>
       <ScrollArea
+        role="region"
+        aria-label="Example text"
+        tabIndex={0}
         style={{
           height: '100px',
           border: '1px solid hsl(var(--k-border))',
@@ -20,6 +23,9 @@ export function Demo() {
         <p>Line 6</p>
       </ScrollArea>
       <ScrollArea
+        role="log"
+        aria-label="Example log"
+        tabIndex={0}
         stick
         style={{
           height: '100px',
@@ -40,10 +46,10 @@ export function Demo() {
   );
 }
 
-export const code = `<ScrollArea style={{height: "100px"}}>...</ScrollArea>
+export const code = `<ScrollArea role="region" aria-label="Example text" tabIndex={0} style={{height: "100px"}}>...</ScrollArea>
 
 // Stays at the bottom as content grows
-<ScrollArea stick style={{height: "100px"}}>
+<ScrollArea stick role="log" aria-label="Build log" tabIndex={0} style={{height: "100px"}}>
   <div>{lines.map((l) => <p key={l.id}>{l.text}</p>)}</div>
 </ScrollArea>`;
 

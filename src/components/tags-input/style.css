@@ -33,6 +33,7 @@
 /* A Tag is a checked checkbox drawn as a Chip; unchecking it removes it. */
 [k="tags-input"] > [k="chip"] {
   margin: 0;
+  cursor: pointer;
 }
 
 [k="tags-input"] > [k="chip"]::after {

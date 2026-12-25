@@ -8,7 +8,7 @@ export function Demo() {
   return (
     <div style={{display: 'grid', gap: '1rem', justifyItems: 'start'}}>
       <Listbox style={{width: '16rem'}}>
-        <ListboxInput placeholder="Search fruits..." />
+        <ListboxInput aria-label="Search fruits" placeholder="Search fruits..." />
         <ListboxList>
           {fruits.map((fruit) => (
             <Item
@@ -27,7 +27,7 @@ export function Demo() {
         </Dialog.Trigger>
         <Dialog.Content aria-label="Commands">
           <Listbox>
-            <ListboxInput placeholder="Type a command…" />
+            <ListboxInput aria-label="Command" placeholder="Type a command…" />
             <ListboxList>
               <Item>Search docs</Item>
               <Item>Create new project</Item>
@@ -42,7 +42,7 @@ export function Demo() {
 }
 
 export const code = `<Listbox>
-  <ListboxInput placeholder="Search fruits..." />
+  <ListboxInput aria-label="Search fruits" placeholder="Search fruits..." />
   <ListboxList>
     <Item selected={sel === 'Apple'} onClick={() => setSel('Apple')}>
       Apple
@@ -55,7 +55,7 @@ export const code = `<Listbox>
   <Dialog.Trigger><Button>Commands</Button></Dialog.Trigger>
   <Dialog.Content aria-label="Commands">
     <Listbox>
-      <ListboxInput placeholder="Type a command…" />
+      <ListboxInput aria-label="Command" placeholder="Type a command…" />
       <ListboxList>
         <Item onClick={toggleTheme}>Toggle theme</Item>
       </ListboxList>
