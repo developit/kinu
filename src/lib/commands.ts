@@ -193,7 +193,6 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   if (e.key === 'Enter' && !useFocus) {
     e.preventDefault();
     selected?.click();
-    return;
   }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
   // Left closes a submenu. Right opens the focused item's, on its first item.

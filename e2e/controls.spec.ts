@@ -15,7 +15,9 @@ test.describe('combobox', () => {
     await expect(input).toBeFocused();
     await page.keyboard.type('an');
     await expect(list.getByText('Apple')).toBeHidden();
+    await expect(list.locator('[selected]:visible')).toHaveText('Banana');
     await page.keyboard.press('ArrowDown');
+    await expect(list.locator('[selected]:visible')).toHaveText('Orange');
     await expect(input).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(input).toHaveValue('Orange');

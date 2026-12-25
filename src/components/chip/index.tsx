@@ -4,16 +4,10 @@ import './style.css';
 
 /* A <button> only when it does something, so it can hold a Chip.Button: buttons
  * can't nest. */
-const acts = (props: any) => props.onClick || props.commandfor || props.commandFor;
-
 const ChipBase = createSimpleComponent<'button' | 'span', ChipOwnProps>(
   'chip',
-  (props) => (acts(props) ? 'button' : 'span'),
-  {
-    get type() {
-      return acts(this) ? 'button' : undefined;
-    },
-  },
+  (props: any) => (props.onClick || props.commandfor || props.commandFor ? 'button' : 'span'),
+  {type: 'button'},
 );
 
 const ChipButton = createSimpleComponent<'button', ChipButtonOwnProps>(
