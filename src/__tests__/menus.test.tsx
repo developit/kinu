@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {render} from 'preact';
-import {afterEach, beforeEach, describe, expect, it} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {ContextMenu, ContextMenuContent} from '../components/context-menu';
 import {DropdownMenu, DropdownMenuContent, DropdownMenuTrigger} from '../components/dropdown-menu';
 import {Item} from '../components/item';
@@ -76,5 +76,20 @@ describe('arrow keys', () => {
     expect(document.activeElement!.id).toBe('last');
     key('ArrowUp');
     expect(document.activeElement!.id).toBe('share');
+  });
+
+  it('open a submenu with Right and close it with Left', () => {
+    const sub = Object.assign($('sub'), {
+      togglePopover: () => sub.focus(),
+      hidePopover: vi.fn(),
+    });
+    $('one').focus();
+    key('ArrowRight');
+    expect(document.activeElement!.id).toBe('one');
+    $('share').focus();
+    key('ArrowRight');
+    expect(document.activeElement!.id).toBe('copy');
+    key('ArrowLeft');
+    expect(sub.hidePopover).toHaveBeenCalledOnce();
   });
 });

@@ -111,7 +111,7 @@ function adaptiveToggle(e: Event) {
     // The browser hands focus back when the outermost popover closes, but not
     // when one nested inside it does.
     if (el.contains(document.activeElement)) {
-      el.closest('[k="dropdown"]')?.querySelector<HTMLElement>('[commandfor]')?.focus();
+      menuTrigger(el)?.focus();
     }
     return;
   }
@@ -152,9 +152,13 @@ export const installMenuShortcuts = /*#__PURE__*/ once(() =>
   addEventListener('keydown', handleMenuShortcutsKeydown),
 );
 
+/** What opens the dropdown menu an element belongs to: for a submenu, an item. */
+const menuTrigger = (el: Element) =>
+  el.closest('[k="dropdown"]')?.querySelector<HTMLElement>('[commandfor]');
+
 /** The items a menu or list can reach: not a submenu's, disabled or filtered out. */
 const menuItems = (menu: Element) =>
-  Array.from(menu.querySelectorAll<HTMLElement>('[k="item"]:not([disabled])')).filter(
+  [...menu.querySelectorAll<HTMLElement>('[k="item"]:not([disabled])')].filter(
     (item) => item.closest('dialog[k]') === menu.closest('dialog[k]') && item.style.display !== 'none',
   );
 
@@ -177,6 +181,14 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
     return;
   }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+  // Left closes a submenu. Right opens the focused item's, on its first item.
+  if (e.key === 'ArrowLeft' && (selected || el === container) && menuTrigger(container)?.matches('[k="item"]')) {
+    (container as HTMLElement).hidePopover();
+  }
+  if (e.key === 'ArrowRight' && selected && menuTrigger(selected) === selected) {
+    selected.click();
+    menuItems(document.activeElement!)[0]?.focus();
+  }
   if (!dir) return;
   e.preventDefault();
   const items = menuItems(container);
