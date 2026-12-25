@@ -48,7 +48,7 @@ beforeAll(() => {
   installSwipe();
 });
 
-describe('installSwipe control plane', () => {
+describe('swipe control plane', () => {
   it('registers the two edge listeners', () => {
     expect(typeof handlers.beforetoggle).toBe('function');
     expect(typeof handlers.scrollend).toBe('function');

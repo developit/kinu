@@ -23,6 +23,7 @@ export function Demo() {
   const [darkMode, setDarkMode] = useState(false);
   const [autosave, setAutosave] = useState(true);
   const [notifications, setNotifications] = useState(true);
+  const [access, setAccess] = useState('View only');
   const [volume, setVolume] = useState(60);
 
   return (
@@ -35,6 +36,29 @@ export function Demo() {
           <Item onClick={() => logText('Edit clicked')}>Edit</Item>
           <Item onClick={() => logText('Copy clicked')}>Copy</Item>
           <Item onClick={() => logText('Delete clicked')}>Delete</Item>
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Item><span>Share <small>{access}</small></span></Item>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent aria-label="Share">
+              <Item onClick={logText}>Copy link</Item>
+              <Item onClick={logText}>Email</Item>
+              <Separator />
+              <DropdownMenu>
+                <DropdownMenuTrigger>
+                  <Item><span>Link access <small>{access}</small></span></Item>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent aria-label="Link access" role="menu">
+                  {['View only', 'Can comment', 'Can edit'].map(value => (
+                    <Item key={value} role="menuitemradio" aria-checked={access === value}
+                      onClick={() => setAccess(value)}>
+                      {value}
+                    </Item>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </DropdownMenuContent>
       </DropdownMenu>
 

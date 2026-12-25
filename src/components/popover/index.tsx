@@ -1,78 +1,58 @@
-import type {HTMLProps} from '../../types/component-props';
-import {createContext} from 'preact';
-import {useId, useContext} from 'preact/hooks';
+import {createContext, h} from 'preact';
+import {useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
-import {installCommands, installAdaptiveCommands, installDialogsDropdowns, installSwipe} from '../../lib/commands';
+import {installPopovers} from '../../lib/commands';
+import {commandChild, overlayContent, overlayRoot} from '../../lib/overlay';
 import type {
-  PopoverOwnProps,
-  PopoverTriggerOwnProps,
-  PopoverContentOwnProps,
-  PopoverCloseOwnProps,
+  PopoverProps,
+  PopoverTriggerProps,
+  PopoverContentProps,
+  PopoverCloseProps,
 } from './types';
 import './style.css';
 
 const IdCtx = createContext<string | undefined>(undefined);
+const InterestCtx = createContext<boolean | undefined>(undefined);
 
-export function Popover({id: idProp, children}: PopoverOwnProps) {
-  installCommands();
-  installAdaptiveCommands();
-  installDialogsDropdowns();
-  installSwipe();
-  const gen = useId();
-  const id = idProp ?? gen;
-  return (
-    <IdCtx.Provider value={id}>
-      <span k="popover">{children}</span>
-    </IdCtx.Provider>
-  );
+const Root = /*#__PURE__*/ overlayRoot<PopoverProps>(IdCtx, 'popover', 'span', installPopovers);
+
+/* `interest` makes this a hover card: the trigger gets `interestfor` in place
+ * of a click command, so hover, focus or a touch long-press opens the content
+ * and losing interest closes it. That content is a `<div popover="hint">`
+ * rather than a `<dialog>`, because showing a dialog moves focus into it, so
+ * merely pointing at a trigger would take focus away from the page. Without
+ * Interest Invokers, style.css reveals it on :hover / :focus-within instead.
+ * No JS either way. */
+export function Popover(props: PopoverProps) {
+  return h(InterestCtx.Provider, {value: props.interest}, h(Root, props));
 }
 
 export function PopoverTrigger({
   children,
   ...props
-}: PopoverTriggerOwnProps &
-  JSX.ElementChildrenAttribute & HTMLProps) {
+}: PopoverTriggerProps) {
   const id = useContext(IdCtx);
-  return applyPropsToChildren(children, {
-    ...props,
-    commandfor: id,
-    command: 'show',
-  });
+  return applyPropsToChildren(
+    children,
+    useContext(InterestCtx)
+      ? {...props, interestfor: id}
+      : {...props, commandfor: id, command: 'toggle-popover'},
+  );
 }
 
-// addEventListener(
-//   'click',
-//   (e: MouseEvent) => {
-//     const dialogs = new Set(
-//       Array.from(document.querySelectorAll('[k="popover-content"]')),
-//     );
-//     let el = e.target as Node | null;
-//     while (el) {
-//       if (el instanceof HTMLElement && dialogs.has(el)) dialogs.delete(el);
-//       el = el.parentNode;
-//     }
-//     for (const dialog of dialogs) (dialog as HTMLDialogElement).close();
-//   },
-//   true,
-// );
+const Menu = /*#__PURE__*/ overlayContent<PopoverContentProps>(IdCtx, 'popover-content', {
+  popover: 'auto',
+  tabindex: -1,
+});
+const Hint = /*#__PURE__*/ overlayContent<PopoverContentProps>(
+  IdCtx,
+  'popover-content',
+  {popover: 'hint'},
+  'div',
+);
 
-export function PopoverContent({
-  id,
-  ...props
-}: PopoverContentOwnProps & JSX.IntrinsicElements['dialog']) {
-  const ctx = useContext(IdCtx);
-  return <dialog k="popover-content" id={id ?? ctx} {...props} />;
+export function PopoverContent(props: PopoverContentProps) {
+  return h(useContext(InterestCtx) ? Hint : Menu, props);
 }
 
-export function PopoverClose({
-  children,
-  ...props
-}: PopoverCloseOwnProps &
-  JSX.ElementChildrenAttribute & HTMLProps) {
-  const id = useContext(IdCtx);
-  return applyPropsToChildren(children, {
-    ...props,
-    commandfor: id,
-    command: 'close',
-  });
-}
+export const PopoverClose = /*#__PURE__*/ commandChild<PopoverCloseProps>(IdCtx, 'close');

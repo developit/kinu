@@ -7,12 +7,21 @@ export interface PopoverOwnProps extends RequiredChildrenProps {
    */
   id?: string;
 
+  /**
+   * Make it a hover card: open on interest — hover, keyboard focus, or a touch
+   * long-press on the trigger — instead of on click, and close when interest
+   * moves away. The trigger's child must be a link or a button (the elements
+   * that can be interest invokers), and the content renders as a
+   * `<div popover="hint">` rather than a `<dialog>`, so showing it never moves
+   * focus. Where Interest Invokers are unsupported, the content is revealed on
+   * `:hover` / `:focus-within` instead.
+   */
+  interest?: boolean;
 }
 
 export type PopoverProps = PopoverOwnProps;
 
-export interface PopoverTriggerOwnProps extends BaseProps {
-}
+export interface PopoverTriggerOwnProps extends BaseProps {}
 
 export interface PopoverContentOwnProps {
   /**

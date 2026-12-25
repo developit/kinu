@@ -265,21 +265,6 @@ export type {
   DropdownMenuContentOwnProps,
 } from './components/dropdown-menu/types';
 export {
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent,
-} from './components/hover-card';
-export type {
-  HoverCardProps,
-  HoverCardOwnProps,
-  HoverCardTriggerProps,
-  HoverCardTriggerOwnProps,
-  HoverCardContentProps,
-  HoverCardContentOwnProps,
-} from './components/hover-card/types';
-export {Calendar} from './components/calendar';
-export type {CalendarProps, CalendarOwnProps} from './components/calendar/types';
-export {
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -298,14 +283,14 @@ export type {
   CarouselNextProps,
   CarouselNextOwnProps,
 } from './components/carousel/types';
-export {ColorPicker} from './components/color-picker';
-export type {ColorPickerProps, ColorPickerOwnProps} from './components/color-picker/types';
-export {DatePicker} from './components/date-picker';
-export type {DatePickerProps, DatePickerOwnProps} from './components/date-picker/types';
-export {FileUpload} from './components/file-upload';
-export type {FileUploadProps, FileUploadOwnProps} from './components/file-upload/types';
-export {TimePicker} from './components/time-picker';
-export type {TimePickerProps, TimePickerOwnProps} from './components/time-picker/types';
+export {ColorInput} from './components/color-input';
+export type {ColorInputProps, ColorInputOwnProps} from './components/color-input/types';
+export {DateInput} from './components/date-input';
+export type {DateInputProps, DateInputOwnProps} from './components/date-input/types';
+export {FileInput} from './components/file-input';
+export type {FileInputProps, FileInputOwnProps} from './components/file-input/types';
+export {TimeInput} from './components/time-input';
+export type {TimeInputProps, TimeInputOwnProps} from './components/time-input/types';
 export {Spinner} from './components/spinner';
 export type {SpinnerProps, SpinnerOwnProps, SpinnerSize, SpinnerType, SpinnerVariant} from './components/spinner/types';
 export {InputGroup} from './components/input-group';

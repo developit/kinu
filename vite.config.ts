@@ -33,6 +33,9 @@ function themes(): Plugin {
 export default defineConfig({
   plugins: [themes()],
   build: {
+    // The Popover API sets a higher floor than this, so don't pay to compile
+    // `?.` and `??` away.
+    target: 'es2022',
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'kinu',

@@ -1,73 +1,56 @@
-import type {HTMLProps} from '../../types/component-props';
 import {createContext} from 'preact';
-import {useId, useContext} from 'preact/hooks';
-import {applyPropsToChildren} from '../../lib/children';
-import {
-  installCommands,
-  installAdaptiveCommands,
-  installDialogsDropdowns,
-  installMenuShortcuts,
-  installSwipe,
-} from '../../lib/commands';
+import {useContext} from 'preact/hooks';
+import {installMenuShortcuts, installPopovers} from '../../lib/commands';
+import {commandChild, overlayRoot} from '../../lib/overlay';
 import {Item} from '../item';
 import type {
   DropdownMenuOwnProps,
-  DropdownMenuTriggerOwnProps,
-  DropdownMenuContentOwnProps,
+  DropdownMenuTriggerProps,
+  DropdownMenuContentProps,
 } from './types';
 import './style.css';
 
 const IdCtx = createContext<string | undefined>(undefined);
 
-export function DropdownMenu({id: idProp, children}: DropdownMenuOwnProps) {
-  installCommands();
-  installAdaptiveCommands();
-  installDialogsDropdowns();
-  installMenuShortcuts();
-  installSwipe();
-  const gen = useId();
-  const id = idProp ?? gen;
-  return (
-    <IdCtx.Provider value={id}>
-      <span k="dropdown">{children}</span>
-    </IdCtx.Provider>
-  );
-}
+export const DropdownMenu = /*#__PURE__*/ Object.assign(
+  overlayRoot<DropdownMenuOwnProps>(IdCtx, 'dropdown', 'span', installPopovers),
+  {Item},
+);
 
-export function DropdownMenuTrigger({
-  children,
-  ...props
-}: DropdownMenuTriggerOwnProps &
-  JSX.ElementChildrenAttribute & HTMLProps) {
-  const id = useContext(IdCtx);
-  return applyPropsToChildren(children, {
-    ...props,
-    commandFor: id,
-    command: 'show',
-  });
-}
+export const DropdownMenuTrigger = /*#__PURE__*/ commandChild<DropdownMenuTriggerProps>(IdCtx, 'toggle-popover');
 
+/* With no `commandfor`, `command="close"` targets the menu itself, so an item
+ * click closes it and every menu around it (overridable through `command` /
+ * `commandFor`). */
 export function DropdownMenuContent({
   id,
-  command = 'close',
-  commandFor,
+  children,
   ...props
-}: DropdownMenuContentOwnProps &
-  Omit<JSX.IntrinsicElements['dialog'], 'command' | 'commandfor' | 'commandFor'>) {
+}: DropdownMenuContentProps) {
+  installMenuShortcuts();
   const ctx = useContext(IdCtx);
-  const resolvedId = id ?? ctx;
+  const label = props['aria-label'];
+  id = id || ctx;
   return (
     <dialog
       k="dropdown-content"
-      id={resolvedId}
-      command={command}
-      commandFor={commandFor ?? resolvedId}
+      id={id}
+      command="close"
+      popover="auto"
+      closedby="any"
+      tabindex={-1}
       {...props}
-    />
+    >
+      {/* CSS shows it on phones, where a submenu covers the item that opened it. */}
+      {label && (
+        <button k="menu-back" type="button" tabindex={-1} command="close" commandfor={id}>
+          {label}
+        </button>
+      )}
+      {children}
+    </dialog>
   );
 }
 
 /** @deprecated Use `Item` instead. */
 export const DropdownMenuItem = Item;
-
-Object.assign(DropdownMenu, {Item});

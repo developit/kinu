@@ -20,7 +20,7 @@ import {
   PopoverContent,
   Tooltip,
   Separator,
-  DatePicker,
+  DateInput,
   Table,
   ScrollArea,
   Sheet,
@@ -35,9 +35,6 @@ import {
   ContextMenuTrigger,
   ContextMenuContent,
   ContextMenuItem,
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent,
   Breadcrumb,
   BreadcrumbList,
   BreadcrumbItem,
@@ -354,126 +351,128 @@ function OverviewTab() {
         </div>
       </Card>
 
-      {/* Enhanced Stats Grid with Context Menus and Hover Cards */}
+      {/* Enhanced Stats Grid with Context Menus and Hover Popovers */}
       <div className="stats-grid">
         <ContextMenu>
           <ContextMenuTrigger>
-            <HoverCard>
-              <HoverCardTrigger>
-                <Card className="stat-card income" style={{cursor: 'pointer'}}>
-                  <div className="stat-header">
-                    <h3>Total Income</h3>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Button size="icon" variant="ghost">
-                          <iconify-icon
-                            icon="lucide:more-horizontal"
-                            width="16"
-                            height="16"
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem
-                          onClick={() => toast.show('Income details opened!')}
-                        >
-                          <iconify-icon
-                            icon="lucide:list"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                          View Details
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => toast.show('Income forecast opened!')}
-                        >
-                          <iconify-icon
-                            icon="lucide:trending-up"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                          Forecast
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => toast.show('Income sources opened!')}
-                        >
-                          <iconify-icon
-                            icon="lucide:building-2"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                          Sources
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                  <div className="stat-value">
-                    ${totalIncome.toLocaleString()}
-                  </div>
-                  <div className="stat-change positive">
-                    +12% from last month
-                  </div>
-                  {showAdvancedMetrics && (
-                    <div
-                      style={{
-                        marginTop: '0.5rem',
-                        fontSize: '0.75rem',
-                        color: 'hsl(var(--k-muted-foreground))',
-                      }}
+            <Card className="stat-card income" style={{cursor: 'pointer'}}>
+              <div className="stat-header">
+                <h3>
+                  <Popover interest>
+                    <PopoverTrigger>
+                      <button type="button" className="hover-trigger">Total Income</button>
+                    </PopoverTrigger>
+                    <PopoverContent>
+                      <div style={{padding: '1rem'}}>
+                        <h4 style={{margin: '0 0 0.5rem 0'}}>Income Breakdown</h4>
+                        <div style={{fontSize: '0.875rem'}}>
+                          <div>
+                            <iconify-icon
+                              icon="lucide:briefcase"
+                              width="16"
+                              height="16"
+                              style={{marginRight: '0.5rem'}}
+                            />{' '}
+                            Salary: $4,200
+                          </div>
+                          <div>
+                            <iconify-icon
+                              icon="lucide:trophy"
+                              width="16"
+                              height="16"
+                              style={{marginRight: '0.5rem'}}
+                            />{' '}
+                            Freelance: $800
+                          </div>
+                          <div>
+                            <iconify-icon
+                              icon="lucide:trending-up"
+                              width="16"
+                              height="16"
+                              style={{marginRight: '0.5rem'}}
+                            />
+                            Investments: $200
+                          </div>
+                          <div>
+                            <iconify-icon
+                              icon="lucide:gift"
+                              width="16"
+                              height="16"
+                              style={{marginRight: '0.5rem'}}
+                            />{' '}
+                            Other: $100
+                          </div>
+                        </div>
+                      </div>
+                    </PopoverContent>
+                  </Popover>
+                </h3>
+                <DropdownMenu>
+                  <DropdownMenuTrigger>
+                    <Button size="icon" variant="ghost">
+                      <iconify-icon
+                        icon="lucide:more-horizontal"
+                        width="16"
+                        height="16"
+                      />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem
+                      onClick={() => toast.show('Income details opened!')}
                     >
-                      <div>Avg per day: ${(totalIncome / 30).toFixed(2)}</div>
-                      <div>Growth rate: +2.3%/month</div>
-                    </div>
-                  )}
-                </Card>
-              </HoverCardTrigger>
-              <HoverCardContent>
-                <div style={{padding: '1rem'}}>
-                  <h4 style={{margin: '0 0 0.5rem 0'}}>Income Breakdown</h4>
-                  <div style={{fontSize: '0.875rem'}}>
-                    <div>
                       <iconify-icon
-                        icon="lucide:briefcase"
+                        icon="lucide:list"
                         width="16"
                         height="16"
                         style={{marginRight: '0.5rem'}}
-                      />{' '}
-                      Salary: $4,200
-                    </div>
-                    <div>
-                      <iconify-icon
-                        icon="lucide:trophy"
-                        width="16"
-                        height="16"
-                        style={{marginRight: '0.5rem'}}
-                      />{' '}
-                      Freelance: $800
-                    </div>
-                    <div>
+                      />
+                      View Details
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => toast.show('Income forecast opened!')}
+                    >
                       <iconify-icon
                         icon="lucide:trending-up"
                         width="16"
                         height="16"
                         style={{marginRight: '0.5rem'}}
                       />
-                      Investments: $200
-                    </div>
-                    <div>
+                      Forecast
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => toast.show('Income sources opened!')}
+                    >
                       <iconify-icon
-                        icon="lucide:gift"
+                        icon="lucide:building-2"
                         width="16"
                         height="16"
                         style={{marginRight: '0.5rem'}}
-                      />{' '}
-                      Other: $100
-                    </div>
-                  </div>
+                      />
+                      Sources
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+              <div className="stat-value">
+                ${totalIncome.toLocaleString()}
+              </div>
+              <div className="stat-change positive">
+                +12% from last month
+              </div>
+              {showAdvancedMetrics && (
+                <div
+                  style={{
+                    marginTop: '0.5rem',
+                    fontSize: '0.75rem',
+                    color: 'hsl(var(--k-muted-foreground))',
+                  }}
+                >
+                  <div>Avg per day: ${(totalIncome / 30).toFixed(2)}</div>
+                  <div>Growth rate: +2.3%/month</div>
                 </div>
-              </HoverCardContent>
-            </HoverCard>
+              )}
+            </Card>
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem
@@ -512,94 +511,96 @@ function OverviewTab() {
 
         <ContextMenu>
           <ContextMenuTrigger>
-            <HoverCard>
-              <HoverCardTrigger>
-                <Card
-                  className="stat-card expenses"
-                  style={{cursor: 'pointer'}}
-                >
-                  <div className="stat-header">
-                    <h3>Total Expenses</h3>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Button size="icon" variant="ghost">
-                          ⋯
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem
-                          onClick={() =>
-                            toast.show('Expense breakdown opened!')
-                          }
-                        >
-                          <iconify-icon
-                            icon="lucide:list"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                          Breakdown
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() =>
-                            toast.show('Spending patterns opened!')
-                          }
-                        >
-                          <iconify-icon
-                            icon="lucide:trending-down"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                          Patterns
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => toast.show('Budget alerts opened!')}
-                        >
-                          <iconify-icon
-                            icon="lucide:alert-triangle"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                          Alerts
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                  <div className="stat-value">
-                    ${totalExpenses.toLocaleString()}
-                  </div>
-                  <div className="stat-change negative">
-                    +5% from last month
-                  </div>
-                  {showAdvancedMetrics && (
-                    <div
-                      style={{
-                        marginTop: '0.5rem',
-                        fontSize: '0.75rem',
-                        color: 'hsl(var(--k-muted-foreground))',
-                      }}
+            <Card
+              className="stat-card expenses"
+              style={{cursor: 'pointer'}}
+            >
+              <div className="stat-header">
+                <h3>
+                  <Popover interest>
+                    <PopoverTrigger>
+                      <button type="button" className="hover-trigger">Total Expenses</button>
+                    </PopoverTrigger>
+                    <PopoverContent>
+                      <div style={{padding: '1rem'}}>
+                        <h4 style={{margin: '0 0 0.5rem 0'}}>
+                          Top Expense Categories
+                        </h4>
+                        <div style={{fontSize: '0.875rem'}}>
+                          <div>🍕 Food: $265 (79% of budget)</div>
+                          <div>🚗 Transport: $120 (60% of budget)</div>
+                          <div>🎬 Entertainment: $45 (30% of budget)</div>
+                        </div>
+                      </div>
+                    </PopoverContent>
+                  </Popover>
+                </h3>
+                <DropdownMenu>
+                  <DropdownMenuTrigger>
+                    <Button size="icon" variant="ghost">
+                      ⋯
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem
+                      onClick={() =>
+                        toast.show('Expense breakdown opened!')
+                      }
                     >
-                      <div>Avg per day: ${(totalExpenses / 30).toFixed(2)}</div>
-                      <div>Highest: Food ($265)</div>
-                    </div>
-                  )}
-                </Card>
-              </HoverCardTrigger>
-              <HoverCardContent>
-                <div style={{padding: '1rem'}}>
-                  <h4 style={{margin: '0 0 0.5rem 0'}}>
-                    Top Expense Categories
-                  </h4>
-                  <div style={{fontSize: '0.875rem'}}>
-                    <div>🍕 Food: $265 (79% of budget)</div>
-                    <div>🚗 Transport: $120 (60% of budget)</div>
-                    <div>🎬 Entertainment: $45 (30% of budget)</div>
-                  </div>
+                      <iconify-icon
+                        icon="lucide:list"
+                        width="16"
+                        height="16"
+                        style={{marginRight: '0.5rem'}}
+                      />
+                      Breakdown
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() =>
+                        toast.show('Spending patterns opened!')
+                      }
+                    >
+                      <iconify-icon
+                        icon="lucide:trending-down"
+                        width="16"
+                        height="16"
+                        style={{marginRight: '0.5rem'}}
+                      />
+                      Patterns
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => toast.show('Budget alerts opened!')}
+                    >
+                      <iconify-icon
+                        icon="lucide:alert-triangle"
+                        width="16"
+                        height="16"
+                        style={{marginRight: '0.5rem'}}
+                      />
+                      Alerts
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+              <div className="stat-value">
+                ${totalExpenses.toLocaleString()}
+              </div>
+              <div className="stat-change negative">
+                +5% from last month
+              </div>
+              {showAdvancedMetrics && (
+                <div
+                  style={{
+                    marginTop: '0.5rem',
+                    fontSize: '0.75rem',
+                    color: 'hsl(var(--k-muted-foreground))',
+                  }}
+                >
+                  <div>Avg per day: ${(totalExpenses / 30).toFixed(2)}</div>
+                  <div>Highest: Food ($265)</div>
                 </div>
-              </HoverCardContent>
-            </HoverCard>
+              )}
+            </Card>
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem
@@ -940,13 +941,11 @@ function OverviewTab() {
                       style={{cursor: 'pointer'}}
                     >
                       <div className="budget-header">
-                        <HoverCard>
-                          <HoverCardTrigger>
-                            <span className="category-name">
-                              {category.name}
-                            </span>
-                          </HoverCardTrigger>
-                          <HoverCardContent>
+                        <Popover interest>
+                          <PopoverTrigger>
+                            <button type="button" className="hover-trigger category-name">{category.name}</button>
+                          </PopoverTrigger>
+                          <PopoverContent>
                             <div style={{padding: '1rem'}}>
                               <h4 style={{margin: '0 0 0.5rem 0'}}>
                                 {category.name} Details
@@ -991,8 +990,8 @@ function OverviewTab() {
                                 </div>
                               </div>
                             </div>
-                          </HoverCardContent>
-                        </HoverCard>
+                          </PopoverContent>
+                        </Popover>
                         <div
                           style={{
                             display: 'flex',
@@ -1192,159 +1191,159 @@ function OverviewTab() {
             {initialTransactions.slice(0, 6).map((transaction) => (
               <ContextMenu key={transaction.id}>
                 <ContextMenuTrigger>
-                  <HoverCard>
-                    <HoverCardTrigger>
-                      <div
-                        className="transaction-item"
-                        style={{cursor: 'pointer'}}
-                      >
-                        <div className="transaction-details">
-                          <div className="transaction-title">
-                            {transaction.title}
-                          </div>
-                          <div className="transaction-category">
-                            <Badge variant="secondary">
-                              {transaction.category}
-                            </Badge>
-                            <span
-                              style={{
-                                marginLeft: '0.5rem',
-                                fontSize: '0.75rem',
-                                color: 'hsl(var(--k-muted-foreground))',
-                              }}
-                            >
-                              {transaction.date}
-                            </span>
-                          </div>
-                        </div>
-                        <div
+                  <div
+                    className="transaction-item"
+                    style={{cursor: 'pointer'}}
+                  >
+                    <div className="transaction-details">
+                      <div className="transaction-title">
+                        <Popover interest>
+                          <PopoverTrigger>
+                            <button type="button" className="hover-trigger">{transaction.title}</button>
+                          </PopoverTrigger>
+                          <PopoverContent>
+                            <div style={{padding: '1rem'}}>
+                              <h4 style={{margin: '0 0 0.5rem 0'}}>
+                                {transaction.title}
+                              </h4>
+                              <div style={{fontSize: '0.875rem'}}>
+                                <div>
+                                  <iconify-icon
+                                    icon="lucide:dollar-sign"
+                                    width="16"
+                                    height="16"
+                                    style={{marginRight: '0.5rem'}}
+                                  />
+                                  Amount: ${transaction.amount}
+                                </div>
+                                <div>
+                                  <iconify-icon
+                                    icon="lucide:tag"
+                                    width="16"
+                                    height="16"
+                                    style={{marginRight: '0.5rem'}}
+                                  />
+                                  Category: {transaction.category}
+                                </div>
+                                <div>
+                                  <iconify-icon
+                                    icon="lucide:calendar"
+                                    width="16"
+                                    height="16"
+                                    style={{marginRight: '0.5rem'}}
+                                  />
+                                  Date: {transaction.date}
+                                </div>
+                                <div>
+                                  <iconify-icon
+                                    icon="lucide:refresh-cw"
+                                    width="16"
+                                    height="16"
+                                    style={{marginRight: '0.5rem'}}
+                                  />{' '}
+                                  Type: {transaction.type}
+                                </div>
+                              </div>
+                            </div>
+                          </PopoverContent>
+                        </Popover>
+                      </div>
+                      <div className="transaction-category">
+                        <Badge variant="secondary">
+                          {transaction.category}
+                        </Badge>
+                        <span
                           style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
+                            marginLeft: '0.5rem',
+                            fontSize: '0.75rem',
+                            color: 'hsl(var(--k-muted-foreground))',
                           }}
                         >
-                          <div
-                            className={`transaction-amount ${transaction.type}`}
-                          >
-                            {transaction.type === 'income' ? '+' : '-'}$
-                            {transaction.amount}
-                          </div>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger>
-                              <Button
-                                size="icon"
-                                variant="ghost"
-                                style={{width: '1.5rem', height: '1.5rem'}}
-                              >
-                                ⋯
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  toast.show('Transaction edited!')
-                                }
-                              >
-                                <iconify-icon
-                                  icon="lucide:edit"
-                                  width="16"
-                                  height="16"
-                                  style={{marginRight: '0.5rem'}}
-                                />
-                                Edit
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  toast.show('Transaction duplicated!')
-                                }
-                              >
-                                <iconify-icon
-                                  icon="lucide:copy"
-                                  width="16"
-                                  height="16"
-                                  style={{marginRight: '0.5rem'}}
-                                />
-                                Duplicate
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  toast.show('Transaction categorized!')
-                                }
-                              >
-                                <iconify-icon
-                                  icon="lucide:tag"
-                                  width="16"
-                                  height="16"
-                                  style={{marginRight: '0.5rem'}}
-                                />
-                                Recategorize
-                              </DropdownMenuItem>
-                              <Separator />
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  toast.show('Transaction deleted!')
-                                }
-                              >
-                                <iconify-icon
-                                  icon="lucide:trash-2"
-                                  width="16"
-                                  height="16"
-                                  style={{marginRight: '0.5rem'}}
-                                />
-                                Delete
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
+                          {transaction.date}
+                        </span>
                       </div>
-                    </HoverCardTrigger>
-                    <HoverCardContent>
-                      <div style={{padding: '1rem'}}>
-                        <h4 style={{margin: '0 0 0.5rem 0'}}>
-                          {transaction.title}
-                        </h4>
-                        <div style={{fontSize: '0.875rem'}}>
-                          <div>
+                    </div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                      }}
+                    >
+                      <div
+                        className={`transaction-amount ${transaction.type}`}
+                      >
+                        {transaction.type === 'income' ? '+' : '-'}$
+                        {transaction.amount}
+                      </div>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            style={{width: '1.5rem', height: '1.5rem'}}
+                          >
+                            ⋯
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              toast.show('Transaction edited!')
+                            }
+                          >
                             <iconify-icon
-                              icon="lucide:dollar-sign"
+                              icon="lucide:edit"
                               width="16"
                               height="16"
                               style={{marginRight: '0.5rem'}}
                             />
-                            Amount: ${transaction.amount}
-                          </div>
-                          <div>
+                            Edit
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              toast.show('Transaction duplicated!')
+                            }
+                          >
+                            <iconify-icon
+                              icon="lucide:copy"
+                              width="16"
+                              height="16"
+                              style={{marginRight: '0.5rem'}}
+                            />
+                            Duplicate
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              toast.show('Transaction categorized!')
+                            }
+                          >
                             <iconify-icon
                               icon="lucide:tag"
                               width="16"
                               height="16"
                               style={{marginRight: '0.5rem'}}
                             />
-                            Category: {transaction.category}
-                          </div>
-                          <div>
+                            Recategorize
+                          </DropdownMenuItem>
+                          <Separator />
+                          <DropdownMenuItem
+                            onClick={() =>
+                              toast.show('Transaction deleted!')
+                            }
+                          >
                             <iconify-icon
-                              icon="lucide:calendar"
+                              icon="lucide:trash-2"
                               width="16"
                               height="16"
                               style={{marginRight: '0.5rem'}}
                             />
-                            Date: {transaction.date}
-                          </div>
-                          <div>
-                            <iconify-icon
-                              icon="lucide:refresh-cw"
-                              width="16"
-                              height="16"
-                              style={{marginRight: '0.5rem'}}
-                            />{' '}
-                            Type: {transaction.type}
-                          </div>
-                        </div>
-                      </div>
-                    </HoverCardContent>
-                  </HoverCard>
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  </div>
                 </ContextMenuTrigger>
                 <ContextMenuContent>
                   <ContextMenuItem
@@ -2278,13 +2277,11 @@ function TransactionsTab() {
                       )}
                       <td>{transaction.date}</td>
                       <td>
-                        <HoverCard>
-                          <HoverCardTrigger>
-                            <span style={{fontWeight: 'bold'}}>
-                              {transaction.title}
-                            </span>
-                          </HoverCardTrigger>
-                          <HoverCardContent>
+                        <Popover interest>
+                          <PopoverTrigger>
+                            <button type="button" className="hover-trigger" style={{fontWeight: 'bold'}}>{transaction.title}</button>
+                          </PopoverTrigger>
+                          <PopoverContent>
                             <div style={{padding: '1rem'}}>
                               <h4 style={{margin: '0 0 0.5rem 0'}}>
                                 Transaction Details
@@ -2339,8 +2336,8 @@ function TransactionsTab() {
                                 )}
                               </div>
                             </div>
-                          </HoverCardContent>
-                        </HoverCard>
+                          </PopoverContent>
+                        </Popover>
                       </td>
                       <td>
                         <Badge variant="secondary">
@@ -3471,7 +3468,7 @@ function GoalsTab() {
             </div>
             <div className="form-field">
               <Label>Target Date</Label>
-              <DatePicker
+              <DateInput
                 value={newGoal.deadline}
                 onInput={(e) =>
                   setNewGoal({
@@ -3642,70 +3639,72 @@ function GoalsTab() {
 
                     <div className="goal-header">
                       <div className="goal-title">
-                        <HoverCard>
-                          <HoverCardTrigger>
-                            <h3 style={{margin: 0}}>{goal.title}</h3>
-                          </HoverCardTrigger>
-                          <HoverCardContent>
-                            <div style={{padding: '1rem'}}>
-                              <h4 style={{margin: '0 0 0.5rem 0'}}>
-                                {goal.title} Details
-                              </h4>
-                              <div style={{fontSize: '0.875rem'}}>
-                                <div>
-                                  <iconify-icon
-                                    icon="lucide:target"
-                                    width="16"
-                                    height="16"
-                                    style={{marginRight: '0.5rem'}}
-                                  />{' '}
-                                  Target: ${goal.target.toLocaleString()}
-                                </div>
-                                <div>
-                                  <iconify-icon
-                                    icon="lucide:trending-up"
-                                    width="16"
-                                    height="16"
-                                  />{' '}
-                                  Current: ${goal.current.toLocaleString()}
-                                </div>
-                                <div>
-                                  <iconify-icon
-                                    icon="lucide:trending-up"
-                                    width="16"
-                                    height="16"
-                                    style={{marginRight: '0.5rem'}}
-                                  />{' '}
-                                  Progress: {progress.toFixed(1)}%
-                                </div>
-                                <div>
-                                  <iconify-icon
-                                    icon="lucide:calendar"
-                                    width="16"
-                                    height="16"
-                                    style={{marginRight: '0.5rem'}}
-                                  />{' '}
-                                  Deadline: {goal.deadline}
-                                </div>
-                                <div>
-                                  <iconify-icon
-                                    icon="lucide:tag"
-                                    width="16"
-                                    height="16"
-                                    style={{marginRight: '0.5rem'}}
-                                  />
-                                  Category: {goal.category}
-                                </div>
-                                <div>
-                                  💵 Remaining: $
-                                  {(
-                                    goal.target - goal.current
-                                  ).toLocaleString()}
+                        <h3 style={{margin: 0}}>
+                          <Popover interest>
+                            <PopoverTrigger>
+                              <button type="button" className="hover-trigger">{goal.title}</button>
+                            </PopoverTrigger>
+                            <PopoverContent>
+                              <div style={{padding: '1rem'}}>
+                                <h4 style={{margin: '0 0 0.5rem 0'}}>
+                                  {goal.title} Details
+                                </h4>
+                                <div style={{fontSize: '0.875rem'}}>
+                                  <div>
+                                    <iconify-icon
+                                      icon="lucide:target"
+                                      width="16"
+                                      height="16"
+                                      style={{marginRight: '0.5rem'}}
+                                    />{' '}
+                                    Target: ${goal.target.toLocaleString()}
+                                  </div>
+                                  <div>
+                                    <iconify-icon
+                                      icon="lucide:trending-up"
+                                      width="16"
+                                      height="16"
+                                    />{' '}
+                                    Current: ${goal.current.toLocaleString()}
+                                  </div>
+                                  <div>
+                                    <iconify-icon
+                                      icon="lucide:trending-up"
+                                      width="16"
+                                      height="16"
+                                      style={{marginRight: '0.5rem'}}
+                                    />{' '}
+                                    Progress: {progress.toFixed(1)}%
+                                  </div>
+                                  <div>
+                                    <iconify-icon
+                                      icon="lucide:calendar"
+                                      width="16"
+                                      height="16"
+                                      style={{marginRight: '0.5rem'}}
+                                    />{' '}
+                                    Deadline: {goal.deadline}
+                                  </div>
+                                  <div>
+                                    <iconify-icon
+                                      icon="lucide:tag"
+                                      width="16"
+                                      height="16"
+                                      style={{marginRight: '0.5rem'}}
+                                    />
+                                    Category: {goal.category}
+                                  </div>
+                                  <div>
+                                    💵 Remaining: $
+                                    {(
+                                      goal.target - goal.current
+                                    ).toLocaleString()}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          </HoverCardContent>
-                        </HoverCard>
+                            </PopoverContent>
+                          </Popover>
+                        </h3>
                         <Badge variant="outline">{goal.category}</Badge>
                       </div>
                       <div className="goal-amount">
@@ -3893,13 +3892,11 @@ function GoalsTab() {
                     <ContextMenuTrigger>
                       <tr style={{cursor: 'pointer'}}>
                         <td>
-                          <HoverCard>
-                            <HoverCardTrigger>
-                              <span style={{fontWeight: 'bold'}}>
-                                {goal.title}
-                              </span>
-                            </HoverCardTrigger>
-                            <HoverCardContent>
+                          <Popover interest>
+                            <PopoverTrigger>
+                              <button type="button" className="hover-trigger" style={{fontWeight: 'bold'}}>{goal.title}</button>
+                            </PopoverTrigger>
+                            <PopoverContent>
                               <div style={{padding: '1rem'}}>
                                 <h4 style={{margin: '0 0 0.5rem 0'}}>
                                   {goal.title}
@@ -3915,8 +3912,8 @@ function GoalsTab() {
                                   <div>Days left: {daysLeft}</div>
                                 </div>
                               </div>
-                            </HoverCardContent>
-                          </HoverCard>
+                            </PopoverContent>
+                          </Popover>
                         </td>
                         <td>
                           <Badge variant="secondary">{goal.category}</Badge>
