@@ -39,3 +39,7 @@
   opacity: 0.5;
   pointer-events: none;
 }
+
+[k="checkbox"]:is(:user-invalid, [invalid]) {
+  border-color: hsl(var(--k-destructive-text));
+}

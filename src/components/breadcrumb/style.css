@@ -8,6 +8,7 @@
 
 [k="breadcrumb-item"]::after {
   content: '/';
+  content: '/' / '';
   padding: 0 0.25rem;
 }
 

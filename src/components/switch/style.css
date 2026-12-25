@@ -33,12 +33,6 @@
   transform: translateX(1.2rem);
 }
 
-[k="switch"]:focus-visible {
-  outline: none;
-  border-color: var(--k-focus-border);
-  box-shadow: var(--k-focus-ring);
-}
-
 [k="switch"]:disabled {
   opacity: 0.5;
   pointer-events: none;

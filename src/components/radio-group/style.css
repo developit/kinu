@@ -33,12 +33,6 @@
   transform: scale(1);
 }
 
-[k="radio"]:focus-visible {
-  outline: none;
-  border-color: var(--k-focus-border);
-  box-shadow: var(--k-focus-ring);
-}
-
 [k="radio"]:disabled {
   opacity: 0.5;
   pointer-events: none;
