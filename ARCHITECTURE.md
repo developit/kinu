@@ -106,7 +106,6 @@ export const Button = createSimpleComponent('button', 'button');
 - **AlertDialog**: Modal alert dialog
 - **Table**: Basic styled table
 - **Collapsible**: Toggle visibility of content
-- **Resizable**: User-resizable panel
 - **Sheet**: Sliding side panel
 - **Sidebar**: Vertical navigation container
 - **Breadcrumb**: Page hierarchy navigation

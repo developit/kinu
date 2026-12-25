@@ -558,20 +558,6 @@ export default [
     ]
   },
   {
-    slug: 'resizable',
-    title: 'Resizable',
-    section: 'Components',
-    category: 'Layout',
-    order: 4,
-    folder: 'resizable',
-    description: 'Resizable container that exposes native CSS handles.',
-    usage: '<Resizable style={{width: "20rem", height: "12rem"}} />',
-    notes: [
-      'Wraps a `<div>` with resize: both so the browser handles drag gestures.',
-      'Perfect for scratchpads, preview panes, or demos where users adjust size.'
-    ]
-  },
-  {
     slug: 'scroll-area',
     title: 'Scroll Area',
     section: 'Components',

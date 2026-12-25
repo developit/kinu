@@ -112,8 +112,6 @@ export {ToastContainer, toast} from './lib/toast';
 export type {ToastOptions, ToastInternal, ToastApi} from './components/toast/types';
 export {Collapsible} from './components/collapsible';
 export type {CollapsibleProps, CollapsibleOwnProps} from './components/collapsible/types';
-export {Resizable} from './components/resizable';
-export type {ResizableProps, ResizableOwnProps} from './components/resizable/types';
 export {Sheet, SheetTrigger, SheetContent, SheetClose} from './components/sheet';
 export type {
   SheetProps,

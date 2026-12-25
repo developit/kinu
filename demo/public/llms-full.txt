@@ -1044,23 +1044,6 @@ Renders a `<select>`.
 - Leverages the platform picker on touch devices; where `appearance: base-select` is supported, Kinu themes the picker, opens it with the selected option over the control and uses large rows on phones.
 - Supports native multiple and size attributes.
 
-## Resizable
-
-Resizable container that exposes native CSS handles.
-
-```tsx
-import {Resizable} from 'kinu';
-
-<Resizable style={{width: "20rem", height: "12rem"}} />
-```
-
-### Resizable
-
-Renders a `<div>`.
-
-- Wraps a `<div>` with resize: both so the browser handles drag gestures.
-- Perfect for scratchpads, preview panes, or demos where users adjust size.
-
 ## Menubar
 
 Horizontal command bar composed of styled buttons.

@@ -369,15 +369,6 @@
     "description": "Native select with option children."
   },
   {
-    "slug": "resizable",
-    "title": "Resizable",
-    "section": "Components",
-    "category": "Layout",
-    "order": 4,
-    "file": "components/resizable.md",
-    "description": "Resizable container that exposes native CSS handles."
-  },
-  {
     "slug": "menubar",
     "title": "Menubar",
     "section": "Components",
