@@ -13,7 +13,7 @@ import {build, transformWithEsbuild} from 'vite';
 
 // `--check` fails above these. Lower them when a change improves one. To raise
 // one, say in the pull request what the extra bytes buy.
-const limits = {jsButton: 142, jsAll: 5901, a11yFailures: 0};
+const limits = {jsButton: 142, jsAll: 6114, a11yFailures: 0};
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');

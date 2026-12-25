@@ -24,7 +24,8 @@ Renders a `<button>`.
 
 ## Notes
 
-- Pairs nicely with dropdowns for nested menus.
+- Put a `DropdownMenu` around an item to give it a menu.
+- Left and Right move between items, and with a menu open they open the next one. Down opens an item’s menu, and Escape closes it.
 
 ---
 
