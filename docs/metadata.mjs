@@ -835,7 +835,7 @@ export default [
       'Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
       '`Field.Label` is an alias of `Label`, so the regular label styles and props apply.',
       'The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).',
-      '`Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears.'
+      '`Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.'
     ]
   },
   {
