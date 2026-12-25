@@ -44,7 +44,7 @@
   --k-secondary-foreground: 24 10% 18%;
   --k-secondary-hover: 40 22% 87%;
   --k-muted: 40 22% 93%;
-  --k-muted-foreground: 25 6% 42%;
+  --k-muted-foreground: 25 6% 39%;
 
   /* Accent — whispered sage. Ghost-button + nav-link hover backgrounds. */
   --k-accent: 135 18% 90%;
@@ -61,7 +61,7 @@
   --k-destructive-hover: 6 60% 38%;
   --k-success: 145 40% 32%;
   --k-success-foreground: 0 0% 100%;
-  --k-warning: 32 76% 44%;
+  --k-warning: 32 76% 36%;
   --k-warning-foreground: 0 0% 100%;
   --k-info: 200 52% 38%;
   --k-info-foreground: 0 0% 100%;
@@ -116,10 +116,14 @@
     --k-input: 132 6% 18%;
     --k-ring: 135 32% 62%;
 
-    --k-destructive: 6 55% 56%;
+    --k-destructive: 6 55% 52%;
     --k-success: 145 36% 50%;
     --k-warning: 32 70% 56%;
     --k-info: 200 50% 60%;
+    --k-destructive-text: 6 55% 68%;
+    --k-success-foreground: 132 18% 8%;
+    --k-warning-foreground: 132 18% 8%;
+    --k-info-foreground: 132 18% 8%;
   }
 }
 
@@ -156,10 +160,14 @@
   --k-input: 132 6% 18%;
   --k-ring: 135 32% 62%;
 
-  --k-destructive: 6 55% 56%;
+  --k-destructive: 6 55% 52%;
   --k-success: 145 36% 50%;
   --k-warning: 32 70% 56%;
   --k-info: 200 50% 60%;
+  --k-destructive-text: 6 55% 68%;
+  --k-success-foreground: 132 18% 8%;
+  --k-warning-foreground: 132 18% 8%;
+  --k-info-foreground: 132 18% 8%;
 }
 
 html,
@@ -558,8 +566,8 @@ body .home-nav--marketing + * {
   --kh-hl-tag:     200 30% 38%;    /* deep muted blue for tags / names */
   --kh-hl-attr:    14 35% 42%;     /* muted brown for attributes */
   --kh-hl-number:  220 30% 40%;    /* deep slate for numbers */
-  --kh-hl-comment: 60 5% 50%;      /* warm muted grey, italic */
-  --kh-hl-punct:   95 8% 42%;
+  --kh-hl-comment: 60 5% 38%;      /* warm muted grey, italic */
+  --kh-hl-punct:   95 8% 36%;
 }
 
 [data-color-scheme="dark"] {
@@ -2325,7 +2333,7 @@ body .home-nav--marketing + * {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: hsl(var(--k-muted-foreground) / 0.85);
+  color: hsl(var(--k-muted-foreground));
 }
 .kh-cmd-empty {
   margin: 0;
@@ -4017,11 +4025,11 @@ body .home-nav--marketing + * {
 }
 
 .heart-button.liked iconify-icon {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }
 
 .heart-button:hover iconify-icon {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }
 
 .context-menu-trigger {

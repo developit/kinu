@@ -128,7 +128,8 @@ export default [
     description: 'Badge-like label with an optional inline action button.',
     usage: `<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>`,
     notes: [
-      'Chip.Button fires standard click events with no custom event wiring.',
+      'Buttons can\'t nest, so give a chip either `onClick` or a `Chip.Button`, not both.',
+      'Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.',
       'Use the selected attribute to mark a chip as active.',
       'Chip.Button automatically spans the full height and hugs the rounded edge.'
     ]
@@ -157,6 +158,7 @@ export default [
     description: 'Generic selectable item for lists, menus, comboboxes, and more.',
     usage: '<Item selected>Inbox</Item>',
     notes: [
+      'Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.',
       'The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.',
       'Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.',
       '`<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.'
@@ -200,6 +202,7 @@ export default [
     notes: [
       'Leverages CSS scroll snap for buttery momentum.',
       'Content remains fully declarative.',
+      'Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.',
       'Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.'
     ]
   },
@@ -247,7 +250,8 @@ export default [
 </Combobox>`,
     notes: [
       'Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.',
-      'Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.'
+      'Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.',
+      'Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.'
     ]
   },
   {
@@ -589,6 +593,7 @@ export default [
     usage: `<ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>`,
     notes: [
       'Set a height or max-height to constrain the scroll area.',
+      'If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.',
       'Use CSS to customize overflow.'
     ]
   },
@@ -668,9 +673,11 @@ export default [
     order: 2,
     folder: 'spinner',
     description: 'Inline loading indicator for compact pending states.',
-    usage: '<Spinner aria-label="Loading" />',
+    usage: '<Spinner role="img" aria-label="Loading" />',
     notes: [
       'Wraps a `<span>` and animates purely in CSS.',
+      'Give it `role="img"` and an `aria-label`, or `aria-hidden` beside text that already says it.',
+      'Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.',
       'Supports size="sm" and size="lg" attributes for dense or prominent loading states.'
     ]
   },
@@ -742,15 +749,16 @@ export default [
     folder: 'tabs',
     description: 'TabList, Tab, and TabPanel wrappers using aria attributes.',
     usage: `<>
-  <TabList role="tablist" aria-label="Settings">
-    <Tab type="button" role="tab" id="account" aria-selected="true" aria-controls="profile">Account</Tab>
-    <Tab type="button" role="tab" id="billing" aria-selected="false" aria-controls="plan" tabIndex={-1}>Billing</Tab>
+  <TabList aria-label="Settings">
+    <Tab id="account" aria-selected="true" aria-controls="profile">Account</Tab>
+    <Tab id="billing" aria-selected="false" aria-controls="plan">Billing</Tab>
   </TabList>
-  <TabPanel role="tabpanel" id="profile" aria-labelledby="account">Profile</TabPanel>
-  <TabPanel role="tabpanel" id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
+  <TabPanel id="profile" aria-labelledby="account">Profile</TabPanel>
+  <TabPanel id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
 </>`,
     notes: [
-      'This example shows initial markup. These are styled elements. Implement selection, arrow-key focus and click handling in your app. Keep aria-selected, tabIndex and the corresponding panel hidden state synchronized.'
+      'Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.',
+      'Selection is yours: on click, update aria-selected and the hidden state of the matching panel.'
     ]
   },
   {
@@ -763,6 +771,7 @@ export default [
     description: 'Interactive selectable list with shared item styling.',
     usage: `<List>\n  <List.Item selected>Inbox</List.Item>\n  <List.Item>Drafts</List.Item>\n</List>`,
     notes: [
+      'The list is one Tab stop, and arrow keys move between items.',
       'Use variant="nav" for sidebar-style navigation with softer accent colors.',
       'Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.',
       'Use Item for rows in lists, menus and comboboxes.'
@@ -884,8 +893,8 @@ export default [
     notes: [
       'Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
       '`Field.Label` is an alias of `Label`, so the regular label styles and props apply.',
-      '`:has(:user-invalid)` turns the label destructive when any descendant control fails validation.',
-      '`Field.Error` renders with `role="alert"` so assistive tech announces it when shown. Render it only while an error exists.'
+      'The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).',
+      '`Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.'
     ]
   },
   {
@@ -943,7 +952,7 @@ export default [
     description: 'Inline status indicator with a colored dot prefix, usable with or without a label.',
     usage: '<Status variant="success">Online</Status>',
     notes: [
-      'Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.',
+      'Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `role="img"` and an `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.',
       'Variants mirror the semantic color tokens and match `Alert`: `success`, `warning`, `info`, `destructive`. Omit the variant for a neutral muted dot.',
       'The dot and gap are sized in `em`, so everything scales with the surrounding font-size — drop a Status inside a heading or a small footer and it follows.',
       'Pass `pulse` to animate a "ping" ring for live/loading states. Honors `prefers-reduced-motion` via the base stylesheet.'

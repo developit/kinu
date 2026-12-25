@@ -60,6 +60,7 @@ Renders a `<label>`.
 
 - Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.
 - Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.
+- Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
 
 ---
 

@@ -25,7 +25,7 @@ function describe(renders) {
   const element = (tag) =>
     (/^[aeiou]/.test(tag) ? 'an ' : 'a ') + code('<' + tag + '>');
   if (typeof renders === 'string') return 'Renders ' + element(renders) + '.';
-  return `Renders ${element(renders.tag)} by default, or ${element(renders.alternate)} when ${code(renders.prop)} is provided.`;
+  return `Renders ${element(renders.tag)} by default, or ${element(renders.alternate)} when ${renders.props.map(code).join(' or ')} is provided.`;
 }
 
 function reference(page, compact) {

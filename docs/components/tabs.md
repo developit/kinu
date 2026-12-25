@@ -8,12 +8,12 @@ TabList, Tab, and TabPanel wrappers using aria attributes.
 import {Tab, TabList, TabPanel} from 'kinu';
 
 <>
-  <TabList role="tablist" aria-label="Settings">
-    <Tab type="button" role="tab" id="account" aria-selected="true" aria-controls="profile">Account</Tab>
-    <Tab type="button" role="tab" id="billing" aria-selected="false" aria-controls="plan" tabIndex={-1}>Billing</Tab>
+  <TabList aria-label="Settings">
+    <Tab id="account" aria-selected="true" aria-controls="profile">Account</Tab>
+    <Tab id="billing" aria-selected="false" aria-controls="plan">Billing</Tab>
   </TabList>
-  <TabPanel role="tabpanel" id="profile" aria-labelledby="account">Profile</TabPanel>
-  <TabPanel role="tabpanel" id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
+  <TabPanel id="profile" aria-labelledby="account">Profile</TabPanel>
+  <TabPanel id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
 </>
 ```
 
@@ -42,7 +42,8 @@ Renders a `<div>`.
 
 ## Notes
 
-- This example shows initial markup. These are styled elements. Implement selection, arrow-key focus and click handling in your app. Keep aria-selected, tabIndex and the corresponding panel hidden state synchronized.
+- Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
+- Selection is yours: on click, update aria-selected and the hidden state of the matching panel.
 
 ---
 

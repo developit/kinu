@@ -7,7 +7,8 @@ import './style.css';
 const ListBase = createSimpleComponent<'div', ListOwnProps>(
   'list',
   'div',
-  {},
+  // Items are reached with the arrow keys, so the list is what Tab stops at.
+  {tabIndex: 0},
   installMenuShortcuts,
 );
 

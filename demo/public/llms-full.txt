@@ -78,7 +78,7 @@ Override `--k-ease` for a custom timing curve. Respect `prefers-reduced-motion` 
 
 ### Global token names
 
-`--k-background`, `--k-foreground`, `--k-card`, `--k-card-foreground`, `--k-popover`, `--k-popover-foreground`, `--k-sidebar`, `--k-primary`, `--k-primary-foreground`, `--k-primary-hover`, `--k-primary-soft`, `--k-secondary`, `--k-secondary-foreground`, `--k-secondary-hover`, `--k-muted`, `--k-muted-foreground`, `--k-accent`, `--k-accent-foreground`, `--k-destructive`, `--k-destructive-foreground`, `--k-destructive-hover`, `--k-success`, `--k-success-foreground`, `--k-warning`, `--k-warning-foreground`, `--k-info`, `--k-info-foreground`, `--k-border`, `--k-input`, `--k-ring`, `--k-radius`, `--k-corner-radius`, `--k-radius-1`, `--k-radius-2`, `--k-radius-3`, `--k-radius-4`, `--k-focus-ring`, `--k-focus-border`, `--k-shadow-hsl`, `--k-shadow-color`, `--k-shadow-1`, `--k-shadow-2`, `--k-shadow-3`, `--k-font-mono`, `--k-tab-indicator-bg`, `--k-avatar-font-size`, `--k-scrollbar-size`, `--k-scrollbar-thumb`, `--k-scrollbar-thumb-hover`, `--k-selection-bg`, `--k-row-h`, `--k-row-font`, `--k-row-px`, `--k-row-gap`, `--k-control-h`, `--k-control-h-sm`, `--k-control-h-lg`, `--k-control-h-icon`, `--k-control-font`, `--k-control-px`, `--k-icon`, `--k-corner-shape`, `--k-material-blur`, `--k-material-opacity`, `--k-scrim-alpha`, `--k-scrim-filter`, `--k-ease-fallback`, `--k-ease-out`, `--k-ease-elastic`, `--k-ease-spring`, `--k-ease`
+`--k-background`, `--k-foreground`, `--k-card`, `--k-card-foreground`, `--k-popover`, `--k-popover-foreground`, `--k-sidebar`, `--k-primary`, `--k-primary-foreground`, `--k-primary-hover`, `--k-primary-soft`, `--k-secondary`, `--k-secondary-foreground`, `--k-secondary-hover`, `--k-muted`, `--k-muted-foreground`, `--k-accent`, `--k-accent-foreground`, `--k-destructive`, `--k-destructive-foreground`, `--k-destructive-hover`, `--k-destructive-text`, `--k-success`, `--k-success-foreground`, `--k-warning`, `--k-warning-foreground`, `--k-info`, `--k-info-foreground`, `--k-border`, `--k-input`, `--k-ring`, `--k-radius`, `--k-corner-radius`, `--k-radius-1`, `--k-radius-2`, `--k-radius-3`, `--k-radius-4`, `--k-focus-ring`, `--k-focus-border`, `--k-shadow-hsl`, `--k-shadow-color`, `--k-shadow-1`, `--k-shadow-2`, `--k-shadow-3`, `--k-font-mono`, `--k-tab-indicator-bg`, `--k-avatar-font-size`, `--k-scrollbar-size`, `--k-scrollbar-thumb`, `--k-scrollbar-thumb-hover`, `--k-selection-bg`, `--k-row-h`, `--k-row-font`, `--k-row-px`, `--k-row-gap`, `--k-control-h`, `--k-control-h-sm`, `--k-control-h-lg`, `--k-control-h-icon`, `--k-control-font`, `--k-control-px`, `--k-icon`, `--k-corner-shape`, `--k-material-blur`, `--k-material-opacity`, `--k-scrim-alpha`, `--k-scrim-filter`, `--k-ease-fallback`, `--k-ease-out`, `--k-ease-elastic`, `--k-ease-spring`, `--k-ease`
 
 ## Command attributes
 
@@ -181,6 +181,7 @@ Renders a `<label>`.
 
 - `selected?: boolean` — Marks the row as selected for styling.
 
+- Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
 - Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
 - `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
@@ -213,16 +214,17 @@ import {Chip} from 'kinu';
 
 ### Chip
 
-Renders a `<button>`.
+Renders a `<span>` by default, or a `<button>` when `onClick` or `commandfor` or `commandFor` is provided.
 
 - `variant?: 'primary' | 'destructive' | 'outline'` — Visual variant for the chip.
 - `selected?: boolean` — Marks the chip as selected for styling.
 
 ### Chip.Button
 
-Renders a `<span>`.
+Renders a `<button>`.
 
-- Chip.Button fires standard click events with no custom event wiring.
+- Buttons can't nest, so give a chip either `onClick` or a `Chip.Button`, not both.
+- Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.
 - Use the selected attribute to mark a chip as active.
 - Chip.Button automatically spans the full height and hugs the rounded edge.
 
@@ -259,8 +261,8 @@ Renders a `<div>`.
 
 - Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.
 - `Field.Label` is an alias of `Label`, so the regular label styles and props apply.
-- `:has(:user-invalid)` turns the label destructive when any descendant control fails validation.
-- `Field.Error` renders with `role="alert"` so assistive tech announces it when shown. Render it only while an error exists.
+- The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).
+- `Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.
 
 ## Accordion
 
@@ -435,6 +437,7 @@ Renders a `<label>`.
 
 - `selected?: boolean` — Marks the row as selected for styling.
 
+- The list is one Tab stop, and arrow keys move between items.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
 - Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.
 - Use Item for rows in lists, menus and comboboxes.
@@ -447,12 +450,12 @@ TabList, Tab, and TabPanel wrappers using aria attributes.
 import {Tab, TabList, TabPanel} from 'kinu';
 
 <>
-  <TabList role="tablist" aria-label="Settings">
-    <Tab type="button" role="tab" id="account" aria-selected="true" aria-controls="profile">Account</Tab>
-    <Tab type="button" role="tab" id="billing" aria-selected="false" aria-controls="plan" tabIndex={-1}>Billing</Tab>
+  <TabList aria-label="Settings">
+    <Tab id="account" aria-selected="true" aria-controls="profile">Account</Tab>
+    <Tab id="billing" aria-selected="false" aria-controls="plan">Billing</Tab>
   </TabList>
-  <TabPanel role="tabpanel" id="profile" aria-labelledby="account">Profile</TabPanel>
-  <TabPanel role="tabpanel" id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
+  <TabPanel id="profile" aria-labelledby="account">Profile</TabPanel>
+  <TabPanel id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
 </>
 ```
 
@@ -473,7 +476,8 @@ Renders a `<div>`.
 
 - `hidden?: boolean` — Hide the panel when inactive.
 
-- This example shows initial markup. These are styled elements. Implement selection, arrow-key focus and click handling in your app. Keep aria-selected, tabIndex and the corresponding panel hidden state synchronized.
+- Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
+- Selection is yours: on click, update aria-selected and the hidden state of the matching panel.
 
 ## Collapsible
 
@@ -584,7 +588,7 @@ Inline loading indicator for compact pending states.
 ```tsx
 import {Spinner} from 'kinu';
 
-<Spinner aria-label="Loading" />
+<Spinner role="img" aria-label="Loading" />
 ```
 
 ### Spinner
@@ -596,6 +600,8 @@ Renders a `<span>`.
 - `variant?: 'primary' | 'secondary' | 'destructive'` — Optional semantic color override. Defaults to inherited text color.
 
 - Wraps a `<span>` and animates purely in CSS.
+- Give it `role="img"` and an `aria-label`, or `aria-hidden` beside text that already says it.
+- Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.
 - Supports size="sm" and size="lg" attributes for dense or prominent loading states.
 
 ## Aspect Ratio
@@ -923,6 +929,7 @@ import {ScrollArea} from 'kinu';
 Renders a `<div>`.
 
 - Set a height or max-height to constrain the scroll area.
+- If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.
 - Use CSS to customize overflow.
 
 ## Navigation Menu
@@ -1030,7 +1037,7 @@ Renders a `<span>`.
 - `variant?: 'success' | 'warning' | 'info' | 'destructive'`
 - `pulse?: boolean` — Animate the dot with a pulsing "ping" ring.
 
-- Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.
+- Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `role="img"` and an `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.
 - Variants mirror the semantic color tokens and match `Alert`: `success`, `warning`, `info`, `destructive`. Omit the variant for a neutral muted dot.
 - The dot and gap are sized in `em`, so everything scales with the surrounding font-size — drop a Status inside a heading or a small footer and it follows.
 - Pass `pulse` to animate a "ping" ring for live/loading states. Honors `prefers-reduced-motion` via the base stylesheet.
@@ -1408,10 +1415,15 @@ Renders a `<div>`.
 
 ### CarouselPrevious
 
+Renders a `<button>`.
+
 ### CarouselNext
+
+Renders a `<button>`.
 
 - Leverages CSS scroll snap for buttery momentum.
 - Content remains fully declarative.
+- Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.
 - Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.
 
 ## Switch
@@ -1590,6 +1602,7 @@ Renders a `<label>`.
 
 - Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.
 - Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.
+- Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
 
 ## Listbox
 

@@ -7,7 +7,7 @@ A hyper-minimal UI toolkit that feels like a Preact UI toolkit, but is actually 
 - **🚀 Tiny Bundle**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **⚡ Zero Re-renders**: No state, direct DOM reactions via native `commandFor` (polyfill included!)
 - **🌐 Platform-Native**: Uses `<dialog>`, anchor positioning, form validation, etc
-- **📦 Tree-Shakeable**: Import only what you use (`Button` alone is 260 bytes of JS)
+- **📦 Tree-Shakeable**: Import only what you use (`Button` alone is 142 bytes of JS)
 - **🎨 Beautiful and themeable**: Override styles for components or define your own
 
 ## Screenshots

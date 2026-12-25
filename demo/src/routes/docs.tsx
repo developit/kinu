@@ -79,7 +79,8 @@ async function load(slug: string): Promise<Data | null> {
     loadExample(entry.slug),
   ]);
 
-  const html = marked.parse(markdown, {async: false}) as string;
+  // Focusable, so wide code scrolls from the keyboard in Safari too.
+  const html = (marked.parse(markdown, {async: false}) as string).replace(/<pre>/g, '<pre tabindex="0">');
 
   return {
     markdown,

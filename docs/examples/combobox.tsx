@@ -4,7 +4,7 @@ export function Demo() {
   return (
     <Combobox>
       <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" />
-      <ComboboxList>
+      <ComboboxList aria-label="Fruits">
         <Item>Apple</Item>
         <Item>Banana</Item>
         <Item>Orange</Item>

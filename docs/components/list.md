@@ -45,6 +45,7 @@ Renders a `<label>`.
 
 ## Notes
 
+- The list is one Tab stop, and arrow keys move between items.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
 - Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.
 - Use Item for rows in lists, menus and comboboxes.

@@ -33,6 +33,7 @@ Renders a `<label>`.
 
 ## Notes
 
+- Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
 - Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
 - `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.

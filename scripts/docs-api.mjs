@@ -110,23 +110,6 @@ for (const file of program.getSourceFiles()) {
       const signature = checker.getTypeAtLocation(node).getCallSignatures()[0];
       if (signature && tag && ts.isStringLiteral(tag))
         wrappers.set(signature, tag.text);
-      else if (signature && tag && ts.isArrowFunction(tag)) {
-        const body = ts.isParenthesizedExpression(tag.body)
-          ? tag.body.expression
-          : tag.body;
-        if (
-          ts.isConditionalExpression(body) &&
-          ts.isPropertyAccessExpression(body.condition) &&
-          ts.isStringLiteral(body.whenTrue) &&
-          ts.isStringLiteral(body.whenFalse)
-        ) {
-          wrappers.set(signature, {
-            tag: body.whenFalse.text,
-            alternate: body.whenTrue.text,
-            prop: body.condition.name.text,
-          });
-        }
-      }
     }
     ts.forEachChild(node, index);
   }
@@ -136,8 +119,18 @@ for (const file of program.getSourceFiles()) {
 function rendering(signature) {
   if (wrappers.has(signature)) return wrappers.get(signature);
   const decl = signature?.declaration;
-  if (!decl || !ts.isFunctionDeclaration(decl)) return;
+  if (!decl || !(ts.isFunctionDeclaration(decl) || ts.isArrowFunction(decl)))
+    return;
+  // `const Tag = props.href ? 'a' : 'button'`
+  let dynamic;
   function find(node) {
+    if (ts.isVariableDeclaration(node) && node.name.getText() === 'Tag') {
+      const [, when, alternate, tag] =
+        node.initializer.getText().match(/^\(([^?]+) \? '(\w+)' : '(\w+)'\)/) ??
+        [];
+      if (when)
+        dynamic = {tag, alternate, props: when.match(/(?<=props\.)\w+/g)};
+    }
     if (
       ts.isCallExpression(node) &&
       node.expression.getText() === 'applyPropsToChildren'
@@ -146,6 +139,7 @@ function rendering(signature) {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText();
       if (/^[a-z]/.test(tag)) return tag;
+      if (tag === 'Tag' && dynamic) return dynamic;
       const child = checker
         .getTypeAtLocation(node.tagName)
         .getCallSignatures()[0];

@@ -18,13 +18,15 @@ export const Carousel = /*#__PURE__*/ overlayRoot<CarouselOwnProps>(IdCtx, 'caro
 /* `oncommand`, lowercase: Preact then always listens for `command`, where the
  * camel-case prop is only mapped when the engine has an `oncommand` property. */
 const CarouselContentRoot = createSimpleComponent<'div', CarouselContentOwnProps>('carousel', 'div', {
+  // Safari doesn't make scrollers focusable by itself.
+  tabIndex: 0,
   oncommand(e: Event & {command: string}) {
     const el = e.currentTarget as HTMLElement;
     const w = el.clientWidth;
     const cmd = e.command;
-    if (cmd === '--prev') el.scrollBy({left: -w, behavior: 'smooth'});
-    else if (cmd === '--next') el.scrollBy({left: w, behavior: 'smooth'});
-    else el.scrollTo({left: +cmd.slice(7) * w, behavior: 'smooth'});
+    if (cmd === '--prev') el.scrollBy({left: -w});
+    else if (cmd === '--next') el.scrollBy({left: w});
+    else el.scrollTo({left: +cmd.slice(7) * w});
   },
 } as object);
 

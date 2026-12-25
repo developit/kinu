@@ -14,7 +14,7 @@ import {Chip} from 'kinu';
 
 ### Chip
 
-Renders a `<button>`.
+Renders a `<span>` by default, or a `<button>` when `onClick` or `commandfor` or `commandFor` is provided.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -23,11 +23,12 @@ Renders a `<button>`.
 
 ### Chip.Button
 
-Renders a `<span>`.
+Renders a `<button>`.
 
 ## Notes
 
-- Chip.Button fires standard click events with no custom event wiring.
+- Buttons can't nest, so give a chip either `onClick` or a `Chip.Button`, not both.
+- Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.
 - Use the selected attribute to mark a chip as active.
 - Chip.Button automatically spans the full height and hugs the rounded edge.
 

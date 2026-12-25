@@ -24,6 +24,7 @@ const TreeGroupItems = createSimpleComponent<'div', TreeGroupItemsOwnProps>(
 const TreeItem = createSimpleComponent<'button', TreeItemOwnProps>(
   'tree-leaf',
   'button',
+  {type: 'button'},
 );
 
 export const Tree = Object.assign(TreeRoot, {

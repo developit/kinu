@@ -6,7 +6,7 @@ export function Demo() {
       <SheetTrigger>
         <Button variant="outline">Open Sheet</Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent aria-label="Sheet">
         <p style={{margin: '0 0 1rem 0'}}>Sheet Content</p>
         <SheetClose>
           <Button variant="outline">Close</Button>

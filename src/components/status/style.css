@@ -19,7 +19,7 @@
 [k="status"][variant="success"]::before     { color: hsl(var(--k-success)); }
 [k="status"][variant="warning"]::before     { color: hsl(var(--k-warning)); }
 [k="status"][variant="info"]::before        { color: hsl(var(--k-info)); }
-[k="status"][variant="destructive"]::before { color: hsl(var(--k-destructive)); }
+[k="status"][variant="destructive"]::before { color: hsl(var(--k-destructive-text)); }
 
 [k="status"][pulse]::before {
   animation: k-status-pulse 1.5s var(--k-ease-out) infinite;

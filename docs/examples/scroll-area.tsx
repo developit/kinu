@@ -3,6 +3,9 @@ import {ScrollArea} from 'kinu';
 export function Demo() {
   return (
     <ScrollArea
+      role="region"
+      aria-label="Example text"
+      tabIndex={0}
       style={{
         height: '100px',
         border: '1px solid hsl(var(--k-border))',
@@ -19,6 +22,8 @@ export function Demo() {
   );
 }
 
-export const code = `<ScrollArea style={{height:100}}>...</ScrollArea>`;
+export const code = `<ScrollArea role="region" aria-label="Example text" tabIndex={0} style={{height: 100}}>
+  ...
+</ScrollArea>`;
 
 export default {Demo, code};

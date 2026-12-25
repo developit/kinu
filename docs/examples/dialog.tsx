@@ -7,8 +7,8 @@ export function Demo() {
         <Dialog.Trigger>
           <Button variant="outline">Open Dialog</Button>
         </Dialog.Trigger>
-        <Dialog.Content>
-          <h3 style={{margin: '0 0 1rem 0'}}>Confirm Action</h3>
+        <Dialog.Content aria-labelledby="confirm-title">
+          <h3 id="confirm-title" style={{margin: '0 0 1rem 0'}}>Confirm Action</h3>
           <p
             style={{
               margin: '0 0 1rem 0',
