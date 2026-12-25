@@ -76,8 +76,7 @@ In order of impact. Each is done when every line under it is true.
 ### 3. Trustworthy
 
 - CI runs lint, tests, and the size and accessibility checks on every pull request.
-- Each interactive component has a keyboard, focus and dismissal test in Chromium, Firefox and WebKit.
-  #82, now closed, has tests to reuse.
+- Each interactive component has a keyboard, focus and dismissal test in Chromium, Firefox and WebKit. Done in `e2e/`.
 - axe reports 0 failures, in light and dark, and CI keeps it there.
 - Components stay usable in Windows high contrast mode. #81, now closed, has a start.
 - The dialog docs work as written. They import names the package doesn't export (#123).
@@ -97,7 +96,13 @@ In order of impact. Each is done when every line under it is true.
 ### 5. Release candidate
 
 - A release candidate has been out for two weeks with no breaking change.
-- Someone has used it on a real iPhone and in desktop Safari and Firefox.
+- Someone has used it in desktop Safari and on a real iPhone. The browser tests run Playwright's WebKit on Linux, which can't
+  show these:
+  - Swiping a Drawer, Sheet or Sidebar away, including a slow drag, a hard flick and a drag that comes back.
+  - A Drawer with a detent, and the browser's toolbar colour as it reaches the top.
+  - Opening a ContextMenu with a long press.
+  - Combobox, and an input in a Drawer, with the on-screen keyboard up.
+  - Menus and dialogs with VoiceOver.
 
 ## Ideas for after 1.0
 
