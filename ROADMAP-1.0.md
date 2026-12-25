@@ -22,8 +22,8 @@ call Kinu 1.0. Which components to build, and which ideas are parked or dropped,
 
 | Metric | Baseline | 1.0 target |
 | --- | ---: | ---: |
-| JS added by importing one `Button` (gzip) | 4,295 B | 350 B or less |
-| JS for every component (gzip) | 6,640 B | Grows only with Jason's approval |
+| JS added by importing one `Button` (gzip) | 3,757 B | 350 B or less |
+| JS for every component (gzip) | 5,837 B | Grows only with Jason's approval |
 | CSS for every component (gzip) | 12,514 B | Tracked, no limit proposed |
 | WCAG A/AA failures axe finds in the docs examples | 26, in 24 of 63 examples | 0 |
 | Components missing from `llms.txt` | 18 of 64 | 0 |
@@ -54,11 +54,11 @@ In order of impact. Each is done when every line under it is true.
 - Importing one component from the published package brings in only that component. Today it brings in about two
   thirds of the library, because the package is one file whose component definitions bundlers can't prove unused.
   In a prototype, publishing one file per module and marking only CSS as having side effects took `Button`
-  from 4,295 to 315 B.
-- The size benchmark measures the package, not `src`, so it would have caught this.
+  from 3,757 to 260 B.
+- The size benchmark measures the package, fully minified. Today it measures `src`, so it missed this.
 - CI fails when JS grows without approval.
 - Size claims in the README, architecture page, overview page and homepage come from the benchmark. They say 1.2 to 5 kB of JS
-  and 4 to 6 kB of CSS. The real numbers are 6.6 and 12.5 kB.
+  and 4 to 6 kB of CSS. The real numbers are 5.8 and 12.5 kB.
 
 ### 3. Trustworthy
 

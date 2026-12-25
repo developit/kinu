@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright-core';
-import {build} from 'vite';
+import {build, transformWithEsbuild} from 'vite';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
@@ -51,7 +51,9 @@ async function importSizes(imports) {
           root: app,
           rollupOptions: {external: /^preact/},
         });
-        return gzip(js);
+        // Vite keeps whitespace in ES library output; an app's build doesn't.
+        const {code} = await transformWithEsbuild(js, 'app.js', {minify: true});
+        return gzip(code);
       }),
     );
   } finally {
