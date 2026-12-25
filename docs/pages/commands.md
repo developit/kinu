@@ -1,51 +1,24 @@
-# Command Attributes
+# Command attributes
 
-Many interactive components rely on a lightweight command polyfill that mirrors the proposed HTML `command`/`commandfor`
-attributes. When you render `<Dialog.Trigger>` or `<DropdownMenuTrigger>`, kinu adds these attributes so the browser can open the
-corresponding `<dialog>` element without extra wiring. The polyfill follows the [HTML Command API draft on MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCommandElement),
-bridging support until browsers ship the attribute natively.
-
-## Why Commands?
-
-- Keeps markup declarative—no imperative refs or event handlers to toggle dialogs.
-- Plays nicely with nested components; commands bubble through the DOM so any child can trigger its parent dialog.
-- Works server-side because the attributes exist in the HTML.
-
-## Using Commands Manually
-
-Commands install automatically the first time any dialog, dropdown, or sheet component renders. If you build custom triggers,
-just apply the attributes on your markup and the polyfill will handle the rest:
+Prefer a component's trigger and close pair. They share the root's generated ID. Set a stable ID on the root if you also need an external button. A command targets the element with that ID, without a leading hash.
 
 ```tsx
-<button command="show-modal" commandfor="my-dialog">Open</button>
-<dialog id="my-dialog">...</dialog>
+import {Button, Dialog} from 'kinu';
+
+<>
+  <Button command="show-modal" commandFor="help">Help</Button>
+  <Dialog id="help">
+    <Dialog.Trigger><Button>More help</Button></Dialog.Trigger>
+    <Dialog.Content aria-label="Help">
+      <p>Contact support from your account page.</p>
+      <Dialog.Close><Button>Done</Button></Dialog.Close>
+    </Dialog.Content>
+  </Dialog>
+</>
 ```
 
-Components such as Dialog, DropdownMenu, Drawer, Sheet, and Combobox also install the focus helpers used by dropdown-style
-overlays, so there is no separate setup step.
+Use `show-modal` and `close` for dialogs. For native popovers use `show-popover`, `hide-popover` or `toggle-popover`. Kinu's Popover component uses a dialog internally, so use its own PopoverTrigger instead.
 
-## Available Commands
+Kinu installs a click fallback in components such as Dialog.Trigger when the browser lacks command support. Importing Button alone does not install that fallback. A custom command starts with `--` and dispatches a `command` event at the target. Read the event's command and source properties.
 
-- `show-modal` — calls `showModal()` on a dialog element.
-- `show` — calls `show()` on a dialog, used by dropdown style menus.
-- `close` — closes the target dialog.
-
-## Swipeable Overlays
-
-Drawer and the `mobile="drawer"` variants of Popover, DropdownMenu and ContextMenu install a shared
-`installSwipe` helper alongside the command polyfill. On touch devices the `<dialog>` itself becomes
-a CSS scroll-snap container — a `::before` pseudo acts as the transparent dismiss rail and
-`background-attachment: local` paints the panel surface, so there are no wrapper elements in the DOM.
-The helper only touches the scroller at the edges: it glides the panel up on open (`beforetoggle`) and
-closes the dialog once a dismiss gesture settles at `scrollTop 0` (`scrollend`).
-
-CSS opts a dialog in by setting `--swipe: 1` inside a touch media query, so the same markup renders a
-transform-animated overlay on desktop and a gesture-driven one on touch with no branching in JavaScript.
-
-Commands dispatch as CustomEvents so you can intercept them if you need custom behavior:
-
-```ts
-document.addEventListener('kinu-command', (event) => {
-  // event.detail: {command: string, target: HTMLElement}
-});
-```
+For a touch-friendly overlay, use Drawer or set `mobile="drawer"` on PopoverContent, DropdownMenuContent or ContextMenuContent. Keep the dialog's scrolling and snap styles intact for swipe dismissal.

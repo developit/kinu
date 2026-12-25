@@ -1,734 +1,167 @@
-# kinu (Preact UI) Component Library Documentation
+# Kinu 0.3.0
 
-kinu is a lightweight, modern UI component library built for Preact that provides a comprehensive set of accessible, customizable components with minimal JavaScript and a CSS-based styling system.
+> Preact UI toolkit for `preact@^10.26.8 || ^11.0.0`.
 
-## Architecture Overview
-
-kinu is primarily a pass-through from JSX to semantic HTML that attaches `[k="component-name"]` attributes to elements for styling and behavior. The `p` stands for `kinu` and contains the kinu component name. CSS uses these attributes to style components without JavaScript, and delegated event handlers use them for features like keyboard navigation.
-
-### Core Philosophy
-- **Minimal JavaScript**: Components use native HTML elements with minimal JavaScript for enhanced functionality
-- **CSS-based Styling**: All styling handled through CSS using `p` attribute selectors
-- **Semantic HTML**: Components render as appropriate semantic HTML elements
-- **Accessibility First**: Built with accessibility and keyboard navigation in mind
-
-## Component Categories & Interfaces
-
-### Form Controls
-
-#### Button
-Renders as: `<button>` or `<a>` (when href provided)
-```tsx
-<Button>Default</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="outline">Outline</Button>
-<Button variant="destructive">Destructive</Button>
-<Button variant="ghost">Ghost</Button>
-<Button variant="link">Link</Button>
-<Button size="sm|md|lg|icon">Sized</Button>
-<Button href="/path">Link Button</Button>
-```
-
-#### Input
-Renders as: `<input>`
-```tsx
-<Input placeholder="Enter text" />
-<Input type="email" value={email} onInput={handler} />
-<Input size="sm|lg" />
-<Input disabled />
-```
-
-#### Checkbox
-Renders as: `<input type="checkbox">`
-```tsx
-<Checkbox id="check" checked={checked} onInput={handler} />
-<Label htmlFor="check">Label text</Label>
-```
-
-#### Radio & RadioGroup
-Renders as: `<div>` (RadioGroup), `<input type="radio">` (Radio)
-```tsx
-<RadioGroup>
-  <Radio id="opt1" name="options" value="1" checked={selected === '1'} onInput={handler} />
-  <Label htmlFor="opt1">Option 1</Label>
-  <Radio id="opt2" name="options" value="2" checked={selected === '2'} onInput={handler} />
-  <Label htmlFor="opt2">Option 2</Label>
-</RadioGroup>
-```
-
-#### Select
-Renders as: `<select>`
-```tsx
-<Select value={value} onInput={handler}>
-  <option value="1">Option 1</option>
-  <option value="2">Option 2</option>
-</Select>
-<Select disabled>
-  <option>Disabled</option>
-</Select>
-```
-
-#### Switch
-Renders as: `<input type="checkbox" role="switch">`
-```tsx
-<Switch checked={enabled} onInput={handler} />
-```
-
-#### Slider
-Renders as: `<input type="range">`
-```tsx
-<Slider min={0} max={100} value={value} onInput={handler} />
-<Slider disabled />
-```
-
-#### Textarea
-Renders as: `<textarea>`
-```tsx
-<Textarea placeholder="Enter message..." value={message} onInput={handler} />
-<Textarea disabled />
-```
-
-#### Label
-Renders as: `<label>`
-```tsx
-<Label htmlFor="input-id">Label Text</Label>
-```
-
-### Layout Components
-
-#### Card
-Renders as: `<div>`
-```tsx
-<Card>
-  <h2>Card Title</h2>
-  <p>Card content</p>
-</Card>
-```
-
-#### Separator
-Renders as: `<hr>`
-```tsx
-<div>
-  <p>Content above</p>
-  <Separator />
-  <p>Content below</p>
-</div>
-```
-
-#### AspectRatio
-Renders as: `<div>`
-```tsx
-<AspectRatio ratio={16/9}>
-  <span>16:9 content</span>
-</AspectRatio>
-```
-
-#### ScrollArea
-Renders as: `<div>`
-```tsx
-<ScrollArea style={{height: '100px'}}>
-  <p>Scrollable content</p>
-  <p>More content...</p>
-</ScrollArea>
-```
-
-### Navigation Components
-
-#### Tabs
-Renders as: `<div>` (TabList), `<button>` (Tab), `<div>` (TabPanel)
-```tsx
-<TabList>
-  <Tab aria-selected={tab === 'first'} onClick={() => setTab('first')}>First</Tab>
-  <Tab aria-selected={tab === 'second'} onClick={() => setTab('second')}>Second</Tab>
-</TabList>
-{tab === 'first' && <TabPanel>First tab content</TabPanel>}
-{tab === 'second' && <TabPanel>Second tab content</TabPanel>}
-```
-
-#### Breadcrumb
-Renders as: `<nav>` (Breadcrumb), `<ol>` (BreadcrumbList), `<li>` (BreadcrumbItem), `<a>` (BreadcrumbLink)
-```tsx
-<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem>
-      <BreadcrumbLink href="#">Home</BreadcrumbLink>
-    </BreadcrumbItem>
-    <BreadcrumbItem>
-      <BreadcrumbLink href="#">Docs</BreadcrumbLink>
-    </BreadcrumbItem>
-    <BreadcrumbItem>Current</BreadcrumbItem>
-  </BreadcrumbList>
-</Breadcrumb>
-```
-
-#### NavigationMenu
-Renders as: `<nav>` (NavigationMenu), `<ul>` (NavigationMenuList), `<li>` (NavigationMenuItem), `<a>` (NavigationMenuLink)
-```tsx
-<NavigationMenu>
-  <NavigationMenuList>
-    <NavigationMenuItem>
-      <NavigationMenuLink href="#">Home</NavigationMenuLink>
-    </NavigationMenuItem>
-    <NavigationMenuItem>
-      <NavigationMenuLink href="#">Docs</NavigationMenuLink>
-    </NavigationMenuItem>
-  </NavigationMenuList>
-</NavigationMenu>
-```
-
-#### Pagination
-Renders as: `<nav>` (Pagination), `<ul>` (PaginationList), `<li>` (PaginationItem), `<a>` (PaginationLink)
-```tsx
-<Pagination>
-  <PaginationList>
-    <PaginationItem>
-      <PaginationLink aria-current="page">1</PaginationLink>
-    </PaginationItem>
-    <PaginationItem>
-      <PaginationLink>2</PaginationLink>
-    </PaginationItem>
-  </PaginationList>
-</Pagination>
-```
-
-#### Menubar
-Renders as: `<div>` (Menubar), `<button>` (MenubarItem)
-```tsx
-<Menubar>
-  <DropdownMenu>
-    <DropdownMenuTrigger>
-      <MenubarItem>File</MenubarItem>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent>
-      <DropdownMenuItem onClick={handler}>Open</DropdownMenuItem>
-      <DropdownMenuItem onClick={handler}>Save</DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
-</Menubar>
-```
-
-### Overlay Components
-
-#### Dialog
-Renders as: `<dialog>` (Dialog.Content)
-```tsx
-<Dialog id="unique-id">  // Optional ID
-  <Dialog.Trigger>
-    <Button>Open Dialog</Button>
-  </Dialog.Trigger>
-  <Dialog.Content>
-    <h3>Dialog Title</h3>
-    <p>Dialog content</p>
-    <Dialog.Close>
-      <Button>Close</Button>
-    </Dialog.Close>
-  </Dialog.Content>
-</Dialog>
-```
-
-#### AlertDialog
-Renders as: `<dialog>` (AlertDialog.Content)
-```tsx
-<AlertDialog>
-  <AlertDialog.Trigger>
-    <Button>Open Alert</Button>
-  </AlertDialog.Trigger>
-  <AlertDialog.Content>
-    <p>Are you sure?</p>
-    <AlertDialog.Close>
-      <Button>Cancel</Button>
-    </AlertDialog.Close>
-    <AlertDialog.Close>
-      <Button>Confirm</Button>
-    </AlertDialog.Close>
-  </AlertDialog.Content>
-</AlertDialog>
-```
-
-#### DropdownMenu
-Renders as: `<span>` (DropdownMenu), `<dialog>` (DropdownMenuContent), `<button>` (DropdownMenuItem)
-```tsx
-<DropdownMenu id="unique-id">  // Optional ID
-  <DropdownMenuTrigger>
-    <Button>Actions ▼</Button>
-  </DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuItem onClick={handler}>Edit</DropdownMenuItem>
-    <DropdownMenuItem onClick={handler}>Delete</DropdownMenuItem>
-  </DropdownMenuContent>
-</DropdownMenu>
-```
-
-#### ContextMenu
-Renders as: `<dialog>` (ContextMenuContent), `<button>` (ContextMenuItem)
-```tsx
-<ContextMenu>
-  <ContextMenuTrigger>
-    <div>Right-click me</div>
-  </ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem onClick={handler}>Cut</ContextMenuItem>
-    <ContextMenuItem onClick={handler}>Copy</ContextMenuItem>
-  </ContextMenuContent>
-</ContextMenu>
-```
-
-#### Popover
-Renders as: `<dialog>` (PopoverContent)
-```tsx
-<Popover>
-  <PopoverTrigger>
-    <Button>Open Popover</Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <div>Popover content</div>
-  </PopoverContent>
-</Popover>
-```
-
-Hover card: `interest` on the root opens it on hover, focus or long-press instead of click (the child must be a link or button).
-```tsx
-<Popover interest>
-  <PopoverTrigger>
-    <a href="/u/ada">@ada</a>
-  </PopoverTrigger>
-  <PopoverContent>Profile preview</PopoverContent>
-</Popover>
-```
-
-#### Tooltip
-Renders as: `<span>`
-```tsx
-<Tooltip title="Tooltip text">
-  <Button>Hover for tooltip</Button>
-</Tooltip>
-```
-
-#### Sheet
-Renders as: `<dialog>` (SheetContent)
-```tsx
-<Sheet>
-  <SheetTrigger>
-    <Button>Open Sheet</Button>
-  </SheetTrigger>
-  <SheetContent>
-    <p>Sheet content</p>
-    <SheetClose>
-      <Button>Close</Button>
-    </SheetClose>
-  </SheetContent>
-</Sheet>
-```
-
-#### Drawer
-Renders as: `<dialog>` (DrawerContent)
-```tsx
-<Drawer>
-  <DrawerTrigger>
-    <Button>Open Drawer</Button>
-  </DrawerTrigger>
-  <DrawerContent>
-    <p>Drawer content</p>
-    <DrawerClose>
-      <Button>Close</Button>
-    </DrawerClose>
-  </DrawerContent>
-</Drawer>
-```
-
-### Data Display Components
-
-#### Table
-Renders as: `<table>`
-```tsx
-<Table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Email</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>John Doe</td>
-      <td>john@example.com</td>
-    </tr>
-  </tbody>
-</Table>
-```
-
-#### Badge
-Renders as: `<span>`
-```tsx
-<Badge>Default</Badge>
-<Badge variant="secondary">Secondary</Badge>
-<Badge variant="destructive">Destructive</Badge>
-<Badge variant="outline">Outline</Badge>
-```
-
-#### Avatar
-Renders as: `<div>`
-```tsx
-<Avatar src="https://example.com/avatar.png" alt="Profile" />
-<Avatar>JD</Avatar>  // Fallback initials
-<Avatar size="sm|lg">SM</Avatar>  // Different sizes
-```
-
-#### Alert
-Renders as: `<div>`
-```tsx
-<Alert>
-  <strong>Info:</strong> Informational message
-</Alert>
-<Alert variant="destructive">
-  <strong>Error:</strong> Error message
-</Alert>
-```
-
-#### Progress
-Renders as: `<progress>`
-```tsx
-<Progress value={50} max={100} />
-```
-
-#### Skeleton
-Renders as: `<div>`
-```tsx
-<Skeleton style={{height: '1.5rem'}} />
-<Skeleton style={{height: '1.5rem', width: '60%'}} />
-```
-
-### Interactive Components
-
-#### Accordion
-Renders as: `<details>`
-```tsx
-<Accordion name="accordion-group">  // Radio-style grouping
-  <summary>More Info</summary>
-  <p>Hidden content</p>
-</Accordion>
-<Accordion name="accordion-group">
-  <summary>Another Item</summary>
-  <p>More hidden content</p>
-</Accordion>
-```
-
-#### Collapsible
-Renders as: `<div>`
-```tsx
-<Button onClick={() => setOpen(!open)}>Toggle</Button>
-<Collapsible open={open}>
-  <div>Collapsible content</div>
-</Collapsible>
-```
-
-#### Toggle & ToggleGroup
-Renders as: `<button>` (Toggle), `<div>` (ToggleGroup)
-```tsx
-<Toggle pressed={pressed} onClick={() => setPressed((v) => !v)}>Bold</Toggle>
-<Toggle disabled>Disabled</Toggle>
-
-<ToggleGroup type="multiple" value={values} onValueChange={setValues}>
-  <Toggle value="bold">Bold</Toggle>
-  <Toggle value="italic">Italic</Toggle>
-  <Toggle value="underline">Underline</Toggle>
-</ToggleGroup>
-```
-
-#### Carousel
-Renders as: `<div>`
-```tsx
-<Carousel id="unique-id">  // Optional ID
-  <CarouselContent>
-    <CarouselItem>Slide 1</CarouselItem>
-    <CarouselItem>Slide 2</CarouselItem>
-    <CarouselItem>Slide 3</CarouselItem>
-  </CarouselContent>
-  <CarouselPrevious>‹</CarouselPrevious>
-  <CarouselNext>›</CarouselNext>
-</Carousel>
-```
-
-#### Calendar
-Renders as: `<div>`
-```tsx
-<Calendar />
-```
-
-#### DatePicker
-Renders as: `<div>`
-```tsx
-<DatePicker />
-```
-
-#### Combobox
-Renders as: Various elements
-```tsx
-<Combobox>
-  <ComboboxInput />
-  <ComboboxList>
-    <ComboboxOption>Option 1</ComboboxOption>
-    <ComboboxOption>Option 2</ComboboxOption>
-  </ComboboxList>
-</Combobox>
-```
-
-#### Resizable
-Renders as: `<div>`
-```tsx
-<Resizable style={{width: '150px', height: '80px'}}>
-  Resize me
-</Resizable>
-```
-
-### Layout & Container Components
-
-#### Sidebar
-Renders as: `<dialog>` (Sidebar), `<button>` (SidebarTrigger)
-```tsx
-<Sidebar id="sidebar-id" style={{width: '16rem'}}>
-  <h3>Navigation</h3>
-  <nav>
-    <a href="/dashboard" aria-current="page">Dashboard</a>
-    <a href="/settings">Settings</a>
-  </nav>
-</Sidebar>
-
-<SidebarTrigger commandFor="sidebar-id">
-  ☰
-</SidebarTrigger>
-```
-
-### Toast System
-
-#### Toast API
-```tsx
-// Import toast and ToastContainer
-import { toast, ToastContainer } from 'kinu';
-
-// Basic toast
-toast.show('Hello world!');
-
-// Toast with options
-toast.show('Event created successfully!', {
-  title: 'Success',
-  icon: '✓',
-  action: <Button>Undo</Button>,
-  duration: 5000  // Default: 3000ms
-});
-
-// Add container to your app
-<ToastContainer />
-```
-
-Interface for toast options:
-```tsx
-interface ToastOptions {
-  title?: ComponentChild;      // Optional title
-  icon?: ComponentChild;       // Optional icon
-  action?: ComponentChild;     // Optional action button
-  duration?: number;          // Duration in milliseconds
-}
-```
-
-## Styling System
-
-### CSS Attribute Selectors
-All components use a `p` attribute for CSS targeting:
-```css
-[k="button"] { /* Button styles */ }
-[k="button"][variant="secondary"] { /* Secondary button */ }
-[k="input"][disabled] { /* Disabled input */ }
-```
-
-### Variants & States
-Most components support variants through attributes:
-- `variant`: Style variants (e.g., "secondary", "destructive", "outline")
-- `size`: Size variants (e.g., "sm", "md", "lg", "icon")
-- `disabled`: Disabled state
-- `aria-*`: Accessibility states (e.g., `aria-selected`, `aria-pressed`)
-
-### Custom Styling
-Components accept custom attributes and styles:
-```tsx
-<Button className="custom-class" data-testid="btn">Custom Button</Button>
-<Card style={{backgroundColor: 'red'}}>Styled Card</Card>
-```
-
-## HTML Commands Integration
-
-kinu leverages HTML's built-in [commands feature](https://developer.chrome.com/blog/command-and-commandfor) with a lightweight polyfill. Commands enable declarative interactions between elements using `command` and `commandfor` attributes:
+Install `kinu` and its peer `preact` with `pnpm add kinu preact`. Use Preact JSX and import `kinu/style.css` once at the application entry. Import components by name from `kinu`. There is no provider or component-specific stylesheet to install.
 
 ```tsx
-// Command triggers
-<Button commandfor="dialog-id" command="show-modal">Open Dialog</Button>
-<SidebarTrigger commandFor="sidebar-id">Toggle Sidebar</SidebarTrigger>
+import 'kinu/style.css';
+import {Button, Field, Input, Switch} from 'kinu';
 
-// Command targets  
-<Dialog.Content id="dialog-id" command="close">Dialog content</Dialog.Content>
-```
-
-Standard HTML commands supported:
-- `show`: Show element
-- `show-modal`: Show as modal dialog  
-- `close`: Close element
-- Custom commands: `--prev`, `--next` (Carousel navigation)
-
-## Accessibility Features
-
-### Keyboard Navigation
-- All interactive components support keyboard navigation
-- Focus management for overlays and modals
-- Escape key support for closing overlays
-
-### ARIA Attributes
-- Proper ARIA roles and states
-- Screen reader friendly labels
-- Semantic HTML structure
-
-### Form Integration
-```tsx
-<form>
-  <Label htmlFor="email">Email</Label>
-  <Input id="email" type="email" required />
-  
-  <Label htmlFor="password">Password</Label>
-  <Input id="password" type="password" required />
-  
-  <Button type="submit">Submit</Button>
-</form>
-```
-
-## Usage Patterns
-
-### Event Handling
-```tsx
-// Input events
-<Input onInput={(e) => setValue(e.target.value)} />
-
-// Button clicks
-<Button onClick={(e) => handleClick(e)}>Click me</Button>
-
-// Form submission
-<form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
-```
-
-### State Management
-```tsx
-const [isOpen, setIsOpen] = useState(false);
-const [selectedTab, setSelectedTab] = useState('first');
-const [formData, setFormData] = useState({});
-```
-
-### Compound Components
-Many components use compound patterns for flexibility:
-```tsx
-// Dialog compound
-<Dialog>
-  <Dialog.Trigger>Trigger</Dialog.Trigger>
-  <Dialog.Content>Content</Dialog.Content>
-  <Dialog.Close>Close</Dialog.Close>
-</Dialog>
-
-// Navigation compound
-<NavigationMenu>
-  <NavigationMenuList>
-    <NavigationMenuItem>
-      <NavigationMenuLink>Link</NavigationMenuLink>
-    </NavigationMenuItem>
-  </NavigationMenuList>
-</NavigationMenu>
-```
-
-## Best Practices
-
-- Always provide proper labels for form controls
-- Use semantic HTML structure with proper ARIA attributes
-- Handle loading and error states appropriately
-- Use the toast system for user feedback
-- Style with CSS attribute selectors: `[k="component-name"]`
-- Leverage variant attributes and CSS custom properties for theming
-
-## Integration Examples
-
-### Form with Validation
-```tsx
-function MyForm() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState({});
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Validation logic
-    toast.show('Form submitted!', { title: 'Success', icon: '✓' });
-  };
-
+export function Settings() {
   return (
-    <form onSubmit={handleSubmit}>
-      <Card>
-        <Label htmlFor="email">Email</Label>
-        <Input 
-          id="email"
-          type="email" 
-          value={email}
-          onInput={(e) => setEmail(e.target.value)}
-          required 
-        />
-        
-        <Label htmlFor="password">Password</Label>
-        <Input 
-          id="password"
-          type="password" 
-          value={password}
-          onInput={(e) => setPassword(e.target.value)}
-          required 
-        />
-        
-        <Button type="submit">Sign In</Button>
-      </Card>
+    <form method="post" style={{display: 'grid', gap: '1rem'}}>
+      <Field>
+        <Field.Label>Email <Input type="email" name="email" required /></Field.Label>
+      </Field>
+      <label><Switch name="updates" /> Product updates</label>
+      <Button type="submit">Save settings</Button>
     </form>
   );
 }
 ```
 
-### Dashboard Layout
+## Building with Kinu
+
+Use Kinu components in JSX. Kinu adds the `k` attribute internally. Never set it yourself. The native elements described below explain browser behavior and which props to use. Use native HTML directly for elements Kinu does not provide.
+
+- Start with semantic HTML. Use native form validation and FormData when values are only needed at submit time. For live text use `onInput={e => setText(e.currentTarget.value)}`. For checkboxes and switches read `e.currentTarget.checked` in `onChange`. Give every control a label.
+- Button defaults to `type="button"`. Pass `type="submit"` explicitly. With `href` it renders an anchor. Omit a variant or size for its default appearance. Use `disabled` as well as `loading` while submitting.
+- Choose Select with native option children for a fixed set, Combobox for filterable text suggestions, Listbox for an always-visible filterable list, DropdownMenu for actions. Use Item for rows and Item.Field for an embedded control.
+- Use Dialog for modal work, Popover for anchored content, Sheet for a side panel and Drawer for a bottom panel. Let triggers handle opening. Give a trigger or close decorator one actionable child such as Button. Put the close control inside the content. Give dialogs an accessible name.
+- For an external command button use `command="show-modal" commandFor="help"` with `<Dialog id="help">`. Use Dialog.Trigger for the usual case, including the fallback for browsers without commands. SidebarTrigger also takes `commandFor` matching the Sidebar ID.
+- Follow each example's exact names. Import `Dialog` and use `Dialog.Trigger`, but import `PopoverTrigger` directly. Avoid guessing APIs such as `asChild`, `onOpenChange` or `onValueChange`.
+- Use plain HTML and CSS grid or flex for layout. Scope `--k-*` custom properties to a container. Color tokens hold HSL channels, for example `color: hsl(var(--k-foreground))`. Set `data-color-scheme="dark"` or `"light"` on html, or omit it for the OS preference.
+- In Preact 11 a ref on a DOM-backed component reaches its element. Preact 10 function component refs resolve to the component instance. Put a dialog ref on Dialog.Content, since Dialog only provides context.
+
+## Examples
+
+Each snippet is independent. In the index, dotted names are members and other names are imports. Selected literal props are shown inline.
+
 ```tsx
-function Dashboard() {
-  return (
-    <div className="dashboard">
-      <Sidebar id="main-sidebar">
-        <nav>
-          <a href="/dashboard" aria-current="page">Dashboard</a>
-          <a href="/users">Users</a>
-          <a href="/settings">Settings</a>
-        </nav>
-      </Sidebar>
-      
-      <main>
-        <header>
-          <SidebarTrigger commandFor="main-sidebar">☰</SidebarTrigger>
-          <NavigationMenu>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuLink href="/">Home</NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-        </header>
-        
-        <div className="content">
-          <Card>
-            <h1>Dashboard</h1>
-            <Progress value={75} max={100} />
-          </Card>
-        </div>
-      </main>
-      
-      <ToastContainer />
-    </div>
-  );
-}
+import {Button, Dialog} from 'kinu';
+
+<Dialog>
+  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
+  <Dialog.Content aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete this project?</h2>
+    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <form method="dialog">
+      <Button type="submit" variant="destructive" value="delete">Delete</Button>
+    </form>
+  </Dialog.Content>
+</Dialog>
 ```
 
-This documentation provides a comprehensive overview of the kinu component library, including all component interfaces, usage patterns, and best practices for building modern web applications with Preact.
+```tsx
+import {Combobox, Item} from 'kinu';
+
+<Combobox>
+  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
+  <Combobox.List>
+    <Item>Hamilton</Item>
+    <Item>Toronto</Item>
+  </Combobox.List>
+</Combobox>
+```
+
+```tsx
+import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
+
+<DropdownMenu>
+  <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <Item href="/settings">Settings</Item>
+    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Reference
+
+- [Full offline reference](https://kinu.sh/llms-full.txt): prop types, defaults, examples and usage notes.
+- [Typography](https://kinu.sh/docs/typography)
+- [kinu Overview](https://kinu.sh/docs)
+- [Theming & Tokens](https://kinu.sh/docs/theming)
+- [Command Attributes](https://kinu.sh/docs/commands)
+- [Base Styles](https://kinu.sh/docs/base-css)
+
+## Actions
+
+- [Button](https://kinu.sh/docs/button) Use for actions or pass `href` for navigation. `variant?: 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'input'` `size?: 'sm' | 'md' | 'lg' | 'icon'`
+- [Item, Item.Field](https://kinu.sh/docs/item) Generic selectable item for lists, menus, comboboxes, and more.
+- [Dialog, Dialog.Trigger, Dialog.Content, Dialog.Close](https://kinu.sh/docs/dialog) Composable modal built on the native `<dialog>` element.
+- [AlertDialog, AlertDialog.Trigger, AlertDialog.Content, AlertDialog.Close](https://kinu.sh/docs/alert-dialog) Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.
+- [Drawer, Drawer.Trigger, DrawerTrigger, Drawer.Content, DrawerContent, Drawer.Close, DrawerClose](https://kinu.sh/docs/drawer) Bottom sheet style overlay with trigger and close helpers.
+- [DropdownMenu, DropdownMenu.Item, DropdownMenu.Item.Field, DropdownMenuTrigger, DropdownMenuContent](https://kinu.sh/docs/dropdown-menu) Command-driven dropdown built on top of `<dialog>`. `DropdownMenuContent.to?: 'left'` `DropdownMenuContent.mobile?: 'drawer'`
+- [ContextMenu, ContextMenu.Item, ContextMenu.Item.Field, ContextMenuTrigger, ContextMenuContent](https://kinu.sh/docs/context-menu) Right-click context menu powered by the native dialog element. `ContextMenuContent.mobile?: 'drawer'`
+- [Sheet, Sheet.Trigger, SheetTrigger, Sheet.Content, SheetContent, Sheet.Close, SheetClose](https://kinu.sh/docs/sheet) Right-side overlay panel.
+
+## Data Display
+
+- [Badge](https://kinu.sh/docs/badge) Tiny inline status indicator with multiple tone variants. `variant?: 'secondary' | 'destructive' | 'outline'`
+- [Chip, Chip.Button](https://kinu.sh/docs/chip) Badge-like label with an optional inline action button. `variant?: 'primary' | 'destructive' | 'outline'`
+- [Accordion](https://kinu.sh/docs/accordion) Disclosure built on the native `<details>` element with smooth open and close animation.
+- [Avatar, Avatar.Group](https://kinu.sh/docs/avatar) Styled `<img>` avatar that falls back to initials from the alt text. `size?: 'sm' | 'md' | 'lg'`
+- [Card](https://kinu.sh/docs/card) Surface container with padding, border, and typography defaults. `padding?: 'none' | 'sm' | 'lg'`
+- [Collapsible](https://kinu.sh/docs/collapsible) Minimal hide/show container built on `<details>` without default markers.
+- [Table](https://kinu.sh/docs/table) Native table with bordered cells and shaded headers.
+- [Empty](https://kinu.sh/docs/empty) Centered placeholder for no-data / no-results states.
+- [Kbd](https://kinu.sh/docs/kbd) Styled `<kbd>` wrapper for keyboard shortcut glyphs.
+- [Tree, Tree.Group, Tree.GroupLabel, Tree.GroupItems, Tree.Item](https://kinu.sh/docs/tree) Composable tree view built from native `<details>` and `<summary>` primitives.
+- [Skeleton](https://kinu.sh/docs/skeleton) Animated shimmer placeholder for loading states.
+- [Status](https://kinu.sh/docs/status) Inline status indicator with a colored dot prefix, usable with or without a label. `variant?: 'success' | 'warning' | 'info' | 'destructive'`
+- [Timeline, Timeline.Entry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers.
+- [Prose](https://kinu.sh/docs/prose) Typography wrapper that styles nested HTML (markdown output, CMS content, article bodies).
+- [Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext](https://kinu.sh/docs/carousel) Scroll snapping carousel with previous/next helpers.
+
+## Data Input
+
+- [Field, Field.Label, Field.Description, Field.Error](https://kinu.sh/docs/field) Layout wrapper that groups a label, control, description, and error message.
+- [Input](https://kinu.sh/docs/input) Text input with size and invalid states handled in CSS. `size?: 'sm' | 'lg'`
+- [Checkbox](https://kinu.sh/docs/checkbox) Accessible checkbox input with custom visuals. `data-state?: 'indeterminate'`
+- [InputGroup](https://kinu.sh/docs/input-group) Compact fieldset wrapper for joined controls like input and button rows.
+- [OTPInput](https://kinu.sh/docs/otp-input) Single `<input>` styled as N segmented one-time-code cells.
+- [RadioGroup, Radio](https://kinu.sh/docs/radio-group) Container that styles a set of native radio inputs.
+- [Select](https://kinu.sh/docs/select) Native select with option children.
+- [Slider](https://kinu.sh/docs/slider) Range input with CSS-driven track and thumb styling.
+- [Calendar](https://kinu.sh/docs/calendar) Styled wrapper around the native `<input type="date">` element.
+- [Switch](https://kinu.sh/docs/switch) Accessible toggle switch built from a checkbox input.
+- [ColorPicker](https://kinu.sh/docs/color-picker) Styled color swatch input that opens the native OS color picker.
+- [Combobox, Combobox.Input, ComboboxInput, Combobox.List, ComboboxList, Combobox.Item, Combobox.Item.Field](https://kinu.sh/docs/combobox) Text suggestions filtered as you type. Read Combobox.Input onInput.
+- [Listbox, Listbox.Input, ListboxInput, Listbox.List, ListboxList, Listbox.Item, Listbox.Item.Field](https://kinu.sh/docs/listbox) Non-modal filterable list for inline search and selection.
+- [DatePicker](https://kinu.sh/docs/date-picker) Styled date input that shares the same foundation as Calendar.
+- [FileUpload](https://kinu.sh/docs/file-upload) Native file input with a styled button for selecting local files.
+- [Label](https://kinu.sh/docs/label) Typography-aligned label component for form controls.
+- [TimePicker](https://kinu.sh/docs/time-picker) Styled time input that shares the same foundation as Date Picker.
+- [Textarea](https://kinu.sh/docs/textarea) Native multiline text input.
+- [Toggle](https://kinu.sh/docs/toggle) ARIA-pressed aware button for on/off interactions. `size?: 'sm' | 'md' | 'lg'`
+- [ToggleGroup](https://kinu.sh/docs/toggle-group) Container that lets Toggle buttons coordinate pressed state.
+
+## Feedback
+
+- [Alert](https://kinu.sh/docs/alert) Inline status message with tone variants. `variant?: 'destructive' | 'info' | 'success' | 'warning'`
+- [Tooltip](https://kinu.sh/docs/tooltip) CSS tooltip using the title attribute. `side?: 'left' | 'right' | 'top' | 'bottom'`
+- [Spinner](https://kinu.sh/docs/spinner) Inline loading indicator for compact pending states. `size?: 'sm' | 'lg'` `type?: 'turn' | 'concentric' | 'ripple' | 'light' | 'radar' | 'bubble' | 'fold' | 'circle' | 'dots'` `variant?: 'primary' | 'secondary' | 'destructive'`
+- [Meter](https://kinu.sh/docs/meter) Native `<meter>` wrapper for measurement values (disk quota, password strength, rating summary).
+- [Progress](https://kinu.sh/docs/progress) Styled progress meter with determinate and indeterminate states. `data-state?: 'indeterminate'`
+- [ProgressRing](https://kinu.sh/docs/progress-ring) Circular progress indicator rendered entirely in CSS via conic-gradient and a radial mask. `size?: 'sm' | 'lg'` `variant?: 'primary' | 'secondary' | 'destructive'`
+- [ToastContainer, toast](https://kinu.sh/docs/toast) Mount ToastContainer once and call toast.show(content, options).
+
+## Navigation
+
+- [List, List.Item, List.Item.Field](https://kinu.sh/docs/list) Interactive selectable list with shared item styling. `variant?: 'nav'`
+- [TabList, Tab, TabPanel](https://kinu.sh/docs/tabs) TabList, Tab, and TabPanel wrappers using aria attributes. `Tab.aria-selected?: 'true' | 'false' | boolean`
+- [Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink](https://kinu.sh/docs/breadcrumb) Composable breadcrumb trail built from list primitives.
+- [NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink](https://kinu.sh/docs/navigation-menu) Composable navigation with list, item, and link helpers.
+- [Menubar, MenubarItem](https://kinu.sh/docs/menubar) Horizontal command bar composed of styled buttons.
+- [Pagination, PaginationList, PaginationItem, PaginationLink](https://kinu.sh/docs/pagination) Page navigation using button controls. `PaginationLink.aria-current?: 'page' | 'true' | 'false' | boolean`
+
+## Layout
+
+- [AspectRatio](https://kinu.sh/docs/aspect-ratio) Maintains responsive boxes at a fixed ratio using pure CSS.
+- [Popover, PopoverTrigger, PopoverContent, PopoverClose](https://kinu.sh/docs/popover) Lightweight popover using native dialog with trigger/content primitives. `PopoverContent.mobile?: 'drawer'`
+- [ScrollArea](https://kinu.sh/docs/scroll-area) Vertically scrolling container.
+- [Resizable](https://kinu.sh/docs/resizable) Resizable container that exposes native CSS handles.
+- [Separator](https://kinu.sh/docs/separator) Horizontal divider.
+- [Sidebar, SidebarTrigger](https://kinu.sh/docs/sidebar) Responsive sidebar dialog that collapses on mobile.

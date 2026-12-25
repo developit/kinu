@@ -7,22 +7,23 @@ Badge-like label with an optional inline action button.
 ```tsx
 import {Chip} from 'kinu';
 
-<Chip>Tag<Chip.Button onClick={remove}>×</Chip.Button></Chip>
+<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Chip | Component | — |
-| Chip.Button | Component | `<span k="chip-button">` |
+### Chip
 
-## Props
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `ChipVariant` | — | Visual variant for the chip. |
-| selected | `boolean` | — | Marks the chip as selected for styling. |
+| `variant?` | `'primary' \| 'destructive' \| 'outline'` | — | Visual variant for the chip. |
+| `selected?` | `boolean` | — | Marks the chip as selected for styling. |
+
+### Chip.Button
+
+Renders a `<span>`.
 
 ## Notes
 
@@ -32,4 +33,4 @@ import {Chip} from 'kinu';
 
 ---
 
-_Source: `src/components/chip/index.tsx`
+_Source: `src/components/chip/index.tsx`_

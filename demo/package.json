@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node ../scripts/generate-docs.mjs --fast && vite",
+    "build": "node ../scripts/generate-docs.mjs && vite build && node ../scripts/check-docs-site.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -31,6 +31,8 @@
   "scripts": {
     "build": "vite build && tsc --noEmit false --outDir dist",
     "build:demo": "cd demo && pnpm build",
+    "docs": "node scripts/generate-docs.mjs",
+    "docs:check": "node scripts/generate-docs.mjs --check",
     "lint": "tsc && biome lint",
     "dev": "vite build --watch",
     "bench:size": "node benchmarks/size/run.mjs",

@@ -7,23 +7,21 @@ Circular progress indicator rendered entirely in CSS via conic-gradient and a ra
 ```tsx
 import {ProgressRing} from 'kinu';
 
-<ProgressRing value={60} max={100} />
+<ProgressRing aria-label="Download" value={60} max={100} />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ProgressRing | Component | `<progress k="progress-ring">` |
+### ProgressRing
 
-## Props
+Renders a `<progress>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `number` | — | Current progress value. Omit (or pass `undefined`) to render as indeterminate. |
-| max | `number` | — | Maximum progress value. Defaults to 100. |
-| size | `"sm" | "lg"` | — | Preset size. |
-| variant | `ProgressRingVariant` | — | Optional semantic color override. Defaults to inherited text color. |
+| `value?` | `number` | — | Current progress value. Omit (or pass `undefined`) to render as indeterminate. |
+| `max?` | `number` | — | Maximum progress value. Defaults to 100. |
+| `size?` | `'sm' \| 'lg'` | — | Preset size. |
+| `variant?` | `'primary' \| 'secondary' \| 'destructive'` | — | Optional semantic color override. Defaults to inherited text color. |
 
 ## Notes
 
@@ -33,4 +31,4 @@ import {ProgressRing} from 'kinu';
 
 ---
 
-_Source: `src/components/progress-ring/index.tsx`
+_Source: `src/components/progress-ring/index.tsx`_
