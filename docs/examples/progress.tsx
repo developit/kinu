@@ -9,8 +9,8 @@ export function Demo() {
   }, []);
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>
-      <Progress value={progress} max={100} />
-      <Progress value={75} max={100} />
+      <Progress aria-label="Upload" value={progress} max={100} />
+      <Progress aria-label="Download" value={75} max={100} />
     </div>
   );
 }

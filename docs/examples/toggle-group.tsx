@@ -5,6 +5,8 @@ export function Demo() {
   const [toggleGroup, setToggleGroup] = useState<string[]>([]);
   return (
     <ToggleGroup
+      role="group"
+      aria-label="Formatting"
       type="multiple"
       value={toggleGroup}
       onValueChange={setToggleGroup}

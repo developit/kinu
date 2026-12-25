@@ -7,7 +7,7 @@ Badge-like label with an optional inline action button.
 ```tsx
 import {Chip} from 'kinu';
 
-<Chip>Tag<Chip.Button onClick={remove}>×</Chip.Button></Chip>
+<Chip>Tag<Chip.Button aria-label="Remove Tag" onClick={remove}>×</Chip.Button></Chip>
 ```
 
 ## Exports
@@ -15,7 +15,7 @@ import {Chip} from 'kinu';
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
 | Chip | Component | — |
-| Chip.Button | Component | `<span k="chip-button">` |
+| Chip.Button | Component | `<button k="chip-button">` |
 
 ## Props
 
@@ -26,7 +26,8 @@ import {Chip} from 'kinu';
 
 ## Notes
 
-- Chip.Button fires standard click events with no custom event wiring.
+- Renders a `<button>` when given `onClick` (or as a trigger's child), otherwise a `<span>`. Buttons can't nest, so give a chip either `onClick` or a `Chip.Button`, not both.
+- Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.
 - Use the selected attribute to mark a chip as active.
 - Chip.Button automatically spans the full height and hugs the rounded edge.
 

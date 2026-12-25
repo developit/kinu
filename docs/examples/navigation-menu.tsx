@@ -7,7 +7,7 @@ import {
 
 export function Demo() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="Main">
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuLink href="#">Home</NavigationMenuLink>

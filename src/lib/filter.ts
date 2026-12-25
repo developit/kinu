@@ -13,7 +13,10 @@ export function filterItems(
   let hit = false;
   for (const item of items) {
     const match = item.textContent!.toLowerCase().includes(query);
-    if (autoSelect) item.removeAttribute('selected');
+    if (autoSelect) {
+      item.role = 'option';
+      item.removeAttribute('selected');
+    }
     item.style.display = showAll || match ? '' : 'none';
     if (autoSelect && match && !hit) {
       item.toggleAttribute('selected', true);

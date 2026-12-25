@@ -26,6 +26,7 @@ function openList(e: Event) {
   const list = getList(el);
   filterItems(el.value, list.querySelectorAll<HTMLElement>('[k="item"]'), e.type !== 'input');
   placeAt(list, el.getBoundingClientRect());
+  el.ariaActiveDescendantElement = list.querySelector('[selected]');
   list.togglePopover(true);
   el.focus();
 }
@@ -36,6 +37,8 @@ export const ComboboxInput = createSimpleComponent<'input', ComboboxInputOwnProp
   'combobox-input',
   'input',
   {
+    role: 'combobox',
+    'aria-expanded': false,
     onInputCapture: openList,
     onClickCapture: openList,
     onFocusCapture: openList,
@@ -50,7 +53,14 @@ export const ComboboxList = createSimpleComponent<'dialog', ComboboxListOwnProps
   'combobox-list',
   'dialog',
   {
+    role: 'listbox' as 'dialog', // Preact's types only allow a dialog role here.
     popover: 'manual',
+    onToggle: (e) => {
+      const list = e.currentTarget;
+      const input = list.closest('[k="combobox"]')!.querySelector('[k="combobox-input"]')!;
+      input.ariaControlsElements = [list];
+      input.ariaExpanded = `${e.newState === 'open'}`;
+    },
     onMouseDown: (e) => e.preventDefault(),
     onClick: (e) => {
       const item = (e.target as Element).closest?.('[k="item"]');

@@ -22,16 +22,3 @@ export function createSimpleComponent<
   Wrap.displayName = name;
   return Wrap;
 }
-
-/** A `<button type="button">`, or an `<a>` when it has an `href`. */
-/*#__NO_SIDE_EFFECTS__*/
-export function createButtonOrLink<P extends object>(name: string, defaultProps?: object) {
-  function Wrap(props: SimpleComponentProps<'button' | 'a', P>) {
-    const {href} = props as {href?: string | null};
-    const Tag = (href ? 'a' : 'button') as 'button';
-    return <Tag type={href ? undefined : 'button'} {...defaultProps} {...(props as object)} k={name} />;
-  }
-
-  Wrap.displayName = name;
-  return Wrap;
-}

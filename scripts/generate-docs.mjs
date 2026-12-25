@@ -54,13 +54,6 @@ function analyzeExports(sourceFile, sourceText) {
           else info.dynamicTag = args[1].getText(sourceFile);
         }
         if (args[2]) info.defaultProps = args[2].getText(sourceFile);
-      } else if (
-        ts.isCallExpression(decl.initializer) &&
-        decl.initializer.expression.getText(sourceFile) === 'createButtonOrLink'
-      ) {
-        info.kind = 'simple';
-        info.tag = 'button';
-        info.pNames.add(decl.initializer.arguments[0].text);
       } else if (ts.isIdentifier(decl.initializer)) {
         info.kind = 'alias';
         info.aliasTarget = decl.initializer.text;
@@ -68,7 +61,8 @@ function analyzeExports(sourceFile, sourceText) {
     }
     const text = decl.initializer ? decl.initializer.getText(sourceFile) : '';
     for (const match of text.matchAll(/<(\w+)[^>]*\bk\s*=\s*["']([^"']+)["']/g)) {
-      const element = match[1];
+      // `Tag` is a component that picks its element, <button> being the usual one.
+      const element = match[1] === 'Tag' ? 'button' : match[1];
       const pName = match[2];
       info.pNames.add(pName);
       info.elementMap.set(pName, element);
@@ -127,7 +121,8 @@ function analyzeExports(sourceFile, sourceText) {
       };
       const text = node.getText(sourceFile);
       for (const match of text.matchAll(/<(\w+)[^>]*\bk\s*=\s*["']([^"']+)["']/g)) {
-        const element = match[1];
+        // `Tag` is a component that picks its element, <button> being the usual one.
+      const element = match[1] === 'Tag' ? 'button' : match[1];
         const pName = match[2];
         info.pNames.add(pName);
         info.elementMap.set(pName, element);

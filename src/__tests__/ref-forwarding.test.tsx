@@ -174,7 +174,7 @@ describe('component ref forwarding', () => {
     ['Input', (ref) => <Input ref={ref} />, 'INPUT'],
     ['Item', (ref) => <Item ref={ref} />, 'BUTTON'],
     ['Item.Field', (ref) => <Item.Field ref={ref} />, 'LABEL'],
-    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'SPAN'],
+    ['Chip.Button', (ref) => <Chip.Button ref={ref} />, 'BUTTON'],
     ['AspectRatio', (ref) => <AspectRatio ref={ref} ratio="16 / 9" />, 'DIV'],
     ['Avatar', (ref) => <Avatar ref={ref} alt="a" />, 'IMG'],
     ['Dialog.Content', (ref) => <Dialog.Content ref={ref} />, 'DIALOG'],

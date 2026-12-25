@@ -1,14 +1,15 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {stopClick} from '../../lib/stop-click';
-import type {ChipOwnProps, ChipButtonProps} from './types';
+import type {ChipButtonOwnProps, ChipProps} from './types';
 import './style.css';
 
-const ChipBase = createSimpleComponent<'button', ChipOwnProps>('chip', 'button', {type: 'button'});
+/* A <button> only when it does something, so it can hold a Chip.Button: buttons
+ * can't nest. */
+const ChipBase = (props: ChipProps) => {
+  const Tag = (props.onClick || props.commandfor || props.commandFor ? 'button' : 'span') as 'button';
+  return <Tag type={Tag === 'button' ? 'button' : undefined} {...(props as object)} k="chip" />;
+};
 
-/* The Chip around it has a click handler of its own. */
-const ChipButton = (props: ChipButtonProps) => (
-  <span role="button" tabIndex={0} {...(props as object)} k="chip-button" onClick={stopClick(props.onClick)} />
-);
+const ChipButton = createSimpleComponent<'button', ChipButtonOwnProps>('chip-button', 'button', {type: 'button'});
 
 type ChipComponent = typeof ChipBase & {
   Button: typeof ChipButton;

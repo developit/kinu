@@ -44,7 +44,7 @@
   --k-secondary-foreground: 24 10% 18%;
   --k-secondary-hover: 40 22% 87%;
   --k-muted: 40 22% 93%;
-  --k-muted-foreground: 25 6% 42%;
+  --k-muted-foreground: 25 6% 39%;
 
   /* Accent — whispered sage. Ghost-button + nav-link hover backgrounds. */
   --k-accent: 135 18% 90%;
@@ -61,7 +61,7 @@
   --k-destructive-hover: 6 60% 38%;
   --k-success: 145 40% 32%;
   --k-success-foreground: 0 0% 100%;
-  --k-warning: 32 76% 44%;
+  --k-warning: 32 76% 36%;
   --k-warning-foreground: 0 0% 100%;
   --k-info: 200 52% 38%;
   --k-info-foreground: 0 0% 100%;
@@ -116,10 +116,14 @@
     --k-input: 132 6% 18%;
     --k-ring: 135 32% 62%;
 
-    --k-destructive: 6 55% 56%;
+    --k-destructive: 6 55% 52%;
     --k-success: 145 36% 50%;
     --k-warning: 32 70% 56%;
     --k-info: 200 50% 60%;
+    --k-destructive-text: 6 55% 68%;
+    --k-success-foreground: 132 18% 8%;
+    --k-warning-foreground: 132 18% 8%;
+    --k-info-foreground: 132 18% 8%;
   }
 }
 
@@ -156,10 +160,14 @@
   --k-input: 132 6% 18%;
   --k-ring: 135 32% 62%;
 
-  --k-destructive: 6 55% 56%;
+  --k-destructive: 6 55% 52%;
   --k-success: 145 36% 50%;
   --k-warning: 32 70% 56%;
   --k-info: 200 50% 60%;
+  --k-destructive-text: 6 55% 68%;
+  --k-success-foreground: 132 18% 8%;
+  --k-warning-foreground: 132 18% 8%;
+  --k-info-foreground: 132 18% 8%;
 }
 
 html,
@@ -544,7 +552,7 @@ body .home-nav--marketing + * {
 /* ─────────────────────────────────────────────────────────────────────────
  * Brand-aware syntax highlighting.
  *
- * Tokens are CSS variables so the same .kh-hljs class can adapt to:
+ * Tokens are CSS variables so the same rules can adapt to:
  *   • light mode (cream paper)         → :root values
  *   • dark mode (dark sage page)       → [data-color-scheme="dark"] values
  *   • always-dark surfaces (the hero playground pane and the dark
@@ -558,8 +566,8 @@ body .home-nav--marketing + * {
   --kh-hl-tag:     200 30% 38%;    /* deep muted blue for tags / names */
   --kh-hl-attr:    14 35% 42%;     /* muted brown for attributes */
   --kh-hl-number:  220 30% 40%;    /* deep slate for numbers */
-  --kh-hl-comment: 60 5% 50%;      /* warm muted grey, italic */
-  --kh-hl-punct:   95 8% 42%;
+  --kh-hl-comment: 60 5% 38%;      /* warm muted grey, italic */
+  --kh-hl-punct:   95 8% 36%;
 }
 
 [data-color-scheme="dark"] {
@@ -601,28 +609,29 @@ body .home-nav--marketing + * {
   --kh-hl-punct:   40 12% 70%;
 }
 
+.hljs,
 .kh-hljs                                          { color: hsl(var(--kh-hl-text)); }
-.kh-hljs .hljs-keyword,
-.kh-hljs .hljs-built_in,
-.kh-hljs .hljs-literal,
-.kh-hljs .hljs-variable.language_                  { color: hsl(var(--kh-hl-keyword)); font-weight: 500; }
-.kh-hljs .hljs-string,
-.kh-hljs .hljs-regexp                             { color: hsl(var(--kh-hl-string)); }
-.kh-hljs .hljs-name,
-.kh-hljs .hljs-tag,
-.kh-hljs .hljs-selector-tag,
-.kh-hljs .hljs-title,
-.kh-hljs .hljs-title.class_,
-.kh-hljs .hljs-title.function_                    { color: hsl(var(--kh-hl-tag)); }
-.kh-hljs .hljs-attr,
-.kh-hljs .hljs-attribute                          { color: hsl(var(--kh-hl-attr)); }
-.kh-hljs .hljs-number,
-.kh-hljs .hljs-meta                               { color: hsl(var(--kh-hl-number)); }
-.kh-hljs .hljs-comment,
-.kh-hljs .hljs-quote                              { color: hsl(var(--kh-hl-comment)); font-style: italic; }
-.kh-hljs .hljs-property,
-.kh-hljs .hljs-params,
-.kh-hljs .hljs-punctuation                        { color: hsl(var(--kh-hl-punct)); }
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal,
+.hljs-variable.language_                  { color: hsl(var(--kh-hl-keyword)); font-weight: 500; }
+.hljs-string,
+.hljs-regexp                             { color: hsl(var(--kh-hl-string)); }
+.hljs-name,
+.hljs-tag,
+.hljs-selector-tag,
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_                    { color: hsl(var(--kh-hl-tag)); }
+.hljs-attr,
+.hljs-attribute                          { color: hsl(var(--kh-hl-attr)); }
+.hljs-number,
+.hljs-meta                               { color: hsl(var(--kh-hl-number)); }
+.hljs-comment,
+.hljs-quote                              { color: hsl(var(--kh-hl-comment)); font-style: italic; }
+.hljs-property,
+.hljs-params,
+.hljs-punctuation                        { color: hsl(var(--kh-hl-punct)); }
 
 /* Demo pane — the actual rendered NewPost form */
 .kh-playground-stage {
@@ -2327,7 +2336,7 @@ body .home-nav--marketing + * {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: hsl(var(--k-muted-foreground) / 0.85);
+  color: hsl(var(--k-muted-foreground));
 }
 .kh-cmd-empty {
   margin: 0;
@@ -4023,11 +4032,11 @@ body .home-nav--marketing + * {
 }
 
 .heart-button.liked iconify-icon {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }
 
 .heart-button:hover iconify-icon {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }
 
 .context-menu-trigger {
@@ -5252,6 +5261,7 @@ body .example-demo {
 }
 
 body .docs-content pre > code {
+  background: none;
   padding: 0;
   margin: 0;
 }
@@ -5313,11 +5323,5 @@ body .docs-content pre > code {
 
   .docs-sidebar-mobile-header {
     visibility: visible;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body .hljs {
-    color: #bbc9d7;
   }
 }

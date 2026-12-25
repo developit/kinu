@@ -3,11 +3,10 @@ import './style.css';
 
 function toggle(e: MouseEvent) {
   const el = e.currentTarget as HTMLButtonElement;
-  el.closest('[k="toggle-group"]')?.querySelector('[aria-pressed]')?.removeAttribute('aria-pressed');
-  if (el.hasAttribute('aria-pressed')) el.removeAttribute('aria-pressed');
-  else el.setAttribute('aria-pressed', 'true');
+  el.closest('[k="toggle-group"]')?.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+  el.setAttribute('aria-pressed', `${el.getAttribute('aria-pressed') !== 'true'}`);
 }
 
 export const Toggle = (props: ToggleProps) => (
-  <button type="button" aria-pressed={props.pressed} onClickCapture={toggle} {...(props as object)} k="toggle" />
+  <button type="button" aria-pressed={!!props.pressed} onClickCapture={toggle} {...(props as object)} k="toggle" />
 );
