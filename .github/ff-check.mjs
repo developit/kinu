@@ -10,7 +10,7 @@ try{for(let i=0;i<30;i++){try{await rq('GET','/status');break}catch{await sl(300
 const s=await rq('POST','/session',{capabilities:{alwaysMatch:{browserName:'firefox','moz:firefoxOptions':{args:['-headless']}}}});
 console.log(s.capabilities.browserName,s.capabilities.browserVersion);const S='/session/'+s.sessionId;
 const js=(f,...args)=>rq('POST',S+'/execute/sync',{script:`return (${f}).apply(null,arguments)`,args});
-const shot=async n=>writeFileSync(`ff-out/ff-${n}.png`,Buffer.from(await rq('GET',S+'/screenshot'),'base64'));
+const shot=async n=>{const el=await rq('POST',S+'/element',{using:'css selector',value:'.example-demo'});console.log('IMG '+n+' '+await rq('GET',S+'/element/'+Object.values(el)[0]+'/screenshot'))};
 const click=async(x,y)=>{await rq('POST',S+'/actions',{actions:[{type:'pointer',id:'m',parameters:{pointerType:'mouse'},actions:[{type:'pointerMove',x:Math.round(x),y:Math.round(y),duration:0},{type:'pointerDown',button:0},{type:'pointerUp',button:0}]}]})};
 const keys=k=>rq('POST',S+'/actions',{actions:[{type:'key',id:'k',actions:[...k].flatMap(v=>[{type:'keyDown',value:v},{type:'keyUp',value:v}])}]});
 await rq('POST',S+'/url',{url:base+'/docs/rating'});await sl(1500);

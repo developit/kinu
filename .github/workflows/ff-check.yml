@@ -11,6 +11,3 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:demo
       - run: timeout 120 node .github/ff-check.mjs
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: {name: ff, path: ff-out}
