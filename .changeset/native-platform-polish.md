@@ -6,7 +6,6 @@
 
 - `HoverCard` is removed. Use `<Popover interest>` with `PopoverTrigger` and `PopoverContent`, and a link or button as the trigger's child.
 - Popover, DropdownMenu and Combobox need the Popover API: Chrome 114, Safari 17 or Firefox 125.
-- `AlertDialog` no longer closes on an outside click. Escape still closes it.
 
 **Overlays**
 

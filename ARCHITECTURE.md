@@ -103,7 +103,6 @@ export const Button = createSimpleComponent('button', 'button');
 - **ScrollArea**: Scrollable container
 - **Popover**: Small overlay menu
 - **Alert**: Inline messages
-- **AlertDialog**: Modal alert dialog
 - **Table**: Basic styled table
 - **Collapsible**: Toggle visibility of content
 - **Sheet**: Sliding side panel

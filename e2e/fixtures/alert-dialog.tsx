@@ -1,12 +1,12 @@
-import {AlertDialog, AlertDialogContent, Button, DialogClose, DialogTrigger} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 export function Demo() {
   return (
-    <AlertDialog>
+    <Dialog>
       <DialogTrigger>
         <Button variant="outline">Open Alert Dialog</Button>
       </DialogTrigger>
-      <AlertDialogContent role="alertdialog" aria-labelledby="alert-title">
+      <DialogContent role="alertdialog" closedby="closerequest" aria-labelledby="alert-title">
         <p id="alert-title" style={{margin: '0 0 1rem 0'}}>Are you sure?</p>
         <div
           style={{display: 'flex', gap: '0.5rem', justifyContent: 'flex-end'}}
@@ -18,11 +18,7 @@ export function Demo() {
             <Button>Ok</Button>
           </DialogClose>
         </div>
-      </AlertDialogContent>
-    </AlertDialog>
+      </DialogContent>
+    </Dialog>
   );
 }
-
-export const code = `<AlertDialog>...</AlertDialog>`;
-
-export default {Demo, code};

@@ -4,7 +4,7 @@ import {applyPropsToChildren} from './children';
 import {installOverlays} from './commands';
 
 /*
- * The overlay families — Dialog, AlertDialog, Drawer, Sheet, Popover,
+ * The overlay families — Dialog, Drawer, Sheet, Popover,
  * DropdownMenu, ContextMenu — are each a Root that hands an id down through
  * context, plus parts that read it back. Writing those parts out once per
  * family repeated the same three bodies seven times over; these build them.
@@ -48,7 +48,7 @@ export function commandChild<P>(ctx: Ctx, command: string) {
 /**
  * The Content: the `<dialog>` itself, light-dismissable by default. `defaults`
  * sit between kinu's attributes and the caller's, so a family can change the
- * defaults (AlertDialog's `closedby`, Popover's `popover`) and the caller can
+ * defaults (ContextMenu's `closedby`, Popover's `popover`) and the caller can
  * still override either. `tag` swaps the `<dialog>` for another element.
  */
 export function overlayContent<P extends {id?: string}>(
