@@ -21,12 +21,13 @@ function once(install: () => void) {
  */
 export const installOverlays = /*#__PURE__*/ once(() => {
   addEventListener('click', commandClickHandler);
-  addEventListener('click', dialogsDropdownsClickHandler, true);
+  addEventListener('click', backdropClickHandler, true);
 });
 
 /** For panels: `installOverlays` plus swipe-to-dismiss. */
 export const installSwipe = /*#__PURE__*/ once(() => {
   installOverlays();
+  addEventListener('click', railClickHandler, true);
   // Capture phase: native popover/dialog beforetoggle events don't bubble,
   // but capture still visits the target from the window.
   addEventListener('beforetoggle', swipeToggle as EventListener, true);
@@ -59,14 +60,8 @@ export function placeAt(el: HTMLElement, box: DOMRect) {
   }
 }
 
-function elementTarget(node: EventTarget) {
-  return 'closest' in node
-    ? (node as Element)
-    : ((node as Node).parentNode as Element);
-}
-
 function commandClickHandler(e: MouseEvent) {
-  const el = elementTarget(e.target!);
+  const el = e.target as Element;
   const trigger = el.closest<Element>('[command]');
   // A menu carries `command` for its items; its own padding isn't one.
   if (!trigger || e.defaultPrevented || (el === trigger && el.matches('dialog'))) return;
@@ -132,27 +127,31 @@ function adaptiveToggle(e: Event) {
   allowToggle = false;
 }
 
-function dialogsDropdownsClickHandler(e: MouseEvent) {
+/* Closes on backdrop click, for engines without native `closedby` (elsewhere
+ * the dialog is already closed) and for ContextMenu. */
+function backdropClickHandler(e: MouseEvent) {
   const dialog = e.target as HTMLDialogElement;
-  if (!dialog.matches('dialog[k]')) return;
-
-  // Swipe overlays span the whole viewport, so backdrop clicks land on the
-  // dialog itself. The rail occupies one full viewport-length of scroll; a
-  // click whose scroll-relative coordinate falls within it is a dismiss tap.
-  //
-  // Otherwise: close on backdrop click, for engines without native `closedby`
-  // (elsewhere the dialog is already closed) and for ContextMenu.
-  const swipe = swipeAxis(dialog);
+  if (!dialog.matches('dialog[k]') || (dialog.getAttribute('closedby') || 'any') !== 'any') return;
   const r = dialog.getBoundingClientRect();
-  if (
-    swipe
-      ? swipe === 'x' ? dialog.scrollLeft + e.clientX < dialog.clientWidth
-        : swipe === '-x' ? dialog.scrollLeft + e.clientX >= dialog.scrollWidth - dialog.clientWidth
-        : dialog.scrollTop + e.clientY < dialog.clientHeight
-      : (dialog.getAttribute('closedby') || 'any') === 'any' &&
-        (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-  ) {
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
     dialog.close();
+    e.preventDefault();
+  }
+}
+
+/* Swipe overlays span the whole viewport, so backdrop clicks land on the dialog
+ * itself. The rail occupies one full viewport-length of scroll; a click whose
+ * scroll-relative coordinate falls within it is a dismiss tap. */
+function railClickHandler(e: MouseEvent) {
+  const el = e.target as HTMLDialogElement;
+  const axis = swipeAxis(el);
+  if (!axis) return;
+  if (
+    axis === 'x' ? el.scrollLeft + e.clientX < el.clientWidth
+    : axis === '-x' ? el.scrollLeft + e.clientX >= el.scrollWidth - el.clientWidth
+    : el.scrollTop + e.clientY < el.clientHeight
+  ) {
+    el.close();
     e.preventDefault();
   }
 }
@@ -172,7 +171,7 @@ const menuItems = (menu: Element) =>
   );
 
 function handleMenuShortcutsKeydown(e: KeyboardEvent) {
-  const el = elementTarget(e.target!);
+  const el = e.target as Element;
   // Inside a menu or list, items take real focus; from outside (a combobox or
   // listbox input) the open list's [selected] item is a pseudo-focus.
   let container: Element | null | undefined = el.closest('dialog[k]') || el.closest('[k="list"]');

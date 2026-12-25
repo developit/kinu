@@ -54,14 +54,20 @@ function analyzeExports(sourceFile, sourceText) {
           else info.dynamicTag = args[1].getText(sourceFile);
         }
         if (args[2]) info.defaultProps = args[2].getText(sourceFile);
-        if (args[3]) info.hasRefCallback = true;
+      } else if (
+        ts.isCallExpression(decl.initializer) &&
+        decl.initializer.expression.getText(sourceFile) === 'createButtonOrLink'
+      ) {
+        info.kind = 'simple';
+        info.tag = 'button';
+        info.pNames.add(decl.initializer.arguments[0].text);
       } else if (ts.isIdentifier(decl.initializer)) {
         info.kind = 'alias';
         info.aliasTarget = decl.initializer.text;
       }
     }
     const text = decl.initializer ? decl.initializer.getText(sourceFile) : '';
-    for (const match of text.matchAll(/<(\w+)[^>]*\bp\s*=\s*["']([^"']+)["']/g)) {
+    for (const match of text.matchAll(/<(\w+)[^>]*\bk\s*=\s*["']([^"']+)["']/g)) {
       const element = match[1];
       const pName = match[2];
       info.pNames.add(pName);
@@ -120,7 +126,7 @@ function analyzeExports(sourceFile, sourceText) {
         elementMap: new Map(),
       };
       const text = node.getText(sourceFile);
-      for (const match of text.matchAll(/<(\w+)[^>]*\bp\s*=\s*["']([^"']+)["']/g)) {
+      for (const match of text.matchAll(/<(\w+)[^>]*\bk\s*=\s*["']([^"']+)["']/g)) {
         const element = match[1];
         const pName = match[2];
         info.pNames.add(pName);
@@ -169,7 +175,6 @@ function describeExport(exp) {
     }
   }
   if (exp.defaultProps) parts.push(`Defaults props to \`${exp.defaultProps}\`.`);
-  if (exp.hasRefCallback) parts.push('Attaches a ref callback for additional behaviour.');
   return parts.join(' ');
 }
 
@@ -433,7 +438,7 @@ async function generateComponentDoc(entry) {
       const pName = [...exp.pNames][0];
       const element = exp.elementMap?.get(pName);
       if (element) {
-        renderedHtml = '`<' + element + ' k="' + [...exp.pNames].join(' ') + '">`';
+        renderedHtml = '`<' + element + ' k="' + pName + '">`';
       } else {
         renderedHtml = '`p="' + [...exp.pNames].join(' ') + '"`';
       }

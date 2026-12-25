@@ -35,8 +35,9 @@ When typing props, don't reference `JSX.HTMLAttributes`: Preact 11 moved it to t
 `JSX.IntrinsicElements[tag]` (or `HTMLProps` from `src/types/component-props.ts` for element-agnostic Triggers/Closes), which
 resolve on both majors.
 
-`createSimpleComponent`'s fourth argument is a component-internal ref callback. It is only ever handed an element, never `null`;
-whatever it returns is run as its cleanup on detach.
+`createSimpleComponent`'s fourth argument installs the document listeners a component relies on. It runs on every render, so wrap
+it in `once` (see `src/lib/commands.ts`). There is no internal ref: anything that needs an element reads `e.currentTarget` in an
+event handler, so the caller's `ref` never has to be merged with one of Kinu's.
 
 ### Custom Logic
 

@@ -14,7 +14,7 @@ import {Button} from 'kinu';
 
 | Name | Description | Rendered HTML |
 | --- | --- | --- |
-| Button | Interactive action control | `p="button"` |
+| Button | Interactive action control | `<button k="button">` |
 
 ## Props
 

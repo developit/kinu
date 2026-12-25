@@ -20,7 +20,7 @@ import {Sheet, SheetClose, SheetContent, SheetTrigger} from 'kinu';
 | --- | --- | --- |
 | Sheet | Overlay panel | — |
 | SheetTrigger | Sheet trigger | — |
-| SheetContent | Sheet content | — |
+| SheetContent | Sheet content | `<dialog k="sheet-content">` |
 | SheetClose | Close button | — |
 
 ## Props

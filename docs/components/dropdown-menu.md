@@ -21,7 +21,7 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 | --- | --- | --- |
 | DropdownMenu | Dropdown menu | — |
 | DropdownMenuTrigger | Menu trigger | — |
-| DropdownMenuContent | Menu content | — |
+| DropdownMenuContent | Menu content | `<dialog k="dropdown-content">` |
 | DropdownMenuItem | Menu item | Alias of Item |
 
 ## Props
