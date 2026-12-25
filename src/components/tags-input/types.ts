@@ -22,3 +22,5 @@ export interface TagsInputTagOwnProps extends BaseProps {
    */
   value: string;
 }
+
+export type TagsInputTagProps = SimpleComponentProps<'input', TagsInputTagOwnProps>;

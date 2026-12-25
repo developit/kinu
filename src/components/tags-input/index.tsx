@@ -1,5 +1,5 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import type {TagsInputOwnProps, TagsInputTagOwnProps} from './types';
+import type {TagsInputOwnProps, TagsInputTagProps} from './types';
 // A Tag *is* a Chip (k="chip" on a checkbox), so it takes Chip's styles and
 // variants; tags-input/style.css only adapts them.
 import '../chip/style.css';
@@ -30,13 +30,9 @@ function onKeyDown(e: KeyboardEvent) {
 
 // `aria-label` is needed because the visible label is generated content, which
 // doesn't name a checkbox.
-const Tag = /*#__PURE__*/ createSimpleComponent<'input', TagsInputTagOwnProps>('chip', 'input', {
-  type: 'checkbox',
-  checked: true,
-  get 'aria-label'() {
-    return (this as {value?: string}).value;
-  },
-});
+const Tag = (props: TagsInputTagProps) => (
+  <input type="checkbox" checked aria-label={props.value} {...(props as object)} k="chip" />
+);
 
 const TagsInputBase = /*#__PURE__*/ createSimpleComponent<'fieldset', TagsInputOwnProps>(
   'tags-input',

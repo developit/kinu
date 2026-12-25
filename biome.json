@@ -54,6 +54,8 @@
         "noDangerouslySetInnerHtml": "off"
       },
       "a11y": {
+        "useSemanticElements": "off",
+        "noNoninteractiveTabindex": "off",
         "useButtonType": "off",
         "useKeyWithClickEvents": "off",
         "useAltText": "off",

@@ -113,6 +113,7 @@ export {TagsInput} from './components/tags-input';
 export type {
   TagsInputProps,
   TagsInputOwnProps,
+  TagsInputTagProps,
   TagsInputTagOwnProps,
 } from './components/tags-input/types';
 export {Popover, PopoverTrigger, PopoverContent, PopoverClose} from './components/popover';
