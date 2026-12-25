@@ -24,6 +24,10 @@
   "files": [
     "dist"
   ],
+  "sideEffects": [
+    "*.css",
+    "./src/**"
+  ],
   "scripts": {
     "build": "vite build && tsc --noEmit false --outDir dist",
     "build:demo": "cd demo && pnpm build",
