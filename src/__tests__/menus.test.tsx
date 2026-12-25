@@ -93,3 +93,42 @@ describe('arrow keys', () => {
     expect(sub.hidePopover).toHaveBeenCalledOnce();
   });
 });
+
+describe('keys from outside the list', () => {
+  const setup = () => {
+    render(
+      <div k="listbox">
+        <input id="input" />
+        <div k="listbox-list">
+          <Item id="gone" selected style={{display: 'none'}}>Gone</Item>
+          <Item id="shown">Shown</Item>
+        </div>
+      </div>,
+      document.body,
+    );
+    $('gone').setAttribute('selected', '');
+    $('input').focus();
+  };
+
+  it('do not pick a filtered-out item', () => {
+    setup();
+    const click = vi.spyOn($('gone'), 'click');
+    key('Enter');
+    expect(click).not.toHaveBeenCalled();
+  });
+
+  it('ignore a target removed earlier in the same event', () => {
+    setup();
+    const errors: unknown[] = [];
+    const onError = (e: ErrorEvent) => {
+      errors.push(e.error);
+      e.preventDefault();
+    };
+    addEventListener('error', onError);
+    const input = $('input');
+    input.addEventListener('keydown', () => input.remove());
+    key('ArrowDown');
+    removeEventListener('error', onError);
+    expect(errors).toEqual([]);
+  });
+});

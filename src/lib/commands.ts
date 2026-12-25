@@ -169,11 +169,10 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   let container: Element | null | undefined = el.closest('dialog[k]') || el.closest('[k="list"]');
   const useFocus = !!container;
   container ||=
-    el.parentNode!.querySelector('dialog[k]:is([open], :popover-open)') || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]');
+    (el.parentNode || el).querySelector('dialog[k]:is([open], :popover-open)') || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]');
   if (!container) return;
-  const selected = container.querySelector<HTMLElement>(
-    useFocus ? '[k="item"]:focus' : '[k="item"][selected]',
-  );
+  const items = menuItems(container);
+  const selected = items.find((item) => item.matches(useFocus ? ':focus' : '[selected]'));
   // emulate button enter key behavior for pseudo-focused selection
   if (e.key === 'Enter' && !useFocus) {
     e.preventDefault();
@@ -191,7 +190,6 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   }
   if (!dir) return;
   e.preventDefault();
-  const items = menuItems(container);
   const next = items[selected ? items.indexOf(selected) + dir : dir > 0 ? 0 : items.length - 1];
   if (!next) return;
   if (useFocus) next.focus();
