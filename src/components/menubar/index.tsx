@@ -10,6 +10,7 @@ export const MenubarItem = createSimpleComponent<'button', MenubarItemOwnProps>(
   'menubar-item',
   'button',
   {
+    type: 'button',
     onMouseEnterCapture(e) {
       const el = e.currentTarget
         .closest('[k="menubar"]')

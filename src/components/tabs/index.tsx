@@ -6,7 +6,7 @@ export const TabList = createSimpleComponent<'div', TabListOwnProps>(
   'tablist',
   'div',
 );
-export const Tab = createSimpleComponent<'button', TabOwnProps>('tab', 'button');
+export const Tab = createSimpleComponent<'button', TabOwnProps>('tab', 'button', {type: 'button'});
 export const TabPanel = createSimpleComponent<'div', TabPanelOwnProps>(
   'tab-panel',
   'div',
