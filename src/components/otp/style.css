@@ -28,5 +28,5 @@
 }
 
 [k="otp"]:user-invalid {
-  border-color: hsl(var(--k-destructive));
+  border-color: hsl(var(--k-destructive-text));
 }

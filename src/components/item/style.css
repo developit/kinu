@@ -40,5 +40,5 @@
 }
 
 [k="item"][destructive] {
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
 }

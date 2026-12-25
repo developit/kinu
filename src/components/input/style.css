@@ -34,12 +34,12 @@
 /* Invalid state - post-interaction (blur/submit) via :user-invalid, or explicit invalid attribute */
 [k="input"]:user-invalid,
 [k="input"][invalid] {
-  border-color: hsl(var(--k-destructive));
+  border-color: hsl(var(--k-destructive-text));
 }
 
 [k="input"]:user-invalid:focus-visible,
 [k="input"][invalid]:focus-visible {
-  box-shadow: 0 0 0 2px hsl(var(--k-destructive));
+  box-shadow: 0 0 0 2px hsl(var(--k-destructive-text));
 }
 
 /* Size: sm */
