@@ -6,11 +6,10 @@ export const TabList = createSimpleComponent<'div', TabListOwnProps>('tablist', 
   role: 'tablist',
   // Capture phase, so a consumer's own onKeyDown doesn't replace it.
   onKeyDownCapture(e) {
+    const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     const el = e.currentTarget;
-    const tabs = [...el.querySelectorAll<HTMLElement>('[k="tab"]:enabled')];
-    let step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (el.matches(':dir(rtl)')) step = -step;
-    if (step) tabs[tabs.indexOf(e.target as HTMLElement) + step]?.focus();
+    const tabs = [...el.querySelectorAll<HTMLElement>('[k="tab"]:not([disabled])')];
+    if (dir) tabs[tabs.indexOf(e.target as HTMLElement) + (el.matches(':dir(rtl)') ? -dir : dir)]?.focus();
   },
 });
 export const Tab = createSimpleComponent<'button', TabOwnProps>('tab', 'button', {role: 'tab', type: 'button'});

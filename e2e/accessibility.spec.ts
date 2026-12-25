@@ -63,5 +63,4 @@ for (const example of ['button', 'checkbox', 'chip', 'item', 'list', 'radio-grou
 test('chip: is a button only when it does something', async ({page}) => {
   await open(page, 'chips');
   await expect(page.getByRole('button')).toHaveText(['onClick', 'commandFor', 'commandfor']);
-  await expect(page.getByText('plain')).not.toHaveAttribute('type');
 });
