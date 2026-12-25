@@ -121,6 +121,11 @@ test('slider: arrow keys move it, and the track follows', async ({page}) => {
   await expect(slider).toHaveCSS('--progress', '51%');
 });
 
+test('slider: the track starts at `min`', async ({page}) => {
+  await open(page, 'slider-min');
+  await expect(page.locator('[k="slider"]')).toHaveCSS('--progress', '50%');
+});
+
 test('toggle: Space presses and releases it', async ({page}) => {
   await open(page, 'toggle');
   const toggle = page.getByRole('button', {name: 'Bold'});

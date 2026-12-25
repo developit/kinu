@@ -4,7 +4,7 @@ import type {SliderOwnProps} from './types';
 import './style.css';
 
 function updateSlider(this: HTMLInputElement) {
-  const progress = `${(((+this.min || 0) + +this.value) / (+this.max || 100)) * 100}%`;
+  const progress = `${((+this.value - +this.min) / ((+this.max || 100) - +this.min)) * 100}%`;
   this.style.setProperty('--progress', progress);
 }
 

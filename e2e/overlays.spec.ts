@@ -242,12 +242,28 @@ test.describe('sidebar', () => {
   });
 });
 
-test('toast: shows above an open dialog, then leaves', async ({page}) => {
-  await open(page, 'toast');
-  await button(page, 'Basic Toast').click();
+test('toast: shows while a dialog is open, then leaves', async ({page}) => {
+  await open(page, 'toast-over-dialog');
+  await button(page, 'Open').click();
+  await button(page, 'Save').click();
   const toast = page.locator('[k="toast"]');
-  await expect(toast).toHaveText('Hello from toast!');
+  await expect(toast).toHaveText('Saved');
   await expect(toast).toBeHidden();
+  await expect(button(page, 'Save')).toBeVisible();
+});
+
+test('a menu inside a dialog closes before the dialog does', async ({page}) => {
+  await open(page, 'menu-in-dialog');
+  await button(page, 'Open').click();
+  await button(page, 'More').click();
+  const menu = page.locator('[k="dropdown-content"]');
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(button(page, 'More')).toBeVisible();
+  await expect(button(page, 'More')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(button(page, 'More')).toBeHidden();
 });
 
 test.describe('on a phone', () => {
@@ -266,6 +282,18 @@ test.describe('on a phone', () => {
       await trigger.tap();
       await expect(content).toBeVisible();
     });
+
+  test('a popover with mobile="drawer" opens as a modal sheet', async ({page}) => {
+    await open(page, 'popover');
+    const trigger = button(page, 'Adaptive');
+    const content = page.locator('[k="popover-content"][mobile="drawer"]');
+    await trigger.tap();
+    await expect(content.getByText('Pick a color')).toBeInViewport();
+    expect(await content.evaluate((el) => el.matches(':modal'))).toBe(true);
+    await content.getByRole('button', {name: 'Done'}).tap();
+    await expect(content).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
 
   test('menus stay on screen, and a submenu goes back from its title', async ({page}) => {
     await open(page, 'dropdown-menu');
