@@ -19,7 +19,6 @@ Renders an `<input>`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `checked?` | `boolean` | — | Controls the checked state. |
-| `data-state?` | `'indeterminate'` | — | Optional styling hook. Set the native indeterminate DOM property separately. |
 | `onChange?` | `native input.onChange` | — | Change handler for the checkbox. |
 | `disabled?` | `boolean` | — | Disable the checkbox. |
 | `name?` | `string` | — | Input name used for form submissions. |

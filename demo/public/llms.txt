@@ -117,7 +117,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 - [Field, FieldDescription, FieldError](https://kinu.sh/docs/field) Layout wrapper that groups a label, control, description, and error message.
 - [Input](https://kinu.sh/docs/input) Text input with size and invalid states handled in CSS. `size?: 'sm' | 'lg'`
-- [Checkbox](https://kinu.sh/docs/checkbox) Accessible checkbox input with custom visuals. `data-state?: 'indeterminate'`
+- [Checkbox](https://kinu.sh/docs/checkbox) Accessible checkbox input with custom visuals.
 - [InputGroup](https://kinu.sh/docs/input-group) Compact fieldset wrapper for joined controls like input and button rows.
 - [OTPInput](https://kinu.sh/docs/otp-input) Single `<input>` styled as N segmented one-time-code cells.
 - [RadioGroup, Radio](https://kinu.sh/docs/radio-group) Container that styles a set of native radio inputs.
@@ -141,7 +141,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Tooltip](https://kinu.sh/docs/tooltip) CSS tooltip using the title attribute. `side?: 'left' | 'right' | 'top' | 'bottom'`
 - [Spinner](https://kinu.sh/docs/spinner) Inline loading indicator for compact pending states. `size?: 'sm' | 'lg'` `type?: 'turn' | 'concentric' | 'ripple' | 'light' | 'radar' | 'bubble' | 'fold' | 'circle' | 'dots'` `variant?: 'primary' | 'secondary' | 'destructive'`
 - [Meter](https://kinu.sh/docs/meter) Native `<meter>` wrapper for measurement values (disk quota, password strength, rating summary).
-- [Progress](https://kinu.sh/docs/progress) Styled progress meter with determinate and indeterminate states. `data-state?: 'indeterminate'`
+- [Progress](https://kinu.sh/docs/progress) Styled progress meter with determinate and indeterminate states.
 - [ProgressRing](https://kinu.sh/docs/progress-ring) Circular progress indicator rendered entirely in CSS via conic-gradient and a radial mask. `size?: 'sm' | 'lg'` `variant?: 'primary' | 'secondary' | 'destructive'`
 - [ToastContainer, toast](https://kinu.sh/docs/toast) Mount ToastContainer once and call toast(content, options).
 

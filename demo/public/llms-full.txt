@@ -494,7 +494,6 @@ import {Checkbox} from 'kinu';
 Renders an `<input>`.
 
 - `checked?: boolean` — Controls the checked state.
-- `data-state?: 'indeterminate'` — Optional styling hook. Set the native indeterminate DOM property separately.
 - `onChange?: native input.onChange` — Change handler for the checkbox.
 - `disabled?: boolean` — Disable the checkbox.
 - `name?: string` — Input name used for form submissions.
@@ -815,7 +814,6 @@ Renders a `<progress>`.
 
 - `value?: number` — Current progress value.
 - `max?: number` — Maximum progress value.
-- `data-state?: 'indeterminate'` — Optional styling hook. Omit value for native indeterminate semantics.
 
 - Wraps the native `<progress>` element for semantics.
 - Omit value for an indeterminate progress bar.

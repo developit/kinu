@@ -7,11 +7,6 @@ export interface CheckboxOwnProps {
   checked?: boolean;
 
   /**
-   * Optional styling hook. Set the native indeterminate DOM property separately.
-   */
-  'data-state'?: 'indeterminate';
-
-  /**
    * Change handler for the checkbox.
    */
   onChange?: JSX.IntrinsicElements['input']['onChange'];
