@@ -25,7 +25,7 @@ function openList(e: Event) {
   const el = e.currentTarget as HTMLInputElement;
   const list = getList(el);
   filterItems(el.value, list.querySelectorAll<HTMLElement>('[k="item"]'), e.type !== 'input');
-  placeAt(list, el);
+  placeAt(list, el.getBoundingClientRect());
   list.togglePopover(true);
   el.focus();
 }

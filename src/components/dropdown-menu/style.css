@@ -63,7 +63,7 @@
 
 /* Drawn with borders so they take the text colour without an icon font or SVG. */
 :is([k="dropdown-content"], [k="context-menu"]) :is(
-  [k="dropdown"] > [commandfor]:where(:not(dialog)),
+  [k="dropdown"] > [commandfor],
   [k="menu-back"],
   [k="item"][aria-checked="true"]
 )::after {
@@ -110,31 +110,31 @@
   :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]) {
     --k-menu-radius: calc(var(--k-corner-radius) + 0.875rem);
     --k-menu-padding: 0.375rem;
-    /* Centred on the trigger, whose box lib/commands hands over (--k-x is its
-     * left, --k-y its bottom), lined up with whichever of its edges is nearer
+    /* Centred on the trigger, whose box lib/commands hands over (--k-left is its
+     * left, --k-bottom its bottom), lined up with whichever of its edges is nearer
      * the side of the screen, and kept inside the viewport. Percentages are of
      * the menu itself. The inner clamp is a switch: 0 while the trigger's middle
      * is in the left half, all the way to its right edge once past it. */
     --x: clamp(
       8px,
-      var(--k-x) - clamp(0px, (var(--k-x) + var(--k-w) / 2 - 50vw) * 999, 100% - var(--k-w)),
+      var(--k-left) - clamp(0px, (var(--k-left) + var(--k-width) / 2 - 50vw) * 999, 100% - var(--k-width)),
       100vw - 100% - 8px
     );
-    --y: clamp(12px, var(--k-y) - var(--k-h) / 2 - 50%, 100dvh - 100% - 12px);
+    --y: clamp(12px, var(--k-bottom) - var(--k-height) / 2 - 50%, 100dvh - 100% - 12px);
     position: fixed;
     inset: 0 auto auto 0;
     margin: 0;
     position-anchor: none;
     position-try-fallbacks: none;
     width: max-content;
-    min-inline-size: min(max(12rem, var(--k-w)), 100vw - 1rem);
+    min-inline-size: min(max(12rem, var(--k-width)), 100vw - 1rem);
     max-inline-size: calc(100vw - 1rem);
     max-block-size: min(32rem, 100dvh - 24px);
     translate: var(--x) var(--y);
     /* Grow from the trigger, wherever the menu ended up. */
     transform-origin:
-      calc(var(--k-x) + var(--k-w) / 2 - var(--x))
-      calc(var(--k-y) - var(--k-h) / 2 - var(--y));
+      calc(var(--k-left) + var(--k-width) / 2 - var(--x))
+      calc(var(--k-bottom) - var(--k-height) / 2 - var(--y));
     transform: scale(0.72);
     border-color: transparent;
     /* Opaque: stacked menus would show each other's text through. */
@@ -151,21 +151,17 @@
   }
 
   [k="dropdown-content"][to="left"]:not([mobile="drawer"]) {
-    --x: clamp(8px, var(--k-x) + var(--k-w) - 100%, 100vw - 100% - 8px);
+    --x: clamp(8px, var(--k-left) + var(--k-width) - 100%, 100vw - 100% - 8px);
   }
 
   [k="context-menu"]:not([mobile="drawer"]) {
-    --k-x: var(--k-context-menu-client-x, 0px);
-    --k-w: 0px;
-    --y: clamp(12px, var(--k-context-menu-client-y, 0px), 100dvh - 100% - 12px);
-    --k-y: var(--k-context-menu-client-y, 0px);
-    --k-h: 0px;
+    --y: clamp(12px, var(--k-bottom), 100dvh - 100% - 12px);
   }
 
   /* A submenu is as wide as its parent and its title row covers the item. */
   :is([k="dropdown-content"], [k="context-menu"]) [k="dropdown-content"]:not([mobile="drawer"]) {
-    --y: clamp(12px, var(--k-y) - var(--k-h) - var(--k-menu-padding), 100dvh - 100% - 12px);
-    min-inline-size: min(var(--k-w) + 2 * var(--k-menu-padding), 100vw - 1rem);
+    --y: clamp(12px, var(--k-bottom) - var(--k-height) - var(--k-menu-padding), 100dvh - 100% - 12px);
+    min-inline-size: min(var(--k-width) + 2 * var(--k-menu-padding), 100vw - 1rem);
   }
 
   :is([k="dropdown-content"], [k="context-menu"]):not([mobile="drawer"]):is([open], :popover-open) {
@@ -221,7 +217,7 @@
       margin: 0.375rem calc(-1 * var(--k-menu-padding));
     }
 
-    & [k="menu-back"] {
+    & [k="dropdown-content"] > [k="menu-back"] {
       position: sticky;
       top: calc(-1 * var(--k-menu-padding));
       z-index: 1;

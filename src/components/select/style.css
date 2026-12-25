@@ -108,21 +108,60 @@
     }
   }
 
-  /* Phones: the same large menu DropdownMenu shows, centred on the control.
-   * `anchor-center` shifts the picker to keep it, margins included, on screen. */
+  /* The picker opens with the selected option over the control, as native
+   * pop-up menus do. CSS can't read the option's index, but rows share one
+   * height, and the index is six bits that :has() can test, which covers 64
+   * options: --b1 is set for every second pair, --b2 for every second four, and
+   * so on. */
+  [k="select"] {
+    --k-option-h: 2rem;
+    --k-picker-pad: 0.5rem;
+    --k-picker-offset: calc(
+      var(--k-picker-pad) + 1px + var(--k-option-h) *
+      (0.5 + var(--b0, 0) + var(--b1, 0) + var(--b2, 0) + var(--b3, 0) + var(--b4, 0) + var(--b5, 0))
+    );
+  }
+  [k="select"]:has(> option:nth-child(2n):checked) { --b0: 1; }
+  [k="select"]:has(> option:is(:nth-child(4n), :nth-child(4n + 3)):checked) { --b1: 2; }
+  [k="select"]:has(> option:is(:nth-child(8n), :nth-child(8n + 5), :nth-child(8n + 6), :nth-child(8n + 7)):checked) { --b2: 4; }
+  [k="select"]:has(> option:nth-child(n + 9):not(:nth-child(n + 17)):checked, > option:nth-child(n + 25):not(:nth-child(n + 33)):checked, > option:nth-child(n + 41):not(:nth-child(n + 49)):checked, > option:nth-child(n + 57):checked) { --b3: 8; }
+  [k="select"]:has(> option:nth-child(n + 17):not(:nth-child(n + 33)):checked, > option:nth-child(n + 49):checked) { --b4: 16; }
+  [k="select"]:has(> option:nth-child(n + 33):checked) { --b5: 32; }
+
+  [k="select"] option {
+    flex: none;
+    box-sizing: border-box;
+    height: var(--k-option-h);
+    padding-block: 0;
+    white-space: nowrap;
+  }
+
+  [k="select"]::picker(select) {
+    position-area: none;
+    position-anchor: auto;
+    inset: auto;
+    left: anchor(left);
+    top: max(12px, anchor(center) - var(--k-picker-offset));
+    margin: 0;
+    min-inline-size: anchor-size(width);
+    max-inline-size: calc(100vw - 1rem);
+    max-block-size: min(32rem, 100dvh - 24px);
+    padding: var(--k-picker-pad);
+    transform-origin: 50% var(--k-picker-offset);
+    position-try-order: normal;
+    position-try-fallbacks: --k-picker-right, --k-picker-bottom, --k-picker-right-bottom;
+  }
+
+  /* Phones: the same large menu DropdownMenu shows. */
   @media (max-width: 640px) {
+    [k="select"] {
+      --k-option-h: 44px;
+      --k-picker-pad: 0.375rem;
+    }
+
     [k="select"]::picker(select) {
       --k-menu-radius: calc(var(--k-corner-radius) + 0.875rem);
-      position-area: none;
-      position-anchor: auto;
-      inset: 0 auto;
-      left: anchor(left);
-      align-self: anchor-center;
-      margin: 12px 0;
       min-inline-size: max(12rem, anchor-size(width));
-      max-inline-size: calc(100vw - 1rem);
-      max-block-size: min(32rem, 100dvh - 24px);
-      padding: 0.375rem;
       border-color: transparent;
       background-color: hsl(var(--k-popover));
       -webkit-backdrop-filter: none;
@@ -131,8 +170,6 @@
       box-shadow: 0 10px 50px hsl(0 0% 0% / 0.2);
       font-weight: 500;
       transform: scale(0.72);
-      transform-origin: center;
-      position-try-fallbacks: flip-inline;
       transition:
         opacity 180ms ease-in,
         transform 180ms ease-in,
@@ -146,13 +183,29 @@
     }
 
     [k="select"] option {
-      min-height: 44px;
-      padding: 0.25rem 12px;
+      padding-inline: 12px;
       border-radius: calc(var(--k-menu-radius) - 0.375rem);
       font-size: 17px;
-      white-space: normal;
     }
   }
+}
+
+/* Too close to the right or bottom of the screen: line up with that edge. */
+@position-try --k-picker-right {
+  left: auto;
+  right: anchor(right);
+}
+
+@position-try --k-picker-bottom {
+  top: auto;
+  bottom: 12px;
+}
+
+@position-try --k-picker-right-bottom {
+  left: auto;
+  right: anchor(right);
+  top: auto;
+  bottom: 12px;
 }
 
 @starting-style {

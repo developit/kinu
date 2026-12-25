@@ -44,12 +44,10 @@ export const installOverlays = /*#__PURE__*/ once(() => {
  * it (dropdown-menu/style.css), as do engines without anchor positioning
  * (popover/style.css), so nothing here has to ask which kind this is.
  */
-export function placeAt(el: HTMLElement, trigger: Element) {
-  const {left, bottom, width, height} = trigger.getBoundingClientRect();
-  el.style.setProperty('--k-x', `${left}px`);
-  el.style.setProperty('--k-y', `${bottom}px`);
-  el.style.setProperty('--k-w', `${width}px`);
-  el.style.setProperty('--k-h', `${height}px`);
+export function placeAt(el: HTMLElement, box: DOMRect) {
+  for (const side of ['left', 'bottom', 'width', 'height'] as const) {
+    el.style.setProperty(`--k-${side}`, `${box[side]}px`);
+  }
 }
 
 function elementTarget(node: EventTarget) {
@@ -65,7 +63,7 @@ function commandClickHandler(e: MouseEvent) {
   if (!trigger || e.defaultPrevented || (el === trigger && el.matches('dialog'))) return;
 
   const commandFor = trigger.getAttribute('commandfor');
-  const target = commandFor ? document.getElementById(commandFor) : el;
+  let target = commandFor ? document.getElementById(commandFor) : trigger;
   if (!target) return;
   e.preventDefault();
 
@@ -78,24 +76,25 @@ function commandClickHandler(e: MouseEvent) {
   }
 
   let method = command.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-  // `close` closes the target however it is currently shown: a dialog open as a
-  // popover isn't `open`. (Not :popover-open, which throws where unsupported and
-  // would take Dialog's own close button down with it.)
-  if (method === 'close' && (target as HTMLElement).popover && !(target as HTMLDialogElement).open) {
-    method = 'hidePopover';
-  } else if (method === 'close' && 'popover' in target) {
-    // Unlike hidePopover(), close() leaves submenus open.
-    target.querySelector<HTMLElement>(':popover-open')?.hidePopover();
+  if (method === 'close') {
+    // Picking an item closes the menus around its own too.
+    let parent: Element | null | undefined;
+    while (trigger.matches('dialog') && (parent = target.parentElement?.closest('dialog[command]'))) target = parent;
+    // A dialog open as a popover isn't `open`, and closing one that is leaves
+    // the submenus in it open.
+    if ((target as HTMLElement).popover && !(target as HTMLDialogElement).open) method = 'hidePopover';
+    else target.querySelector<HTMLElement>(':popover-open')?.hidePopover();
   }
+  const opening = /Popover/.test(method) && !target.matches(':popover-open');
   // Only on the way in, or closing from a button inside would move it.
-  if (/(show|toggle)Popover/.test(method) && !target.matches(':popover-open')) {
-    placeAt(target as HTMLElement, trigger);
+  if (opening) {
+    placeAt(target as HTMLElement, trigger.getBoundingClientRect());
   }
   (target as any)[method]?.();
   // showPopover leaves focus on the invoker; mirror dialog.show()'s focus
   // behavior so menu keyboard navigation lands inside the overlay.
   if (
-    /Popover$/.test(method) &&
+    opening &&
     target.matches(':popover-open') &&
     !target.contains(document.activeElement)
   ) {
@@ -104,11 +103,19 @@ function commandClickHandler(e: MouseEvent) {
 }
 
 let allowToggle: boolean;
-/* Opens a popover modally instead when CSS says so (--modal), e.g. a
+/* Returns focus from a submenu, and opens a popover modally instead when CSS says so (--modal), e.g. a
  * mobile="drawer" sheet. */
 function adaptiveToggle(e: Event) {
   const el = e.target as HTMLDialogElement;
-  if (allowToggle || (e as ToggleEvent).newState !== 'open') return;
+  if ((e as ToggleEvent).newState !== 'open') {
+    // The browser hands focus back when the outermost popover closes, but not
+    // when one nested inside it does.
+    if (el.contains(document.activeElement)) {
+      el.closest('[k="dropdown"]')?.querySelector<HTMLElement>('[commandfor]')?.focus();
+    }
+    return;
+  }
+  if (allowToggle) return;
   if (!cssVar(el, '--modal')) return;
   e.preventDefault();
   allowToggle = true;
@@ -117,37 +124,27 @@ function adaptiveToggle(e: Event) {
 }
 
 function dialogsDropdownsClickHandler(e: MouseEvent) {
-  const target = e.target as Element;
+  const dialog = e.target as HTMLDialogElement;
+  if (!dialog.matches('dialog[k]')) return;
 
-  if (target.matches('dialog[k]')) {
-    const dialog = target as HTMLDialogElement;
-
-    // Swipe overlays span the whole viewport, so backdrop clicks land on the
-    // dialog itself. The rail occupies one full viewport-length of scroll; a
-    // click whose scroll-relative coordinate falls within it is a dismiss tap.
-    // Tested before the native-closedby bail, because a click inside the
-    // dialog's own box is never a native light dismiss.
-    //
-    // Otherwise: close on backdrop click — a fallback where native `closedby`
-    // light dismiss is unsupported, honoring the same attribute semantics.
-    const swipe = swipeAxis(dialog);
-    const closedby = dialog.getAttribute('closedby');
-    const r = dialog.getBoundingClientRect();
-    if (
-      swipe
-        ? swipe === 'x' ? dialog.scrollLeft + e.clientX < dialog.clientWidth
-          : swipe === '-x' ? dialog.scrollLeft + e.clientX >= dialog.scrollWidth - dialog.clientWidth
-          : dialog.scrollTop + e.clientY < dialog.clientHeight
-        : !('closedBy' in HTMLDialogElement.prototype) &&
-          closedby !== 'closerequest' &&
-          closedby !== 'none' &&
-          (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-    ) {
-      dialog.close();
-      e.preventDefault();
-      return;
-    }
-    if (swipe) return;
+  // Swipe overlays span the whole viewport, so backdrop clicks land on the
+  // dialog itself. The rail occupies one full viewport-length of scroll; a
+  // click whose scroll-relative coordinate falls within it is a dismiss tap.
+  //
+  // Otherwise: close on backdrop click, for engines without native `closedby`
+  // (elsewhere the dialog is already closed) and for ContextMenu.
+  const swipe = swipeAxis(dialog);
+  const r = dialog.getBoundingClientRect();
+  if (
+    swipe
+      ? swipe === 'x' ? dialog.scrollLeft + e.clientX < dialog.clientWidth
+        : swipe === '-x' ? dialog.scrollLeft + e.clientX >= dialog.scrollWidth - dialog.clientWidth
+        : dialog.scrollTop + e.clientY < dialog.clientHeight
+      : (dialog.getAttribute('closedby') || 'any') === 'any' &&
+        (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+  ) {
+    dialog.close();
+    e.preventDefault();
   }
 }
 
@@ -177,17 +174,6 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   if (e.key === 'Enter' && !useFocus) {
     e.preventDefault();
     selected?.click();
-    return;
-  }
-  if (useFocus && e.key === 'ArrowRight' && selected?.parentElement!.matches('[k="dropdown"]')) {
-    e.preventDefault();
-    selected.click();
-    menuItems(document.activeElement!)[0]?.focus();
-    return;
-  }
-  if (e.key === 'ArrowLeft' && (selected || el === container) && container.parentElement?.closest('dialog[k]')) {
-    e.preventDefault();
-    (container as HTMLElement).hidePopover();
     return;
   }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;

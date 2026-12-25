@@ -1,4 +1,4 @@
-import {createContext, h, type ComponentChildren, type Context, type VNode} from 'preact';
+import {h, type ComponentChildren, type Context, type VNode} from 'preact';
 import {useContext, useId} from 'preact/hooks';
 import {applyPropsToChildren} from './children';
 import {installOverlays} from './commands';
@@ -14,9 +14,6 @@ import {installOverlays} from './commands';
  */
 
 type Ctx = Context<string | undefined>;
-
-/** Id of the outermost menu, so picking an item in a submenu closes them all. */
-export const MenuCtx: Ctx = /*#__PURE__*/ createContext<string | undefined>(undefined);
 
 /**
  * The Root: installs the overlay document listeners, then publishes

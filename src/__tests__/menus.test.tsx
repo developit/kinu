@@ -46,17 +46,22 @@ beforeEach(() => {
 afterEach(() => render(null, document.body));
 
 describe('submenus', () => {
-  it('close the outermost menu when an item is picked', () => {
-    expect($('menu').getAttribute('commandfor')).toBe('menu');
-    expect($('sub').getAttribute('commandfor')).toBe('menu');
-    expect($('nested').getAttribute('commandfor')).toBe('context');
+  it('close every menu around them when an item is picked', () => {
+    const closed: string[] = [];
+    for (const id of ['menu', 'sub']) {
+      Object.assign($(id), {popover: 'auto', hidePopover: () => closed.push(id)});
+    }
+    $('copy').click();
+    expect(closed).toEqual(['menu']);
   });
 
-  it('get a title row that closes only themselves', () => {
-    const back = document.querySelectorAll('[k="menu-back"]');
-    expect(back.length).toBe(1);
-    expect(back[0].textContent).toBe('Share');
-    expect(back[0].getAttribute('commandfor')).toBe('sub');
+  it('close alone from their title row', () => {
+    const closed: string[] = [];
+    for (const id of ['menu', 'sub']) {
+      Object.assign($(id), {popover: 'auto', hidePopover: () => closed.push(id)});
+    }
+    $('sub').querySelector<HTMLElement>('[k="menu-back"]')!.click();
+    expect(closed).toEqual(['sub']);
   });
 });
 

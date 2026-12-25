@@ -164,20 +164,20 @@
     position: fixed;
     inset: 0 auto auto 0;
     --tf-x: 0;
-    translate: min(var(--k-x), 100vw - 100% - 0.5rem) min(var(--k-y), 100dvh - 100% - 0.5rem);
+    translate: min(var(--k-left), 100vw - 100% - 0.5rem) min(var(--k-bottom), 100dvh - 100% - 0.5rem);
     width: max-content;
-    min-width: var(--k-w);
+    min-width: var(--k-width);
     max-inline-size: min(24rem, calc(100vw - 1rem));
     max-block-size: min(24rem, calc(100dvh - 1rem));
     overflow: auto;
   }
 
   [k="dropdown-content"][popover] {
-    min-width: max(13.5rem, var(--k-w));
+    min-width: max(13.5rem, var(--k-width));
   }
 
   [k="dropdown-content"][to="left"] {
-    translate: max(0.5rem, var(--k-x) + var(--k-w) - 100%) min(var(--k-y), 100dvh - 100% - 0.5rem);
+    translate: max(0.5rem, var(--k-left) + var(--k-width) - 100%) min(var(--k-bottom), 100dvh - 100% - 0.5rem);
   }
 
   /* A CSS-only hover card opens without any JS to place it, so its wrapper

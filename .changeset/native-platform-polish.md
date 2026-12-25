@@ -84,7 +84,7 @@ Behaviour changes worth knowing if you relied on the old behaviour:
 - Fully themed `<select>` drop-down where `appearance: base-select` is
   supported: kinu's overlay treatment, item-styled options and a tinted
   `::checkmark`, with no JavaScript. On phones the picker is the same large menu
-  DropdownMenu shows, centred on the control. Other engines keep the native
+  DropdownMenu shows. Other engines keep the native
   popup.
 - **Tooltips answer a long press on touch.** `:hover` is emulated and sticky
   there, so a tap used to pin a tooltip open until you tapped elsewhere. On
@@ -138,11 +138,8 @@ Behaviour changes worth knowing if you relied on the old behaviour:
 - New opt-in `virtual` attribute on List and Tree renders rows on demand with
   `content-visibility`, keeping content in the DOM for find-in-page and
   assistive tech — no virtualization library.
-- Combobox and Listbox highlight matched substrings using the Custom Highlight
-  API, with no wrapper elements or DOM mutation.
 
-**Smaller, too.** The overlay families now share one implementation of their
-Root/Trigger/Close/Content parts, and a pass
-over the command, swipe, menu-keyboard and toast code trimmed what was left, so
-everything above costs the whole library about 160 bytes of minified+gzipped
-JS, with HoverCard's removal paying for part of it.
+**Smaller, too.** The overlay families share one implementation of their
+Root/Trigger/Close/Content parts, the command, swipe and menu code was trimmed,
+and the build targets ES2022, so the whole library is slightly smaller than
+before in minified+gzipped JS.
