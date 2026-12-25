@@ -174,7 +174,9 @@ console.log(
 if (process.argv.includes('--check')) {
   for (const [name, limit] of Object.entries(limits)) {
     if (metrics[name] <= limit) continue;
-    console.error(`${name} is ${metrics[name]}, over its limit of ${limit}`);
+    console.error(
+      `${name} is ${metrics[name]}, over its limit of ${limit}. If it can't be smaller, raise \`limits\` in scripts/metrics.mjs and say in the pull request what the growth buys.`,
+    );
     process.exitCode = 1;
   }
 }
