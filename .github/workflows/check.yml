@@ -21,3 +21,5 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm lint
       - run: pnpm test
+      - run: pnpm exec playwright-core install --with-deps --only-shell chromium
+      - run: pnpm metrics --check

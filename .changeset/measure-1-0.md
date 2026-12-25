@@ -1,4 +1,4 @@
 ---
 ---
 
-Repo: add the 1.0 roadmap, a script that measures its metrics, and a CI job for lint and tests.
+Repo: fail CI on lint, tests, JS growth and new accessibility failures, and add a draft 1.0 roadmap.

@@ -1,4 +1,5 @@
 // Measures the 1.0 metrics in ROADMAP-1.0.md and prints them as JSON.
+// With `--check`, fails if one is worse than its limit.
 // Sizes and accessibility are measured on the built package (`dist`), the way
 // an app gets it, so run `pnpm build` first. Set CHROMIUM_PATH to use a
 // Chromium that Playwright didn't install.
@@ -9,6 +10,10 @@ import {join, resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright-core';
 import {build, transformWithEsbuild} from 'vite';
+
+// `--check` fails above these. Lower them when a change improves one. To raise
+// one, say in the pull request what the extra bytes buy.
+const limits = {jsButton: 260, jsAll: 5803, a11yFailures: 25};
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFile(join(root, path), 'utf8');
@@ -145,12 +150,17 @@ const [[button, all], a11y, llms, css] = await Promise.all([
   read('dist/index.css'),
 ]);
 
+const metrics = {
+  jsButton: button,
+  jsAll: all,
+  a11yFailures: a11y.failures.length,
+};
+
 console.log(
   JSON.stringify(
     {
       measuredAt: new Date().toISOString(),
-      jsButton: button,
-      jsAll: all,
+      ...metrics,
       cssAll: gzip(css),
       a11yExamples: a11y.examples,
       a11yFailures: a11y.failures,
@@ -160,3 +170,11 @@ console.log(
     2,
   ),
 );
+
+if (process.argv.includes('--check')) {
+  for (const [name, limit] of Object.entries(limits)) {
+    if (metrics[name] <= limit) continue;
+    console.error(`${name} is ${metrics[name]}, over its limit of ${limit}`);
+    process.exitCode = 1;
+  }
+}
