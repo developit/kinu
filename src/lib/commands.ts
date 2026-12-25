@@ -212,6 +212,8 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   else {
     selected?.toggleAttribute('selected', false);
     next.toggleAttribute('selected', true);
+    // What a screen reader announces, as focus stays in the input.
+    el.ariaActiveDescendantElement = next;
   }
 }
 
