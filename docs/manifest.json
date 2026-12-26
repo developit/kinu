@@ -261,6 +261,15 @@
     "description": "Styled `<kbd>` wrapper for keyboard shortcut glyphs."
   },
   {
+    "slug": "swipe-item",
+    "title": "Swipe Item",
+    "section": "Components",
+    "category": "Data Display",
+    "order": 3,
+    "file": "components/swipe-item.md",
+    "description": "A row you swipe sideways to act on, by touch."
+  },
+  {
     "slug": "tree",
     "title": "Tree",
     "section": "Components",

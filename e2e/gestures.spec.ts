@@ -47,6 +47,50 @@ test.describe('split', () => {
   });
 });
 
+test.describe('swipe item', () => {
+  for (const dir of ['ltr', 'rtl']) {
+    test(`lifting a finger past half an action presses it, and focus brings one into view (${dir})`, async ({page}) => {
+      await page.addInitScript((dir) => addEventListener('DOMContentLoaded', () => (document.dir = dir)), dir);
+      await open(page, 'swipe-item');
+      const row = page.locator('[k="swipe-item"]').first();
+      const pin = row.getByRole('button', {name: 'Pin'});
+      const toast = page.locator('[k="toast"]');
+      const width = (await box(pin)).width;
+      const content = () =>
+        row.evaluate((el) => Math.round(el.children[1].getBoundingClientRect().x - el.getBoundingClientRect().x));
+      await expect.poll(content).toBe(0);
+      /* Playwright has no touch drag. Without snapping, the row stays where a finger would hold it. */
+      const letGoAt = (by: number) =>
+        row.evaluate((el, by) => {
+          Object.assign((el as HTMLElement).style, {scrollSnapType: 'none', scrollBehavior: 'auto'});
+          el.scrollLeft += by;
+          el.children[1].dispatchEvent(new Event('touchend', {bubbles: true}));
+          (el as HTMLElement).style.scrollSnapType = '';
+        }, by * (dir === 'ltr' ? 1 : -1));
+      await letGoAt(width * -0.4);
+      await expect.poll(content).toBe(0);
+      await expect(toast).toHaveCount(0);
+      await letGoAt(width * -0.6);
+      await expect(toast).toHaveText('Pinned “Weekly report”');
+      await expect.poll(content).toBe(0);
+      await letGoAt(width * 0.6);
+      await expect(page.locator('[k="swipe-item"]')).toHaveCount(2);
+
+      const next = page.locator('[k="swipe-item"]').first().getByRole('button', {name: 'Archive'});
+      await next.focus();
+      await expect(next).toBeInViewport({ratio: 0.95});
+      // Tapping the row now is not a swipe, and leaving puts it back.
+      await next.evaluate((el) => el.dispatchEvent(new Event('touchend', {bubbles: true})));
+      await expect(page.locator('[k="swipe-item"]')).toHaveCount(2);
+      await next.blur();
+      await expect(next).not.toBeInViewport();
+      await next.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('[k="swipe-item"]')).toHaveCount(1);
+    });
+  }
+});
+
 test('toast: stays until it is replaced, in place, or hidden', async ({page}) => {
   await open(page, 'toast-pending');
   const toast = page.locator('[k="toast"]');

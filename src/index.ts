@@ -82,6 +82,13 @@ export type {
   SplitHandleProps,
   SplitHandleOwnProps,
 } from './components/split/types';
+export {SwipeItem, SwipeAction} from './components/swipe-item';
+export type {
+  SwipeItemProps,
+  SwipeItemOwnProps,
+  SwipeActionProps,
+  SwipeActionOwnProps,
+} from './components/swipe-item/types';
 export {Separator} from './components/separator';
 export type {SeparatorProps, SeparatorOwnProps} from './components/separator/types';
 export {Avatar, AvatarGroup} from './components/avatar';

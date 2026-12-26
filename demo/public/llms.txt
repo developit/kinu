@@ -108,6 +108,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Table](https://kinu.sh/docs/table) Native table with bordered cells and shaded headers.
 - [Empty](https://kinu.sh/docs/empty) Centered placeholder for no-data / no-results states.
 - [Kbd](https://kinu.sh/docs/kbd) Styled `<kbd>` wrapper for keyboard shortcut glyphs.
+- [SwipeItem, SwipeAction](https://kinu.sh/docs/swipe-item) A row you swipe sideways to act on, by touch.
 - [Tree, TreeGroup, TreeGroupLabel, TreeGroupItems, TreeItem](https://kinu.sh/docs/tree) Composable tree view built from native `<details>` and `<summary>` primitives.
 - [Skeleton](https://kinu.sh/docs/skeleton) Animated shimmer placeholder for loading states.
 - [Status](https://kinu.sh/docs/status) Inline status indicator with a colored dot prefix, usable with or without a label. `variant?: 'success' | 'warning' | 'info' | 'destructive'`
