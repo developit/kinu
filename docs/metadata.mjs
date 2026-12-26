@@ -209,6 +209,19 @@ export default [
     ]
   },
   {
+    slug: 'collapsible',
+    title: 'Collapsible',
+    section: 'Components',
+    category: 'Data Display',
+    order: 2,
+    folder: 'collapsible',
+    description: 'Minimal hide/show container built on `<details>` without default markers.',
+    usage: `<Collapsible open>Extra details</Collapsible>`,
+    notes: [
+      'Renders a details element with an empty summary inserted on mount. Supply open from your app. Use Accordion for a visible summary.'
+    ]
+  },
+  {
     slug: 'combobox',
     title: 'Combobox',
     section: 'Components',

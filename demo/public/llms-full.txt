@@ -455,6 +455,24 @@ Renders a `<div>`.
 - Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
 - Selection is yours: on click, update aria-selected and the hidden state of the matching panel.
 
+## Collapsible
+
+Minimal hide/show container built on `<details>` without default markers.
+
+```tsx
+import {Collapsible} from 'kinu';
+
+<Collapsible open>Extra details</Collapsible>
+```
+
+### Collapsible
+
+Renders a `<details>`.
+
+- `open?: boolean` — Controls the open state of the details element.
+
+- Renders a details element with an empty summary inserted on mount. Supply open from your app. Use Accordion for a visible summary.
+
 ## Table
 
 Native table with bordered cells and shaded headers.

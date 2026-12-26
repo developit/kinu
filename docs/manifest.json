@@ -162,6 +162,15 @@
     "description": "TabList, Tab, and TabPanel wrappers using aria attributes."
   },
   {
+    "slug": "collapsible",
+    "title": "Collapsible",
+    "section": "Components",
+    "category": "Data Display",
+    "order": 2,
+    "file": "components/collapsible.md",
+    "description": "Minimal hide/show container built on `<details>` without default markers."
+  },
+  {
     "slug": "table",
     "title": "Table",
     "section": "Components",

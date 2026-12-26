@@ -110,6 +110,8 @@ export {Table} from './components/table';
 export type {TableProps, TableOwnProps} from './components/table/types';
 export {ToastContainer, toast} from './lib/toast';
 export type {ToastOptions, ToastInternal, ToastApi} from './components/toast/types';
+export {Collapsible} from './components/collapsible';
+export type {CollapsibleProps, CollapsibleOwnProps} from './components/collapsible/types';
 export {Sheet, SheetTrigger, SheetContent, SheetClose} from './components/sheet';
 export type {
   SheetProps,
