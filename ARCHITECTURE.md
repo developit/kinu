@@ -19,7 +19,7 @@ demo/               # Demo application
 
 ## Key Features
 
-- **Tiny Bundle**: ~1.2KB JS + 4KB CSS for all components
+- **Tiny Bundle**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **Zero Runtime Overhead**: Pure prop forwarding, no abstractions
 - **Platform-Native**: Uses HTML5 `<dialog>`, form validation, CSS custom properties
 - **Tree-Shakeable**: Import only what you use
@@ -52,8 +52,8 @@ export const Button = createSimpleComponent('button', 'button');
 ```tsx
 // Uses native <dialog> with minimal enhancements
 <Dialog>
-  <Dialog.Trigger><Button>Open</Button></Dialog.Trigger>
-  <Dialog.Content>Modal content</Dialog.Content>
+  <DialogTrigger><Button>Open</Button></DialogTrigger>
+  <DialogContent>Modal content</DialogContent>
 </Dialog>
 // Renders:
 // <button commandfor="auto-id" command="show-modal">Open</button>
@@ -100,14 +100,12 @@ export const Button = createSimpleComponent('button', 'button');
 - **Avatar**: Circular user images
 - **Toggle**: Pressable toggle button
 - **ToggleGroup**: Group of toggles
-- **AspectRatio**: Maintain responsive ratios
 - **ScrollArea**: Scrollable container
 - **Popover**: Small overlay menu
 - **Alert**: Inline messages
 - **AlertDialog**: Modal alert dialog
 - **Table**: Basic styled table
 - **Collapsible**: Toggle visibility of content
-- **Resizable**: User-resizable panel
 - **Sheet**: Sliding side panel
 - **Sidebar**: Vertical navigation container
 - **Breadcrumb**: Page hierarchy navigation

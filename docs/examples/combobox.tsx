@@ -3,8 +3,8 @@ import {Combobox, ComboboxInput, ComboboxList, Item} from 'kinu';
 export function Demo() {
   return (
     <Combobox>
-      <ComboboxInput />
-      <ComboboxList>
+      <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" />
+      <ComboboxList aria-label="Fruits">
         <Item>Apple</Item>
         <Item>Banana</Item>
         <Item>Orange</Item>

@@ -46,6 +46,3 @@ export type DropdownMenuTriggerProps = DropdownMenuTriggerOwnProps &
 
 export type DropdownMenuContentProps = DropdownMenuContentOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof DropdownMenuContentOwnProps>;
-
-// Backward compat re-exports from unified Item types
-export type {DropdownMenuItemOwnProps, DropdownMenuItemProps} from '../item/types';

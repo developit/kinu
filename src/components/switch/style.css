@@ -5,8 +5,8 @@
   width: 2.625rem;
   height: 1.375rem;
   border-radius: 9999px;
-  background-color: hsl(var(--k-input));
-  border: 1px solid hsl(var(--k-input));
+  background-color: hsl(var(--k-muted-foreground));
+  border: 1px solid hsl(var(--k-muted-foreground));
   cursor: pointer;
   padding: 0;
   transition: background-color 150ms ease, border-color 150ms ease;
@@ -31,12 +31,6 @@
 
 [k="switch"]:checked::before {
   transform: translateX(1.2rem);
-}
-
-[k="switch"]:focus-visible {
-  outline: none;
-  border-color: var(--k-focus-border);
-  box-shadow: var(--k-focus-ring);
 }
 
 [k="switch"]:disabled {

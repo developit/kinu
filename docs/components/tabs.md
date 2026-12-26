@@ -7,41 +7,44 @@ TabList, Tab, and TabPanel wrappers using aria attributes.
 ```tsx
 import {Tab, TabList, TabPanel} from 'kinu';
 
-<TabList role="tablist">
-  <Tab role="tab" aria-selected="true">Account</Tab>
-  <Tab role="tab" aria-selected="false">Password</Tab>
-</TabList>
-<TabPanel role="tabpanel">Account settings</TabPanel>
+<>
+  <TabList aria-label="Settings">
+    <Tab id="account" aria-selected="true" aria-controls="profile">Account</Tab>
+    <Tab id="billing" aria-selected="false" aria-controls="plan">Billing</Tab>
+  </TabList>
+  <TabPanel id="profile" aria-labelledby="account">Profile</TabPanel>
+  <TabPanel id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
+</>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| TabList | Tab container | `<div k="tablist">` |
-| Tab | Tab trigger | `<button k="tab">` |
-| TabPanel | Tab content | `<div k="tab-panel">` |
+### TabList
 
-## Props
+Renders a `<div>`.
 
-### TabProps
+### Tab
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| aria-selected | `boolean | "true" | "false"` | — | Marks the tab as selected. |
-| disabled | `boolean` | — | Disable tab interactions. |
+| `aria-selected?` | `'true' \| 'false' \| boolean` | — | Marks the tab as selected. |
+| `disabled?` | `boolean` | — | Disable tab interactions. |
 
-### TabPanelProps
+### TabPanel
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| hidden | `boolean` | — | Hide the panel when inactive. |
+| `hidden?` | `boolean` | — | Hide the panel when inactive. |
 
 ## Notes
 
-- Control selection state by toggling aria-selected.
-- TabPanel toggles the hidden attribute so CSS handles transitions.
+- Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
+- Selection is yours: on click, update aria-selected and the hidden state of the matching panel.
 
 ---
 
-_Source: `src/components/tabs/index.tsx`
+_Source: `src/components/tabs/index.tsx`_

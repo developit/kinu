@@ -8,27 +8,28 @@ Container that styles a set of native radio inputs.
 import {Radio, RadioGroup} from 'kinu';
 
 <RadioGroup>
-  <Radio name="plan" value="basic" />
-  <Radio name="plan" value="pro" />
+  <label><Radio name="plan" value="basic" /> Basic</label>
+  <label><Radio name="plan" value="pro" /> Pro</label>
 </RadioGroup>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| RadioGroup | Radio group | `<div k="radio-group">` |
-| Radio | Radio input | `<input k="radio">` |
+### RadioGroup
 
-## Props
+Renders a `<div>`.
+
+### Radio
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| checked | `boolean` | — | Controls the checked state. |
-| name | `string` | — | Radio group name. |
-| value | `string | number | readonly string[] | undefined` | — | Radio value used for form submissions. |
-| onChange | `(event: Event) => void` | — | Change handler for the radio. |
-| disabled | `boolean` | — | Disable the radio input. |
+| `checked?` | `boolean` | — | Controls the checked state. |
+| `name?` | `string` | — | Radio group name. |
+| `value?` | `native input.value` | — | Radio value used for form submissions. |
+| `onChange?` | `native input.onChange` | — | Change handler for the radio. |
+| `disabled?` | `boolean` | — | Disable the radio input. |
 
 ## Notes
 
@@ -37,4 +38,4 @@ import {Radio, RadioGroup} from 'kinu';
 
 ---
 
-_Source: `src/components/radio-group/index.tsx`
+_Source: `src/components/radio-group/index.tsx`_

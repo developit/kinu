@@ -7,40 +7,37 @@ Responsive sidebar dialog that collapses on mobile.
 ```tsx
 import {Sidebar, SidebarTrigger} from 'kinu';
 
-<Sidebar id="app-sidebar">
-  <nav>...</nav>
-</Sidebar>
-<SidebarTrigger commandFor="app-sidebar">Toggle</SidebarTrigger>
+<>
+  <SidebarTrigger commandFor="app-sidebar">Toggle</SidebarTrigger>
+  <Sidebar id="app-sidebar"><nav><a href="/">Home</a></nav></Sidebar>
+</>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| SidebarTrigger | Sidebar toggle | `<button k="sidebar-trigger">` |
-| Sidebar | Side navigation | `<dialog k="sidebar">` |
+### Sidebar
 
-## Props
-
-### SidebarTriggerProps
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| commandFor | `string` | — | Target sidebar ID to control. |
+| `id?` | `string` | — | Optional ID for the sidebar dialog. |
 
-### SidebarProps
+### SidebarTrigger
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the sidebar dialog. |
+| `commandFor?` | `string` | — | Target sidebar ID to control. |
 
 ## Notes
 
 - Renders a `<dialog>` so it can slide in as a modal on small screens.
-- SidebarTrigger toggles the hidden/open state with the command attribute.
+- Match SidebarTrigger commandFor to the Sidebar id.
 - In its mobile modal mode on touch devices the sidebar is swipeable — swipe left to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.
 - Lays out as a grid, so direct children stack as rows. In the swipe mode the last child fills the remaining height and scrolls, which suits a fixed header followed by scrolling navigation.
 
 ---
 
-_Source: `src/components/sidebar/index.tsx`
+_Source: `src/components/sidebar/index.tsx`_

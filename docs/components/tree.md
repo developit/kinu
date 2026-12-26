@@ -5,48 +5,53 @@ Composable tree view built from native `<details>` and `<summary>` primitives.
 ## Usage
 
 ```tsx
-import {Tree} from 'kinu';
+import {Tree, TreeGroup, TreeGroupItems, TreeGroupLabel, TreeItem} from 'kinu';
 
 <Tree>
-  <Tree.Group open>
-    <Tree.GroupLabel>src</Tree.GroupLabel>
-    <Tree.GroupItems>
-      <Tree.Item>index.ts</Tree.Item>
-    </Tree.GroupItems>
-  </Tree.Group>
+  <TreeGroup open>
+    <TreeGroupLabel>src</TreeGroupLabel>
+    <TreeGroupItems>
+      <TreeItem>index.ts</TreeItem>
+    </TreeGroupItems>
+  </TreeGroup>
 </Tree>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Tree | Tree view | — |
-| Tree.Group | Tree branch | `<details k="tree-item">` |
-| Tree.GroupLabel | Branch label | `<summary k="tree-label">` |
-| Tree.GroupItems | Branch items | `<div k="tree-group">` |
-| Tree.Item | Tree leaf | `<button k="tree-leaf">` |
+### Tree
 
-## Props
+Renders a `<div>`.
 
-### Tree.GroupProps
+### TreeGroup
+
+Renders a `<details>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| open | `boolean` | — | Controls the open state of the tree group. |
+| `open?` | `boolean` | — | Controls the open state of the tree group. |
 
-### Tree.ItemProps
+### TreeGroupLabel
+
+Renders a `<summary>`.
+
+### TreeGroupItems
+
+Renders a `<div>`.
+
+### TreeItem
+
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| disabled | `boolean` | — | Disable tree item interactions. |
+| `disabled?` | `boolean` | — | Disable tree item interactions. |
 
 ## Notes
 
-- State is native via the `open` attribute on `Tree.Group`.
-- Nest `Tree.Group` inside `Tree.GroupItems` for deeper hierarchies.
-- Add `virtual` to render nodes on demand via CSS `content-visibility` — same trade as List, and nodes remain findable in the DOM.
+- State is native via the `open` attribute on `TreeGroup`.
+- Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.
 
 ---
 
-_Source: `src/components/tree/index.tsx`
+_Source: `src/components/tree/index.tsx`_

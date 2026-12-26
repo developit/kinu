@@ -1,6 +1,6 @@
 # Toast
 
-The toast system lives in `kinu/lib/toast`. It consists of two exports:
+Import both toast helpers from `kinu`.
 
 - `ToastContainer` — a component you render once near the root to host toast elements.
 - `toast.show(content, options)` — a helper that dispatches a global event to display a toast.
@@ -18,24 +18,26 @@ export function App() {
 }
 ```
 
-`toast.show` accepts an optional options object:
+`toast.show` accepts an optional options object. The title, icon and action accept Preact children. Duration is in milliseconds and defaults to 3000.
 
-```ts
+```tsx
+import {toast} from 'kinu';
+
 toast.show('File uploaded', {
   title: 'Success',
   icon: '✅',
-  action: <button onClick={undo}>Undo</button>,
+  action: <a href="/files">View files</a>,
   duration: 4000
 });
 ```
 
-The container keeps at most three toasts visible at a time, staggers entrance animations, and removes items automatically after
+The container keeps at most four toasts visible at a time, staggers entrance animations, and removes items automatically after
 the configured duration. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
 application without prop drilling.
 
 ### Styling
 
-Toast markup uses `[k="toast" *]` attributes. Override them in your app to change layout or colors:
+Use CSS to customize toast layout and colors.
 
 ```css
 [k="toast"] {
@@ -43,10 +45,12 @@ Toast markup uses `[k="toast" *]` attributes. Override them in your app to chang
   border: 1px solid hsl(var(--k-border));
 }
 
-[k="toast"][data-closing] {
-  opacity: 0;
-  transform: translateY(8px);
+@keyframes k-toast-exit {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 ```
 
-Animations rely on the `data-mounted` and `data-closing` attributes, so keep those selectors intact when customising.
+CSS times each toast. `@starting-style` brings it in, and the `k-toast-exit` animation, delayed by `duration`, takes it out. The toast is removed when that animation ends, so replace its keyframes to restyle the exit, but don't set `animation: none`.

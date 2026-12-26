@@ -39,16 +39,6 @@ export interface ToastInternal extends ToastOptions {
    * Main toast content.
    */
   content: ComponentChild;
-
-  /**
-   * Whether the toast has mounted.
-   */
-  mounted?: boolean;
-
-  /**
-   * Whether the toast is closing.
-   */
-  closing?: boolean;
 }
 
 /**

@@ -20,22 +20,12 @@
   color: hsl(var(--k-primary-foreground));
 }
 
-[k="button"]:focus-visible {
-  outline: none;
-  /* outline: 1.5px hsl(var(--k-ring)) solid; */
-  box-shadow: 0 0 0 4px hsl(var(--k-ring) / 0.2);
-  border-color: hsl(var(--k-ring));
-  background-color: hsl(var(--k-primary));
-  color: hsl(var(--k-primary-foreground));
-}
-
 [k="button"]:hover {
   background-color: hsl(var(--k-primary-hover));
 }
 
-/* Default size (when no size attribute or size="md") */
-[k="button"]:not([size]),
-[k="button"][size="md"] {
+/* Default size */
+[k="button"]:not([size]) {
   height: var(--k-control-h, 2.5rem);
   padding-left: var(--k-control-px, 1rem);
   padding-right: var(--k-control-px, 1rem);
@@ -53,7 +43,8 @@
 
 [k="button"][loading] {
   pointer-events: none;
-  opacity: 0.6;
+  /* Unlike a disabled button this one still has something to say. */
+  opacity: 0.8;
 }
 
 /* Variant: destructive */

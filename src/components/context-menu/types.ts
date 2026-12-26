@@ -30,6 +30,3 @@ export type ContextMenuTriggerProps = ContextMenuTriggerOwnProps &
 
 export type ContextMenuContentProps = ContextMenuContentOwnProps &
   Omit<JSX.IntrinsicElements['dialog'], keyof ContextMenuContentOwnProps>;
-
-// Backward compat re-exports from unified Item types
-export type {ContextMenuItemOwnProps, ContextMenuItemProps} from '../item/types';

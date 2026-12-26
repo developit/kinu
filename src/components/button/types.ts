@@ -21,7 +21,7 @@ export type ButtonVariant =
 /**
  * Size presets supported by Button.
  */
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+export type ButtonSize = 'sm' | 'lg' | 'icon';
 
 export interface ButtonOwnProps extends BaseProps {
   /**
@@ -31,13 +31,12 @@ export interface ButtonOwnProps extends BaseProps {
   variant?: ButtonVariant | null;
 
   /**
-   * Size preset for the button.
-   * @default 'md'
+   * Size preset for the button. Omit it for the default size.
    */
   size?: ButtonSize | null;
 
   /**
-   * Shows a pending state and disables interactions.
+   * Shows pending styling and blocks pointer clicks. Add disabled to prevent keyboard activation.
    */
   loading?: boolean | null;
 

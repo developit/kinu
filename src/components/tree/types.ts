@@ -1,14 +1,7 @@
 import type {JSX} from 'preact';
 import type {BaseProps} from '../../types/component-props';
 
-export interface TreeRootOwnProps extends BaseProps {
-  /**
-   * Render nodes on demand via CSS content-visibility — keeps very large trees
-   * fast without a virtualization library, while nodes stay in the DOM for
-   * find-in-page and assistive tech.
-   */
-  virtual?: boolean;
-}
+export interface TreeOwnProps extends BaseProps {}
 
 export interface TreeGroupOwnProps extends BaseProps {
   /**
@@ -28,8 +21,8 @@ export interface TreeItemOwnProps extends BaseProps {
   disabled?: boolean;
 }
 
-export type TreeRootProps = TreeRootOwnProps &
-  Omit<JSX.IntrinsicElements['div'], keyof TreeRootOwnProps>;
+export type TreeProps = TreeOwnProps &
+  Omit<JSX.IntrinsicElements['div'], keyof TreeOwnProps>;
 
 export type TreeGroupProps = TreeGroupOwnProps &
   Omit<JSX.IntrinsicElements['details'], keyof TreeGroupOwnProps>;

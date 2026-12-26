@@ -1,6 +1,8 @@
 
 [k="scroll-area"] {
   overflow-y: scroll;
+  /* Inset, or the fade mask below cuts the ring off. */
+  outline-offset: -2px;
 }
 
 /* Scroll-driven edge fades. The top edge fades in once you scroll away from the

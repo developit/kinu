@@ -1,17 +1,17 @@
 import {describe, expect, it} from 'vitest';
 import renderToString from 'preact-render-to-string';
-import {Dialog} from '../components/dialog';
-import {Drawer} from '../components/drawer';
+import {Dialog, DialogContent, DialogTrigger} from '../components/dialog';
+import {Drawer, DrawerContent, DrawerTrigger} from '../components/drawer';
 
 describe('ssr smoke test', () => {
   it('renders dialog trigger without a DOM', () => {
     expect(() =>
       renderToString(
         <Dialog>
-          <Dialog.Trigger>
+          <DialogTrigger>
             <button type="button">Open</button>
-          </Dialog.Trigger>
-          <Dialog.Content />
+          </DialogTrigger>
+          <DialogContent />
         </Dialog>,
       ),
     ).not.toThrow();
@@ -20,12 +20,12 @@ describe('ssr smoke test', () => {
   it('renders drawer without wrapper elements', () => {
     const html = renderToString(
       <Drawer>
-        <Drawer.Trigger>
+        <DrawerTrigger>
           <button type="button">Open</button>
-        </Drawer.Trigger>
-        <Drawer.Content>
+        </DrawerTrigger>
+        <DrawerContent>
           <p>Body</p>
-        </Drawer.Content>
+        </DrawerContent>
       </Drawer>,
     );
     expect(html).toContain('k="drawer-content"');

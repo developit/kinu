@@ -3,7 +3,6 @@ import {useContext} from 'preact/hooks';
 import {applyPropsToChildren} from '../../lib/children';
 import {installMenuShortcuts, installPopovers, placeAt} from '../../lib/commands';
 import {overlayContent, overlayRoot} from '../../lib/overlay';
-import {Item} from '../item';
 import type {
   ContextMenuOwnProps,
   ContextMenuTriggerOwnProps,
@@ -36,10 +35,7 @@ export function ContextMenuTrigger({
   });
 }
 
-export const ContextMenu = /*#__PURE__*/ Object.assign(
-  overlayRoot<ContextMenuOwnProps>(IdCtx, undefined, undefined, installPopovers),
-  {Item},
-);
+export const ContextMenu = /*#__PURE__*/ overlayRoot<ContextMenuOwnProps>(IdCtx, undefined, undefined, installPopovers);
 
 export const ContextMenuContent = /*#__PURE__*/ overlayContent<ContextMenuContentProps>(IdCtx, 'context-menu', {
   command: 'close',
@@ -52,7 +48,3 @@ export const ContextMenuContent = /*#__PURE__*/ overlayContent<ContextMenuConten
     (e.currentTarget as HTMLDialogElement).close();
   },
 });
-
-/** @deprecated Use `Item` instead. */
-export const ContextMenuItem = Item;
-
