@@ -26,7 +26,7 @@ npm run build
 
 ## Architecture Highlights
 
-- **Bundle size**: ~1.2KB JS + 4KB CSS for all components
+- **Bundle size**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **Performance**: Zero runtime overhead, direct prop forwarding
 - **Platform-native**: Uses HTML5 `<dialog>`, form validation, etc.
 - **Tree-shakeable**: Import only what you use
@@ -38,6 +38,8 @@ import {
   Button,
   Card,
   Dialog,
+  DialogContent,
+  DialogTrigger,
   Input,
   Badge,
   Accordion,
@@ -54,7 +56,7 @@ import {
 
 // Platform-native dialog
 <Dialog>
-  <Dialog.Trigger><Button>Open</Button></Dialog.Trigger>
-  <Dialog.Content>Modal content</Dialog.Content>
+  <DialogTrigger><Button>Open</Button></DialogTrigger>
+  <DialogContent>Modal content</DialogContent>
 </Dialog>
 ```

@@ -63,7 +63,7 @@
 }
 
 [k="progress-ring"][variant="destructive"] {
-  --k-progress-ring-color: hsl(var(--k-destructive));
+  --k-progress-ring-color: hsl(var(--k-destructive-text));
 }
 
 /* Native indeterminate state (no `value` attribute) */

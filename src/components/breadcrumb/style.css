@@ -1,4 +1,4 @@
-[k="breadcrumb-list"] {
+[k="breadcrumb"] ol {
   list-style: none;
   display: flex;
   gap: 0.25rem;
@@ -6,20 +6,21 @@
   margin: 0;
 }
 
-[k="breadcrumb-item"]::after {
+[k="breadcrumb"] li::after {
   content: '/';
+  content: '/' / '';
   padding: 0 0.25rem;
 }
 
-[k="breadcrumb-item"]:last-child::after {
+[k="breadcrumb"] li:last-child::after {
   content: none;
 }
 
-[k="breadcrumb-link"] {
+[k="breadcrumb"] a:not([k]) {
   color: inherit;
   text-decoration: none;
 }
 
-[k="breadcrumb-link"]:hover {
+[k="breadcrumb"] a:not([k]):hover {
   text-decoration: underline;
 }

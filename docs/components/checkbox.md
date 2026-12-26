@@ -10,28 +10,25 @@ import {Checkbox} from 'kinu';
 <Checkbox checked aria-label="Accept" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Checkbox | Selection control | `<input k="checkbox">` |
+### Checkbox
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| checked | `boolean` | — | Controls the checked state. |
-| data-state | `"indeterminate"` | — | Marks the checkbox as indeterminate for styling. |
-| onChange | `(event: Event) => void` | — | Change handler for the checkbox. |
-| disabled | `boolean` | — | Disable the checkbox. |
-| name | `string` | — | Input name used for form submissions. |
-| value | `string | number | readonly string[] | undefined` | — | Input value used for form submissions. |
+| `checked?` | `boolean` | — | Controls the checked state. |
+| `onChange?` | `native input.onChange` | — | Change handler for the checkbox. |
+| `disabled?` | `boolean` | — | Disable the checkbox. |
+| `name?` | `string` | — | Input name used for form submissions. |
+| `value?` | `native input.value` | — | Input value used for form submissions. |
 
 ## Notes
 
 - Wraps `<input type="checkbox">` so forms just work.
-- Supports data-state="indeterminate" styling for tri-state usage.
+- For a mixed checkbox, set the indeterminate property on the input and supply your own mixed-state styling.
 
 ---
 
-_Source: `src/components/checkbox/index.tsx`
+_Source: `src/components/checkbox/index.tsx`_

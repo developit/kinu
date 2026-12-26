@@ -38,6 +38,7 @@ function loadEnd() {
 
 export function App({url}: {url?: string}) {
   return (
+    // @ts-expect-error `url` sets the route while prerendering, but isn't typed.
     <LocationProvider url={url}>
       <ErrorBoundary>
         <Router onLoadStart={loadStart} onLoadEnd={loadEnd}>
@@ -57,7 +58,7 @@ export function App({url}: {url?: string}) {
 export async function prerender(data: {url: string}) {
   const result = await ssr(<App url={data.url} />);
   const links = new Set(
-    [...result.links].filter((link) => !/\.[a-z0-9]+(?:$|[?#])/i.test(link)),
+    [...(result.links ?? [])].filter((link) => !/\.[a-z0-9]+(?:$|[?#])/i.test(link)),
   );
 
   return {
@@ -67,6 +68,14 @@ export async function prerender(data: {url: string}) {
 }
 
 if (typeof window !== 'undefined') {
+  // A deploy replaces the hashed chunks under an open page, so its next lazy
+  // import fails. Reload to pick up the new ones, but never in a loop.
+  addEventListener('vite:preloadError', () => {
+    if (Date.now() - Number(sessionStorage.reloadedAt || 0) < 1e4) return;
+    sessionStorage.reloadedAt = Date.now();
+    location.reload();
+  });
+
   setViewportVars();
   window.visualViewport?.addEventListener('resize', setViewportVars);
   hydrate(<App />, document.getElementById('app')!);

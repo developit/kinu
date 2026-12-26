@@ -17,7 +17,7 @@
   cursor: pointer;
   color: inherit;
   text-decoration: none;
-  outline: none;
+  outline-offset: -2px;
 
   &:hover,
   &:focus-visible,
@@ -39,6 +39,11 @@
   letter-spacing: 0.02em;
 }
 
-[k="item"][destructive] {
-  color: hsl(var(--k-destructive));
+/* The muted colour is tuned for the plain background, not a highlighted row. */
+[k="item"][shortcut]:is(:hover, :focus-visible, [selected])::after {
+  color: inherit;
+}
+
+[k="item"][variant="destructive"] {
+  color: hsl(var(--k-destructive-text));
 }

@@ -19,6 +19,7 @@
 [k="tab"] {
   position: relative;
   z-index: 1;
+  outline-offset: 0;
   appearance: none;
   background: none;
   border: 1px solid transparent;
@@ -81,11 +82,6 @@
     inset-inline-start: anchor(left);
     inline-size: anchor-size(width);
   }
-}
-
-[k="tab"]:focus-visible {
-  outline: 1px solid hsl(var(--k-ring));
-  box-shadow: 0 0 0 3px hsl(var(--k-ring) / 0.5);
 }
 
 [k="tab"][disabled] {

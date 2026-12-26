@@ -7,25 +7,22 @@ Styled time input that shares the same foundation as Date Input.
 ```tsx
 import {TimeInput} from 'kinu';
 
-<TimeInput />
+<TimeInput aria-label="Time" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| TimeInput | Component | `<input k="time-input">` |
+### TimeInput
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Current time value in HH:MM or HH:MM:SS format. |
-| onChange | `(event: Event) => void` | — | Change handler for time input. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
-| step | `number` | 60 | Granularity of the time value in seconds.
-Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
+| `value?` | `native input.value` | — | Current time value in HH:MM or HH:MM:SS format. |
+| `onChange?` | `native input.onChange` | — | Change handler for time input. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
+| `step?` | `number` | 60 | Granularity of the time value in seconds. Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
 
 ## Notes
 
@@ -34,4 +31,4 @@ Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
 
 ---
 
-_Source: `src/components/time-input/index.tsx`
+_Source: `src/components/time-input/index.tsx`_

@@ -1,5 +1,5 @@
-import {useEffect, useState} from 'preact/hooks';
-import {Dialog, Button, Label, toast, Collapsible} from 'kinu';
+import {useState} from 'preact/hooks';
+import {Dialog, DialogClose, DialogContent, Button, Label, toast, Collapsible} from 'kinu';
 
 const CUSTOM_THEME_STORAGE_KEY = 'kinu-custom-theme';
 const CUSTOM_THEME_STYLE_ID = 'kinu-custom-style';
@@ -153,6 +153,7 @@ function generateCSS(settings: ThemeSettings, theme = ''): string {
     `${lightSel} {`,
     `  --k-primary: ${hsl(accent.light.step9)};`,
     `  --k-primary-hover: ${hsl(accent.light.step10)};`,
+    `  --k-primary-soft: ${hsl(accent.light.step3)};`,
     `  --k-primary-foreground: ${fgLight};`,
     `  --k-ring: ${hsl(accent.light.step8)};`,
     `  --k-accent: ${hsl(accent.light.step3)};`,
@@ -186,6 +187,7 @@ function generateCSS(settings: ThemeSettings, theme = ''): string {
   lines.push('    color-scheme: dark;');
   lines.push(`    --k-primary: ${hsl(accent.dark.step9)};`);
   lines.push(`    --k-primary-hover: ${hsl(accent.dark.step10)};`);
+  lines.push(`    --k-primary-soft: ${hsl(accent.dark.step3)};`);
   lines.push(`    --k-primary-foreground: ${fgDark};`);
   lines.push(`    --k-ring: ${hsl(accent.dark.step9)};`);
   lines.push(`    --k-accent: ${hsl(accent.dark.step3)};`);
@@ -212,6 +214,7 @@ function generateCSS(settings: ThemeSettings, theme = ''): string {
   lines.push('  color-scheme: dark;');
   lines.push(`  --k-primary: ${hsl(accent.dark.step9)};`);
   lines.push(`  --k-primary-hover: ${hsl(accent.dark.step10)};`);
+  lines.push(`  --k-primary-soft: ${hsl(accent.dark.step3)};`);
   lines.push(`  --k-primary-foreground: ${fgDark};`);
   lines.push(`  --k-ring: ${hsl(accent.dark.step9)};`);
   lines.push(`  --k-accent: ${hsl(accent.dark.step3)};`);
@@ -370,18 +373,18 @@ export function ThemeCustomizer() {
 
   return (
     <Dialog id={THEME_CUSTOMIZER_DIALOG_ID}>
-      <Dialog.Content>
+      <DialogContent>
         <div style="display:flex; flex-direction:column; gap:1.5rem">
           <div style="display:flex; align-items:center; justify-content:space-between; margin:-.5rem 0;">
             <h2 style="display:flex; align-items:center; gap:.5rem; margin:0; font-size:1.125rem; font-weight:normal;">
               <iconify-icon icon="lucide:palette" style="opacity:0.5;" />
               Customize Theme
             </h2>
-            <Dialog.Close>
+            <DialogClose>
               <Button variant="ghost" size="icon">
                 <iconify-icon icon="lucide:x" />
               </Button>
-            </Dialog.Close>
+            </DialogClose>
           </div>
 
           {/* Accent color */}
@@ -484,12 +487,12 @@ export function ThemeCustomizer() {
             <Button variant="outline" onClick={handleClear}>
               Reset
             </Button>
-            <Dialog.Close>
+            <DialogClose>
               <Button onClick={handleApply}>Apply</Button>
-            </Dialog.Close>
+            </DialogClose>
           </div>
         </div>
-      </Dialog.Content>
+      </DialogContent>
     </Dialog>
   );
 }

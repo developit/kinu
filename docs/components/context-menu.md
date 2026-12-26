@@ -5,50 +5,45 @@ Right-click context menu powered by the native dialog element.
 ## Usage
 
 ```tsx
-import {ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger} from 'kinu';
+import {Button, ContextMenu, ContextMenuContent, ContextMenuTrigger, Item} from 'kinu';
 
 <ContextMenu>
-  <ContextMenuTrigger>Right click this area</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem>Copy</ContextMenuItem>
-  </ContextMenuContent>
+  <ContextMenuTrigger><Button>Right click here</Button></ContextMenuTrigger>
+  <ContextMenuContent><Item>Copy</Item></ContextMenuContent>
 </ContextMenu>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| ContextMenuTrigger | Menu trigger | — |
-| ContextMenu | Right-click menu | — |
-| ContextMenuContent | Menu content | — |
-| ContextMenuItem | Menu item | Alias of Item |
+### ContextMenu
 
-## Props
-
-### ContextMenuProps
+Provides context without rendering an element.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the context menu dialog. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the context menu dialog. If not provided, one will be auto-generated. |
 
-### ContextMenuContentProps
+### ContextMenuTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### ContextMenuContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Override the auto-generated dialog ID. |
-| mobile | `"drawer"` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px)
-while keeping context-menu behavior on larger screens. |
+| `id?` | `string` | — | Override the auto-generated dialog ID. |
+| `mobile?` | `'drawer'` | — | When set to `"drawer"`, renders as a bottom-sheet drawer on mobile (≤640px) while keeping context-menu behavior on larger screens. |
 
 ## Notes
 
-- Installs the commands polyfill when rendered.
-- Menu content is focus-trapped via `<dialog>`.
-- Set `mobile="drawer"` on `ContextMenuContent` to render as a bottom-sheet on narrow viewports (≤640px).
+- The trigger decorates its child. Make actions available to keyboard users through a visible menu too.
+- Set mobile="drawer" on ContextMenuContent for a bottom sheet on small screens.
 - On phones (≤640px) the menu opens over what was tapped, with large rows. An explicit `data-kinu-density` still controls row density.
 - For a submenu, nest a `DropdownMenu` and use an `Item` as its trigger. It opens beside the item on desktop and over it on phones, where the content's `aria-label` becomes a title row that goes back. Picking an item closes every level.
 - An item with `aria-checked="true"` gets a checkmark, and a `<small>` inside an item becomes a second line.
 
 ---
 
-_Source: `src/components/context-menu/index.tsx`
+_Source: `src/components/context-menu/index.tsx`_

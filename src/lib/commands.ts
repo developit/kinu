@@ -1,5 +1,13 @@
+declare global {
+  interface Element {
+    // Not in TypeScript's DOM library yet.
+    ariaActiveDescendantElement?: Element | null;
+    ariaControlsElements?: Element[] | null;
+  }
+}
+
 /** Wraps an installer so it runs once, on the client only. */
-function once(install: () => void) {
+export function once(install: () => void) {
   let done: boolean;
   return () => {
     if (!done && typeof document !== 'undefined') {
@@ -21,12 +29,13 @@ function once(install: () => void) {
  */
 export const installOverlays = /*#__PURE__*/ once(() => {
   addEventListener('click', commandClickHandler);
-  addEventListener('click', dialogsDropdownsClickHandler, true);
+  addEventListener('click', backdropClickHandler, true);
 });
 
 /** For panels: `installOverlays` plus swipe-to-dismiss. */
 export const installSwipe = /*#__PURE__*/ once(() => {
   installOverlays();
+  addEventListener('click', railClickHandler, true);
   // Capture phase: native popover/dialog beforetoggle events don't bubble,
   // but capture still visits the target from the window.
   addEventListener('beforetoggle', swipeToggle as EventListener, true);
@@ -59,14 +68,8 @@ export function placeAt(el: HTMLElement, box: DOMRect) {
   }
 }
 
-function elementTarget(node: EventTarget) {
-  return 'closest' in node
-    ? (node as Element)
-    : ((node as Node).parentNode as Element);
-}
-
 function commandClickHandler(e: MouseEvent) {
-  const el = elementTarget(e.target!);
+  const el = e.target as Element;
   const trigger = el.closest<Element>('[command]');
   // A menu carries `command` for its items; its own padding isn't one.
   if (!trigger || e.defaultPrevented || (el === trigger && el.matches('dialog'))) return;
@@ -132,27 +135,31 @@ function adaptiveToggle(e: Event) {
   allowToggle = false;
 }
 
-function dialogsDropdownsClickHandler(e: MouseEvent) {
+/* Closes on backdrop click, for engines without native `closedby` (elsewhere
+ * the dialog is already closed) and for ContextMenu. */
+function backdropClickHandler(e: MouseEvent) {
   const dialog = e.target as HTMLDialogElement;
-  if (!dialog.matches('dialog[k]')) return;
-
-  // Swipe overlays span the whole viewport, so backdrop clicks land on the
-  // dialog itself. The rail occupies one full viewport-length of scroll; a
-  // click whose scroll-relative coordinate falls within it is a dismiss tap.
-  //
-  // Otherwise: close on backdrop click, for engines without native `closedby`
-  // (elsewhere the dialog is already closed) and for ContextMenu.
-  const swipe = swipeAxis(dialog);
+  if (!dialog.matches('dialog[k]') || (dialog.getAttribute('closedby') || 'any') !== 'any') return;
   const r = dialog.getBoundingClientRect();
-  if (
-    swipe
-      ? swipe === 'x' ? dialog.scrollLeft + e.clientX < dialog.clientWidth
-        : swipe === '-x' ? dialog.scrollLeft + e.clientX >= dialog.scrollWidth - dialog.clientWidth
-        : dialog.scrollTop + e.clientY < dialog.clientHeight
-      : (dialog.getAttribute('closedby') || 'any') === 'any' &&
-        (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-  ) {
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
     dialog.close();
+    e.preventDefault();
+  }
+}
+
+/* Swipe overlays span the whole viewport, so backdrop clicks land on the dialog
+ * itself. The rail occupies one full viewport-length of scroll; a click whose
+ * scroll-relative coordinate falls within it is a dismiss tap. */
+function railClickHandler(e: MouseEvent) {
+  const el = e.target as HTMLDialogElement;
+  const axis = swipeAxis(el);
+  if (!axis) return;
+  if (
+    axis === 'x' ? el.scrollLeft + e.clientX < el.clientWidth
+    : axis === '-x' ? el.scrollLeft + e.clientX >= el.scrollWidth - el.clientWidth
+    : el.scrollTop + e.clientY < el.clientHeight
+  ) {
+    el.close();
     e.preventDefault();
   }
 }
@@ -172,26 +179,32 @@ const menuItems = (menu: Element) =>
   );
 
 function handleMenuShortcutsKeydown(e: KeyboardEvent) {
-  const el = elementTarget(e.target!);
-  // Inside a menu or list, items take real focus; from outside (a combobox or
-  // listbox input) the open list's [selected] item is a pseudo-focus.
-  let container: Element | null | undefined = el.closest('dialog[k]') || el.closest('[k="list"]');
-  const useFocus = !!container;
-  container ||=
-    (el.parentNode || el).querySelector('dialog[k]:is([open], :popover-open)') || el.closest('[k="listbox"]')?.querySelector('[k="listbox-list"]');
+  const el = e.target as Element;
+  // A menu or list's items take real focus. A combobox or listbox keeps it in
+  // the input, and its [selected] item is a pseudo-focus.
+  const box = el.closest('[k="combobox"],[k="listbox"]');
+  const useFocus = !box;
+  const container = box
+    ? box.querySelector<HTMLElement>(':popover-open,[k="listbox-list"]')
+    : el.closest<HTMLElement>('dialog[k],[k="list"]');
   if (!container) return;
+  // A combobox's list is a manual popover, which Escape doesn't close by itself.
+  // Claim the key, so a dialog around it stays open.
+  if (e.key === 'Escape' && box && container.popover) {
+    e.preventDefault();
+    container.hidePopover();
+  }
   const items = menuItems(container);
   const selected = items.find((item) => item.matches(useFocus ? ':focus' : '[selected]'));
   // emulate button enter key behavior for pseudo-focused selection
   if (e.key === 'Enter' && !useFocus) {
     e.preventDefault();
     selected?.click();
-    return;
   }
   const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
   // Left closes a submenu. Right opens the focused item's, on its first item.
   if (e.key === 'ArrowLeft' && (selected || el === container) && menuTrigger(container)?.matches('[k="item"]')) {
-    (container as HTMLElement).hidePopover();
+    container.hidePopover();
   }
   if (e.key === 'ArrowRight' && selected && menuTrigger(selected) === selected) {
     selected.click();
@@ -205,6 +218,8 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
   else {
     selected?.toggleAttribute('selected', false);
     next.toggleAttribute('selected', true);
+    // What a screen reader announces, as focus stays in the input.
+    el.ariaActiveDescendantElement = next;
   }
 }
 

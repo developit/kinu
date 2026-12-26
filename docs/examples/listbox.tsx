@@ -7,7 +7,7 @@ export function Demo() {
   const [selected, setSelected] = useState<string | null>(null);
   return (
     <Listbox style={{width: '16rem'}}>
-      <ListboxInput placeholder="Search fruits..." />
+      <ListboxInput aria-label="Search fruits" placeholder="Search fruits..." />
       <ListboxList>
         {fruits.map((fruit) => (
           <Item

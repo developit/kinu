@@ -5,39 +5,34 @@ Non-modal filterable list for inline search and selection.
 ## Usage
 
 ```tsx
-import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
+import {Item, Listbox, ListboxInput, ListboxList} from 'kinu';
 
 <Listbox>
-  <ListboxInput placeholder="Filter..." />
-  <ListboxList>
-    <ListboxOption>Apple</ListboxOption>
-  </ListboxList>
+  <ListboxInput aria-label="Filter fruit" />
+  <ListboxList><Item>Apple</Item><Item>Pear</Item></ListboxList>
 </Listbox>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Listbox | Component | — |
-| ListboxInput | Component | `<input k="listbox-input">` |
-| ListboxList | Component | `<div k="listbox-list">` |
-| ListboxOption | Component | Alias of Item |
+### Listbox
 
-## Props
+Renders a `<div>`.
+
+### ListboxInput
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Input value for controlled usage. |
-| placeholder | `string` | — | Placeholder text for the input. |
-| onInput | `(event: InputEvent) => void` | — | Change handler for controlled inputs. |
-| disabled | `boolean` | — | Disable the input. |
+| `value?` | `native input.value` | — | Input value for controlled usage. |
+| `placeholder?` | `string` | — | Placeholder text for the input. |
+| `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
+| `disabled?` | `boolean` | — | Disable the input. |
 
-### Static Shortcuts
+### ListboxList
 
-- `Listbox.Input = ListboxInput`
-- `Listbox.List = ListboxList`
-- `Listbox.Option = Item`
+Renders a `<div>`.
 
 ## Notes
 
@@ -48,4 +43,4 @@ import {Listbox, ListboxInput, ListboxList, ListboxOption} from 'kinu';
 
 ---
 
-_Source: `src/components/listbox/index.tsx`
+_Source: `src/components/listbox/index.tsx`_

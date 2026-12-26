@@ -1,49 +1,48 @@
 # Combobox
 
-Autocomplete input with trigger, list, and option primitives.
+Text suggestions filtered as you type. Read ComboboxInput onInput.
 
 ## Usage
 
 ```tsx
-import {Combobox, ComboboxInput, ComboboxList, ComboboxOption} from 'kinu';
+import {Combobox, ComboboxInput, ComboboxList, Item} from 'kinu';
 
 <Combobox>
-  <ComboboxInput placeholder="Search" />
+  <ComboboxInput aria-label="City" name="city" placeholder="Find a city" />
   <ComboboxList>
-    <ComboboxOption>One</ComboboxOption>
+    <Item>Hamilton</Item>
+    <Item>Toronto</Item>
   </ComboboxList>
 </Combobox>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Combobox | Autocomplete input | — |
-| ComboboxInput | Search input | `<input k="combobox-input">` |
-| ComboboxList | Results list | `<dialog k="combobox-list">` |
-| ComboboxOption | Result option | Alias of Item |
+### Combobox
 
-## Props
+Renders a `<span>`.
+
+### ComboboxInput
+
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string | number | readonly string[] | undefined` | — | Input value for controlled usage. |
-| placeholder | `string` | — | Placeholder text for the input. |
-| onInput | `(event: InputEvent) => void` | — | Change handler for controlled inputs. |
-| disabled | `boolean` | — | Disable the input. |
+| `value?` | `native input.value` | — | Input value for controlled usage. |
+| `placeholder?` | `string` | — | Placeholder text for the input. |
+| `onInput?` | `native input.onInput` | — | Change handler for controlled inputs. |
+| `disabled?` | `boolean` | — | Disable the input. |
 
-### Static Shortcuts
+### ComboboxList
 
-- `Combobox.Input = ComboboxInput`
-- `Combobox.List = ComboboxList`
-- `Combobox.Option = Item`
+Renders a `<dialog>`.
 
 ## Notes
 
-- Uses command/commandFor attributes for disclosure logic.
-- Keep option counts manageable for usability.
+- Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.
+- Read e.currentTarget.value in onInput on ComboboxInput. Use Select when arbitrary text is invalid.
+- Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.
 
 ---
 
-_Source: `src/components/combobox/index.tsx`
+_Source: `src/components/combobox/index.tsx`_

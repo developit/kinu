@@ -15,11 +15,8 @@ export const DrawerTrigger = /*#__PURE__*/ commandChild<DrawerTriggerProps>(IdCt
 export const DrawerContent = /*#__PURE__*/ overlayContent<DrawerContentProps>(IdCtx, 'drawer-content');
 export const DrawerClose = /*#__PURE__*/ commandChild<DrawerCloseProps>(IdCtx, 'close');
 
-export const Drawer = /*#__PURE__*/ Object.assign(
-  /* Drawer once forgot to install swipe:
-   * alone on a page it opened to a blank screen, because the touch layout puts
-   * the panel one viewport down the scroller and it is the swipe control plane
-   * that scrolls it into view. */
-  overlayRoot<DrawerOwnProps>(IdCtx, 'drawer', 'div', installSwipe),
-  {Trigger: DrawerTrigger, Content: DrawerContent, Close: DrawerClose},
-);
+/* Drawer once forgot to install swipe:
+ * alone on a page it opened to a blank screen, because the touch layout puts
+ * the panel one viewport down the scroller and it is the swipe control plane
+ * that scrolls it into view. */
+export const Drawer = /*#__PURE__*/ overlayRoot<DrawerOwnProps>(IdCtx, 'drawer', 'div', installSwipe);

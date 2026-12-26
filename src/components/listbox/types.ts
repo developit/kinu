@@ -35,6 +35,3 @@ export type ListboxInputProps = ListboxInputOwnProps &
 
 export type ListboxListProps = ListboxListOwnProps &
   Omit<JSX.IntrinsicElements['div'], keyof ListboxListOwnProps>;
-
-// Backward compat re-exports from unified Item types
-export type {ListboxItemOwnProps as ListboxOptionOwnProps, ListboxItemProps as ListboxOptionProps} from '../item/types';

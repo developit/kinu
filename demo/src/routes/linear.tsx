@@ -11,7 +11,7 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
+  Item,
   Drawer,
   DrawerContent,
   Sidebar,
@@ -317,9 +317,9 @@ export default function Linear() {
                 <Button variant="outline">Menu</Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem>Inbox</DropdownMenuItem>
-                <DropdownMenuItem>My Issues</DropdownMenuItem>
-                <DropdownMenuItem>Projects</DropdownMenuItem>
+                <Item>Inbox</Item>
+                <Item>My Issues</Item>
+                <Item>Projects</Item>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

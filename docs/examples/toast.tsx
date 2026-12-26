@@ -1,4 +1,4 @@
-import {Button, Menubar, toast} from 'kinu';
+import {Button, Menubar, Spinner, toast} from 'kinu';
 
 export function Demo() {
   return (
@@ -17,6 +17,14 @@ export function Demo() {
         }
       >
         With Title
+      </Button>
+      <Button
+        onClick={() => {
+          const id = toast.show('Saving…', {icon: <Spinner size="sm" />, duration: Infinity});
+          setTimeout(() => toast.show('Saved', {id, icon: '✓'}), 2000);
+        }}
+      >
+        Save
       </Button>
     </Menubar>
   );
