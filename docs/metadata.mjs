@@ -572,6 +572,27 @@ export default [
     ]
   },
   {
+    slug: 'split',
+    title: 'Split',
+    section: 'Components',
+    category: 'Layout',
+    order: 4,
+    folder: 'split',
+    description: 'Two panes with a divider you can drag or move with the arrow keys.',
+    usage: `<Split style={{height: '16rem'}}>
+  <aside>Files</aside>
+  <SplitHandle aria-label="Resize files" defaultValue={20} onChange={(e) => localStorage.setItem('split', e.currentTarget.value)} />
+  <main>Editor</main>
+</Split>`,
+    notes: [
+      'SplitHandle is a native range input laid over the panes, so it also takes `name`, `disabled` and `ref`. Double-click returns it to `defaultValue`.',
+      'Set `--k-split-start` and `--k-split-end` on Split to the least width each pane keeps (10rem by default). Position 0 to 100 covers the space between those limits, so a saved position fits any window.',
+      'Give Split a height. The panes sit side by side; put one Split inside another for more than two.',
+      'Leave out the handle and one pane, and the other fills the space.',
+      'For server rendering, also set `--k-split` on Split to the starting position, so the panes don\'t move when the page loads.'
+    ]
+  },
+  {
     slug: 'select',
     title: 'Select',
     section: 'Components',

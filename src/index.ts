@@ -75,6 +75,13 @@ export {Select} from './components/select';
 export type {SelectProps, SelectOwnProps} from './components/select/types';
 export {Slider} from './components/slider';
 export type {SliderProps, SliderOwnProps} from './components/slider/types';
+export {Split, SplitHandle} from './components/split';
+export type {
+  SplitProps,
+  SplitOwnProps,
+  SplitHandleProps,
+  SplitHandleOwnProps,
+} from './components/split/types';
 export {Separator} from './components/separator';
 export type {SeparatorProps, SeparatorOwnProps} from './components/separator/types';
 export {Avatar, AvatarGroup} from './components/avatar';

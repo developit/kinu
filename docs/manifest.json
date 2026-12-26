@@ -369,6 +369,15 @@
     "description": "Native select with option children."
   },
   {
+    "slug": "split",
+    "title": "Split",
+    "section": "Components",
+    "category": "Layout",
+    "order": 4,
+    "file": "components/split.md",
+    "description": "Two panes with a divider you can drag or move with the arrow keys."
+  },
+  {
     "slug": "menubar",
     "title": "Menubar",
     "section": "Components",

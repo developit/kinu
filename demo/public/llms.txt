@@ -160,5 +160,6 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 
 - [Popover, PopoverTrigger, PopoverContent, PopoverClose](https://kinu.sh/docs/popover) Lightweight popover using native dialog with trigger/content primitives. `PopoverContent.mobile?: 'drawer'`
 - [ScrollArea](https://kinu.sh/docs/scroll-area) Vertically scrolling container.
+- [Split, SplitHandle](https://kinu.sh/docs/split) Two panes with a divider you can drag or move with the arrow keys.
 - [Separator](https://kinu.sh/docs/separator) Horizontal divider.
 - [Sidebar, SidebarTrigger](https://kinu.sh/docs/sidebar) Responsive sidebar dialog that collapses on mobile.

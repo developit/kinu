@@ -18,6 +18,7 @@ import {Input} from '../components/input';
 import {Item, ItemField} from '../components/item';
 import {Popover, PopoverContent, PopoverTrigger} from '../components/popover';
 import {SheetContent} from '../components/sheet';
+import {Split, SplitHandle} from '../components/split';
 
 type Obj<T> = {current: T | null};
 
@@ -189,6 +190,15 @@ describe('component ref forwarding', () => {
         </Carousel>
       ),
       'DIV',
+    ],
+    [
+      'SplitHandle',
+      (ref) => (
+        <Split>
+          <SplitHandle ref={ref} />
+        </Split>
+      ),
+      'INPUT',
     ],
   ];
 
