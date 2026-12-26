@@ -1,16 +1,26 @@
 import {useEffect, useState} from 'preact/hooks';
-import type {ComponentChild} from 'preact';
-import type {ToastOptions, ToastInternal, ToastApi} from '../components/toast/types';
+import type {ToastId, ToastInternal, ToastApi} from '../components/toast/types';
 import './toast.css';
 
 const EVENT_NAME = 'kinu-toast-show';
 let nextId = Date.now();
 
-function dispatchToast(content: ComponentChild, opts?: ToastOptions) {
-  dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {content, ...opts}}));
-}
+/** The animation that times a toast. Its entrance, if still running, sorts first. */
+const timer = (id: ToastId) => document.querySelector(`[data-toast="${id}"]`)?.getAnimations().at(-1);
 
-export const toast: ToastApi = {show: dispatchToast};
+export const toast: ToastApi = {
+  show(content, opts) {
+    const detail = {id: nextId++, ...opts, content};
+    dispatchEvent(new CustomEvent(EVENT_NAME, {detail}));
+    return detail.id;
+  },
+  hide(id) {
+    const exit = timer(id);
+    if (!exit) return;
+    exit.currentTime = exit.effect!.getTiming().delay!;
+    exit.play(); // even while hovered
+  },
+};
 
 /* The container is a manual popover so toasts join the top layer and render
  * above open modal dialogs/sheets/drawers (z-index can't beat the top layer).
@@ -41,8 +51,12 @@ export function ToastContainer() {
 
   useEffect(() => {
     const handler = (e: Event) => {
-      const item = {...(e as CustomEvent<ToastInternal>).detail, id: nextId++};
-      setToasts((t) => t.slice(-3).concat(item));
+      const item = (e as CustomEvent<ToastInternal>).detail;
+      const exit = timer(item.id);
+      if (exit) exit.currentTime = 0;
+      setToasts((t) =>
+        t.some((i) => i.id === item.id) ? t.map((i) => (i.id === item.id ? item : i)) : t.slice(-3).concat(item),
+      );
     };
     addEventListener(EVENT_NAME, handler);
     return () => removeEventListener(EVENT_NAME, handler);
@@ -55,7 +69,7 @@ export function ToastContainer() {
           key={t.id}
           k="toast"
           data-toast={t.id}
-          style={{animationDelay: `${t.duration || 3000}ms`}}
+          style={{animationDelay: `${Math.min(t.duration || 3000, 1e9)}ms`}}
           onAnimationEnd={(e) => {
             // Not an animation inside the toast's own content.
             if (e.target === e.currentTarget) setToasts((all) => all.filter((i) => i !== t));

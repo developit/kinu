@@ -1164,8 +1164,29 @@ toast.show('File uploaded', {
 });
 ```
 
+### Work in progress
+
+`toast.show` returns an id. Show another toast with that `id` to replace the first where it stands, and use
+`duration: Infinity` to keep one until you do. `toast.hide(id)` dismisses it early.
+
+```tsx
+import {Spinner, toast} from 'kinu';
+
+async function upload(body: File) {
+  const id = toast.show('Uploading…', {icon: <Spinner size="sm" />, duration: Infinity});
+  try {
+    await fetch('/files', {method: 'POST', body});
+    toast.show('Uploaded', {id});
+  } catch {
+    toast.show('Try again in a moment.', {id, title: 'Not uploaded'});
+  }
+}
+```
+
+### Behavior
+
 The container keeps at most four toasts visible at a time, staggers entrance animations, and removes items automatically after
-the configured duration. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
+the configured duration. Hovering the toasts pauses their timers. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
 application without prop drilling.
 
 ### Styling
