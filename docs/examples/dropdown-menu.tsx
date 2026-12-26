@@ -17,7 +17,7 @@ function logText(e: MouseEvent | string) {
   const text =
     e instanceof Event ? (e.currentTarget as HTMLElement).textContent! : e;
   const title = e instanceof Event ? 'Selected item:' : 'Value:';
-  toast(text, {title});
+  toast.show(text, {title});
 }
 
 export function Demo() {

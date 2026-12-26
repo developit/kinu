@@ -1079,7 +1079,7 @@ function ActivityPreview() {
               key={p.email}
               value={p.name}
               onClick={() =>
-                toast(`Opened ${p.name}`, {title: 'Profile', icon: '↗'})
+                toast.show(`Opened ${p.name}`, {title: 'Profile', icon: '↗'})
               }
             >
               <span class="kh-search-row">
@@ -1229,7 +1229,7 @@ export function NewPost() {
   return (
     <form onSubmit={(e) => {
       e.preventDefault();
-      toast('Post published', {icon: '✓'});
+      toast.show('Post published', {icon: '✓'});
     }}>
       <Field>
         <Label htmlFor="post-title">Title</Label>
@@ -1296,7 +1296,7 @@ function NewPost() {
       class="kh-newpost"
       onSubmit={(e) => {
         e.preventDefault();
-        toast('Post published', {icon: '✓'});
+        toast.show('Post published', {icon: '✓'});
       }}
     >
       <Field>
@@ -1662,7 +1662,7 @@ function CommandPalettePreview() {
               {newGroup && <header class="kh-cmd-group">{c.group}</header>}
               <Item
                 shortcut={c.shortcut}
-                onClick={() => toast(c.label, {title: 'Ran command'})}
+                onClick={() => toast.show(c.label, {title: 'Ran command'})}
               >
                 {c.label}
               </Item>
@@ -1716,7 +1716,7 @@ function DateRangePreview() {
       class="kh-trip"
       onSubmit={(e) => {
         e.preventDefault();
-        toast(`Reserved ${nights} nights · $${total}`, {icon: '🗝️'});
+        toast.show(`Reserved ${nights} nights · $${total}`, {icon: '🗝️'});
       }}
     >
       <ToggleGroup
@@ -1940,19 +1940,19 @@ function InboxPreview() {
             </header>
             <Separator />
             <div class="kh-account-list">
-              <Item onClick={() => toast('Profile')} shortcut="⌘P">
+              <Item onClick={() => toast.show('Profile')} shortcut="⌘P">
                 Profile
               </Item>
-              <Item onClick={() => toast('Settings')} shortcut="⌘,">
+              <Item onClick={() => toast.show('Settings')} shortcut="⌘,">
                 Settings
               </Item>
-              <Item onClick={() => toast('Billing')}>
+              <Item onClick={() => toast.show('Billing')}>
                 Billing <Badge variant="outline">Pro</Badge>
               </Item>
             </div>
             <Separator />
             <div class="kh-account-list">
-              <Item variant="destructive" onClick={() => toast('Signed out')}>
+              <Item variant="destructive" onClick={() => toast.show('Signed out')}>
                 Sign out
               </Item>
             </div>
@@ -1994,13 +1994,13 @@ function InboxPreview() {
                 </ContextMenuTrigger>
                 <ContextMenuContent mobile="drawer">
                   <Item onClick={() => open(m.id)}>Open</Item>
-                  <Item onClick={() => toast(`Archived · ${m.from}`)}>
+                  <Item onClick={() => toast.show(`Archived · ${m.from}`)}>
                     Archive
                   </Item>
-                  <Item onClick={() => toast(`Starred · ${m.from}`)}>
+                  <Item onClick={() => toast.show(`Starred · ${m.from}`)}>
                     Star
                   </Item>
-                  <Item variant="destructive" onClick={() => toast(`Deleted · ${m.from}`)}>
+                  <Item variant="destructive" onClick={() => toast.show(`Deleted · ${m.from}`)}>
                     Delete
                   </Item>
                 </ContextMenuContent>
@@ -2158,7 +2158,7 @@ function VerifyEmailBlock({email}: {email: string}) {
               type="button"
               onClick={() => {
                 setSeconds(42);
-                toast('Code re-sent');
+                toast.show('Code re-sent');
               }}
             >
               Resend code
@@ -2170,7 +2170,7 @@ function VerifyEmailBlock({email}: {email: string}) {
           size="sm"
           disabled={code.length < 6}
           onClick={() => {
-            toast('Email verified', {icon: '✓'});
+            toast.show('Email verified', {icon: '✓'});
             setCode('');
           }}
         >

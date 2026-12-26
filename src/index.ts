@@ -107,7 +107,7 @@ export type {AlertProps, AlertOwnProps, AlertVariant} from './components/alert/t
 export {Table} from './components/table';
 export type {TableProps, TableOwnProps} from './components/table/types';
 export {ToastContainer, toast} from './lib/toast';
-export type {ToastOptions, ToastInternal} from './components/toast/types';
+export type {ToastOptions, ToastInternal, ToastApi} from './components/toast/types';
 export {Sheet, SheetTrigger, SheetContent, SheetClose} from './components/sheet';
 export type {
   SheetProps,

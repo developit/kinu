@@ -3,12 +3,12 @@ import {Button, Menubar, toast} from 'kinu';
 export function Demo() {
   return (
     <Menubar>
-      <Button onClick={() => toast('Hello from toast!')}>
+      <Button onClick={() => toast.show('Hello from toast!')}>
         Basic Toast
       </Button>
       <Button
         onClick={() =>
-          toast('Your event has been successfully created!', {
+          toast.show('Your event has been successfully created!', {
             title: 'Event created',
             icon: '🎉',
             action: <Button>Undo</Button>,
@@ -22,6 +22,6 @@ export function Demo() {
   );
 }
 
-export const code = `<Button onClick={() => toast('msg')}>Show Toast</Button>`;
+export const code = `<Button onClick={() => toast.show('msg')}>Show Toast</Button>`;
 
 export default {Demo, code};

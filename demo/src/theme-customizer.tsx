@@ -341,10 +341,10 @@ export function ThemeCustomizer() {
   //   const parsed = parseThemeJSX(val);
   //   if (parsed) {
   //     setSettings((s) => ({...s, ...parsed}));
-  //     toast('Parsed Radix theme config');
+  //     toast.show('Parsed Radix theme config');
   //     if (pasteRef.current) pasteRef.current.value = '';
   //   } else {
-  //     toast('Could not parse — paste a <Theme ...> tag', {title: 'Error'});
+  //     toast.show('Could not parse — paste a <Theme ...> tag', {title: 'Error'});
   //   }
   // };
 
@@ -358,7 +358,7 @@ export function ThemeCustomizer() {
       localStorage.setItem(CUSTOM_THEME_STORAGE_KEY + '-settings', JSON.stringify(settings));
     } catch {}
     applyCustomTheme(css);
-    toast('Customizations applied');
+    toast.show('Customizations applied');
   };
 
   const handleClear = () => {
@@ -368,7 +368,7 @@ export function ThemeCustomizer() {
     } catch {}
     applyCustomTheme('');
     setSettings({accentColor: 'blue', grayColor: 'slate', radius: 'medium', scaling: '100%'});
-    toast('Customizations cleared');
+    toast.show('Customizations cleared');
   };
 
   return (

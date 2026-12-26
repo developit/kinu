@@ -786,7 +786,7 @@ export default [
     section: 'Components',
     category: 'Feedback',
     order: 5,
-    description: 'Mount ToastContainer once and call toast(content, options).',
+    description: 'Mount ToastContainer once and call toast.show(content, options).',
     file: 'pages/toast.md'
   },
   {

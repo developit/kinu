@@ -393,7 +393,7 @@
     "category": "Feedback",
     "order": 5,
     "file": "pages/toast.md",
-    "description": "Mount ToastContainer once and call toast(content, options)."
+    "description": "Mount ToastContainer once and call toast.show(content, options)."
   },
   {
     "slug": "separator",
