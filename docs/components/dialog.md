@@ -47,7 +47,6 @@ Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 
-- For an alert that needs an answer, set `role="alertdialog"` and `closedby="closerequest"` on DialogContent. An outside click then leaves it open, and Escape still closes it.
 - Use DialogTrigger to open the modal. Dialog itself supplies the shared ID and renders no element.
 - Put native dialog props such as onClose on DialogContent. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
 - For programmatic control on Preact 11, put a ref on DialogContent and call showModal() or close(). The native open attribute alone does not guarantee modality.

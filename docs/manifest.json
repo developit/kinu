@@ -315,6 +315,15 @@
     "description": "Composable navigation with list, item, and link helpers."
   },
   {
+    "slug": "alert-dialog",
+    "title": "Alert Dialog",
+    "section": "Components",
+    "category": "Actions",
+    "order": 4,
+    "file": "components/alert-dialog.md",
+    "description": "Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on AlertDialogContent."
+  },
+  {
     "slug": "skeleton",
     "title": "Skeleton",
     "section": "Components",

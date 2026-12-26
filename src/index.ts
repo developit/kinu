@@ -104,6 +104,8 @@ export type {
 } from './components/popover/types';
 export {Alert} from './components/alert';
 export type {AlertProps, AlertOwnProps, AlertVariant} from './components/alert/types';
+export {AlertDialog, AlertDialogContent} from './components/alert-dialog';
+export type {AlertDialogProps} from './components/alert-dialog/types';
 export {Table} from './components/table';
 export type {TableProps, TableOwnProps} from './components/table/types';
 export {ToastContainer, toast} from './lib/toast';
