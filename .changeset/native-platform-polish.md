@@ -14,6 +14,7 @@
 - Dialog, Sheet, Drawer and Sidebar use native `closedby="any"`, with a JS fallback.
 - Toasts appear above open modals.
 - `mobile="drawer"` works again on Popover, DropdownMenu and ContextMenu.
+- A Drawer, Sheet or Sidebar's shadow leaves with its panel instead of vanishing at the end, and the Drawer's grab handle is a thin, smooth pill.
 - `--k-drawer-height` opens a drawer part way; flick up to expand it.
 - Anchored overlays hide when their trigger scrolls out of view.
 - On touch, a full-height drawer sets the browser's theme color while it covers the top of the screen. Set `--k-theme-color: initial` to opt out.
