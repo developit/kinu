@@ -6,6 +6,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   Item,
+  Separator,
   Tooltip,
 } from 'kinu';
 import {ThemeCustomizer, THEME_CUSTOMIZER_DIALOG_ID} from './theme-customizer.tsx';
@@ -187,7 +188,7 @@ export function ThemePicker() {
               primary={t.name}
             />
           ))}
-          <hr />
+          <Separator />
           <SectionHeader>Density</SectionHeader>
           {DENSITIES.map((d) => (
             <PickerItem
@@ -198,7 +199,7 @@ export function ThemePicker() {
               secondary={d.hint}
             />
           ))}
-          <hr />
+          <Separator />
           <Item
             commandfor={THEME_CUSTOMIZER_DIALOG_ID}
             command="show-modal"
