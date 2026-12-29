@@ -1,0 +1,49 @@
+[k="swipe-item"] {
+  display: flex;
+  overflow: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* Or the end of a swipe becomes the browser's own back gesture. */
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  /* Swiping is for fingers: a trackpad would act on a stray sideways scroll. */
+  @media (any-pointer: coarse) {
+    overflow-x: auto;
+  }
+}
+
+[k="swipe-item"]::-webkit-scrollbar {
+  display: none;
+}
+
+[k="swipe-item"] > :not([k="swipe-action"]) {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+/* Not a snap point, so a row always comes to rest on its content. */
+[k="swipe-action"] {
+  flex: none;
+  width: min(12rem, 60%);
+  padding: 0 1rem;
+  border: 0;
+  background: hsl(var(--k-muted));
+  color: hsl(var(--k-foreground));
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+
+  &:first-child {
+    text-align: end;
+  }
+
+  &:focus-visible {
+    /* Focus scrolls it into view, and only a snap point can stay there. Once
+     * focus leaves, the row goes back to its content. */
+    scroll-snap-align: center;
+    outline: 2px solid hsl(var(--k-ring));
+    outline-offset: -2px;
+  }
+}

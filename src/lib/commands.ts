@@ -7,7 +7,7 @@ declare global {
 }
 
 /** Wraps an installer so it runs once, on the client only. */
-function once(install: () => void) {
+export function once(install: () => void) {
   let done: boolean;
   return () => {
     if (!done && typeof document !== 'undefined') {

@@ -75,6 +75,20 @@ export {Select} from './components/select';
 export type {SelectProps, SelectOwnProps} from './components/select/types';
 export {Slider} from './components/slider';
 export type {SliderProps, SliderOwnProps} from './components/slider/types';
+export {Split, SplitHandle} from './components/split';
+export type {
+  SplitProps,
+  SplitOwnProps,
+  SplitHandleProps,
+  SplitHandleOwnProps,
+} from './components/split/types';
+export {SwipeItem, SwipeAction} from './components/swipe-item';
+export type {
+  SwipeItemProps,
+  SwipeItemOwnProps,
+  SwipeActionProps,
+  SwipeActionOwnProps,
+} from './components/swipe-item/types';
 export {Separator} from './components/separator';
 export type {SeparatorProps, SeparatorOwnProps} from './components/separator/types';
 export {Avatar, AvatarGroup} from './components/avatar';
@@ -109,7 +123,7 @@ export type {AlertDialogProps} from './components/alert-dialog/types';
 export {Table} from './components/table';
 export type {TableProps, TableOwnProps} from './components/table/types';
 export {ToastContainer, toast} from './lib/toast';
-export type {ToastOptions, ToastInternal, ToastApi} from './components/toast/types';
+export type {ToastOptions, ToastId, ToastInternal, ToastApi} from './components/toast/types';
 export {Collapsible} from './components/collapsible';
 export type {CollapsibleProps, CollapsibleOwnProps} from './components/collapsible/types';
 export {Sheet, SheetTrigger, SheetContent, SheetClose} from './components/sheet';

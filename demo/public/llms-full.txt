@@ -719,6 +719,34 @@ Renders a `<kbd>`.
 - Combine multiple keys in a single `<Kbd>` (e.g. `⌘S`) to render them as one keycap.
 - Pairs naturally with `Item` rows — drop a `<Kbd style={{marginLeft: 'auto'}}>` inside an item to show the shortcut on the trailing edge.
 
+## Swipe Item
+
+A row you swipe sideways to act on, by touch.
+
+```tsx
+import {Item, SwipeAction, SwipeItem} from 'kinu';
+
+<SwipeItem>
+  <Item href="/mail/1">Weekly report</Item>
+  <SwipeAction onClick={() => alert('Archived')}>Archive</SwipeAction>
+</SwipeItem>
+```
+
+### SwipeItem
+
+Renders a `<div>`.
+
+### SwipeAction
+
+Renders a `<button>`.
+
+- `onClick?: native button.onClick` — Called when the row is swiped to this action, or it's pressed.
+
+- Put the row in one element, with a SwipeAction after it, before it, or both. Let go with more than half of one in view and that button is clicked. The row slides back either way.
+- Actions are ordinary buttons, so Tab and screen readers reach them. If the row already has the same buttons, give the actions `tabIndex={-1}` and `aria-hidden`.
+- A mouse can't swipe, so offer the same action in the row or in a menu. A swipe is easy to make by accident, so let people undo it.
+- Each action is 12rem wide, or 60% of the row if that is less. Style it with `class`.
+
 ## Tree
 
 Composable tree view built from native `<details>` and `<summary>` primitives.
@@ -1026,6 +1054,40 @@ Renders a `<select>`.
 - Leverages the platform picker on touch devices; where `appearance: base-select` is supported, Kinu themes the picker, opens it with the selected option over the control and uses large rows on phones.
 - Supports native multiple and size attributes.
 
+## Split
+
+Two panes with a divider you can drag or move with the arrow keys.
+
+```tsx
+import {Split, SplitHandle} from 'kinu';
+
+<Split style={{height: '16rem'}}>
+  <aside>Files</aside>
+  <SplitHandle aria-label="Resize files" defaultValue={20} onChange={(e) => localStorage.setItem('split', e.currentTarget.value)} />
+  <main>Editor</main>
+</Split>
+```
+
+### Split
+
+Renders a `<div>`.
+
+### SplitHandle
+
+Renders an `<input>`.
+
+- `defaultValue?: number | string` (default 50) — Where the divider starts, and where a double-click returns it: 0 is the first pane at its smallest, 100 the second.
+- `value?: native input.value` — Position from 0 to 100, for controlled usage.
+- `onInput?: native input.onInput` — Called as the divider moves.
+- `onChange?: native input.onChange` — Called when a move ends. Save the position here.
+- `ref?: Ref<HTMLInputElement>`
+
+- SplitHandle is a native range input laid over the panes, so it also takes `name`, `disabled` and `ref`. Double-click returns it to `defaultValue`.
+- Set `--k-split-start` and `--k-split-end` on Split to the least width each pane keeps (10rem by default). Position 0 to 100 covers the space between those limits, so a saved position fits any window.
+- Give Split a height. The panes sit side by side; put one Split inside another for more than two.
+- Leave out the handle and one pane, and the other fills the space.
+- For server rendering, also set `--k-split` on Split to the starting position, so the panes don't move when the page loads.
+
 ## Menubar
 
 Horizontal command bar composed of styled buttons.
@@ -1166,8 +1228,29 @@ toast.show('File uploaded', {
 });
 ```
 
+### Work in progress
+
+`toast.show` returns an id. Show another toast with that `id` to replace the first where it stands, and use
+`duration: Infinity` to keep one until you do. `toast.hide(id)` dismisses it early.
+
+```tsx
+import {Spinner, toast} from 'kinu';
+
+async function upload(body: File) {
+  const id = toast.show('Uploading…', {icon: <Spinner size="sm" />, duration: Infinity});
+  try {
+    await fetch('/files', {method: 'POST', body});
+    toast.show('Uploaded', {id});
+  } catch {
+    toast.show('Try again in a moment.', {id, title: 'Not uploaded'});
+  }
+}
+```
+
+### Behavior
+
 The container keeps at most four toasts visible at a time, staggers entrance animations, and removes items automatically after
-the configured duration. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
+the configured duration. Hovering the toasts pauses their timers. Because the system runs entirely through DOM events, you can call `toast.show` from anywhere in your
 application without prop drilling.
 
 ### Styling

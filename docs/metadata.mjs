@@ -576,6 +576,46 @@ export default [
     ]
   },
   {
+    slug: 'split',
+    title: 'Split',
+    section: 'Components',
+    category: 'Layout',
+    order: 4,
+    folder: 'split',
+    description: 'Two panes with a divider you can drag or move with the arrow keys.',
+    usage: `<Split style={{height: '16rem'}}>
+  <aside>Files</aside>
+  <SplitHandle aria-label="Resize files" defaultValue={20} onChange={(e) => localStorage.setItem('split', e.currentTarget.value)} />
+  <main>Editor</main>
+</Split>`,
+    notes: [
+      'SplitHandle is a native range input laid over the panes, so it also takes `name`, `disabled` and `ref`. Double-click returns it to `defaultValue`.',
+      'Set `--k-split-start` and `--k-split-end` on Split to the least width each pane keeps (10rem by default). Position 0 to 100 covers the space between those limits, so a saved position fits any window.',
+      'Give Split a height. The panes sit side by side; put one Split inside another for more than two.',
+      'Leave out the handle and one pane, and the other fills the space.',
+      'For server rendering, also set `--k-split` on Split to the starting position, so the panes don\'t move when the page loads.'
+    ]
+  },
+  {
+    slug: 'swipe-item',
+    title: 'Swipe Item',
+    section: 'Components',
+    category: 'Data Display',
+    order: 3,
+    folder: 'swipe-item',
+    description: 'A row you swipe sideways to act on, by touch.',
+    usage: `<SwipeItem>
+  <Item href="/mail/1">Weekly report</Item>
+  <SwipeAction onClick={() => alert('Archived')}>Archive</SwipeAction>
+</SwipeItem>`,
+    notes: [
+      'Put the row in one element, with a SwipeAction after it, before it, or both. Let go with more than half of one in view and that button is clicked. The row slides back either way.',
+      'Actions are ordinary buttons, so Tab and screen readers reach them. If the row already has the same buttons, give the actions `tabIndex={-1}` and `aria-hidden`.',
+      'A mouse can\'t swipe, so offer the same action in the row or in a menu. A swipe is easy to make by accident, so let people undo it.',
+      'Each action is 12rem wide, or 60% of the row if that is less. Style it with `class`.'
+    ]
+  },
+  {
     slug: 'select',
     title: 'Select',
     section: 'Components',

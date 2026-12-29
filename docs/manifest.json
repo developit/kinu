@@ -261,6 +261,15 @@
     "description": "Styled `<kbd>` wrapper for keyboard shortcut glyphs."
   },
   {
+    "slug": "swipe-item",
+    "title": "Swipe Item",
+    "section": "Components",
+    "category": "Data Display",
+    "order": 3,
+    "file": "components/swipe-item.md",
+    "description": "A row you swipe sideways to act on, by touch."
+  },
+  {
     "slug": "tree",
     "title": "Tree",
     "section": "Components",
@@ -367,6 +376,15 @@
     "order": 4,
     "file": "components/select.md",
     "description": "Native select with option children."
+  },
+  {
+    "slug": "split",
+    "title": "Split",
+    "section": "Components",
+    "category": "Layout",
+    "order": 4,
+    "file": "components/split.md",
+    "description": "Two panes with a divider you can drag or move with the arrow keys."
   },
   {
     "slug": "menubar",
