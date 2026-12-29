@@ -41,7 +41,7 @@
     "test:e2e": "pnpm build && playwright test",
     "prepublishOnly": "pnpm run build",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && pnpm run docs",
     "release": "changeset publish",
     "metrics": "pnpm build && node scripts/metrics.mjs"
   },

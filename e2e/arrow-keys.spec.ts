@@ -1,0 +1,127 @@
+import {expect, type Page, test} from '@playwright/test';
+
+const open = async (page: Page) => {
+  await page.goto('#menubar-keys');
+  await page.reload();
+};
+const press = async (page: Page, ...keys: string[]) => {
+  for (const key of keys) await page.keyboard.press(key);
+};
+const bar = (page: Page, dir = 'ltr') => {
+  const nav = page.getByRole('navigation', {name: dir});
+  return {
+    top: (name: string) => nav.locator('[k="menubar-item"]', {hasText: name}),
+    item: (name: string) => nav.locator('[k="item"]', {hasText: name}),
+    menus: nav.locator(':popover-open'),
+  };
+};
+
+for (const dir of ['ltr', 'rtl'])
+  test(`menubar ${dir}: arrows move along it, skip disabled items and wrap`, async ({page}) => {
+    await open(page);
+    const {top, menus} = bar(page, dir);
+    const [forward, back] = dir === 'ltr' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
+    await top('File').focus();
+    await press(page, forward);
+    await expect(top('View')).toBeFocused();
+    await press(page, forward, forward);
+    await expect(top('File')).toBeFocused();
+    await press(page, back);
+    await expect(top('Help')).toBeFocused();
+    await expect(menus).toHaveCount(0);
+  });
+
+test('menubar: Down opens a menu, Escape closes it and returns', async ({page}) => {
+  await open(page);
+  const {top, item, menus} = bar(page);
+  await top('File').focus();
+  await press(page, 'ArrowDown');
+  await expect(item('Open')).toBeFocused();
+  await press(page, 'Escape');
+  await expect(menus).toHaveCount(0);
+  await expect(top('File')).toBeFocused();
+});
+
+test('menubar: with a menu open, arrows open the next one', async ({page}) => {
+  await open(page);
+  const {top, item, menus} = bar(page);
+  await top('File').focus();
+  // Enter leaves focus on the menu itself, rather than an item.
+  await press(page, 'Enter', 'ArrowRight');
+  await expect(item('Zoom')).toBeFocused();
+  await expect(menus).toHaveCount(1);
+  await press(page, 'ArrowLeft');
+  await expect(item('Open')).toBeFocused();
+  // Help has no menu, so it takes focus without being activated.
+  await press(page, 'ArrowLeft');
+  await expect(top('Help')).toBeFocused();
+  await expect(menus).toHaveCount(0);
+  await expect(page.locator('[k="toast"]')).toHaveCount(0);
+});
+
+test('menubar: a submenu opens and closes before the bar moves', async ({page}) => {
+  await open(page);
+  const {top, item, menus} = bar(page);
+  await top('File').focus();
+  await press(page, 'ArrowDown', 'ArrowDown', 'ArrowRight');
+  await expect(item('Copy link')).toBeFocused();
+  await press(page, 'ArrowLeft');
+  await expect(item('Share')).toBeFocused();
+  await expect(menus).toHaveCount(1);
+  await press(page, 'ArrowRight', 'ArrowRight');
+  await expect(item('Zoom')).toBeFocused();
+  await expect(menus).toHaveCount(1);
+});
+
+test('menubar: Tab leaves it in one step, in both directions', async ({page}) => {
+  await open(page);
+  const {top} = bar(page);
+  await top('File').focus();
+  await press(page, 'ArrowRight', 'Tab');
+  // The text field is its own Tab stop, and here the next one.
+  await expect(page.getByRole('navigation', {name: 'ltr'}).getByRole('textbox')).toBeFocused();
+  await press(page, 'Shift+Tab');
+  await expect(top('Help')).toBeFocused();
+  await press(page, 'Shift+Tab');
+  await expect(page.getByRole('button', {name: 'Before'})).toBeFocused();
+  // Also after a menu has opened and closed.
+  await top('View').focus();
+  await press(page, 'ArrowDown', 'Escape', 'Tab');
+  await expect(page.getByRole('navigation', {name: 'ltr'}).getByRole('textbox')).toBeFocused();
+});
+
+test('menubar: a text field in it keeps its arrow keys', async ({page}) => {
+  await open(page);
+  const input = page.getByRole('navigation', {name: 'ltr'}).getByRole('textbox');
+  await input.focus();
+  await press(page, 'End', 'ArrowLeft');
+  await expect(input).toBeFocused();
+  expect(await input.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(1);
+});
+
+test('menubar: pointing at an item without a menu does not activate it', async ({page}) => {
+  await open(page);
+  const {top} = bar(page);
+  await top('File').click();
+  await top('Help').hover();
+  await expect(page.locator('[k="toast"]')).toHaveCount(0);
+});
+
+test('navigation menu: arrows move between links, and Tab still works', async ({page, browserName}) => {
+  await open(page);
+  const nav = page.getByRole('navigation', {name: 'Main'});
+  const link = (name: string) => nav.locator('[k="navigation-menu-link"]', {hasText: name});
+  await link('Home').focus();
+  await press(page, 'ArrowRight');
+  await expect(link('Demos')).toBeFocused();
+  await press(page, 'Enter');
+  await expect(nav.locator(':popover-open')).toHaveCount(1);
+  await press(page, 'Escape');
+  await expect(link('Demos')).toBeFocused();
+  await press(page, 'ArrowRight');
+  await expect(link('Home')).toBeFocused();
+  // Safari only tabs to links when a setting is on.
+  if (browserName === 'webkit') return;
+  await press(page, 'Tab');
+  await expect(link('Demos')).toBeFocused();
+});

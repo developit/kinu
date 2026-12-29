@@ -18,9 +18,9 @@ for (const dir of ['ltr', 'rtl'])
     await page.keyboard.press(forward);
     await expect(tab('Three')).toBeFocused();
     await page.keyboard.press(forward);
-    await expect(tab('Three')).toBeFocused();
-    await page.keyboard.press(back);
     await expect(tab('One')).toBeFocused();
+    await page.keyboard.press(back);
+    await expect(tab('Three')).toBeFocused();
   });
 
 test('combobox: announces its list and the highlighted option', async ({page}) => {

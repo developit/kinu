@@ -1,4 +1,4 @@
-# Kinu 0.3.0
+# Kinu 0.4.0
 
 > Preact UI toolkit for `preact@^10.26.8 || ^11.0.0`.
 
@@ -966,6 +966,7 @@ Renders an `<a>`.
 
 - Zero runtime state; rely on CSS for active styling.
 - Ideal for top-level navigation bars.
+- Left and Right move between links, and every link is still a Tab stop.
 
 ## Alert Dialog
 
@@ -1131,7 +1132,8 @@ Renders a `<nav>`.
 
 Renders a `<button>`.
 
-- Pairs nicely with dropdowns for nested menus.
+- Put a `DropdownMenu` around an item to give it a menu.
+- Left and Right move between items, and with a menu open they open the next one. Down opens an item’s menu, and Escape closes it. The bar is one Tab stop.
 
 ## Drawer
 
