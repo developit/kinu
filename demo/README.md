@@ -26,7 +26,7 @@ npm run build
 
 ## Architecture Highlights
 
-- **Bundle size**: ~1.2KB JS + 4KB CSS for all components
+- **Bundle size**: ~6 kB JS + ~16 kB CSS (gzipped) for all components
 - **Performance**: Zero runtime overhead, direct prop forwarding
 - **Platform-native**: Uses HTML5 `<dialog>`, form validation, etc.
 - **Tree-shakeable**: Import only what you use

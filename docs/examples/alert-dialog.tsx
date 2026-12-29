@@ -6,8 +6,8 @@ export function Demo() {
       <AlertDialog.Trigger>
         <Button variant="outline">Open Alert Dialog</Button>
       </AlertDialog.Trigger>
-      <AlertDialog.Content>
-        <p style={{margin: '0 0 1rem 0'}}>Are you sure?</p>
+      <AlertDialog.Content role="alertdialog" aria-labelledby="alert-title">
+        <p id="alert-title" style={{margin: '0 0 1rem 0'}}>Are you sure?</p>
         <div
           style={{display: 'flex', gap: '0.5rem', justifyContent: 'flex-end'}}
         >

@@ -23,7 +23,7 @@ export function Demo() {
         <DropdownMenuTrigger>
           <MenubarItem>File</MenubarItem>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent aria-label="File">
           <DropdownMenuItem onClick={logText}>Open</DropdownMenuItem>
           <DropdownMenuItem onClick={logText}>Save</DropdownMenuItem>
           <DropdownMenuItem onClick={logText}>Save As...</DropdownMenuItem>
@@ -35,7 +35,7 @@ export function Demo() {
         <DropdownMenuTrigger>
           <MenubarItem>Edit</MenubarItem>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent aria-label="Edit">
           <DropdownMenuItem onClick={logText}>Cut</DropdownMenuItem>
           <DropdownMenuItem onClick={logText}>Copy</DropdownMenuItem>
           <DropdownMenuItem onClick={logText}>Paste</DropdownMenuItem>
@@ -48,7 +48,7 @@ export function Demo() {
         <DropdownMenuTrigger>
           <MenubarItem>View</MenubarItem>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent aria-label="View">
           <DropdownMenuItem onClick={logText}>Explorer</DropdownMenuItem>
           <DropdownMenuItem onClick={logText}>Search</DropdownMenuItem>
           <DropdownMenuItem onClick={logText}>Source Control</DropdownMenuItem>

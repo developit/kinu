@@ -23,7 +23,7 @@
   background: hsl(var(--k-warning));
 }
 [k="meter"]::-webkit-meter-even-less-good-value {
-  background: hsl(var(--k-destructive));
+  background: hsl(var(--k-destructive-text));
 }
 
 [k="meter"]:-moz-meter-optimum::-moz-meter-bar {
@@ -33,5 +33,5 @@
   background: hsl(var(--k-warning));
 }
 [k="meter"]:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-  background: hsl(var(--k-destructive));
+  background: hsl(var(--k-destructive-text));
 }

@@ -1,21 +1,18 @@
 import {Toggle, ToggleGroup} from 'kinu';
-import {useState} from 'preact/hooks';
 
 export function Demo() {
-  const [toggleGroup, setToggleGroup] = useState<string[]>([]);
   return (
-    <ToggleGroup
-      type="multiple"
-      value={toggleGroup}
-      onValueChange={setToggleGroup}
-    >
-      <Toggle value="bold">Bold</Toggle>
-      <Toggle value="italic">Italic</Toggle>
-      <Toggle value="underline">Underline</Toggle>
+    <ToggleGroup aria-label="Alignment">
+      <Toggle value="left" pressed>Left</Toggle>
+      <Toggle value="center">Center</Toggle>
+      <Toggle value="right">Right</Toggle>
     </ToggleGroup>
   );
 }
 
-export const code = `<ToggleGroup>...</ToggleGroup>`;
+export const code = `<ToggleGroup>
+  <Toggle value="left" pressed>Left</Toggle>
+  <Toggle value="center">Center</Toggle>
+</ToggleGroup>`;
 
 export default {Demo, code};

@@ -1,9 +1,9 @@
 import {DateInput} from 'kinu';
 
 export function Demo() {
-  return <DateInput />;
+  return <DateInput aria-label="Due date" />;
 }
 
-export const code = `<DateInput />`;
+export const code = `<DateInput aria-label="Due date" />`;
 
 export default {Demo, code};

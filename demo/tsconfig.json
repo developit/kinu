@@ -5,6 +5,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "include": ["src"],
+  "include": ["src", "../src/types", "../docs/examples"],
   "exclude": ["vite.config.ts"]
 }

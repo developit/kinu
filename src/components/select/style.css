@@ -11,14 +11,15 @@
   cursor: pointer;
   transition: border-color 150ms cubic-bezier(0.4,0,0.2,1);
   appearance: none;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="%23999"><path d="M5.8 7l4.2 4.2L14.2 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5.8 7l4.2 4.2L14.2 7" stroke="%23808080" stroke-width="2" fill="none" stroke-linecap="round" /></svg>');
   background-repeat: no-repeat;
   background-size: 1.6em;
   background-position: right 0.5rem center;
 }
 
 [k="select"]:focus-visible {
-  outline: none;
+  /* Shown by forced colors, which drops the box-shadow. */
+  outline-color: transparent;
   border-color: var(--k-focus-border);
   box-shadow: var(--k-focus-ring);
 }
@@ -87,8 +88,12 @@
     cursor: pointer;
   }
 
+  [k="select"] option:focus-visible {
+    outline: 2px solid hsl(var(--k-ring));
+    outline-offset: -2px;
+  }
+
   [k="select"] option:is(:hover, :focus-visible) {
-    outline: none;
     background-color: hsl(var(--k-accent));
     color: hsl(var(--k-accent-foreground));
   }
@@ -215,5 +220,13 @@
   [k="select"]:open::picker(select) {
     opacity: 0;
     transform: scale(0.94);
+  }
+}
+
+[k="select"]:is(:user-invalid, [invalid]) {
+  border-color: hsl(var(--k-destructive-text));
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px hsl(var(--k-destructive-text));
   }
 }

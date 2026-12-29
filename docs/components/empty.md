@@ -13,11 +13,11 @@ import {Empty} from 'kinu';
 </Empty>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Empty | Empty state placeholder | `<div k="empty">` |
+### Empty
+
+Renders a `<div>`.
 
 ## Notes
 
@@ -26,4 +26,4 @@ import {Empty} from 'kinu';
 
 ---
 
-_Source: `src/components/empty/index.tsx`
+_Source: `src/components/empty/index.tsx`_

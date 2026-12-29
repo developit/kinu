@@ -1,13 +1,7 @@
-import {createSimpleComponent} from '../../lib/create-simple-component';
-import type {ButtonOwnProps} from './types';
+import type {ButtonProps} from './types';
 import './style.css';
 
-export const Button = createSimpleComponent<'button' | 'a', ButtonOwnProps>(
-  'button',
-  (props) => (props.href ? 'a' : 'button'),
-  {
-    get type() {
-      return this.href ? undefined : 'button';
-    },
-  },
-);
+export const Button = (props: ButtonProps) => {
+  const Tag = (props.href ? 'a' : 'button') as 'button';
+  return <Tag type={props.href ? undefined : 'button'} {...(props as object)} k="button" />;
+};

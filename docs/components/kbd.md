@@ -10,11 +10,11 @@ import {Kbd} from 'kinu';
 <Kbd>⌘K</Kbd>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Kbd | Keyboard key | `<kbd k="kbd">` |
+### Kbd
+
+Renders a `<kbd>`.
 
 ## Notes
 
@@ -24,4 +24,4 @@ import {Kbd} from 'kinu';
 
 ---
 
-_Source: `src/components/kbd/index.tsx`
+_Source: `src/components/kbd/index.tsx`_

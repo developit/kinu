@@ -37,7 +37,7 @@ export interface ButtonOwnProps extends BaseProps {
   size?: ButtonSize | null;
 
   /**
-   * Shows a pending state and disables interactions.
+   * Shows pending styling and blocks pointer clicks. Add disabled to prevent keyboard activation.
    */
   loading?: boolean | null;
 

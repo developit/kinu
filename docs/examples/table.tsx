@@ -25,7 +25,12 @@ export function Demo() {
         </tbody>
       </Table>
 
-      <div style={{maxHeight: '12rem', overflow: 'auto'}}>
+      <div
+        role="region"
+        aria-label="Users"
+        tabIndex={0}
+        style={{maxHeight: '12rem', overflow: 'auto'}}
+      >
         <Table sticky>
           <thead>
             <tr>
@@ -51,7 +56,7 @@ export function Demo() {
 
 export const code = `<Table>...</Table>
 
-<div style={{maxHeight: '12rem', overflow: 'auto'}}>
+<div role="region" aria-label="Users" tabIndex={0} style={{maxHeight: '12rem', overflow: 'auto'}}>
   <Table sticky>
     <thead>...</thead>
     <tbody>...</tbody>

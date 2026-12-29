@@ -51,23 +51,26 @@
 
   /* Muted colors */
   --k-muted: 210 40% 96%;
-  --k-muted-foreground: 215.4 16.3% 46.9%;
+  --k-muted-foreground: 215.4 16.3% 45%;
 
   /* Accent colors */
   --k-accent: 210 40% 95%;
   --k-accent-foreground: 222.2 84% 4.9%;
 
   /* Destructive colors */
-  --k-destructive: 0 84.2% 60.2%;
+  --k-destructive: 0 84.2% 46.7%;
   --k-destructive-foreground: 210 40% 98%;
-  --k-destructive-hover: 0 84.2% 50.2%;
+  --k-destructive-hover: 0 84.2% 40%;
+  /* For text, borders and marks on the page, where a fill meant to go under
+   * light text is too dark to see in dark mode. */
+  --k-destructive-text: var(--k-destructive);
 
   /* Semantic status colors (shared by alert, status, meter) */
   --k-success: 142 71% 45%;
-  --k-success-foreground: 0 0% 100%;
+  --k-success-foreground: 222.2 84% 4.9%;
   --k-warning: 38 92% 50%;
-  --k-warning-foreground: 0 0% 100%;
-  --k-info: 217 91% 60%;
+  --k-warning-foreground: 222.2 84% 4.9%;
+  --k-info: 217 91% 53.5%;
   --k-info-foreground: 0 0% 100%;
 
   /* Border and input */
@@ -112,14 +115,12 @@
   --k-radius-3: var(--k-corner-radius);
   --k-radius-4: calc(var(--k-corner-radius) + 4px);
 
-  /* Focus appearance — used by input, textarea, select, switch, radio,
-     otp, toggle, color-input (and the input-group wrapper):
+  /* Focus appearance. Text fields (input, textarea, select, combobox, otp,
+     color-input and the input-group wrapper) hug their border with:
        --k-focus-ring     box-shadow on :focus-visible
        --k-focus-border   border-color on :focus-visible
-     Themes override these to restyle every input-like component at
-     once. Components with intentionally bespoke focus styles
-     (button, slider thumb, tab, chip, tree, listbox) keep their own
-     rules.
+     Everything else gets the offset --k-ring outline in base.css, whose gap
+     keeps it visible around controls filled with the same colour.
      --k-focus-border defaults to the same colour as the resting
      border (`--k-input`), so kinu base shows no border colour change
      on focus — only themes that want it (like claw) opt in. */
@@ -344,6 +345,7 @@
     --k-destructive: 0 62.8% 30.6%;
     --k-destructive-foreground: 210 40% 98%;
     --k-destructive-hover: 0 62.8% 40%;
+    --k-destructive-text: 0 84.2% 66%;
 
     /* Border and input */
     --k-border: 217.2 32.6% 17.5%;
@@ -387,6 +389,7 @@
   --k-destructive: 0 62.8% 30.6%;
   --k-destructive-foreground: 210 40% 98%;
   --k-destructive-hover: 0 62.8% 40%;
+  --k-destructive-text: 0 84.2% 66%;
 
   /* Border and input */
   --k-border: 217.2 32.6% 17.5%;

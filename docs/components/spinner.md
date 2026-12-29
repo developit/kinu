@@ -7,28 +7,28 @@ Inline loading indicator for compact pending states.
 ```tsx
 import {Spinner} from 'kinu';
 
-<Spinner aria-label="Loading" />
+<Spinner role="img" aria-label="Loading" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Spinner | Loading animation | `<span k="spinner">` |
+### Spinner
 
-## Props
+Renders a `<span>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | `SpinnerSize` | — | Size preset for the spinner. |
-| type | `SpinnerType` | — | Visual style preset for the spinner. |
-| variant | `SpinnerVariant` | — | Optional semantic color override. Defaults to inherited text color. |
+| `size?` | `'sm' \| 'lg'` | — | Size preset for the spinner. |
+| `type?` | `'turn' \| 'concentric' \| 'ripple' \| 'light' \| 'radar' \| 'bubble' \| 'fold' \| 'circle' \| 'dots'` | — | Visual style preset for the spinner. |
+| `variant?` | `'primary' \| 'secondary' \| 'destructive'` | — | Optional semantic color override. Defaults to inherited text color. |
 
 ## Notes
 
-- Wraps a <span> and animates purely in CSS.
+- Wraps a `<span>` and animates purely in CSS.
+- Give it `role="img"` and an `aria-label`, or `aria-hidden` beside text that already says it.
+- Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.
 - Supports size="sm" and size="lg" attributes for dense or prominent loading states.
 
 ---
 
-_Source: `src/components/spinner/index.tsx`
+_Source: `src/components/spinner/index.tsx`_

@@ -7,7 +7,7 @@ import {
 
 export function Demo() {
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label="Breadcrumb">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#">Home</BreadcrumbLink>
@@ -15,7 +15,7 @@ export function Demo() {
         <BreadcrumbItem>
           <BreadcrumbLink href="#">Docs</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbItem>Current</BreadcrumbItem>
+        <BreadcrumbItem aria-current="page">Current</BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
   );

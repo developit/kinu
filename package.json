@@ -31,15 +31,19 @@
   "scripts": {
     "build": "vite build && tsc --noEmit false --outDir dist",
     "build:demo": "cd demo && pnpm build",
-    "lint": "tsc && biome lint",
+    "docs": "node scripts/generate-docs.mjs",
+    "docs:check": "node scripts/generate-docs.mjs --check",
+    "lint": "tsc && tsc -p demo && biome lint",
     "dev": "vite build --watch",
     "bench:size": "node benchmarks/size/run.mjs",
     "build:size": "pnpm build && pnpm bench:size",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
+    "test:e2e": "pnpm build && playwright test",
     "prepublishOnly": "pnpm run build",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "metrics": "pnpm build && node scripts/metrics.mjs"
   },
   "peerDependencies": {
     "preact": "^10.26.8 || ^11.0.0"
@@ -47,8 +51,10 @@
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
     "@changesets/cli": "^2.29.8",
+    "@playwright/test": "1.63.0",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.15.30",
+    "axe-core": "^4.14.1",
     "jsdom": "^30.0.1",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",

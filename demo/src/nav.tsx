@@ -25,7 +25,7 @@ export function Nav({
     <NavigationMenu class={className ?? 'home-nav'}>
       {left}
       {brand && (
-        <a class="home-nav-brand" href="/" aria-label="Kinu home">
+        <a class="home-nav-brand" href="/">
           <KinuLogo size={20} />
         </a>
       )}
@@ -47,16 +47,16 @@ export function Nav({
               <NavigationMenuLink href="#">Demos</NavigationMenuLink>
             </DropdownMenuTrigger>
             <DropdownMenuContent to="left">
-              <DropdownMenuItem as="a" href="/linear">
+              <DropdownMenuItem href="/linear">
                 Linear Demo
               </DropdownMenuItem>
-              <DropdownMenuItem as="a" href="/chat">
+              <DropdownMenuItem href="/chat">
                 Chat Demo
               </DropdownMenuItem>
-              <DropdownMenuItem as="a" href="/player">
+              <DropdownMenuItem href="/player">
                 Music Demo
               </DropdownMenuItem>
-              <DropdownMenuItem as="a" href="/dashboard">
+              <DropdownMenuItem href="/dashboard">
                 Dashboard Demo
               </DropdownMenuItem>
             </DropdownMenuContent>

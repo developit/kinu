@@ -17,29 +17,39 @@ import {Tree} from 'kinu';
 </Tree>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Tree | Tree view | — |
-| Tree.Group | Tree branch | `<details k="tree-item">` |
-| Tree.GroupLabel | Branch label | `<summary k="tree-label">` |
-| Tree.GroupItems | Branch items | `<div k="tree-group">` |
-| Tree.Item | Tree leaf | `<button k="tree-leaf">` |
+### Tree
 
-## Props
-
-### Tree.GroupProps
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| open | `boolean` | — | Controls the open state of the tree group. |
+| `virtual?` | `boolean` | — | Render nodes on demand via CSS content-visibility — keeps very large trees fast without a virtualization library, while nodes stay in the DOM for find-in-page and assistive tech. |
 
-### Tree.ItemProps
+### Tree.Group
+
+Renders a `<details>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| disabled | `boolean` | — | Disable tree item interactions. |
+| `open?` | `boolean` | — | Controls the open state of the tree group. |
+
+### Tree.GroupLabel
+
+Renders a `<summary>`.
+
+### Tree.GroupItems
+
+Renders a `<div>`.
+
+### Tree.Item
+
+Renders a `<button>`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled?` | `boolean` | — | Disable tree item interactions. |
 
 ## Notes
 
@@ -49,4 +59,4 @@ import {Tree} from 'kinu';
 
 ---
 
-_Source: `src/components/tree/index.tsx`
+_Source: `src/components/tree/index.tsx`_

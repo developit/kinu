@@ -7,23 +7,21 @@ Styled date field that opens the native date picker.
 ```tsx
 import {DateInput} from 'kinu';
 
-<DateInput />
+<DateInput aria-label="Date" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| DateInput | Date input | `<input k="date-input">` |
+### DateInput
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `string \| number \| readonly string[] \| undefined` | — | Current date value. |
-| onChange | `(event: Event) => void` | — | Change handler for date input. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
+| `value?` | `native input.value` | — | Current date value. |
+| `onChange?` | `native input.onChange` | — | Change handler for date input. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
 
 ## Notes
 
@@ -31,4 +29,4 @@ import {DateInput} from 'kinu';
 
 ---
 
-_Source: `src/components/date-input/index.tsx`
+_Source: `src/components/date-input/index.tsx`_

@@ -68,12 +68,18 @@ export default [
     category: 'Actions',
     order: 4,
     folder: 'alert-dialog',
-    description: 'Alias of Dialog with alert-focused styling defaults.',
-    usage: `<AlertDialog>\n  <AlertDialog.Trigger>Delete</AlertDialog.Trigger>\n  <AlertDialog.Content>Confirm action</AlertDialog.Content>\n</AlertDialog>`,
+    description: 'Alias of Dialog for urgent decisions. Provides context without rendering an element. Supply accessible alert semantics on Dialog.Content.',
+    usage: `<AlertDialog>
+  <Dialog.Trigger><Button>Reset</Button></Dialog.Trigger>
+  <Dialog.Content role="alertdialog" aria-label="Reset settings?" aria-describedby="warning">
+    <p id="warning">Unsaved settings will be lost.</p>
+    <Dialog.Close><Button>Cancel</Button></Dialog.Close>
+    <Button variant="destructive" onClick={() => location.reload()}>Reset</Button>
+  </Dialog.Content>
+</AlertDialog>`,
     notes: [
-      'Builds on Dialog, so Trigger, Content and Close work the same way.',
-      'Unlike Dialog, an alert does not close on an outside click — dismissing it takes an explicit choice. Escape still closes it. Set `closedby="any"` on AlertDialog.Content to opt back into light dismiss.',
-      'Use when you want dialog markup that communicates a destructive decision.'
+      'Use Dialog.Trigger, Dialog.Content and Dialog.Close inside AlertDialog. The AlertDialog type only exposes the root.',
+      'Unlike Dialog, an alert does not close on an outside click. Escape still closes it. Set `closedby="any"` on its content to allow it.'
     ]
   },
   {
@@ -120,9 +126,10 @@ export default [
     order: 0,
     folder: 'chip',
     description: 'Badge-like label with an optional inline action button.',
-    usage: '<Chip>Tag<Chip.Button onClick={remove}>×</Chip.Button></Chip>',
+    usage: `<Chip>Preact<Chip.Button aria-label="Copy tag" onClick={() => navigator.clipboard.writeText("Preact")}>⧉</Chip.Button></Chip>`,
     notes: [
-      'Chip.Button fires standard click events with no custom event wiring.',
+      'Buttons can\'t nest, so give a chip either `onClick` or a `Chip.Button`, not both.',
+      'Chip.Button is a real `<button>`; give it an `aria-label` that names what it acts on.',
       'Use the selected attribute to mark a chip as active.',
       'Chip.Button automatically spans the full height and hugs the rounded edge.'
     ]
@@ -151,9 +158,9 @@ export default [
     description: 'Generic selectable item for lists, menus, comboboxes, and more.',
     usage: '<Item selected>Inbox</Item>',
     notes: [
-      'Renders as `<button>` by default, or `<a>` when href is provided.',
+      'Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.',
       'The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.',
-      'Also available as `.Item` on parent components (e.g. `DropdownMenu.Item`).',
+      'Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.',
       '`<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.'
     ]
   },
@@ -165,10 +172,10 @@ export default [
     order: 0,
     folder: 'button',
     description:
-      'Button component that forwards props to `<button>` or `<a>` when href is provided.',
+      'Use for actions or pass `href` for navigation.',
     usage: '<Button variant="outline">Action</Button>',
     notes: [
-      'Use the loading attribute to reflect pending state without extra handlers.',
+      'Buttons default to type="button". Set type="submit" for form submission. Pair loading with disabled to prevent keyboard activation too.',
       'Supports size attributes (sm, md, lg, icon) controlled purely with CSS.'
     ]
   },
@@ -181,7 +188,7 @@ export default [
     folder: 'card',
     description: 'Surface container with padding, border, and typography defaults.',
     usage: `<Card>\n  <h3>Title</h3>\n  <p>Content</p>\n</Card>`,
-    notes: ['Wraps a `<div>` and exposes padding/variant control via attributes.']
+    notes: ['Wraps a `<div>` and exposes padding control via attributes.']
   },
   {
     slug: 'carousel',
@@ -191,10 +198,11 @@ export default [
     order: 6,
     folder: 'carousel',
     description: 'Scroll snapping carousel with previous/next helpers.',
-    usage: `<Carousel>\n  <CarouselContent>\n    <CarouselItem>Slide</CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>`,
+    usage: `<Carousel>\n  <CarouselContent>\n    <CarouselItem>Slide</CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious>Previous</CarouselPrevious>\n  <CarouselNext>Next</CarouselNext>\n</Carousel>`,
     notes: [
       'Leverages CSS scroll snap for buttery momentum.',
       'Content remains fully declarative.',
+      'Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.',
       'Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.'
     ]
   },
@@ -209,7 +217,7 @@ export default [
     usage: '<Checkbox checked aria-label="Accept" />',
     notes: [
       'Wraps `<input type="checkbox">` so forms just work.',
-      'Supports data-state="indeterminate" styling for tri-state usage.'
+      'For a mixed checkbox, set the indeterminate property on the input and supply your own mixed-state styling.'
     ]
   },
   {
@@ -220,10 +228,9 @@ export default [
     order: 2,
     folder: 'collapsible',
     description: 'Minimal hide/show container built on `<details>` without default markers.',
-    usage: '<Collapsible open summary="Trigger">Hidden content</Collapsible>',
+    usage: `<Collapsible open>Extra details</Collapsible>`,
     notes: [
-      'Expose the open attribute for controlled usage.',
-      'Great for FAQs when you want custom trigger markup.'
+      'Renders a details element with an empty summary inserted on mount. Supply open from your app. Use Accordion for a visible summary.'
     ]
   },
   {
@@ -233,11 +240,18 @@ export default [
     category: 'Data Input',
     order: 7,
     folder: 'combobox',
-    description: 'Autocomplete input with trigger, list, and option primitives.',
-    usage: `<Combobox>\n  <ComboboxInput placeholder="Search" />\n  <ComboboxList>\n    <ComboboxOption>One</ComboboxOption>\n  </ComboboxList>\n</Combobox>`,
+    description: 'Text suggestions filtered as you type. Read Combobox.Input onInput.',
+    usage: `<Combobox>
+  <Combobox.Input aria-label="City" name="city" placeholder="Find a city" />
+  <Combobox.List>
+    <Item>Hamilton</Item>
+    <Item>Toronto</Item>
+  </Combobox.List>
+</Combobox>`,
     notes: [
-      'Uses command/commandFor attributes for disclosure logic.',
-      'Keep option counts manageable for usability.'
+      'Focus opens the list. Typing filters items. Selecting an item copies its value or text into the input and dispatches a bubbling input event.',
+      'Read e.currentTarget.value in onInput on Combobox.Input. Use Select when arbitrary text is invalid.',
+      'Announces its options to screen readers as a combobox with a listbox. Label both with aria-label.'
     ]
   },
   {
@@ -248,7 +262,10 @@ export default [
     order: 7,
     folder: 'listbox',
     description: 'Non-modal filterable list for inline search and selection.',
-    usage: `<Listbox>\n  <ListboxInput placeholder="Filter..." />\n  <ListboxList>\n    <ListboxOption>Apple</ListboxOption>\n  </ListboxList>\n</Listbox>`,
+    usage: `<Listbox>
+  <Listbox.Input aria-label="Filter fruit" />
+  <Listbox.List><Item>Apple</Item><Item>Pear</Item></Listbox.List>
+</Listbox>`,
     notes: [
       'Selection is developer-controlled via the selected attribute on options.',
       'Shares filtering logic with Combobox via the filterItems utility.',
@@ -264,11 +281,13 @@ export default [
     order: 7,
     folder: 'context-menu',
     description: 'Right-click context menu powered by the native dialog element.',
-    usage: `<ContextMenu>\n  <ContextMenuTrigger>Right click this area</ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuItem>Copy</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>`,
+    usage: `<ContextMenu>
+  <ContextMenuTrigger><Button>Right click here</Button></ContextMenuTrigger>
+  <ContextMenuContent><Item>Copy</Item></ContextMenuContent>
+</ContextMenu>`,
     notes: [
-      'Installs the commands polyfill when rendered.',
-      'Menu content is focus-trapped via `<dialog>`.',
-      'Set `mobile="drawer"` on `ContextMenuContent` to render as a bottom-sheet on narrow viewports (≤640px).',
+      'The trigger decorates its child. Make actions available to keyboard users through a visible menu too.',
+      'Set mobile="drawer" on ContextMenuContent for a bottom sheet on small screens.',
       'On phones (≤640px) the menu opens over what was tapped, with large rows. An explicit `data-kinu-density` still controls row density.',
       'For a submenu, nest a `DropdownMenu` and use an `Item` as its trigger. It opens beside the item on desktop and over it on phones, where the content\'s `aria-label` becomes a title row that goes back. Picking an item closes every level.',
       'An item with `aria-checked="true"` gets a checkmark, and a `<small>` inside an item becomes a second line.'
@@ -282,7 +301,7 @@ export default [
     order: 8,
     folder: 'file-input',
     description: 'Native file input with a styled button for selecting local files.',
-    usage: '<FileInput accept="image/*" />',
+    usage: '<FileInput aria-label="Photo" accept="image/*" />',
     notes: [
       'Sets type="file" for you and forwards all native input props.',
       'Use the accept prop to restrict selectable file types.',
@@ -297,7 +316,7 @@ export default [
     order: 7,
     folder: 'color-input',
     description: 'Styled color swatch input that opens the native OS color picker.',
-    usage: '<ColorInput />',
+    usage: '<ColorInput aria-label="Color" />',
     notes: [
       'Sets type="color" for you and forwards all native input props.',
       'Pairs naturally with `Input` inside an `InputGroup` to show an editable hex value alongside the swatch.',
@@ -311,7 +330,7 @@ export default [
     order: 8,
     folder: 'date-input',
     description: 'Styled date field that opens the native date picker.',
-    usage: '<DateInput />',
+    usage: '<DateInput aria-label="Date" />',
     notes: [
       'Sets type="date" for you and forwards all native input props.'
     ]
@@ -324,7 +343,7 @@ export default [
     order: 9,
     folder: 'time-input',
     description: 'Styled time input that shares the same foundation as Date Input.',
-    usage: '<TimeInput />',
+    usage: '<TimeInput aria-label="Time" />',
     notes: [
       'Sets type="time" for you and forwards all native input props.',
       'Use the step prop to constrain selectable intervals, e.g. step={1800} for 30-minute increments.',
@@ -338,11 +357,20 @@ export default [
     order: 3,
     folder: 'dialog',
     description: 'Composable modal built on the native `<dialog>` element.',
-    usage: `<Dialog>\n  <DialogTrigger><Button>Open</Button></DialogTrigger>\n  <DialogContent>Modal body</DialogContent>\n  <DialogClose><Button>Close</Button></DialogClose>\n</Dialog>`,
+    usage: `<Dialog>
+  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
+  <Dialog.Content aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete this project?</h2>
+    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <form method="dialog">
+      <Button type="submit" variant="destructive" value="delete">Delete</Button>
+    </form>
+  </Dialog.Content>
+</Dialog>`,
     notes: [
-      'Relies on command attributes instead of portal gymnastics.',
-      'Dialog.Content forwards all native `<dialog>` props.',
-      'For controlled state, pass `open` to `Dialog.Content` and wire `onClose` — the native `open` attribute is promoted to a modal by a small internal hook, and the browser\'s `close` event drives the state-sync callback.'
+      'Use Dialog.Trigger to open the modal. Dialog itself supplies the shared ID and renders no element.',
+      'Put native dialog props such as onClose on Dialog.Content. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.',
+      'For programmatic control on Preact 11, put a ref on Dialog.Content and call showModal() or close(). The native open attribute alone does not guarantee modality.'
     ]
   },
   {
@@ -353,7 +381,13 @@ export default [
     order: 5,
     folder: 'drawer',
     description: 'Bottom sheet style overlay with trigger and close helpers.',
-    usage: `<Drawer>\n  <DrawerTrigger><Button>Open</Button></DrawerTrigger>\n  <DrawerContent>Content</DrawerContent>\n  <DrawerClose><Button>Close</Button></DrawerClose>\n</Drawer>`,
+    usage: `<Drawer>
+  <DrawerTrigger><Button>Details</Button></DrawerTrigger>
+  <DrawerContent aria-label="Details">
+    <p>More information</p>
+    <DrawerClose><Button>Close</Button></DrawerClose>
+  </DrawerContent>
+</Drawer>`,
     notes: [
       'Positions content with CSS variables so you can change direction.',
       'Attach Drawer.Close to any element that should dismiss.',
@@ -370,7 +404,13 @@ export default [
     order: 6,
     folder: 'dropdown-menu',
     description: 'Command-driven dropdown built on top of `<dialog>`.',
-    usage: `<DropdownMenu>\n  <DropdownMenuTrigger><Button>Open</Button></DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Item</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`,
+    usage: `<DropdownMenu>
+  <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <Item href="/settings">Settings</Item>
+    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+  </DropdownMenuContent>
+</DropdownMenu>`,
     notes: [
       'Menu items render as `<button>` elements by default.',
       'Automatically closes when an item dispatches the close command.',
@@ -387,8 +427,8 @@ export default [
     category: 'Data Input',
     order: 1,
     folder: 'input',
-    description: 'Text input with size, tone, and invalid states handled in CSS.',
-    usage: '<Input placeholder="Email" type="email" />',
+    description: 'Text input with size and invalid states handled in CSS.',
+    usage: '<Input aria-label="Email" placeholder="Email" type="email" />',
     notes: [
       'Wraps the native `<input>` element so forms behave as expected.',
       'Supports size="sm" and size="lg" for compact or spacious layouts.'
@@ -403,7 +443,7 @@ export default [
     folder: 'input-group',
     description: 'Compact fieldset wrapper for joined controls like input and button rows.',
     usage: `<InputGroup>
-  <Input placeholder="Search" />
+  <Input aria-label="Search" placeholder="Search" />
   <Button variant="outline">Go</Button>
 </InputGroup>`,
     notes: [
@@ -457,7 +497,7 @@ export default [
     category: 'Navigation',
     order: 5,
     folder: 'pagination',
-    description: 'Semantic pagination list with previous/next helpers.',
+    description: 'Page navigation using button controls.',
     usage: `<Pagination>\n  <PaginationList>\n    <PaginationItem><PaginationLink aria-current="page">1</PaginationLink></PaginationItem>\n  </PaginationList>\n</Pagination>`,
     notes: [
       'Renders `<nav>` and list markup for accessibility.',
@@ -472,11 +512,16 @@ export default [
     order: 2,
     folder: 'popover',
     description: 'Lightweight popover using native dialog with trigger/content primitives.',
-    usage: `<Popover>\n  <PopoverTrigger><Button>Open</Button></PopoverTrigger>\n  <PopoverContent>Content</PopoverContent>\n  <PopoverClose><Button>Close</Button></PopoverClose>\n</Popover>`,
+    usage: `<Popover>
+  <PopoverTrigger><Button>Details</Button></PopoverTrigger>
+  <PopoverContent aria-label="Details">
+    <p>More information</p>
+    <PopoverClose><Button>Close</Button></PopoverClose>
+  </PopoverContent>
+</Popover>`,
     notes: [
-      'Control placement with the placement attribute on PopoverContent.',
+      'Use PopoverTrigger and PopoverContent as named imports.',
       'Set `mobile="drawer"` on PopoverContent to render as a bottom-sheet drawer on small screens (≤640px). It takes `--k-drawer-height` for a detent and `--k-theme-color` for the browser chrome at full height, same as Drawer.',
-      'Stays declarative thanks to the commands polyfill.',
       'For a hover card, add `interest`: `<Popover interest><PopoverTrigger><a href="/u/ada">@ada</a></PopoverTrigger><PopoverContent>…</PopoverContent></Popover>`. The trigger gets `interestfor` instead of a click command, so hover, keyboard focus or a touch long-press opens the content and leaving dismisses it. The trigger must be a link or a button. Content renders as `<div popover="hint">`, not a `<dialog>`, so it never takes focus. Interest Invokers ship in Chromium 142+; elsewhere CSS alone reveals the content on `:hover` / `:focus-within` (no touch long-press, and it is not in the top layer).'
     ]
   },
@@ -488,10 +533,10 @@ export default [
     order: 3,
     folder: 'progress',
     description: 'Styled progress meter with determinate and indeterminate states.',
-    usage: '<Progress value={60} max={100} />',
+    usage: '<Progress aria-label="Upload" value={60} max={100} />',
     notes: [
       'Wraps the native `<progress>` element for semantics.',
-      'Use the data-state attribute for indeterminate styling.'
+      'Omit value for an indeterminate progress bar.'
     ]
   },
   {
@@ -502,7 +547,7 @@ export default [
     order: 3,
     folder: 'progress-ring',
     description: 'Circular progress indicator rendered entirely in CSS via conic-gradient and a radial mask.',
-    usage: '<ProgressRing value={60} max={100} />',
+    usage: '<ProgressRing aria-label="Download" value={60} max={100} />',
     notes: [
       'Pure CSS: uses typed `attr()` to read `value`/`max` directly from the DOM (Chrome 133+, Safari 18.4+, Firefox 140+).',
       'Omit `value` (or pass `undefined`) to render an indeterminate spinning ring, matching native `<progress>` semantics.',
@@ -517,7 +562,7 @@ export default [
     order: 3,
     folder: 'radio-group',
     description: 'Container that styles a set of native radio inputs.',
-    usage: `<RadioGroup>\n  <Radio name="plan" value="basic" />\n  <Radio name="plan" value="pro" />\n</RadioGroup>`,
+    usage: `<RadioGroup>\n  <label><Radio name="plan" value="basic" /> Basic</label>\n  <label><Radio name="plan" value="pro" /> Pro</label>\n</RadioGroup>`,
     notes: [
       'Radio renders an `<input type="radio">` so browser form behavior stays intact.',
       'Use the native name/value model or controlled props to manage selection.'
@@ -544,11 +589,12 @@ export default [
     category: 'Layout',
     order: 3,
     folder: 'scroll-area',
-    description: 'Overflow wrapper with custom scrollbars and shadow indicators.',
+    description: 'Vertically scrolling container.',
     usage: `<ScrollArea style={{height: '200px'}}><div>Long content</div></ScrollArea>`,
     notes: [
-      'Applies scroll shadows using CSS masks.',
-      'Forwards native overflow attributes for flexibility.'
+      'Set a height or max-height to constrain the scroll area.',
+      'If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.',
+      'Use CSS to customize overflow.'
     ]
   },
   {
@@ -558,10 +604,10 @@ export default [
     category: 'Data Input',
     order: 4,
     folder: 'select',
-    description: 'Styled native `<select>` element with size variants.',
-    usage: `<Select>\n  <option>One</option>\n</Select>`,
+    description: 'Native select with option children.',
+    usage: `<Select aria-label="Quantity">\n  <option>One</option>\n</Select>`,
     notes: [
-      'Leverages the platform picker on touch devices; where `appearance: base-select` is supported, kinu themes the picker itself and renders it as a bottom sheet on screens ≤640px.',
+      'Leverages the platform picker on touch devices; where `appearance: base-select` is supported, Kinu themes the picker, opens it with the selected option over the control and uses large rows on phones.',
       'Supports native multiple and size attributes.'
     ]
   },
@@ -572,11 +618,10 @@ export default [
     category: 'Layout',
     order: 5,
     folder: 'separator',
-    description: 'Semantic horizontal or vertical divider.',
+    description: 'Horizontal divider.',
     usage: '<Separator />',
     notes: [
-      'Rendered as a `<div>` so you can set orientation via attribute.',
-      'Use decorative when the separator is purely visual.'
+      'Use role="separator" for a meaningful boundary or aria-hidden="true" for decoration.'
     ]
   },
   {
@@ -586,13 +631,19 @@ export default [
     category: 'Actions',
     order: 9,
     folder: 'sheet',
-    description: 'Side or bottom sheet overlay with directional variants.',
-    usage: `<Sheet>\n  <SheetTrigger><Button>Open</Button></SheetTrigger>\n  <SheetContent side="right">Panel</SheetContent>\n  <SheetClose><Button>Close</Button></SheetClose>\n</Sheet>`,
+    description: 'Right-side overlay panel.',
+    usage: `<Sheet>
+  <SheetTrigger><Button>Details</Button></SheetTrigger>
+  <SheetContent aria-label="Details">
+    <p>More information</p>
+    <SheetClose><Button>Close</Button></SheetClose>
+  </SheetContent>
+</Sheet>`,
     notes: [
-      'Control the slide direction with the side attribute on SheetContent.',
+      'Sheet opens from the right. Use Drawer for a bottom panel.',
       'SheetClose attaches the close command to any child element.',
       'On touch devices the sheet is swipeable — swipe it back toward the edge it came from to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.',
-      'SheetContent wraps your children in a `[k="sheet-panel"]` element: the dialog is the swipe scroller and the panel is the surface, which keeps content in normal block flow at every breakpoint. Style through the panel if you target direct children (`[k="sheet-content"] > …`); descendant selectors are unaffected.'
+      'SheetContent wraps its children in a panel inside the scrollable dialog. Use descendant selectors when styling the contents.'
     ]
   },
   {
@@ -603,10 +654,13 @@ export default [
     order: 6,
     folder: 'sidebar',
     description: 'Responsive sidebar dialog that collapses on mobile.',
-    usage: `<Sidebar id="app-sidebar">\n  <nav>...</nav>\n</Sidebar>\n<SidebarTrigger commandFor="app-sidebar">Toggle</SidebarTrigger>`,
+    usage: `<>
+  <SidebarTrigger commandFor="app-sidebar">Toggle</SidebarTrigger>
+  <Sidebar id="app-sidebar"><nav><a href="/">Home</a></nav></Sidebar>
+</>`,
     notes: [
       'Renders a `<dialog>` so it can slide in as a modal on small screens.',
-      'SidebarTrigger toggles the hidden/open state with the command attribute.',
+      'Match SidebarTrigger commandFor to the Sidebar id.',
       'In its mobile modal mode on touch devices the sidebar is swipeable — swipe left to dismiss. The gesture is native CSS scroll-snapping, so momentum and snap-back come from the browser.',
       'Lays out as a grid, so direct children stack as rows. In the swipe mode the last child fills the remaining height and scrolls, which suits a fixed header followed by scrolling navigation.'
     ]
@@ -619,9 +673,11 @@ export default [
     order: 2,
     folder: 'spinner',
     description: 'Inline loading indicator for compact pending states.',
-    usage: '<Spinner aria-label="Loading" />',
+    usage: '<Spinner role="img" aria-label="Loading" />',
     notes: [
-      'Wraps a <span> and animates purely in CSS.',
+      'Wraps a `<span>` and animates purely in CSS.',
+      'Give it `role="img"` and an `aria-label`, or `aria-hidden` beside text that already says it.',
+      'Keeps turning under `prefers-reduced-motion`, since a stopped spinner reads as a hang.',
       'Supports size="sm" and size="lg" attributes for dense or prominent loading states.'
     ]
   },
@@ -636,7 +692,7 @@ export default [
     usage: '<Skeleton style={{height: "1.5rem"}} />',
     notes: [
       'Wraps a `<div>` so you can size it however you want.',
-      'Use data-rounded to switch to pill skeletons.'
+      'Set borderRadius in style for a pill shape.'
     ]
   },
   {
@@ -647,10 +703,10 @@ export default [
     order: 5,
     folder: 'slider',
     description: 'Range input with CSS-driven track and thumb styling.',
-    usage: '<Slider min={0} max={100} value={50} />',
+    usage: '<Slider aria-label="Volume" min={0} max={100} value={50} />',
     notes: [
       'Wraps `<input type="range">` for seamless form integration.',
-      'Supports data-orientation for vertical sliders.'
+      'Read the number via event.currentTarget.valueAsNumber.'
     ]
   },
   {
@@ -661,7 +717,7 @@ export default [
     order: 6,
     folder: 'switch',
     description: 'Accessible toggle switch built from a checkbox input.',
-    usage: '<Switch checked />',
+    usage: '<Switch aria-label="Notifications" />',
     notes: [
       'It is just a checkbox under the hood so forms stay in sync.',
       'Use aria-label or pair with `<Label>` for accessible naming.'
@@ -674,11 +730,14 @@ export default [
     category: 'Data Display',
     order: 2,
     folder: 'table',
-    description: 'Table wrapper with zebra striping and compact density.',
-    usage: `<Table>\n  <thead>...</thead>\n  <tbody>...</tbody>\n</Table>`,
+    description: 'Native table with bordered cells and shaded headers.',
+    usage: `<Table>
+  <thead><tr><th scope="col">City</th></tr></thead>
+  <tbody><tr><td>Hamilton</td></tr></tbody>
+</Table>`,
     notes: [
       'Uses native `<table>` markup so semantics stay intact.',
-      'Pass `sticky` to make `<thead>` cells stick to the top of the nearest scroll container. Wrap the table in a scrollable element (e.g. `<div style={{maxHeight: \'12rem\', overflow: \'auto\'}}>`) so the header has somewhere to stick relative to.'
+      'For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.'
     ]
   },
   {
@@ -689,10 +748,17 @@ export default [
     order: 1,
     folder: 'tabs',
     description: 'TabList, Tab, and TabPanel wrappers using aria attributes.',
-    usage: `<TabList role="tablist">\n  <Tab role="tab" aria-selected="true">Account</Tab>\n  <Tab role="tab" aria-selected="false">Password</Tab>\n</TabList>\n<TabPanel role="tabpanel">Account settings</TabPanel>`,
+    usage: `<>
+  <TabList aria-label="Settings">
+    <Tab id="account" aria-selected="true" aria-controls="profile">Account</Tab>
+    <Tab id="billing" aria-selected="false" aria-controls="plan">Billing</Tab>
+  </TabList>
+  <TabPanel id="profile" aria-labelledby="account">Profile</TabPanel>
+  <TabPanel id="plan" aria-labelledby="billing" hidden>Plan</TabPanel>
+</>`,
     notes: [
-      'Control selection state by toggling aria-selected.',
-      'TabPanel toggles the hidden attribute so CSS handles transitions.'
+      'Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.',
+      'Selection is yours: on click, update aria-selected and the hidden state of the matching panel.'
     ]
   },
   {
@@ -705,10 +771,10 @@ export default [
     description: 'Interactive selectable list with shared item styling.',
     usage: `<List>\n  <List.Item selected>Inbox</List.Item>\n  <List.Item>Drafts</List.Item>\n</List>`,
     notes: [
-      'Items render as `<button>` by default, or `<a>` when href is provided.',
+      'The list is one Tab stop, and arrow keys move between items.',
       'Use variant="nav" for sidebar-style navigation with softer accent colors.',
-      'Shares the same item styles as DropdownMenuItem and ComboboxOption.',
-      'Add `virtual` for very long lists: rows render on demand via CSS `content-visibility`, with no virtualization library. Unlike JS virtualization the rows stay in the DOM, so find-in-page and assistive tech still reach them.'
+      'Add `virtual` for very long lists. Rows render on demand with CSS `content-visibility` and stay in the DOM, so find-in-page and assistive tech still reach them.',
+      'Use Item for rows in lists, menus and comboboxes.'
     ]
   },
   {
@@ -718,12 +784,10 @@ export default [
     category: 'Data Input',
     order: 10,
     folder: 'textarea',
-    description: 'Text area with matching input styling, variants, and sizes.',
-    usage: '<Textarea rows={4} placeholder="Write here" />',
+    description: 'Native multiline text input.',
+    usage: '<Textarea aria-label="Notes" rows={4} placeholder="Write here" />',
     notes: [
-      'Wraps the native `<textarea>` for full form support.',
-      'Use the resize attribute to control user resizing.',
-      'Pass `autosize` to let the textarea grow with its content via native `field-sizing: content`. Supported in Chromium and Firefox; gracefully falls back to the fixed-height default elsewhere.'
+      'Use rows for initial height and CSS resize for user resizing. The stylesheet supports [autosize] but the public TypeScript props omit it.'
     ]
   },
   {
@@ -734,7 +798,7 @@ export default [
     order: 11,
     folder: 'toggle',
     description: 'ARIA-pressed aware button for on/off interactions.',
-    usage: '<Toggle pressed={value}>Bold</Toggle>',
+    usage: `<Toggle pressed>Bold</Toggle>`,
     notes: [
       'Wraps `<button>` so keyboard support comes for free.',
       'Use the `pressed` prop for state; it maps to `aria-pressed` on the DOM.'
@@ -761,12 +825,11 @@ export default [
     category: 'Feedback',
     order: 1,
     folder: 'tooltip',
-    description: 'Hover/focus tooltip with placement attributes and CSS timing.',
-    usage: '<Tooltip text="Info"><Button>Hover</Button></Tooltip>',
+    description: 'CSS tooltip using the title attribute.',
+    usage: `<Tooltip title="Save changes" side="bottom"><Button>Save</Button></Tooltip>`,
     notes: [
-      'Uses data attributes for fade transitions.',
-      'Position via the placement attribute without extra JS.',
-      'On touch (coarse pointers) the tooltip answers a long press: hold for 500ms to show it, lift to dismiss. Hover is ignored there, since it is emulated and would otherwise pin the tooltip open after a tap.'
+      'Set side to top, right, bottom or left. Give the control its own accessible name.',
+      'On touch, hold for 500ms to show the tooltip and lift to dismiss it.'
     ]
   },
   {
@@ -783,6 +846,7 @@ export default [
     section: 'Components',
     category: 'Feedback',
     order: 5,
+    description: 'Mount ToastContainer once and call toast.show(content, options).',
     file: 'pages/toast.md'
   },
   {
@@ -822,12 +886,15 @@ export default [
     order: 0,
     folder: 'field',
     description: 'Layout wrapper that groups a label, control, description, and error message.',
-    usage: `<Field>\n  <Field.Label>\n    Email\n    <Input type="email" required />\n  </Field.Label>\n  <Field.Description>We'll never share it</Field.Description>\n  <Field.Error>Please enter a valid email</Field.Error>\n</Field>`,
+    usage: `<Field>
+  <Field.Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Field.Label>
+  <Field.Description id="hint">Use your work email.</Field.Description>
+</Field>`,
     notes: [
       'Nests the control inside `Field.Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
       '`Field.Label` is an alias of `Label`, so the regular label styles and props apply.',
-      '`:has(:invalid)` turns the label destructive when any descendant control fails validation.',
-      '`Field.Error` renders with `role="alert"` so assistive tech announces it when shown.'
+      'The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).',
+      '`Field.Error` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.'
     ]
   },
   {
@@ -838,7 +905,7 @@ export default [
     order: 2,
     folder: 'otp',
     description: 'Single `<input>` styled as N segmented one-time-code cells.',
-    usage: '<OTPInput maxLength={6} />',
+    usage: '<OTPInput aria-label="Verification code" maxLength={6} />',
     notes: [
       'Defaults to `type="password"`, `inputMode="numeric"`, `autoComplete="one-time-code"`, and `pattern="\\\\d*"` — iOS SMS autofill, paste, and password managers just work.',
       'The visual cell count reads directly from the `maxlength` HTML attribute via CSS `attr()`, so just set `maxLength` and the cells follow.',
@@ -885,7 +952,7 @@ export default [
     description: 'Inline status indicator with a colored dot prefix, usable with or without a label.',
     usage: '<Status variant="success">Online</Status>',
     notes: [
-      'Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.',
+      'Dual-purpose: render with children for a dot + label, or without children for a bare dot. When used as a bare dot, supply `role="img"` and an `aria-label` so screen readers have something to announce — the same text is revealed as a tooltip on hover/focus so sighted users get it too.',
       'Variants mirror the semantic color tokens and match `Alert`: `success`, `warning`, `info`, `destructive`. Omit the variant for a neutral muted dot.',
       'The dot and gap are sized in `em`, so everything scales with the surrounding font-size — drop a Status inside a heading or a small footer and it follows.',
       'Pass `pulse` to animate a "ping" ring for live/loading states. Honors `prefers-reduced-motion` via the base stylesheet.'
@@ -899,7 +966,7 @@ export default [
     order: 3,
     folder: 'meter',
     description: 'Native `<meter>` wrapper for measurement values (disk quota, password strength, rating summary).',
-    usage: '<Meter value={0.7} min={0} max={1} low={0.3} high={0.8} optimum={0.9} />',
+    usage: '<Meter aria-label="Capacity" value={0.7} min={0} max={1} low={0.3} high={0.8} optimum={0.9} />',
     notes: [
       'Forwards every native `<meter>` attribute.',
       'Fill color reflects the value range: primary when in the optimum band, warning in the suboptimum band, destructive outside.'

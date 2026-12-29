@@ -1,4 +1,4 @@
-// import manifestJson from 'kinu-docs/manifest.json' assert {type: 'json'};
+import type {JSX} from 'preact';
 import manifestJson from 'kinu-docs/manifest.json';
 
 // Lazy-loaded markdown docs
@@ -119,10 +119,4 @@ export async function loadExample(
     console.error(`Failed to load example: ${path}`, error);
     return null;
   }
-}
-
-// Deprecated - for backwards compatibility during migration
-export function getDocContent(file: string | undefined) {
-  console.warn('getDocContent is deprecated, use loadDocContent instead');
-  return '# Use loadDocContent instead';
 }

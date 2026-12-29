@@ -1,5 +1,6 @@
 [k="date-input"] {
   padding: 0.25rem 0.5rem;
+  background-color: hsl(var(--k-background));
   border: 1px solid hsl(var(--k-input));
   /* Capped — the native date input is ~27px tall. */
   border-radius: min(var(--k-radius-3), 0.625rem);

@@ -5,43 +5,42 @@ Bottom sheet style overlay with trigger and close helpers.
 ## Usage
 
 ```tsx
-import {Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
+import {Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
 
 <Drawer>
-  <DrawerTrigger><Button>Open</Button></DrawerTrigger>
-  <DrawerContent>Content</DrawerContent>
-  <DrawerClose><Button>Close</Button></DrawerClose>
+  <DrawerTrigger><Button>Details</Button></DrawerTrigger>
+  <DrawerContent aria-label="Details">
+    <p>More information</p>
+    <DrawerClose><Button>Close</Button></DrawerClose>
+  </DrawerContent>
 </Drawer>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Drawer | Slide-out panel | — |
-| DrawerTrigger | Drawer trigger | — |
-| DrawerContent | Drawer content | — |
-| DrawerClose | Close button | — |
+### Drawer
 
-## Props
-
-### DrawerProps
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the drawer dialog. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the drawer dialog. If not provided, one will be auto-generated. |
 
-### DrawerContentProps
+### Drawer.Trigger, DrawerTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### Drawer.Content, DrawerContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Override the auto-generated dialog ID. |
+| `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### Static Shortcuts
+### Drawer.Close, DrawerClose
 
-- `Drawer.Trigger = DrawerTrigger`
-- `Drawer.Content = DrawerContent`
-- `Drawer.Close = DrawerClose`
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 
@@ -53,4 +52,4 @@ import {Drawer, DrawerClose, DrawerContent, DrawerTrigger} from 'kinu';
 
 ---
 
-_Source: `src/components/drawer/index.tsx`
+_Source: `src/components/drawer/index.tsx`_

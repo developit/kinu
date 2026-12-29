@@ -18,6 +18,9 @@
 [k="list"] > [k="item"][selected] {
   background-color: hsl(var(--k-foreground));
   color: hsl(var(--k-background));
+  /* The ring colour would vanish into the fill. */
+  outline-color: currentColor;
+  outline-offset: -4px;
 }
 
 /* nav variant: accent colors instead of primary (matches sidebar link styling) */

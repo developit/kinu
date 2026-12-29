@@ -17,7 +17,7 @@ export function Demo() {
         <PopoverTrigger>
           <Button variant="outline">Dimensions</Button>
         </PopoverTrigger>
-        <PopoverContent>
+        <PopoverContent aria-label="Dimensions">
           <div style={{display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem'}}>
             <p style={{margin: 0, fontWeight: 500}}>Set dimensions</p>
             <div style={{display: 'grid', gridTemplateColumns: 'auto 1fr', alignItems: 'center', gap: '0.5rem 0.75rem'}}>
@@ -34,7 +34,7 @@ export function Demo() {
         <PopoverTrigger>
           <Button variant="outline">Adaptive ↕</Button>
         </PopoverTrigger>
-        <PopoverContent mobile="drawer">
+        <PopoverContent mobile="drawer" aria-label="Pick a color">
           <div style={{padding: '0.5rem'}}>
             <p style={{margin: '0.5rem 0.5rem 0.75rem', fontWeight: 500}}>
               Pick a color

@@ -16,7 +16,7 @@ export function Demo() {
         <option value="orange">Orange</option>
         <option value="grape">Grape</option>
       </Select>
-      <Select disabled>
+      <Select disabled aria-label="Disabled select">
         <option>Disabled select</option>
       </Select>
     </div>

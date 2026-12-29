@@ -58,6 +58,7 @@
 
 [k="tree-item"] > [k="tree-label"]::before {
   content: '▸';
+  content: '▸' / '';
   color: hsl(var(--k-muted-foreground));
   opacity: 0.5;
   transition: transform 0.2s var(--k-ease);
@@ -94,8 +95,8 @@
   color: hsl(var(--k-accent-foreground));
 }
 
-[k="tree-item"] > [k="tree-label"]:focus-visible,
-[k="tree-leaf"]:focus-visible {
-  outline: 2px solid hsl(var(--k-ring));
-  outline-offset: 1px;
+/* Inset: rows sit against each other, and a group clips what leaves it. */
+[k="tree-label"],
+[k="tree-leaf"] {
+  outline-offset: -2px;
 }

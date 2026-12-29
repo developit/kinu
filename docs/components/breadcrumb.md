@@ -14,14 +14,23 @@ import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList} from 'kinu';
 </Breadcrumb>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Breadcrumb | Navigation trail | `<nav k="breadcrumb">` |
-| BreadcrumbList | Trail container | `<ol k="breadcrumb-list">` |
-| BreadcrumbItem | Trail item | `<li k="breadcrumb-item">` |
-| BreadcrumbLink | Trail link | `<a k="breadcrumb-link">` |
+### Breadcrumb
+
+Renders a `<nav>`.
+
+### BreadcrumbList
+
+Renders an `<ol>`.
+
+### BreadcrumbItem
+
+Renders a `<li>`.
+
+### BreadcrumbLink
+
+Renders an `<a>`.
 
 ## Notes
 
@@ -30,4 +39,4 @@ import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList} from 'kinu';
 
 ---
 
-_Source: `src/components/breadcrumb/index.tsx`
+_Source: `src/components/breadcrumb/index.tsx`_

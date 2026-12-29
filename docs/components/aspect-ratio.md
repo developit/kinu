@@ -12,17 +12,15 @@ import {AspectRatio} from 'kinu';
 </AspectRatio>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| AspectRatio | Ratio container | — |
+### AspectRatio
 
-## Props
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| ratio | `string` | — | Aspect ratio expressed as a CSS ratio string (e.g. "16 / 9"). |
+| `ratio?` | `string \| number` | — | Aspect ratio expressed as a CSS ratio (`"16 / 9"`) or a number (`16 / 9`). |
 
 ## Notes
 
@@ -30,4 +28,4 @@ import {AspectRatio} from 'kinu';
 
 ---
 
-_Source: `src/components/aspect-ratio/index.tsx`
+_Source: `src/components/aspect-ratio/index.tsx`_

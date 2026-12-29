@@ -15,11 +15,8 @@
   background-color: hsl(var(--k-background));
   font: inherit;
   font-size: 0.875rem;
-  outline: none;
-}
-
-[k="listbox-input"]:focus-visible {
-  box-shadow: inset 0 -2px 0 hsl(var(--k-ring));
+  outline-offset: -2px;
+  border-radius: calc(var(--k-radius-4) - 1px) calc(var(--k-radius-4) - 1px) 0 0;
 }
 
 [k="listbox-list"] {

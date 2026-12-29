@@ -14,8 +14,8 @@ export function Demo() {
           setMessage((e.target as HTMLTextAreaElement).value)
         }
       />
-      <Textarea autosize placeholder="Grows as you type..." />
-      <Textarea placeholder="Disabled textarea" disabled />
+      <Textarea aria-label="Autosizing message" autosize placeholder="Grows as you type..." />
+      <Textarea aria-label="Disabled message" placeholder="Disabled textarea" disabled />
     </div>
   );
 }

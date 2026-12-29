@@ -53,7 +53,7 @@
 }
 
 [k="tooltip"][title]:hover::after,
-[k="tooltip"][title]:focus::after,
+[k="tooltip"][title]:has(:focus-visible)::after,
 [k="status"][aria-label]:empty:hover::after,
 [k="status"][aria-label]:empty:focus-visible::after {
   display: block;
@@ -65,7 +65,7 @@
  * pressed tooltip is already showing from :hover, so it has no start. */
 @starting-style {
   [k="tooltip"][title]:hover::after,
-  [k="tooltip"][title]:focus::after,
+  [k="tooltip"][title]:has(:focus-visible)::after,
   [k="tooltip"][title]:active::after,
   [k="status"][aria-label]:empty:hover::after,
   [k="status"][aria-label]:empty:focus-visible::after,

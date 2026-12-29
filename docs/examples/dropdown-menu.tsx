@@ -32,7 +32,7 @@ export function Demo() {
         <DropdownMenuTrigger>
           <Button variant="outline">Actions ▼</Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent aria-label="Actions">
           <Item onClick={() => logText('Edit clicked')}>Edit</Item>
           <Item onClick={() => logText('Copy clicked')}>Copy</Item>
           <Item onClick={() => logText('Delete clicked')}>Delete</Item>
@@ -48,7 +48,7 @@ export function Demo() {
                 <DropdownMenuTrigger>
                   <Item><span>Link access <small>{access}</small></span></Item>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent aria-label="Link access" role="menu">
+                <DropdownMenuContent aria-label="Link access">
                   {['View only', 'Can comment', 'Can edit'].map(value => (
                     <Item key={value} role="menuitemradio" aria-checked={access === value}
                       onClick={() => setAccess(value)}>
@@ -66,7 +66,7 @@ export function Demo() {
         <DropdownMenuTrigger>
           <Button variant="outline">Adaptive ↕</Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent mobile="drawer">
+        <DropdownMenuContent aria-label="Account" mobile="drawer">
           <Item onClick={() => logText('Profile')}>Profile</Item>
           <Item onClick={() => logText('Settings')}>Settings</Item>
           <Item onClick={() => logText('Billing')}>Billing</Item>
@@ -78,7 +78,7 @@ export function Demo() {
         <DropdownMenuTrigger>
           <Button variant="outline">Preferences ▼</Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent aria-label="Preferences">
           <Item.Field>
             <Checkbox
               checked={darkMode}

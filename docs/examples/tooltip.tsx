@@ -4,10 +4,10 @@ export function Demo() {
   return (
     <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap'}}>
       <Tooltip title="Save">
-        <Button size="icon">💾</Button>
+        <Button size="icon" aria-label="Save">💾</Button>
       </Tooltip>
       <Tooltip title="Delete">
-        <Button size="icon" variant="destructive">
+        <Button size="icon" variant="destructive" aria-label="Delete">
           🗑
         </Button>
       </Tooltip>

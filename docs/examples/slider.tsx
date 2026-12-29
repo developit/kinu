@@ -5,8 +5,9 @@ export function Demo() {
   const [slider, setSlider] = useState(50);
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: '1rem'}}>
-      <Label>Value: {slider}</Label>
+      <Label htmlFor="volume">Volume: {slider}</Label>
       <Slider
+        id="volume"
         min={0}
         max={100}
         value={slider}
@@ -14,7 +15,7 @@ export function Demo() {
           setSlider(Number((e.target as HTMLInputElement).value))
         }
       />
-      <Slider min={0} max={100} value={25} disabled />
+      <Slider min={0} max={100} value={25} disabled aria-label="Disabled slider" />
     </div>
   );
 }

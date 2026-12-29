@@ -7,31 +7,29 @@ Range input with CSS-driven track and thumb styling.
 ```tsx
 import {Slider} from 'kinu';
 
-<Slider min={0} max={100} value={50} />
+<Slider aria-label="Volume" min={0} max={100} value={50} />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Slider | Range input | `<input k="slider">` |
+### Slider
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| min | `number` | — | Minimum slider value. |
-| max | `number` | — | Maximum slider value. |
-| value | `number` | — | Current slider value. |
-| step | `number` | — | Step granularity for the slider. |
-| onInput | `(event: InputEvent) => void` | — | Change handler for the slider input. |
-| disabled | `boolean` | — | Disable the slider. |
+| `min?` | `number` | — | Minimum slider value. |
+| `max?` | `number` | — | Maximum slider value. |
+| `value?` | `number` | — | Current slider value. |
+| `step?` | `number` | — | Step granularity for the slider. |
+| `onInput?` | `native input.onInput` | — | Change handler for the slider input. |
+| `disabled?` | `boolean` | — | Disable the slider. |
 
 ## Notes
 
 - Wraps `<input type="range">` for seamless form integration.
-- Supports data-orientation for vertical sliders.
+- Read the number via event.currentTarget.valueAsNumber.
 
 ---
 
-_Source: `src/components/slider/index.tsx`
+_Source: `src/components/slider/index.tsx`_

@@ -7,24 +7,22 @@ Native file input with a styled button for selecting local files.
 ```tsx
 import {FileInput} from 'kinu';
 
-<FileInput accept="image/*" />
+<FileInput aria-label="Photo" accept="image/*" />
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| FileInput | Component | `<input k="file-input">` |
+### FileInput
 
-## Props
+Renders an `<input>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| onChange | `(event: Event) => void` | — | Change handler called when the user selects files. |
-| accept | `string` | — | Allowed file types as MIME types or extensions (e.g. "image/*" or ".pdf"). |
-| multiple | `boolean` | — | Allow selecting multiple files. |
-| disabled | `boolean` | — | Disable the input. |
-| name | `string` | — | Input name used for form submissions. |
+| `onChange?` | `native input.onChange` | — | Change handler called when the user selects files. |
+| `accept?` | `string` | — | Allowed file types as MIME types or extensions (e.g. "image/*" or ".pdf"). |
+| `multiple?` | `boolean` | — | Allow selecting multiple files. |
+| `disabled?` | `boolean` | — | Disable the input. |
+| `name?` | `string` | — | Input name used for form submissions. |
 
 ## Notes
 
@@ -34,4 +32,4 @@ import {FileInput} from 'kinu';
 
 ---
 
-_Source: `src/components/file-input/index.tsx`
+_Source: `src/components/file-input/index.tsx`_
