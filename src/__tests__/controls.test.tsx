@@ -4,7 +4,7 @@ import {renderToString} from 'preact-render-to-string';
 import {afterEach, expect, it} from 'vitest';
 import {Chip} from '../components/chip';
 import {Collapsible} from '../components/collapsible';
-import {Item} from '../components/item';
+import {ItemField} from '../components/item';
 import {Slider} from '../components/slider';
 import {Toggle} from '../components/toggle';
 import {ToggleGroup} from '../components/toggle-group';
@@ -40,12 +40,12 @@ it('Collapsible toggles on any command and has no visible summary of its own', (
   expect(details.open).toBe(true);
 });
 
-it('Item.Field runs the caller’s onClick but stops the click there', () => {
+it('ItemField runs the caller’s onClick but stops the click there', () => {
   let field = 0;
   let outer = 0;
   render(
     <div onClick={() => outer++}>
-      <Item.Field onClick={() => field++}>Field</Item.Field>
+      <ItemField onClick={() => field++}>Field</ItemField>
     </div>,
     root,
   );

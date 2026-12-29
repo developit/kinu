@@ -20,7 +20,6 @@ Renders a `<progress>`.
 | --- | --- | --- | --- |
 | `value?` | `number` | — | Current progress value. |
 | `max?` | `number` | — | Maximum progress value. |
-| `data-state?` | `'indeterminate'` | — | Optional styling hook. Omit value for native indeterminate semantics. |
 
 ## Notes
 

@@ -5,13 +5,13 @@ Vertical sequence of events with connecting line + dot markers.
 ## Usage
 
 ```tsx
-import {Timeline} from 'kinu';
+import {Timeline, TimelineEntry} from 'kinu';
 
 <Timeline>
-  <Timeline.Entry>
+  <TimelineEntry>
     Jason pushed 3 commits
     <time>2h ago</time>
-  </Timeline.Entry>
+  </TimelineEntry>
 </Timeline>
 ```
 
@@ -21,7 +21,7 @@ import {Timeline} from 'kinu';
 
 Renders an `<ol>`.
 
-### Timeline.Entry
+### TimelineEntry
 
 Renders a `<li>`.
 

@@ -1,27 +1,27 @@
-import {Tree} from 'kinu';
+import {Tree, TreeGroup, TreeGroupItems, TreeGroupLabel, TreeItem} from 'kinu';
 
 export function Demo() {
   return (
     <Tree style={{maxWidth: '20rem'}}>
-      <Tree.Group open>
-        <Tree.GroupLabel>src</Tree.GroupLabel>
-        <Tree.GroupItems>
-          <Tree.Item>index.ts</Tree.Item>
-          <Tree.Group open>
-            <Tree.GroupLabel>components</Tree.GroupLabel>
-            <Tree.GroupItems>
-              <Tree.Item>button.tsx</Tree.Item>
-              <Tree.Item>dialog.tsx</Tree.Item>
-            </Tree.GroupItems>
-          </Tree.Group>
-          <Tree.Group>
-            <Tree.GroupLabel>lib</Tree.GroupLabel>
-            <Tree.GroupItems>
-              <Tree.Item>commands.ts</Tree.Item>
-            </Tree.GroupItems>
-          </Tree.Group>
-        </Tree.GroupItems>
-      </Tree.Group>
+      <TreeGroup open>
+        <TreeGroupLabel>src</TreeGroupLabel>
+        <TreeGroupItems>
+          <TreeItem>index.ts</TreeItem>
+          <TreeGroup open>
+            <TreeGroupLabel>components</TreeGroupLabel>
+            <TreeGroupItems>
+              <TreeItem>button.tsx</TreeItem>
+              <TreeItem>dialog.tsx</TreeItem>
+            </TreeGroupItems>
+          </TreeGroup>
+          <TreeGroup>
+            <TreeGroupLabel>lib</TreeGroupLabel>
+            <TreeGroupItems>
+              <TreeItem>commands.ts</TreeItem>
+            </TreeGroupItems>
+          </TreeGroup>
+        </TreeGroupItems>
+      </TreeGroup>
     </Tree>
   );
 }

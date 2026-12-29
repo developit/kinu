@@ -14,11 +14,11 @@ import {Separator} from 'kinu';
 
 ### Separator
 
-Renders a `<div>`.
+Renders a `<hr>`.
 
 ## Notes
 
-- Use role="separator" for a meaningful boundary or aria-hidden="true" for decoration.
+- Announced as a separator. Add aria-hidden="true" when it is only decoration.
 
 ---
 

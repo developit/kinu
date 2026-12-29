@@ -31,7 +31,4 @@ export function SheetContent({
 
 export const SheetClose = /*#__PURE__*/ commandChild<SheetCloseProps>(IdCtx, 'close');
 
-export const Sheet = /*#__PURE__*/ Object.assign(
-  overlayRoot<SheetOwnProps>(IdCtx, 'sheet', 'div', installSwipe),
-  {Trigger: SheetTrigger, Content: SheetContent, Close: SheetClose},
-);
+export const Sheet = /*#__PURE__*/ overlayRoot<SheetOwnProps>(IdCtx, 'sheet', 'div', installSwipe);

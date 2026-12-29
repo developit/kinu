@@ -20,7 +20,7 @@ export function Demo() {
       </div>
       <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap'}}>
         <Button size="sm">Small</Button>
-        <Button size="md">Medium</Button>
+        <Button>Default</Button>
         <Button size="lg">Large</Button>
         <Button size="icon">🚀</Button>
       </div>

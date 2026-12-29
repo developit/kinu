@@ -1,12 +1,21 @@
-import {Button, Dialog, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+  Item,
+} from 'kinu';
 
 export function Demo() {
   return (
     <Dialog>
-      <Dialog.Trigger>
+      <DialogTrigger>
         <Button>Open</Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
+      </DialogTrigger>
+      <DialogContent>
         <DropdownMenu>
           <DropdownMenuTrigger>
             <Button>More</Button>
@@ -15,7 +24,7 @@ export function Demo() {
             <Item>Rename</Item>
           </DropdownMenuContent>
         </DropdownMenu>
-      </Dialog.Content>
+      </DialogContent>
     </Dialog>
   );
 }

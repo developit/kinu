@@ -18,7 +18,7 @@ Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `'sm' \| 'md' \| 'lg'` | 'md' | Size preset for the toggle. |
+| `size?` | `'sm' \| 'lg'` | — | Size preset for the toggle. Omit it for the default size. |
 | `pressed?` | `boolean` | — | Controls the pressed state and maps to `aria-pressed` on the DOM element. |
 | `onClick?` | `native button.onClick` | — | Click handler for toggling state. |
 | `disabled?` | `boolean` | — | Disable the toggle. |

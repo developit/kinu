@@ -11,11 +11,6 @@ export interface ProgressOwnProps {
    */
   max?: number;
 
-  /**
-   * Optional styling hook. Omit value for native indeterminate semantics.
-   */
-  'data-state'?: 'indeterminate';
-
 }
 
 export type ProgressProps = ProgressOwnProps &

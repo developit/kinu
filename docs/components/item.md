@@ -21,9 +21,9 @@ Renders a `<button>` by default, or an `<a>` when `href` is provided.
 | `href?` | `string` | — | When provided, renders the item as an anchor element. |
 | `selected?` | `boolean` | — | Marks the item as selected for styling. |
 | `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
-| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
+| `variant?` | `'destructive'` | — | Visual variant for the item. |
 
-### Item.Field
+### ItemField
 
 Renders a `<label>`.
 
@@ -35,8 +35,8 @@ Renders a `<label>`.
 
 - Items are out of the Tab order: the list or menu around them moves focus with the arrow keys. Use a Button for a lone action.
 - The same component works in every list-like context: List, Listbox, DropdownMenu, ContextMenu, Combobox.
-- Prefer the named Item import in menus. Item.Field keeps embedded controls from dismissing the menu on click.
-- `<Item.Field>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
+- Prefer the named Item import in menus. ItemField keeps embedded controls from dismissing the menu on click.
+- `<ItemField>` renders as `<label>` so the whole row acts as the click target for a nested form control — drop a `<Checkbox>`, `<Switch>`, `<Radio>`, `<Input>`, `<Slider>`, etc. inside it.
 
 ---
 

@@ -5,13 +5,13 @@ Command-driven dropdown built on top of `<dialog>`.
 ## Usage
 
 ```tsx
-import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item} from 'kinu';
+import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Item, ItemField} from 'kinu';
 
 <DropdownMenu>
   <DropdownMenuTrigger><Button>Actions</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
     <Item href="/settings">Settings</Item>
-    <Item.Field><Checkbox name="alerts" /> Alerts</Item.Field>
+    <ItemField><Checkbox name="alerts" /> Alerts</ItemField>
   </DropdownMenuContent>
 </DropdownMenu>
 ```
@@ -25,25 +25,6 @@ Renders a `<span>`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the dropdown content. If not provided, one will be auto-generated. |
-
-### DropdownMenu.Item, DropdownMenuItem (deprecated)
-
-Renders a `<button>` by default, or an `<a>` when `href` is provided.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `href?` | `string` | — | When provided, renders the item as an anchor element. |
-| `selected?` | `boolean` | — | Marks the item as selected for styling. |
-| `shortcut?` | `string` | — | Optional shortcut hint rendered on the trailing edge. |
-| `destructive?` | `boolean` | — | Applies destructive styling to the item. |
-
-### DropdownMenu.Item.Field
-
-Renders a `<label>`.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `selected?` | `boolean` | — | Marks the row as selected for styling. |
 
 ### DropdownMenuTrigger
 

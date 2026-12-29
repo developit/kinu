@@ -183,13 +183,13 @@ function agents(full) {
     }
     parts.push(
       '## Component reference',
-      'Import top-level names from `kinu`. Dotted names are properties. Each example stands alone. API lists focus on component props. `?` means optional. Defaults describe omission, not necessarily accepted literal values.',
+      'Import top-level names from `kinu`. Each example stands alone. API lists focus on component props. `?` means optional. Defaults describe omission, not necessarily accepted literal values.',
     );
     for (const page of components) parts.push(render(page, true));
   } else {
     parts.push(
       '## Examples',
-      'Each snippet is independent. In the index, dotted names are members and other names are imports. Selected literal props are shown inline.',
+      'Each snippet is independent. Every name is an import. Selected literal props are shown inline.',
     );
     for (const slug of ['dialog', 'combobox', 'dropdown-menu'])
       parts.push(fence(bySlug.get(slug).snippet));

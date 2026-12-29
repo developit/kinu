@@ -7,7 +7,7 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
+  Item,
 } from 'kinu';
 import {ThemePicker} from './theme-picker.tsx';
 import {KinuLogo} from './logo';
@@ -47,18 +47,18 @@ export function Nav({
               <NavigationMenuLink href="#">Demos</NavigationMenuLink>
             </DropdownMenuTrigger>
             <DropdownMenuContent to="left">
-              <DropdownMenuItem href="/linear">
+              <Item href="/linear">
                 Linear Demo
-              </DropdownMenuItem>
-              <DropdownMenuItem href="/chat">
+              </Item>
+              <Item href="/chat">
                 Chat Demo
-              </DropdownMenuItem>
-              <DropdownMenuItem href="/player">
+              </Item>
+              <Item href="/player">
                 Music Demo
-              </DropdownMenuItem>
-              <DropdownMenuItem href="/dashboard">
+              </Item>
+              <Item href="/dashboard">
                 Dashboard Demo
-              </DropdownMenuItem>
+              </Item>
             </DropdownMenuContent>
           </DropdownMenu>
         </NavigationMenuItem>

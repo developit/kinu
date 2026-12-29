@@ -1,24 +1,19 @@
-import {
-  Pagination,
-  PaginationItem,
-  PaginationLink,
-  PaginationList,
-} from 'kinu';
+import {Pagination} from 'kinu';
 
 export function Demo() {
   return (
     <Pagination aria-label="Pagination">
-      <PaginationList>
-        <PaginationItem>
-          <PaginationLink aria-current="page">1</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationLink>2</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationLink>3</PaginationLink>
-        </PaginationItem>
-      </PaginationList>
+      <ul>
+        <li>
+          <button type="button" aria-current="page">1</button>
+        </li>
+        <li>
+          <button type="button">2</button>
+        </li>
+        <li>
+          <button type="button">3</button>
+        </li>
+      </ul>
     </Pagination>
   );
 }

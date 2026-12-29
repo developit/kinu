@@ -26,11 +26,11 @@ Renders a `<div>`.
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the sheet dialog. If not provided, one will be auto-generated. |
 
-### Sheet.Trigger, SheetTrigger
+### SheetTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
-### Sheet.Content, SheetContent
+### SheetContent
 
 Renders a `<dialog>`.
 
@@ -38,7 +38,7 @@ Renders a `<dialog>`.
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### Sheet.Close, SheetClose
+### SheetClose
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 

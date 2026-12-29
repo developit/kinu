@@ -14,7 +14,7 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
+  Item,
   Popover,
   PopoverTrigger,
   PopoverContent,
@@ -34,11 +34,7 @@ import {
   ContextMenu,
   ContextMenuTrigger,
   ContextMenuContent,
-  ContextMenuItem,
   Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
   Toggle,
   ToggleGroup,
   Checkbox,
@@ -248,7 +244,7 @@ function OverviewTab() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 {quickActions.map((action) => (
-                  <DropdownMenuItem key={action.id} onClick={action.action}>
+                  <Item key={action.id} onClick={action.action}>
                     <iconify-icon
                       icon={action.icon}
                       width="16"
@@ -256,10 +252,10 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />
                     {action.label}
-                  </DropdownMenuItem>
+                  </Item>
                 ))}
                 <Separator />
-                <DropdownMenuItem
+                <Item
                   onClick={() =>
                     toast.show('Settings opened!', {title: 'Demo'})
                   }
@@ -271,7 +267,7 @@ function OverviewTab() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Settings
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -288,20 +284,20 @@ function OverviewTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem onClick={() => setSelectedTimeframe('week')}>
+                <Item onClick={() => setSelectedTimeframe('week')}>
                   This Week
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setSelectedTimeframe('month')}>
+                </Item>
+                <Item onClick={() => setSelectedTimeframe('month')}>
                   This Month
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => setSelectedTimeframe('quarter')}
                 >
                   This Quarter
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setSelectedTimeframe('year')}>
+                </Item>
+                <Item onClick={() => setSelectedTimeframe('year')}>
                   This Year
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -418,7 +414,7 @@ function OverviewTab() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuItem
+                    <Item
                       onClick={() => toast.show('Income details opened!')}
                     >
                       <iconify-icon
@@ -428,8 +424,8 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       View Details
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Income forecast opened!')}
                     >
                       <iconify-icon
@@ -439,8 +435,8 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Forecast
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Income sources opened!')}
                     >
                       <iconify-icon
@@ -450,7 +446,7 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Sources
-                    </DropdownMenuItem>
+                    </Item>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -475,7 +471,7 @@ function OverviewTab() {
             </Card>
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuItem
+            <Item
               onClick={() => toast.show('Income analysis opened!')}
             >
               <iconify-icon
@@ -485,8 +481,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Analyze Trends
-            </ContextMenuItem>
-            <ContextMenuItem onClick={() => toast.show('Set income goal!')}>
+            </Item>
+            <Item onClick={() => toast.show('Set income goal!')}>
               <iconify-icon
                 icon="lucide:target"
                 width="16"
@@ -494,8 +490,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Set Goal
-            </ContextMenuItem>
-            <ContextMenuItem
+            </Item>
+            <Item
               onClick={() => toast.show('Income alerts configured!')}
             >
               <iconify-icon
@@ -505,7 +501,7 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />{' '}
               Configure Alerts
-            </ContextMenuItem>
+            </Item>
           </ContextMenuContent>
         </ContextMenu>
 
@@ -542,7 +538,7 @@ function OverviewTab() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuItem
+                    <Item
                       onClick={() =>
                         toast.show('Expense breakdown opened!')
                       }
@@ -554,8 +550,8 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Breakdown
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
+                    </Item>
+                    <Item
                       onClick={() =>
                         toast.show('Spending patterns opened!')
                       }
@@ -567,8 +563,8 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Patterns
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Budget alerts opened!')}
                     >
                       <iconify-icon
@@ -578,7 +574,7 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Alerts
-                    </DropdownMenuItem>
+                    </Item>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -603,7 +599,7 @@ function OverviewTab() {
             </Card>
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuItem
+            <Item
               onClick={() => toast.show('Expense optimization opened!')}
             >
               <iconify-icon
@@ -613,8 +609,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Optimize Spending
-            </ContextMenuItem>
-            <ContextMenuItem
+            </Item>
+            <Item
               onClick={() => toast.show('Category budgets opened!')}
             >
               <iconify-icon
@@ -624,8 +620,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Set Category Budgets
-            </ContextMenuItem>
-            <ContextMenuItem
+            </Item>
+            <Item
               onClick={() => toast.show('Expense alerts configured!')}
             >
               <iconify-icon
@@ -635,7 +631,7 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />{' '}
               Alert Setup
-            </ContextMenuItem>
+            </Item>
           </ContextMenuContent>
         </ContextMenu>
 
@@ -676,7 +672,7 @@ function OverviewTab() {
             </Card>
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuItem
+            <Item
               onClick={() => toast.show('Net income projections opened!')}
             >
               <iconify-icon
@@ -686,8 +682,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Project Future
-            </ContextMenuItem>
-            <ContextMenuItem onClick={() => toast.show('Savings plan opened!')}>
+            </Item>
+            <Item onClick={() => toast.show('Savings plan opened!')}>
               <iconify-icon
                 icon="lucide:piggy-bank"
                 width="16"
@@ -695,8 +691,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Plan Savings
-            </ContextMenuItem>
-            <ContextMenuItem
+            </Item>
+            <Item
               onClick={() => toast.show('Investment suggestions opened!')}
             >
               <iconify-icon
@@ -706,7 +702,7 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Investment Ideas
-            </ContextMenuItem>
+            </Item>
           </ContextMenuContent>
         </ContextMenu>
 
@@ -769,7 +765,7 @@ function OverviewTab() {
             </Card>
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuItem
+            <Item
               onClick={() => toast.show('Savings optimizer opened!')}
             >
               <iconify-icon
@@ -779,8 +775,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />
               Optimize Savings
-            </ContextMenuItem>
-            <ContextMenuItem
+            </Item>
+            <Item
               onClick={() => toast.show('Savings goals opened!')}
             >
               <iconify-icon
@@ -790,8 +786,8 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />{' '}
               Set Goals
-            </ContextMenuItem>
-            <ContextMenuItem
+            </Item>
+            <Item
               onClick={() => toast.show('Auto-save setup opened!')}
             >
               <iconify-icon
@@ -801,7 +797,7 @@ function OverviewTab() {
                 style={{marginRight: '0.5rem'}}
               />{' '}
               Auto-Save Setup
-            </ContextMenuItem>
+            </Item>
           </ContextMenuContent>
         </ContextMenu>
       </div>
@@ -878,7 +874,7 @@ function OverviewTab() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                  <DropdownMenuItem
+                  <Item
                     onClick={() => toast.show('Budget settings opened!')}
                   >
                     <iconify-icon
@@ -888,8 +884,8 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />
                     Budget Settings
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </Item>
+                  <Item
                     onClick={() => toast.show('Reset budgets confirmed!')}
                   >
                     <iconify-icon
@@ -899,8 +895,8 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Reset All
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </Item>
+                  <Item
                     onClick={() => toast.show('Budget templates opened!')}
                   >
                     <iconify-icon
@@ -910,9 +906,9 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />
                     Templates
-                  </DropdownMenuItem>
+                  </Item>
                   <Separator />
-                  <DropdownMenuItem
+                  <Item
                     onClick={() => toast.show('Budget exported!')}
                   >
                     <iconify-icon
@@ -922,7 +918,7 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />
                     Export
-                  </DropdownMenuItem>
+                  </Item>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -1015,7 +1011,7 @@ function OverviewTab() {
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
-                              <DropdownMenuItem
+                              <Item
                                 onClick={() =>
                                   toast.show(
                                     `${category.name} budget adjusted!`,
@@ -1029,8 +1025,8 @@ function OverviewTab() {
                                   style={{marginRight: '0.5rem'}}
                                 />
                                 Edit Budget
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
+                              </Item>
+                              <Item
                                 onClick={() =>
                                   toast.show(
                                     `${category.name} transactions shown!`,
@@ -1044,8 +1040,8 @@ function OverviewTab() {
                                   style={{marginRight: '0.5rem'}}
                                 />
                                 View Transactions
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
+                              </Item>
+                              <Item
                                 onClick={() =>
                                   toast.show(`${category.name} alert set!`)
                                 }
@@ -1057,7 +1053,7 @@ function OverviewTab() {
                                   style={{marginRight: '0.5rem'}}
                                 />{' '}
                                 Set Alert
-                              </DropdownMenuItem>
+                              </Item>
                             </DropdownMenuContent>
                           </DropdownMenu>
                         </div>
@@ -1074,14 +1070,14 @@ function OverviewTab() {
                     </div>
                   </ContextMenuTrigger>
                   <ContextMenuContent>
-                    <ContextMenuItem
+                    <Item
                       onClick={() =>
                         toast.show(`Quick expense added to ${category.name}!`)
                       }
                     >
                       ➕ Quick Add Expense
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() =>
                         toast.show(`${category.name} budget increased!`)
                       }
@@ -1093,8 +1089,8 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Increase Budget
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() =>
                         toast.show(`${category.name} spending tips shown!`)
                       }
@@ -1106,9 +1102,9 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Saving Tips
-                    </ContextMenuItem>
+                    </Item>
                     <Separator />
-                    <ContextMenuItem
+                    <Item
                       onClick={() =>
                         toast.show(`${category.name} analytics opened!`)
                       }
@@ -1120,7 +1116,7 @@ function OverviewTab() {
                         style={{marginRight: '0.5rem'}}
                       />
                       View Analytics
-                    </ContextMenuItem>
+                    </Item>
                   </ContextMenuContent>
                 </ContextMenu>
               );
@@ -1287,7 +1283,7 @@ function OverviewTab() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>
-                          <DropdownMenuItem
+                          <Item
                             onClick={() =>
                               toast.show('Transaction edited!')
                             }
@@ -1299,8 +1295,8 @@ function OverviewTab() {
                               style={{marginRight: '0.5rem'}}
                             />
                             Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
+                          </Item>
+                          <Item
                             onClick={() =>
                               toast.show('Transaction duplicated!')
                             }
@@ -1312,8 +1308,8 @@ function OverviewTab() {
                               style={{marginRight: '0.5rem'}}
                             />
                             Duplicate
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
+                          </Item>
+                          <Item
                             onClick={() =>
                               toast.show('Transaction categorized!')
                             }
@@ -1325,9 +1321,9 @@ function OverviewTab() {
                               style={{marginRight: '0.5rem'}}
                             />
                             Recategorize
-                          </DropdownMenuItem>
+                          </Item>
                           <Separator />
-                          <DropdownMenuItem
+                          <Item
                             onClick={() =>
                               toast.show('Transaction deleted!')
                             }
@@ -1339,14 +1335,14 @@ function OverviewTab() {
                               style={{marginRight: '0.5rem'}}
                             />
                             Delete
-                          </DropdownMenuItem>
+                          </Item>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
                   </div>
                 </ContextMenuTrigger>
                 <ContextMenuContent>
-                  <ContextMenuItem
+                  <Item
                     onClick={() => toast.show('Similar transactions found!')}
                   >
                     <iconify-icon
@@ -1356,8 +1352,8 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />
                     Find Similar
-                  </ContextMenuItem>
-                  <ContextMenuItem
+                  </Item>
+                  <Item
                     onClick={() => toast.show('Transaction rule created!')}
                   >
                     <iconify-icon
@@ -1367,8 +1363,8 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Create Rule
-                  </ContextMenuItem>
-                  <ContextMenuItem
+                  </Item>
+                  <Item
                     onClick={() => toast.show('Transaction shared!')}
                   >
                     <iconify-icon
@@ -1378,9 +1374,9 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Share
-                  </ContextMenuItem>
+                  </Item>
                   <Separator />
-                  <ContextMenuItem
+                  <Item
                     onClick={() => toast.show('Transaction flagged!')}
                   >
                     <iconify-icon
@@ -1390,7 +1386,7 @@ function OverviewTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Flag for Review
-                  </ContextMenuItem>
+                  </Item>
                 </ContextMenuContent>
               </ContextMenu>
             ))}
@@ -1623,7 +1619,7 @@ function TransactionsTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Spending trends analysis opened!')}
                 >
                   <iconify-icon
@@ -1633,8 +1629,8 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Spending Trends
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Category breakdown opened!')}
                 >
                   <iconify-icon
@@ -1644,8 +1640,8 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Category Breakdown
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Monthly comparison opened!')}
                 >
                   <iconify-icon
@@ -1655,9 +1651,9 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Monthly Comparison
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Custom report builder opened!')}
                 >
                   <iconify-icon
@@ -1667,7 +1663,7 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Custom Report
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -1714,10 +1710,10 @@ function TransactionsTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem onClick={() => setFilter('all')}>
+                <Item onClick={() => setFilter('all')}>
                   All Transactions
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setFilter('income')}>
+                </Item>
+                <Item onClick={() => setFilter('income')}>
                   <iconify-icon
                     icon="lucide:trending-up"
                     width="16"
@@ -1725,8 +1721,8 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Income Only
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setFilter('expense')}>
+                </Item>
+                <Item onClick={() => setFilter('expense')}>
                   <iconify-icon
                     icon="lucide:trending-down"
                     width="16"
@@ -1734,10 +1730,10 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Expenses Only
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
                 {categories.map((cat) => (
-                  <DropdownMenuItem key={cat} onClick={() => setFilter(cat)}>
+                  <Item key={cat} onClick={() => setFilter(cat)}>
                     <iconify-icon
                       icon="lucide:tag"
                       width="16"
@@ -1745,7 +1741,7 @@ function TransactionsTab() {
                       style={{marginRight: '0.5rem'}}
                     />
                     {cat}
-                  </DropdownMenuItem>
+                  </Item>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
@@ -1776,7 +1772,7 @@ function TransactionsTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem
+                <Item
                   onClick={() => {
                     setSortBy('date');
                     setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -1803,8 +1799,8 @@ function TransactionsTab() {
                         height="16"
                       />
                     ))}
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => {
                     setSortBy('amount');
                     setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -1831,8 +1827,8 @@ function TransactionsTab() {
                         height="16"
                       />
                     ))}
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => {
                     setSortBy('category');
                     setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -1859,7 +1855,7 @@ function TransactionsTab() {
                         height="16"
                       />
                     ))}
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -2035,7 +2031,7 @@ function TransactionsTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem
+                <Item
                   onClick={() =>
                     setNewTransaction({
                       title: 'Monthly Salary',
@@ -2053,8 +2049,8 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Salary Template
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() =>
                     setNewTransaction({
                       title: 'Grocery Shopping',
@@ -2066,8 +2062,8 @@ function TransactionsTab() {
                   }
                 >
                   🛒 Grocery Template
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() =>
                     setNewTransaction({
                       title: 'Freelance Project',
@@ -2079,7 +2075,7 @@ function TransactionsTab() {
                   }
                 >
                   💻 Freelance Template
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -2379,7 +2375,7 @@ function TransactionsTab() {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent>
-                            <DropdownMenuItem
+                            <Item
                               onClick={() => toast.show('Edit form opened!')}
                             >
                               <iconify-icon
@@ -2389,8 +2385,8 @@ function TransactionsTab() {
                                 style={{marginRight: '0.5rem'}}
                               />{' '}
                               Edit
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
+                            </Item>
+                            <Item
                               onClick={() => duplicateTransaction(transaction)}
                             >
                               <iconify-icon
@@ -2400,8 +2396,8 @@ function TransactionsTab() {
                                 style={{marginRight: '0.5rem'}}
                               />{' '}
                               Duplicate
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
+                            </Item>
+                            <Item
                               onClick={() => toast.show('Transaction split!')}
                             >
                               <iconify-icon
@@ -2411,9 +2407,9 @@ function TransactionsTab() {
                                 style={{marginRight: '0.5rem'}}
                               />{' '}
                               Split
-                            </DropdownMenuItem>
+                            </Item>
                             <Separator />
-                            <DropdownMenuItem
+                            <Item
                               onClick={() => toast.show('Receipt attached!')}
                             >
                               <iconify-icon
@@ -2423,8 +2419,8 @@ function TransactionsTab() {
                                 style={{marginRight: '0.5rem'}}
                               />{' '}
                               Attach Receipt
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
+                            </Item>
+                            <Item
                               onClick={() => toast.show('Transaction shared!')}
                             >
                               <iconify-icon
@@ -2434,9 +2430,9 @@ function TransactionsTab() {
                                 style={{marginRight: '0.5rem'}}
                               />{' '}
                               Share
-                            </DropdownMenuItem>
+                            </Item>
                             <Separator />
-                            <DropdownMenuItem
+                            <Item
                               onClick={() => deleteTransaction(transaction.id)}
                             >
                               <iconify-icon
@@ -2446,14 +2442,14 @@ function TransactionsTab() {
                                 style={{marginRight: '0.5rem'}}
                               />{' '}
                               Delete
-                            </DropdownMenuItem>
+                            </Item>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </td>
                     </tr>
                   </ContextMenuTrigger>
                   <ContextMenuContent>
-                    <ContextMenuItem
+                    <Item
                       onClick={() => duplicateTransaction(transaction)}
                     >
                       <iconify-icon
@@ -2463,8 +2459,8 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Quick Duplicate
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Similar transactions found!')}
                     >
                       <iconify-icon
@@ -2474,8 +2470,8 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Find Similar
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Rule created!')}
                     >
                       <iconify-icon
@@ -2485,9 +2481,9 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Create Rule
-                    </ContextMenuItem>
+                    </Item>
                     <Separator />
-                    <ContextMenuItem
+                    <Item
                       onClick={() => toast.show('Transaction flagged!')}
                     >
                       <iconify-icon
@@ -2497,8 +2493,8 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Flag
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => deleteTransaction(transaction.id)}
                     >
                       <iconify-icon
@@ -2508,7 +2504,7 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Delete
-                    </ContextMenuItem>
+                    </Item>
                   </ContextMenuContent>
                 </ContextMenu>
               ))}
@@ -2678,7 +2674,7 @@ function TransactionsTab() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent>
-                        <DropdownMenuItem
+                        <Item
                           onClick={() => toast.show('Receipt attached!')}
                         >
                           <iconify-icon
@@ -2688,8 +2684,8 @@ function TransactionsTab() {
                             style={{marginRight: '0.5rem'}}
                           />{' '}
                           Receipt
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
+                        </Item>
+                        <Item
                           onClick={() => toast.show('Note added!')}
                         >
                           <iconify-icon
@@ -2699,8 +2695,8 @@ function TransactionsTab() {
                             style={{marginRight: '0.5rem'}}
                           />{' '}
                           Add Note
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
+                        </Item>
+                        <Item
                           onClick={() => deleteTransaction(transaction.id)}
                         >
                           <iconify-icon
@@ -2710,14 +2706,14 @@ function TransactionsTab() {
                             style={{marginRight: '0.5rem'}}
                           />{' '}
                           Delete
-                        </DropdownMenuItem>
+                        </Item>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
                 </Card>
               </ContextMenuTrigger>
               <ContextMenuContent>
-                <ContextMenuItem
+                <Item
                   onClick={() => duplicateTransaction(transaction)}
                 >
                   <iconify-icon
@@ -2727,8 +2723,8 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Duplicate
-                </ContextMenuItem>
-                <ContextMenuItem onClick={() => toast.show('Similar found!')}>
+                </Item>
+                <Item onClick={() => toast.show('Similar found!')}>
                   <iconify-icon
                     icon="lucide:search"
                     width="16"
@@ -2736,8 +2732,8 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Find Similar
-                </ContextMenuItem>
-                <ContextMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Category changed!')}
                 >
                   <iconify-icon
@@ -2747,9 +2743,9 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Change Category
-                </ContextMenuItem>
+                </Item>
                 <Separator />
-                <ContextMenuItem
+                <Item
                   onClick={() => deleteTransaction(transaction.id)}
                 >
                   <iconify-icon
@@ -2759,7 +2755,7 @@ function TransactionsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Delete
-                </ContextMenuItem>
+                </Item>
               </ContextMenuContent>
             </ContextMenu>
           ))}
@@ -2845,7 +2841,7 @@ function TransactionsTab() {
                     </Card>
                   </ContextMenuTrigger>
                   <ContextMenuContent>
-                    <ContextMenuItem
+                    <Item
                       onClick={() => toast.show('Transaction details opened!')}
                     >
                       <iconify-icon
@@ -2855,8 +2851,8 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       View Details
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => duplicateTransaction(transaction)}
                     >
                       <iconify-icon
@@ -2866,8 +2862,8 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Duplicate
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Similar transactions shown!')}
                     >
                       <iconify-icon
@@ -2877,9 +2873,9 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Show Similar
-                    </ContextMenuItem>
+                    </Item>
                     <Separator />
-                    <ContextMenuItem
+                    <Item
                       onClick={() => deleteTransaction(transaction.id)}
                     >
                       <iconify-icon
@@ -2889,7 +2885,7 @@ function TransactionsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Delete
-                    </ContextMenuItem>
+                    </Item>
                   </ContextMenuContent>
                 </ContextMenu>
               </div>
@@ -3129,7 +3125,7 @@ function GoalsTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Goal trends analysis opened!')}
                 >
                   <iconify-icon
@@ -3139,13 +3135,13 @@ function GoalsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Goal Trends
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Completion forecast opened!')}
                 >
                   🔮 Completion Forecast
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Savings optimization opened!')}
                 >
                   <iconify-icon
@@ -3155,13 +3151,13 @@ function GoalsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   Optimize Savings
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Goal report generated!')}
                 >
                   📄 Generate Report
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -3192,7 +3188,7 @@ function GoalsTab() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem onClick={() => setSortBy('deadline')}>
+                <Item onClick={() => setSortBy('deadline')}>
                   <iconify-icon
                     icon="lucide:clock"
                     width="16"
@@ -3200,8 +3196,8 @@ function GoalsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   By Deadline
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setSortBy('progress')}>
+                </Item>
+                <Item onClick={() => setSortBy('progress')}>
                   <iconify-icon
                     icon="lucide:trending-up"
                     width="16"
@@ -3209,15 +3205,15 @@ function GoalsTab() {
                     style={{marginRight: '0.5rem'}}
                   />{' '}
                   By Progress
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setSortBy('amount')}>
+                </Item>
+                <Item onClick={() => setSortBy('amount')}>
                   <iconify-icon
                     icon="lucide:trending-up"
                     width="16"
                     height="16"
                   />{' '}
                   By Amount
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -3317,7 +3313,7 @@ function GoalsTab() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                  <DropdownMenuItem
+                  <Item
                     onClick={() =>
                       setNewGoal({
                         ...newGoal,
@@ -3332,8 +3328,8 @@ function GoalsTab() {
                       height="16"
                     />{' '}
                     Savings Goal
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </Item>
+                  <Item
                     onClick={() =>
                       setNewGoal({
                         ...newGoal,
@@ -3349,8 +3345,8 @@ function GoalsTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Travel Goal
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </Item>
+                  <Item
                     onClick={() =>
                       setNewGoal({
                         ...newGoal,
@@ -3366,8 +3362,8 @@ function GoalsTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Purchase Goal
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </Item>
+                  <Item
                     onClick={() =>
                       setNewGoal({
                         ...newGoal,
@@ -3377,7 +3373,7 @@ function GoalsTab() {
                     }
                   >
                     📚 Education Goal
-                  </DropdownMenuItem>
+                  </Item>
                 </DropdownMenuContent>
               </DropdownMenu>
               <Tooltip title="Smart Goal Calculator">
@@ -3577,7 +3573,7 @@ function GoalsTab() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>
-                          <DropdownMenuItem
+                          <Item
                             onClick={() => toast.show('Goal editor opened!')}
                           >
                             <iconify-icon
@@ -3587,8 +3583,8 @@ function GoalsTab() {
                               style={{marginRight: '0.5rem'}}
                             />{' '}
                             Edit Goal
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => duplicateGoal(goal)}>
+                          </Item>
+                          <Item onClick={() => duplicateGoal(goal)}>
                             <iconify-icon
                               icon="lucide:clipboard"
                               width="16"
@@ -3596,8 +3592,8 @@ function GoalsTab() {
                               style={{marginRight: '0.5rem'}}
                             />{' '}
                             Duplicate
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
+                          </Item>
+                          <Item
                             onClick={() =>
                               toast.show('Auto-save setup opened!')
                             }
@@ -3609,9 +3605,9 @@ function GoalsTab() {
                               style={{marginRight: '0.5rem'}}
                             />{' '}
                             Auto-Save Setup
-                          </DropdownMenuItem>
+                          </Item>
                           <Separator />
-                          <DropdownMenuItem
+                          <Item
                             onClick={() => toast.show('Goal shared!')}
                           >
                             <iconify-icon
@@ -3621,8 +3617,8 @@ function GoalsTab() {
                               style={{marginRight: '0.5rem'}}
                             />{' '}
                             Share Goal
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => deleteGoal(goal.id)}>
+                          </Item>
+                          <Item onClick={() => deleteGoal(goal.id)}>
                             <iconify-icon
                               icon="lucide:trash-2"
                               width="16"
@@ -3630,7 +3626,7 @@ function GoalsTab() {
                               style={{marginRight: '0.5rem'}}
                             />{' '}
                             Delete
-                          </DropdownMenuItem>
+                          </Item>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -3805,7 +3801,7 @@ function GoalsTab() {
                   </Card>
                 </ContextMenuTrigger>
                 <ContextMenuContent>
-                  <ContextMenuItem
+                  <Item
                     onClick={() => updateGoalProgress(goal.id, 100)}
                   >
                     <iconify-icon
@@ -3814,8 +3810,8 @@ function GoalsTab() {
                       height="16"
                     />{' '}
                     Quick Add $100
-                  </ContextMenuItem>
-                  <ContextMenuItem onClick={() => duplicateGoal(goal)}>
+                  </Item>
+                  <Item onClick={() => duplicateGoal(goal)}>
                     <iconify-icon
                       icon="lucide:clipboard"
                       width="16"
@@ -3823,8 +3819,8 @@ function GoalsTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Duplicate Goal
-                  </ContextMenuItem>
-                  <ContextMenuItem
+                  </Item>
+                  <Item
                     onClick={() => toast.show('Milestone created!')}
                   >
                     <iconify-icon
@@ -3834,9 +3830,9 @@ function GoalsTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Set Milestone
-                  </ContextMenuItem>
+                  </Item>
                   <Separator />
-                  <ContextMenuItem
+                  <Item
                     onClick={() => toast.show('Savings plan optimized!')}
                   >
                     <iconify-icon
@@ -3846,8 +3842,8 @@ function GoalsTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Optimize Plan
-                  </ContextMenuItem>
-                  <ContextMenuItem onClick={() => deleteGoal(goal.id)}>
+                  </Item>
+                  <Item onClick={() => deleteGoal(goal.id)}>
                     <iconify-icon
                       icon="lucide:trash-2"
                       width="16"
@@ -3855,7 +3851,7 @@ function GoalsTab() {
                       style={{marginRight: '0.5rem'}}
                     />{' '}
                     Delete Goal
-                  </ContextMenuItem>
+                  </Item>
                 </ContextMenuContent>
               </ContextMenu>
             );
@@ -3982,7 +3978,7 @@ function GoalsTab() {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent>
-                                <DropdownMenuItem
+                                <Item
                                   onClick={() => toast.show('Edit opened!')}
                                 >
                                   <iconify-icon
@@ -3992,8 +3988,8 @@ function GoalsTab() {
                                     style={{marginRight: '0.5rem'}}
                                   />{' '}
                                   Edit
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
+                                </Item>
+                                <Item
                                   onClick={() => duplicateGoal(goal)}
                                 >
                                   <iconify-icon
@@ -4003,8 +3999,8 @@ function GoalsTab() {
                                     style={{marginRight: '0.5rem'}}
                                   />{' '}
                                   Duplicate
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
+                                </Item>
+                                <Item
                                   onClick={() => deleteGoal(goal.id)}
                                 >
                                   <iconify-icon
@@ -4014,7 +4010,7 @@ function GoalsTab() {
                                     style={{marginRight: '0.5rem'}}
                                   />{' '}
                                   Delete
-                                </DropdownMenuItem>
+                                </Item>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </div>
@@ -4022,7 +4018,7 @@ function GoalsTab() {
                       </tr>
                     </ContextMenuTrigger>
                     <ContextMenuContent>
-                      <ContextMenuItem
+                      <Item
                         onClick={() => updateGoalProgress(goal.id, 50)}
                       >
                         <iconify-icon
@@ -4031,8 +4027,8 @@ function GoalsTab() {
                           height="16"
                         />{' '}
                         Add $50
-                      </ContextMenuItem>
-                      <ContextMenuItem
+                      </Item>
+                      <Item
                         onClick={() => updateGoalProgress(goal.id, 100)}
                       >
                         <iconify-icon
@@ -4041,8 +4037,8 @@ function GoalsTab() {
                           height="16"
                         />{' '}
                         Add $100
-                      </ContextMenuItem>
-                      <ContextMenuItem
+                      </Item>
+                      <Item
                         onClick={() => updateGoalProgress(goal.id, 250)}
                       >
                         <iconify-icon
@@ -4051,9 +4047,9 @@ function GoalsTab() {
                           height="16"
                         />{' '}
                         Add $250
-                      </ContextMenuItem>
+                      </Item>
                       <Separator />
-                      <ContextMenuItem onClick={() => deleteGoal(goal.id)}>
+                      <Item onClick={() => deleteGoal(goal.id)}>
                         <iconify-icon
                           icon="lucide:trash-2"
                           width="16"
@@ -4061,7 +4057,7 @@ function GoalsTab() {
                           style={{marginRight: '0.5rem'}}
                         />{' '}
                         Delete
-                      </ContextMenuItem>
+                      </Item>
                     </ContextMenuContent>
                   </ContextMenu>
                 );
@@ -4131,7 +4127,7 @@ function GoalsTab() {
                     </div>
                   </ContextMenuTrigger>
                   <ContextMenuContent>
-                    <ContextMenuItem
+                    <Item
                       onClick={() => updateGoalProgress(goal.id, 100)}
                     >
                       <iconify-icon
@@ -4140,8 +4136,8 @@ function GoalsTab() {
                         height="16"
                       />{' '}
                       Quick Add $100
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Goal details opened!')}
                     >
                       <iconify-icon
@@ -4151,8 +4147,8 @@ function GoalsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       View Details
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Goal optimized!')}
                     >
                       <iconify-icon
@@ -4162,7 +4158,7 @@ function GoalsTab() {
                         style={{marginRight: '0.5rem'}}
                       />{' '}
                       Optimize
-                    </ContextMenuItem>
+                    </Item>
                   </ContextMenuContent>
                 </ContextMenu>
               );
@@ -4697,7 +4693,7 @@ export default function Dashboard() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Quick add income opened!')}
                 >
                   <iconify-icon
@@ -4707,8 +4703,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Quick Add Income
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Quick add expense opened!')}
                 >
                   <iconify-icon
@@ -4718,8 +4714,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Quick Add Expense
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Goal progress updated!')}
                 >
                   <iconify-icon
@@ -4729,9 +4725,9 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Update Goal
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem onClick={() => toast.show('Data exported!')}>
+                <Item onClick={() => toast.show('Data exported!')}>
                   <iconify-icon
                     icon="lucide:download"
                     width="16"
@@ -4739,8 +4735,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Export Data
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => toast.show('Backup created!')}>
+                </Item>
+                <Item onClick={() => toast.show('Backup created!')}>
                   <iconify-icon
                     icon="lucide:hard-drive"
                     width="16"
@@ -4748,9 +4744,9 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Backup Data
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem onClick={() => setShowCommandPalette(true)}>
+                <Item onClick={() => setShowCommandPalette(true)}>
                   <iconify-icon
                     icon="lucide:command"
                     width="16"
@@ -4758,7 +4754,7 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Command Palette
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -4774,7 +4770,7 @@ export default function Dashboard() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Help center opened!')}
                 >
                   <iconify-icon
@@ -4784,8 +4780,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Help Center
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setShowCommandPalette(true)}>
+                </Item>
+                <Item onClick={() => setShowCommandPalette(true)}>
                   <iconify-icon
                     icon="lucide:keyboard"
                     width="16"
@@ -4793,8 +4789,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Keyboard Shortcuts
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Tutorial started!')}
                 >
                   <iconify-icon
@@ -4804,9 +4800,9 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Interactive Tutorial
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('Feedback form opened!')}
                 >
                   <iconify-icon
@@ -4816,8 +4812,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Send Feedback
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Feature request form opened!')}
                 >
                   <iconify-icon
@@ -4827,9 +4823,9 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Request Feature
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem
+                <Item
                   onClick={() => toast.show('About page opened!')}
                 >
                   <iconify-icon
@@ -4839,7 +4835,7 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   About
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -4853,7 +4849,7 @@ export default function Dashboard() {
                 />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem onClick={() => toast.show('Profile opened!')}>
+                <Item onClick={() => toast.show('Profile opened!')}>
                   <iconify-icon
                     icon="lucide:user"
                     width="16"
@@ -4861,8 +4857,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   View Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setActiveTab('settings')}>
+                </Item>
+                <Item onClick={() => setActiveTab('settings')}>
                   <iconify-icon
                     icon="lucide:settings"
                     width="16"
@@ -4870,8 +4866,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Settings
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => toast.show('Billing opened!')}>
+                </Item>
+                <Item onClick={() => toast.show('Billing opened!')}>
                   <iconify-icon
                     icon="lucide:credit-card"
                     width="16"
@@ -4879,9 +4875,9 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Billing
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem onClick={() => toast.show('Theme changed!')}>
+                <Item onClick={() => toast.show('Theme changed!')}>
                   <iconify-icon
                     icon="lucide:moon"
                     width="16"
@@ -4889,8 +4885,8 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Dark Mode
-                </DropdownMenuItem>
-                <DropdownMenuItem
+                </Item>
+                <Item
                   onClick={() => toast.show('Language changed!')}
                 >
                   <iconify-icon
@@ -4900,9 +4896,9 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Language
-                </DropdownMenuItem>
+                </Item>
                 <Separator />
-                <DropdownMenuItem onClick={() => toast.show('Logged out!')}>
+                <Item onClick={() => toast.show('Logged out!')}>
                   <iconify-icon
                     icon="lucide:log-out"
                     width="16"
@@ -4910,7 +4906,7 @@ export default function Dashboard() {
                     style={{marginRight: '0.5rem'}}
                   />
                   Sign Out
-                </DropdownMenuItem>
+                </Item>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -4926,14 +4922,14 @@ export default function Dashboard() {
         }}
       >
         <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/dashboard">Dashboard</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
+          <ol>
+            <li>
+              <a href="/dashboard">Dashboard</a>
+            </li>
+            <li>
               <span style={{textTransform: 'capitalize'}}>{activeTab}</span>
-            </BreadcrumbItem>
-          </BreadcrumbList>
+            </li>
+          </ol>
         </Breadcrumb>
       </div>
 
@@ -5084,7 +5080,7 @@ export default function Dashboard() {
                     </button>
                   </ContextMenuTrigger>
                   <ContextMenuContent>
-                    <ContextMenuItem
+                    <Item
                       onClick={() => toast.show('Basic calculator opened!')}
                     >
                       <iconify-icon
@@ -5094,8 +5090,8 @@ export default function Dashboard() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Basic Calculator
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() => toast.show('Loan calculator opened!')}
                     >
                       <iconify-icon
@@ -5105,8 +5101,8 @@ export default function Dashboard() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Loan Calculator
-                    </ContextMenuItem>
-                    <ContextMenuItem
+                    </Item>
+                    <Item
                       onClick={() =>
                         toast.show('Investment calculator opened!')
                       }
@@ -5118,7 +5114,7 @@ export default function Dashboard() {
                         style={{marginRight: '0.5rem'}}
                       />
                       Investment Calculator
-                    </ContextMenuItem>
+                    </Item>
                   </ContextMenuContent>
                 </ContextMenu>
 

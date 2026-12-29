@@ -1,13 +1,13 @@
-import {Button, Dialog} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 export function Demo() {
   return (
     <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}>
       <Dialog>
-        <Dialog.Trigger>
+        <DialogTrigger>
           <Button variant="outline">Open Dialog</Button>
-        </Dialog.Trigger>
-        <Dialog.Content aria-labelledby="confirm-title">
+        </DialogTrigger>
+        <DialogContent aria-labelledby="confirm-title">
           <h3 id="confirm-title" style={{margin: '0 0 1rem 0'}}>Confirm Action</h3>
           <p
             style={{
@@ -21,22 +21,22 @@ export function Demo() {
           <div
             style={{display: 'flex', gap: '0.5rem', justifyContent: 'flex-end'}}
           >
-            <Dialog.Close>
+            <DialogClose>
               <Button variant="outline">Cancel</Button>
-            </Dialog.Close>
-            <Dialog.Close>
+            </DialogClose>
+            <DialogClose>
               <Button>Confirm</Button>
-            </Dialog.Close>
+            </DialogClose>
           </div>
-        </Dialog.Content>
+        </DialogContent>
       </Dialog>
     </div>
   );
 }
 
 export const code = `<Dialog>
-  <Dialog.Trigger><Button>Open</Button></Dialog.Trigger>
-  <Dialog.Content>...</Dialog.Content>
+  <DialogTrigger><Button>Open</Button></DialogTrigger>
+  <DialogContent>...</DialogContent>
 </Dialog>`;
 
 export default {Demo, code};

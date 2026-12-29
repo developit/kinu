@@ -12,12 +12,12 @@ export interface AlertDialogOwnProps extends RequiredChildrenProps {
 export type AlertDialogProps = AlertDialogOwnProps;
 
 /**
- * Props for AlertDialog.Content.
+ * Props for AlertDialogContent.
  */
 export type AlertDialogContentProps = JSX.IntrinsicElements['dialog'];
 
 /**
- * Props for AlertDialog.Trigger and AlertDialog.Close.
+ * Props for DialogTrigger and DialogClose inside an AlertDialog.
  */
 export type AlertDialogTriggerProps =
   JSX.ElementChildrenAttribute & HTMLProps;

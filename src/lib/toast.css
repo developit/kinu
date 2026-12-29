@@ -30,8 +30,10 @@
   border-radius: var(--k-radius-3);
   padding: 0.5rem 0.75rem;
   box-shadow: var(--k-shadow-2);
-  opacity: 0;
-  transform: translateY(calc(100% + var(--offset))) scale(var(--scale));
+  transform: translateY(calc(-1 * var(--offset))) scale(var(--scale));
+  --exit: translateY(calc(110% + var(--offset))) scale(var(--scale));
+  /* The delay is the toast's duration, set inline. */
+  animation: k-toast-exit 0.4s var(--k-ease-elastic) forwards;
   pointer-events: auto;
   transition: transform 0.4s var(--k-ease-elastic), opacity 0.4s var(--k-ease-elastic);
 
@@ -54,6 +56,7 @@
 
 [k="toast-container"]:hover [k="toast"] {
   --gap: -4.5rem;
+  --exit: translateY(var(--offset));
   transform: translateY(var(--offset));
 }
 
@@ -113,18 +116,18 @@
   z-index: 3;
 }
 
-[k="toast"][data-mounted] {
-  opacity: 1;
-  transform: translateY(calc(-1 * var(--offset))) scale(var(--scale));
+@starting-style {
+  [k="toast"] {
+    opacity: 0;
+    transform: translateY(calc(100% + 0.25rem));
+  }
 }
 
-[k="toast"]:nth-last-child(1):not([data-mounted]) {
-  transform: translateY(calc(100% + 0.25rem)) scale(var(--scale));
-}
-
-[k="toast"][data-closing] {
-  opacity: 0;
-  transform: translateY(calc(110% + var(--offset))) scale(var(--scale));
+@keyframes k-toast-exit {
+  to {
+    opacity: 0;
+    transform: var(--exit);
+  }
 }
 
 /* Translucent material surface, matching the floating-menu vibrancy. Falls back

@@ -16,7 +16,7 @@ export function Demo() {
           Sent
         </Item>
         <Separator />
-        <Item selected={selected === 'trash'} onClick={() => setSelected('trash')} destructive>
+        <Item selected={selected === 'trash'} onClick={() => setSelected('trash')} variant="destructive">
           Trash
         </Item>
       </List>

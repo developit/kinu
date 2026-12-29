@@ -1,37 +1,37 @@
-import {Timeline} from 'kinu';
+import {Timeline, TimelineEntry} from 'kinu';
 
 export function Demo() {
   return (
     <Timeline style={{maxWidth: '28rem'}}>
-      <Timeline.Entry>
+      <TimelineEntry>
         <span>Jason pushed 3 commits to <code>main</code>.</span>
         <time>2h ago</time>
-      </Timeline.Entry>
-      <Timeline.Entry>
+      </TimelineEntry>
+      <TimelineEntry>
         CI passed on #234.
         <time>5h ago</time>
-      </Timeline.Entry>
-      <Timeline.Entry>
+      </TimelineEntry>
+      <TimelineEntry>
         <span>Merged <strong>Add Timeline component</strong>.</span>
         <time>yesterday</time>
-      </Timeline.Entry>
-      <Timeline.Entry>
+      </TimelineEntry>
+      <TimelineEntry>
         <span>Released <code>v0.2.0</code>.</span>
         <time dateTime="2024-03-14">Mar 14</time>
-      </Timeline.Entry>
+      </TimelineEntry>
     </Timeline>
   );
 }
 
 export const code = `<Timeline>
-  <Timeline.Entry>
+  <TimelineEntry>
     Jason pushed 3 commits
     <time>2h ago</time>
-  </Timeline.Entry>
-  <Timeline.Entry>
+  </TimelineEntry>
+  <TimelineEntry>
     Merged #234
     <time>yesterday</time>
-  </Timeline.Entry>
+  </TimelineEntry>
 </Timeline>`;
 
 export default {Demo, code};

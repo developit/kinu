@@ -1,7 +1,7 @@
 import type {ItemFieldProps, ItemProps} from './types';
 import './style.css';
 
-const ItemBase = (props: ItemProps) => {
+export const Item = (props: ItemProps) => {
   const Tag = (props.href ? 'a' : 'button') as 'button';
   return (
     <Tag
@@ -17,7 +17,7 @@ const ItemBase = (props: ItemProps) => {
 /* The surrounding menu closes on any click that reaches the document, because
  * its dialog has command="close". Native label→control activation runs on the
  * same click and is unaffected. */
-const ItemField = (props: ItemFieldProps) => (
+export const ItemField = (props: ItemFieldProps) => (
   // biome-ignore lint/a11y/noLabelWithoutControl: the control is one of its children
   <label
     tabIndex={-1}
@@ -29,8 +29,3 @@ const ItemField = (props: ItemFieldProps) => (
     }}
   />
 );
-
-type ItemComponent = typeof ItemBase & {Field: typeof ItemField};
-
-export const Item = ItemBase as ItemComponent;
-Item.Field = ItemField;

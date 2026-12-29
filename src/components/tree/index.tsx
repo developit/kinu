@@ -1,6 +1,6 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
 import type {
-  TreeRootOwnProps,
+  TreeOwnProps,
   TreeGroupOwnProps,
   TreeGroupLabelOwnProps,
   TreeGroupItemsOwnProps,
@@ -8,28 +8,21 @@ import type {
 } from './types';
 import './style.css';
 
-const TreeRoot = createSimpleComponent<'div', TreeRootOwnProps>('tree', 'div');
-const TreeGroup = createSimpleComponent<'details', TreeGroupOwnProps>(
+export const Tree = createSimpleComponent<'div', TreeOwnProps>('tree', 'div');
+export const TreeGroup = createSimpleComponent<'details', TreeGroupOwnProps>(
   'tree-item',
   'details',
 );
-const TreeGroupLabel = createSimpleComponent<'summary', TreeGroupLabelOwnProps>(
+export const TreeGroupLabel = createSimpleComponent<'summary', TreeGroupLabelOwnProps>(
   'tree-label',
   'summary',
 );
-const TreeGroupItems = createSimpleComponent<'div', TreeGroupItemsOwnProps>(
+export const TreeGroupItems = createSimpleComponent<'div', TreeGroupItemsOwnProps>(
   'tree-group',
   'div',
 );
-const TreeItem = createSimpleComponent<'button', TreeItemOwnProps>(
+export const TreeItem = createSimpleComponent<'button', TreeItemOwnProps>(
   'tree-leaf',
   'button',
   {type: 'button'},
 );
-
-export const Tree = Object.assign(TreeRoot, {
-  Group: TreeGroup,
-  GroupLabel: TreeGroupLabel,
-  GroupItems: TreeGroupItems,
-  Item: TreeItem,
-});

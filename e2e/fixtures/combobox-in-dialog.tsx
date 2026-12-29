@@ -1,12 +1,12 @@
-import {Button, Combobox, ComboboxInput, ComboboxList, Dialog, Item} from 'kinu';
+import {Button, Combobox, ComboboxInput, ComboboxList, Dialog, DialogContent, DialogTrigger, Item} from 'kinu';
 
 export function Demo() {
   return (
     <Dialog>
-      <Dialog.Trigger>
+      <DialogTrigger>
         <Button>Open</Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
+      </DialogTrigger>
+      <DialogContent>
         <Combobox>
           <ComboboxInput aria-label="Fruit" />
           <ComboboxList>
@@ -14,7 +14,7 @@ export function Demo() {
             <Item>Banana</Item>
           </ComboboxList>
         </Combobox>
-      </Dialog.Content>
+      </DialogContent>
     </Dialog>
   );
 }

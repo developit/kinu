@@ -5,17 +5,17 @@ Composable modal built on the native `<dialog>` element.
 ## Usage
 
 ```tsx
-import {Button, Dialog} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 <Dialog>
-  <Dialog.Trigger><Button>Delete project</Button></Dialog.Trigger>
-  <Dialog.Content aria-labelledby="confirm-title">
+  <DialogTrigger><Button>Delete project</Button></DialogTrigger>
+  <DialogContent aria-labelledby="confirm-title">
     <h2 id="confirm-title">Delete this project?</h2>
-    <Dialog.Close><Button variant="outline">Cancel</Button></Dialog.Close>
+    <DialogClose><Button variant="outline">Cancel</Button></DialogClose>
     <form method="dialog">
       <Button type="submit" variant="destructive" value="delete">Delete</Button>
     </form>
-  </Dialog.Content>
+  </DialogContent>
 </Dialog>
 ```
 
@@ -29,11 +29,11 @@ Provides context without rendering an element.
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
 
-### Dialog.Trigger
+### DialogTrigger
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
-### Dialog.Content
+### DialogContent
 
 Renders a `<dialog>`.
 
@@ -41,15 +41,15 @@ Renders a `<dialog>`.
 | --- | --- | --- | --- |
 | `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### Dialog.Close
+### DialogClose
 
 Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 
-- Use Dialog.Trigger to open the modal. Dialog itself supplies the shared ID and renders no element.
-- Put native dialog props such as onClose on Dialog.Content. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
-- For programmatic control on Preact 11, put a ref on Dialog.Content and call showModal() or close(). The native open attribute alone does not guarantee modality.
+- Use DialogTrigger to open the modal. Dialog itself supplies the shared ID and renders no element.
+- Put native dialog props such as onClose on DialogContent. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
+- For programmatic control on Preact 11, put a ref on DialogContent and call showModal() or close(). The native open attribute alone does not guarantee modality.
 
 ---
 

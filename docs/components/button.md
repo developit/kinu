@@ -19,7 +19,7 @@ Renders a `<button>` by default, or an `<a>` when `href` is provided.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant?` | `'destructive' \| 'outline' \| 'secondary' \| 'ghost' \| 'link' \| 'input' \| null` | 'default' | Visual style variant. |
-| `size?` | `'sm' \| 'md' \| 'lg' \| 'icon' \| null` | 'md' | Size preset for the button. |
+| `size?` | `'sm' \| 'lg' \| 'icon' \| null` | — | Size preset for the button. Omit it for the default size. |
 | `loading?` | `boolean \| null` | — | Shows pending styling and blocks pointer clicks. Add disabled to prevent keyboard activation. |
 | `href?` | `string \| null` | — | When provided, renders the Button as an anchor element. |
 | `target?` | `native a.target \| null` | — | Target for anchor elements. |
@@ -31,7 +31,7 @@ Renders a `<button>` by default, or an `<a>` when `href` is provided.
 ## Notes
 
 - Buttons default to type="button". Set type="submit" for form submission. Pair loading with disabled to prevent keyboard activation too.
-- Supports size attributes (sm, md, lg, icon) controlled purely with CSS.
+- Supports size attributes (sm, lg, icon) controlled purely with CSS.
 
 ---
 

@@ -1,4 +1,4 @@
-import {Avatar} from 'kinu';
+import {Avatar, AvatarGroup} from 'kinu';
 
 export function Demo() {
   return (
@@ -9,16 +9,16 @@ export function Demo() {
         <Avatar size="sm">SM</Avatar>
         <Avatar size="lg">LG</Avatar>
       </div>
-      <Avatar.Group>
+      <AvatarGroup>
         <Avatar src="https://github.com/developit.png" alt="JM" />
         <Avatar>JD</Avatar>
         <Avatar>AS</Avatar>
         <Avatar>+3</Avatar>
-      </Avatar.Group>
+      </AvatarGroup>
     </div>
   );
 }
 
-export const code = `<Avatar.Group>\n  <Avatar src="..." />\n  <Avatar>JD</Avatar>\n  <Avatar>+3</Avatar>\n</Avatar.Group>`;
+export const code = `<AvatarGroup>\n  <Avatar src="..." />\n  <Avatar>JD</Avatar>\n  <Avatar>+3</Avatar>\n</AvatarGroup>`;
 
 export default {Demo, code};

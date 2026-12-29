@@ -24,9 +24,8 @@
   background-color: hsl(var(--k-primary-hover));
 }
 
-/* Default size (when no size attribute or size="md") */
-[k="button"]:not([size]),
-[k="button"][size="md"] {
+/* Default size */
+[k="button"]:not([size]) {
   height: var(--k-control-h, 2.5rem);
   padding-left: var(--k-control-px, 1rem);
   padding-right: var(--k-control-px, 1rem);

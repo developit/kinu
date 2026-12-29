@@ -1,22 +1,17 @@
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-} from 'kinu';
+import {Breadcrumb} from 'kinu';
 
 export function Demo() {
   return (
     <Breadcrumb aria-label="Breadcrumb">
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#">Home</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#">Docs</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbItem aria-current="page">Current</BreadcrumbItem>
-      </BreadcrumbList>
+      <ol>
+        <li>
+          <a href="/">Home</a>
+        </li>
+        <li>
+          <a href="/docs">Docs</a>
+        </li>
+        <li aria-current="page">Current</li>
+      </ol>
     </Breadcrumb>
   );
 }

@@ -1,16 +1,17 @@
 # Pagination
 
-Page navigation using button controls.
+Styles a plain list of links or buttons as page navigation.
 
 ## Usage
 
 ```tsx
-import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
+import {Pagination} from 'kinu';
 
-<Pagination>
-  <PaginationList>
-    <PaginationItem><PaginationLink aria-current="page">1</PaginationLink></PaginationItem>
-  </PaginationList>
+<Pagination aria-label="Pages">
+  <ul>
+    <li><a href="?page=1" aria-current="page">1</a></li>
+    <li><a href="?page=2">2</a></li>
+  </ul>
 </Pagination>
 ```
 
@@ -20,26 +21,10 @@ import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
 
 Renders a `<nav>`.
 
-### PaginationList
-
-Renders an `<ul>`.
-
-### PaginationItem
-
-Renders a `<li>`.
-
-### PaginationLink
-
-Renders a `<button>`.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `aria-current?` | `'page' \| 'true' \| 'false' \| boolean` | — | Marks the current page for styling. |
-
 ## Notes
 
-- Renders `<nav>` and list markup for accessibility.
-- Use aria-current on the active page link.
+- Use links, or `<button type="button">` when the page changes without a new URL.
+- Set `aria-current="page"` on the active one.
 
 ---
 

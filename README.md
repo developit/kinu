@@ -28,7 +28,7 @@ pnpm add kinu
 
 ```tsx
 import 'kinu/style.css';
-import { Button, Dialog, Input } from 'kinu';
+import { Button, Dialog, DialogClose, DialogContent, DialogTrigger, Input } from 'kinu';
 
 function App() {
   return (
@@ -38,14 +38,14 @@ function App() {
       </Button>
 
       <Dialog>
-        <Dialog.Trigger>
+        <DialogTrigger>
           <Button>Open Dialog</Button>
-        </Dialog.Trigger>
-        <Dialog.Content aria-label="Hello World">
+        </DialogTrigger>
+        <DialogContent aria-label="Hello World">
           <h2>Hello World</h2>
           <Input aria-label="Message" placeholder="Type something..." />
-          <Dialog.Close><Button>Close</Button></Dialog.Close>
-        </Dialog.Content>
+          <DialogClose><Button>Close</Button></DialogClose>
+        </DialogContent>
       </Dialog>
     </>
   );
@@ -67,7 +67,7 @@ Check out the [live demo](https://kinu.sh) to see all components in action.
 
 Edit descriptions, example JSX and usage notes in [docs/metadata.mjs](./docs/metadata.mjs).
 Edit foundation guides and Toast in [docs/pages](./docs/pages). The generator reads
-public imports from `src/index.ts`, attached components from their TypeScript signatures
+public imports from `src/index.ts`
 and prop descriptions and defaults from JSDoc. Keep each TSX block self-contained.
 The demo's interactive examples live separately in `docs/examples`.
 
