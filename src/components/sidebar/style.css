@@ -223,6 +223,12 @@
       animation: k-swipe-fade linear both reverse;
       animation-timeline: --k-swipe;
     }
+    /* Fades the shadow out before the panel leaves — see drawer/style.css. */
+    [k="sidebar"]::after {
+      animation: k-swipe-fade linear both reverse;
+      animation-timeline: --k-swipe;
+      animation-range: calc(100% - 4rem) 100%;
+    }
   }
 }
 

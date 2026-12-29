@@ -38,6 +38,7 @@ Renders an `<a>`.
 
 - Zero runtime state; rely on CSS for active styling.
 - Ideal for top-level navigation bars.
+- Left and Right move between links, and every link is still a Tab stop.
 
 ---
 
