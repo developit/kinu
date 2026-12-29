@@ -13,6 +13,8 @@ concurrency:
 
 jobs:
   changeset:
+    # The release PR deletes the changesets it applies, so it would always fail.
+    if: github.head_ref != 'changeset-release/main' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
