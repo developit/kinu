@@ -1,5 +1,71 @@
 # kinu
 
+## 0.4.0
+
+### Minor Changes
+
+- 36ecc30: Accessibility fixes across the library.
+
+  - **Chip** renders a `<span>` unless it has `onClick` or is a trigger, and **Chip.Button** is a real `<button>`, so removing a chip works from the keyboard. **Breaking:** a chip can no longer have both.
+  - **Tabs** set their own roles, and arrow keys move between them.
+  - **Combobox** and **Listbox** announce the highlighted option to screen readers, and a `selected` **Item** is announced as current.
+  - **List** can be reached with Tab, **Toggle** announces its unpressed state, and toasts are announced.
+  - **Focus** is a visible ring everywhere, replacing the button's faint glow and colour-only focus on menu items.
+  - **Colours**: the status, destructive and muted tokens reach 4.5:1 in light and dark. Success and warning fills now carry dark text, and `--k-destructive-text` colours destructive text, borders and marks.
+  - **Breaking: Field.Error** stays hidden until a control in its field fails validation or has the `invalid` attribute. To show an error from your server, set `invalid` on the control. Checkbox, Select and Textarea show an invalid state.
+  - Forced colors, increased contrast and reduced motion now cover every component.
+
+- 8df30c1: Importing one component now adds only that component's JS. Gzipped, `Button` drops from 3,879 B in 0.3.0 to 142 B, `Dialog` from 4,067 B to 1,042 B, and `SidebarTrigger` from 3,884 B to 361 B. The whole library is still about 5.9 kB. The stylesheet grows from 12.5 kB to about 16.3 kB.
+- 45828f4: Name form fields `*Input`: `DatePicker`, `TimePicker`, `ColorPicker` and `FileUpload` are now `DateInput`, `TimeInput`, `ColorInput` and `FileInput`, and their `k` attributes change to match. Remove `Calendar`, which was only a second date field; use `DateInput`.
+- 30363cc: **Submenus.** Nest a `DropdownMenu` inside a dropdown or context menu, with an `Item` as its trigger. On desktop it opens beside the item, flipping to stay on screen, where before it opened inside the parent and was cut off by it. Picking an item closes every level, Enter or Right opens one, and Escape or Left closes it and returns to the item. Arrow keys now reach submenu triggers and skip disabled and filtered-out items.
+
+  **Large menus on phones.** At 640px and under, dropdown and context menus open over what was tapped, with 44px rows and a rounder panel, and stay inside the viewport. A submenu covers the item that opened it while its parent dims; give its content an `aria-label` to get a title row that goes back. `mobile="drawer"` still gives a bottom sheet, and `data-kinu-density` still controls row height.
+
+  Items with `aria-checked="true"` show a checkmark, and a `<small>` inside an item becomes a second line.
+
+  `Select` opens with the selected option over the control where customizable selects are supported, on phones and desktop, for up to 64 options.
+
+- a8ee759: **Breaking**
+
+  - `HoverCard` is removed. Use `<Popover interest>` with `PopoverTrigger` and `PopoverContent`, and a link or button as the trigger's child.
+  - Popover, DropdownMenu and Combobox need the Popover API: Chrome 114, Safari 17 or Firefox 125.
+  - `AlertDialog` no longer closes on an outside click. Escape still closes it.
+
+  **Overlays**
+
+  - Popover, DropdownMenu and Combobox open in the top layer, so an ancestor's `overflow` or `z-index` can't clip or cover them. Without CSS anchor positioning they are placed from the trigger's position, and stay there if the page scrolls.
+  - Dialog, Sheet, Drawer and Sidebar use native `closedby="any"`, with a JS fallback.
+  - Toasts appear above open modals.
+  - `mobile="drawer"` works again on Popover, DropdownMenu and ContextMenu.
+  - A Drawer, Sheet or Sidebar's shadow leaves with its panel instead of vanishing at the end, and the Drawer's grab handle is a thin, smooth pill.
+  - `--k-drawer-height` opens a drawer part way; flick up to expand it.
+  - Anchored overlays hide when their trigger scrolls out of view.
+  - On touch, a full-height drawer sets the browser's theme color while it covers the top of the screen. Set `--k-theme-color: initial` to opt out.
+  - Tooltips open on a long press on touch, not on a tap.
+
+  **Styling**
+
+  - `Select` has a themed drop-down where `appearance: base-select` is supported. Other browsers keep the native one.
+  - Corners are squircles where `corner-shape` is supported. `--k-radius` keeps its meaning. If you set `--k-corner-shape` yourself, also set `--k-corner-scale: 1`.
+  - Popovers, menus and toasts are translucent, except under `prefers-reduced-transparency`, `prefers-contrast` or `forced-colors`.
+  - `--k-scrim-alpha` and `--k-scrim-filter` style every modal backdrop. `--k-shadow-hsl` tints every shadow.
+  - `data-color-scheme="light"` sets `color-scheme: light`, so native controls no longer stay dark inside a light subtree.
+  - Menus and lists hide their scrollbars. Use `scrollable` to show a themed one.
+  - ScrollArea edges fade while there is more to scroll, and Carousel gets dots from `::scroll-marker`, where supported.
+  - The `virtual` attribute on List and Tree skips rendering off-screen rows with `content-visibility`.
+
+- d2dd548: Support Preact 11. The peer dependency is now `preact@^10.26.8 || ^11.0.0`, and Kinu no longer installs a global `options` hook.
+
+  On Preact 11, `ref` on a component reaches its DOM element. **On Preact 10 it no longer does:** it resolves to the component instance, like any Preact 10 function component. Everything else still works on Preact 10.
+
+### Patch Changes
+
+- dbe40c9: `autosize` on Textarea, `sticky` on Table and a number as `ratio` on AspectRatio are now typed. The Select arrow and Skeleton shimmer fit dark mode.
+- 5f96e53: Fix swipe-to-dismiss on `<Drawer>` leaving an invisible modal open on touch devices. `Drawer` never installed the shared swipe helper, so unless another swipe-capable component (Sheet, Popover, DropdownMenu, ContextMenu, Sidebar) was on the page, swiping the drawer away scrolled it onto its transparent spacer without closing the dialog, leaving the page inert until the next tap.
+- c1970da: Default button elements to `type="button"` to prevent unintended form submissions
+- 7486c5d: Fix bugs found by new browser tests: Escape closes a Combobox's list, and only the list when it's in a Dialog; arrow keys and Enter work in a Combobox or Listbox inside a Dialog; pointing along a Menubar with a menu open switches menus again; a hidden Sidebar's links are no longer in the tab order; Tab, Tree.Item, MenubarItem and SidebarTrigger no longer submit a form around them.
+- 1725051: `Slider` now fills correctly when `min` isn't 0, when `value` changes from outside, and before hydration.
+
 ## 0.3.0
 
 ### Minor Changes
