@@ -1,5 +1,23 @@
 # kinu
 
+## 0.5.0
+
+### Minor Changes
+
+- 98fef29: Left and Right move along a **Menubar** or **NavigationMenu**, and **Tabs** now wrap from the last tab to the first. In a Menubar, Down opens an item's menu, Left and Right switch between open menus, and Tab leaves the bar in one step. Pointing at a MenubarItem that has no menu, while another item's menu is open, no longer clicks it.
+- 892e0ac: **Breaking:** Toasts no longer set `data-mounted` and `data-closing`. CSS times them: style the entrance with `@starting-style`, and the exit by replacing the `k-toast-exit` keyframes.
+- 65e5e4f: **Breaking:** `AspectRatio` is removed. Use the CSS `aspect-ratio` property.
+- 6182415: **Breaking:** `Resizable` is removed. Use `Split` and `SplitHandle`, or the CSS `resize` property with `overflow: auto`.
+- 8651825: **Breaking:** `size="md"` is gone from Button and Toggle. Leave `size` out for the default.
+- 7395d50: **Breaking:** `virtual` is gone from List and Tree. Set `content-visibility: auto` and `contain-intrinsic-size` on long lists yourself.
+- 0b55278: **Breaking:** every part has one flat name, so `Dialog.Trigger` is now `DialogTrigger`, `Field.Error` is `FieldError`, `Chip.Button` is `ChipButton`, and so on for AlertDialog, Avatar, Combobox, Drawer, Item, Listbox, Sheet, Timeline and Tree. Use `Item` in place of `List.Item`, `DropdownMenuItem`, `ContextMenuItem`, `ComboboxOption` and `ListboxOption`, and `Label` in place of `Field.Label`. An app no longer pays for parts it doesn't use.
+- 795e7cd: **Breaking:** `<Item destructive>` is now `<Item variant="destructive">`, like Button, Badge, Alert and Chip.
+- ceac278: `Separator` renders an `<hr>`, so screen readers announce it.
+- 7f22901: **Breaking:** `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `PaginationList`, `PaginationItem` and `PaginationLink` are removed. Put plain `<ol>`, `<li>`, `<a>` and `<button>` elements inside `Breadcrumb` and `Pagination`.
+- 5edfe8c: Add `Split` and `SplitHandle`: two panes with a divider you can drag or move with the arrow keys. They replace `Resizable`.
+- 6068460: Add `SwipeItem` and `SwipeAction`: a row you swipe sideways to act on.
+- 3e19e76: `toast.show()` returns an id. Pass `id` to replace a toast in place, `duration: Infinity` to keep it, and call `toast.hide(id)` to dismiss it. Hovering toasts pauses their timers.
+
 ## 0.4.0
 
 ### Minor Changes
