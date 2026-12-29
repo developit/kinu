@@ -1,6 +1,6 @@
 {
   "name": "kinu",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Preact UI toolkit. 10x smaller than you think. Intuitive for humans+LLMs.",
   "repository": {
     "type": "git",
@@ -41,7 +41,7 @@
     "test:e2e": "pnpm build && playwright test",
     "prepublishOnly": "pnpm run build",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && pnpm run docs",
     "release": "changeset publish",
     "metrics": "pnpm build && node scripts/metrics.mjs"
   },

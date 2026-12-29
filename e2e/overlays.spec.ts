@@ -283,6 +283,26 @@ test.describe('on a phone', () => {
       await expect(content).toBeVisible();
     });
 
+  test('a drawer rests at its height, and its shadow fades as it is dragged away', async ({page}) => {
+    await open(page, 'drawer');
+    await button(page, /^Pick/).tap();
+    const content = page.locator('[k="drawer-content"][open]');
+    const shown = () => content.evaluate((el) => Math.round(el.scrollTop));
+    await expect.poll(shown).toBe(422); // 50dvh of 844
+    // Off a snap position, so this only holds if snapping brings it back.
+    await content.evaluate((el) => el.scrollTo(0, 400));
+    await expect.poll(shown).toBe(422);
+    const shadow = await content.evaluate((el) => {
+      if (!CSS.supports('animation-timeline: scroll()')) return 0;
+      el.style.scrollSnapType = 'none';
+      el.scrollTop = 1;
+      return new Promise<number>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done(+getComputedStyle(el, '::before').opacity))),
+      );
+    });
+    expect(shadow).toBeLessThan(0.05);
+  });
+
   test('a popover with mobile="drawer" opens as a modal sheet', async ({page}) => {
     await open(page, 'popover');
     const trigger = button(page, 'Adaptive');

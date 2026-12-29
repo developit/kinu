@@ -18,7 +18,8 @@
   background-color: hsl(var(--k-background));
   box-shadow: var(--k-shadow-3);
   overscroll-behavior: contain;
-  transform: translateY(100%);
+  /* Past the edge by more than the shadow reaches, so that slides away too. */
+  transform: translateY(calc(100% + 2rem));
   transition:
     transform 300ms var(--k-ease),
     display 300ms allow-discrete,
@@ -31,7 +32,7 @@
 
 @starting-style {
   [k="drawer-content"][open] {
-    transform: translateY(100%);
+    transform: translateY(calc(100% + 2rem));
   }
 }
 
@@ -87,33 +88,27 @@
     padding: 0 1rem;
     border: 0;
     border-radius: 0;
-    /* The dialog spans the viewport. Scroll the top-edge shadow with
-       the panel background, keeping the swipe rail transparent. */
+    /* The dialog spans the viewport, so the panel is painted as a background
+       that scrolls with the content, keeping the swipe rail transparent. */
     box-shadow: none;
     background-color: transparent;
     background-image:
-      radial-gradient(closest-side, hsl(var(--k-muted-foreground) / 0.35) 99%, transparent),
       radial-gradient(circle var(--k-radius) at 100% 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       radial-gradient(circle var(--k-radius) at 0 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
-      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
-      linear-gradient(to top, rgb(0 0 0 / 0.12), transparent);
+      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background)));
     background-repeat: no-repeat;
     background-attachment: local;
     background-position:
-      50% calc(100dvh + 0.5rem),
       0 100dvh,
       100% 100dvh,
       50% 100dvh,
-      0 calc(100dvh + var(--k-radius)),
-      0 calc(100dvh - 1.5rem);
+      0 calc(100dvh + var(--k-radius));
     background-size:
-      2rem 0.25rem,
       var(--k-radius) var(--k-radius),
       var(--k-radius) var(--k-radius),
       calc(100% - 2 * var(--k-radius)) var(--k-radius),
-      100% 10000px,
-      100% 1.5rem;
+      100% 10000px;
     transform: none;
     translate: 0 100%;
     flex-direction: column;
@@ -135,11 +130,14 @@
     flex: 0 0 100dvh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
-    /* Clearance for the grab pill painted just below the rail. It lives here
+    /* Clearance for the grab pill, which sits just below the rail. It lives here
        rather than on the first child so content can't take it away: a heading
        with `margin: 0` — the usual way to start a sheet — would otherwise land
        on top of the pill. */
     margin-block-end: 1rem;
+    /* The panel's shadow, on the rail above it. */
+    margin-inline: -1rem;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.12), transparent) bottom / 100% 1.5rem no-repeat;
   }
   /* Detents. The rail above is exactly one viewport tall, which makes the
      scroll offset *equal* the exposed height of the sheet: at 0 the panel sits
@@ -152,20 +150,25 @@
      areas, and a <dialog> has two pseudo-elements. The third comes from the
      last child: its bottom edge plus the 1rem below it is the end of the
      scrollable area, so end-aligning it snaps to "fully expanded" and frees
-     ::after for the detent. Out of flow, ::after changes no geometry, and
-     absolutely positioned boxes still scroll with the content — so parking it
-     one viewport plus --k-drawer-height down the scroller drops a snap
-     position at exactly that exposed height.
+     ::after for the detent. That also draws the grab pill: it is out of flow, so
+     it changes no geometry, and scroll-margin moves its snap position from the
+     pill's bottom edge, 0.75rem into the panel, to --k-drawer-height into it.
 
-     At the default 0 the marker lands on the dismissed position, so the two
+     At the default 0 the snap position lands on the dismissed position, so the two
      coincide and a drawer that hasn't opted in behaves exactly as before. */
   [k="drawer-content"]::after {
     content: "";
     position: absolute;
-    left: 0;
-    width: 1px;
-    height: 0;
-    top: calc(100dvh + var(--k-drawer-height));
+    inset-inline: 0;
+    top: calc(100dvh + 0.5rem);
+    width: 2.5rem;
+    height: 0.25rem;
+    margin-inline: auto;
+    border-radius: 1rem;
+    background-color: hsl(var(--k-muted-foreground) / 0.35);
+    /* Forced colors would paint it the panel's own colour. */
+    forced-color-adjust: none;
+    scroll-margin-block-end: calc(var(--k-drawer-height) - 0.75rem);
     scroll-snap-align: end;
     /* A flick down stops at the detent before dismissing, the way a native
        sheet steps through its heights instead of leaping to the bottom. */
@@ -222,6 +225,13 @@
   @supports (animation-timeline: scroll()) {
     [k="drawer-content"] {
       scroll-timeline: --k-swipe block;
+    }
+    /* The panel's shadow reaches above it, so it would still be showing when a
+       swipe puts the panel off screen, and vanish as the dialog closes. */
+    [k="drawer-content"]::before {
+      animation: k-swipe-fade linear both;
+      animation-timeline: --k-swipe;
+      animation-range: 0 4rem;
     }
     [k="drawer-content"][open]::backdrop {
       animation:

@@ -273,7 +273,7 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     overscroll-behavior: contain;
-    transform: translateY(100%);
+    transform: translateY(calc(100% + 2rem));
     transform-origin: bottom center;
     transition:
       transform 300ms var(--k-ease),
@@ -290,17 +290,17 @@
 
   @starting-style {
     [k="popover-content"][mobile="drawer"][open] {
-      transform: translateY(100%);
+      transform: translateY(calc(100% + 2rem));
     }
   }
   @starting-style {
     [k="dropdown-content"][mobile="drawer"][open] {
-      transform: translateY(100%);
+      transform: translateY(calc(100% + 2rem));
     }
   }
   @starting-style {
     [k="context-menu"][mobile="drawer"][open] {
-      transform: translateY(100%);
+      transform: translateY(calc(100% + 2rem));
     }
   }
 
@@ -361,33 +361,27 @@
     padding: 0 1rem;
     border: 0;
     border-radius: 0;
-    /* The dialog spans the viewport. Scroll the top-edge shadow with
-       the panel background, keeping the swipe rail transparent. */
+    /* The dialog spans the viewport, so the panel is painted as a background
+       that scrolls with the content, keeping the swipe rail transparent. */
     box-shadow: none;
     background-color: transparent;
     background-image:
-      radial-gradient(closest-side, hsl(var(--k-muted-foreground) / 0.35) 99%, transparent),
       radial-gradient(circle var(--k-radius) at 100% 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       radial-gradient(circle var(--k-radius) at 0 100%, hsl(var(--k-background)) calc(var(--k-radius) - 0.5px), transparent var(--k-radius)),
       linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
-      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background))),
-      linear-gradient(to top, rgb(0 0 0 / 0.12), transparent);
+      linear-gradient(hsl(var(--k-background)), hsl(var(--k-background)));
     background-repeat: no-repeat;
     background-attachment: local;
     background-position:
-      50% calc(100dvh + 0.5rem),
       0 100dvh,
       100% 100dvh,
       50% 100dvh,
-      0 calc(100dvh + var(--k-radius)),
-      0 calc(100dvh - 1.5rem);
+      0 calc(100dvh + var(--k-radius));
     background-size:
-      2rem 0.25rem,
       var(--k-radius) var(--k-radius),
       var(--k-radius) var(--k-radius),
       calc(100% - 2 * var(--k-radius)) var(--k-radius),
-      100% 10000px,
-      100% 1.5rem;
+      100% 10000px;
     transform: none;
     translate: 0 100%;
     flex-direction: column;
@@ -415,18 +409,27 @@
     scroll-snap-stop: always;
     /* Grab-pill clearance — see drawer/style.css. */
     margin-block-end: 1rem;
+    /* The panel's shadow, on the rail above it. */
+    margin-inline: -1rem;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.12), transparent) bottom / 100% 1.5rem no-repeat;
   }
-  /* Detent marker — the geometry, and why it is ::after rather than a third
+  /* Grab pill and detent marker — the geometry, and why it is ::after rather than a third
      pseudo-element, is documented in drawer/style.css. */
   [k="popover-content"][mobile="drawer"]::after,
   [k="dropdown-content"][mobile="drawer"]::after,
   [k="context-menu"][mobile="drawer"]::after {
     content: "";
     position: absolute;
-    left: 0;
-    width: 1px;
-    height: 0;
-    top: calc(100dvh + var(--k-drawer-height));
+    inset-inline: 0;
+    top: calc(100dvh + 0.5rem);
+    width: 2.5rem;
+    height: 0.25rem;
+    margin-inline: auto;
+    border-radius: 1rem;
+    background-color: hsl(var(--k-muted-foreground) / 0.35);
+    /* Forced colors would paint it the panel's own colour. */
+    forced-color-adjust: none;
+    scroll-margin-block-end: calc(var(--k-drawer-height) - 0.75rem);
     scroll-snap-align: end;
     scroll-snap-stop: always;
   }
@@ -480,6 +483,13 @@
     [k="dropdown-content"][mobile="drawer"],
     [k="context-menu"][mobile="drawer"] {
       scroll-timeline: --k-swipe block;
+    }
+    [k="popover-content"][mobile="drawer"]::before,
+    [k="dropdown-content"][mobile="drawer"]::before,
+    [k="context-menu"][mobile="drawer"]::before {
+      animation: k-swipe-fade linear both;
+      animation-timeline: --k-swipe;
+      animation-range: 0 4rem;
     }
     [k="popover-content"][mobile="drawer"][open]::backdrop,
     [k="dropdown-content"][mobile="drawer"][open]::backdrop,

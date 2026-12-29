@@ -21,7 +21,8 @@
   box-shadow: var(--k-shadow-3);
   border-radius: 0;
   overscroll-behavior: contain;
-  transform: translateX(100%);
+  /* Past the edge by the shadow's reach, so that slides away too. */
+  transform: translateX(calc(100% + 2.5rem));
   transition:
     transform 300ms var(--k-ease),
     display 300ms allow-discrete,
@@ -43,7 +44,7 @@
 
 @starting-style {
   [k="sheet-content"][open] {
-    transform: translateX(100%);
+    transform: translateX(calc(100% + 2.5rem));
   }
 }
 
@@ -130,6 +131,12 @@
     [k="sheet-content"] {
       scroll-timeline: --k-swipe inline;
     }
+    /* Fades the shadow out before the panel leaves — see drawer/style.css. */
+    [k="sheet-content"] > [k="sheet-panel"] {
+      animation: k-sheet-shadow linear both;
+      animation-timeline: --k-swipe;
+      animation-range: 0 4rem;
+    }
     [k="sheet-content"][open]::backdrop {
       animation:
         k-swipe-fade linear both,
@@ -142,6 +149,12 @@
 @keyframes k-sheet-in {
   from {
     translate: 100% 0;
+  }
+}
+
+@keyframes k-sheet-shadow {
+  from {
+    box-shadow: 0 16px 40px transparent;
   }
 }
 
