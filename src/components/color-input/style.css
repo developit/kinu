@@ -25,7 +25,8 @@
 }
 
 [k="color-input"]:focus-visible {
-  outline: none;
+  /* Shown by forced colors, which drops the box-shadow. */
+  outline-color: transparent;
   border-color: var(--k-focus-border);
   box-shadow: var(--k-focus-ring);
 }

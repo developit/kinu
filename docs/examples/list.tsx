@@ -5,7 +5,7 @@ export function Demo() {
   const [selected, setSelected] = useState('inbox');
   return (
     <div style={{display: 'flex', gap: '2rem', flexWrap: 'wrap'}}>
-      <List style={{width: '14rem'}}>
+      <List aria-label="Mailboxes" role="group" style={{width: '14rem'}}>
         <Item selected={selected === 'inbox'} onClick={() => setSelected('inbox')}>
           Inbox
         </Item>
@@ -16,11 +16,11 @@ export function Demo() {
           Sent
         </Item>
         <Separator />
-        <Item selected={selected === 'trash'} onClick={() => setSelected('trash')} destructive>
+        <Item selected={selected === 'trash'} onClick={() => setSelected('trash')} variant="destructive">
           Trash
         </Item>
       </List>
-      <List variant="nav" style={{width: '14rem'}}>
+      <List variant="nav" aria-label="Mailbox navigation" role="group" style={{width: '14rem'}}>
         <Item selected={selected === 'inbox'} onClick={() => setSelected('inbox')}>
           Inbox
         </Item>

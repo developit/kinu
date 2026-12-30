@@ -5,22 +5,25 @@ Vertical sequence of events with connecting line + dot markers.
 ## Usage
 
 ```tsx
-import {Timeline} from 'kinu';
+import {Timeline, TimelineEntry} from 'kinu';
 
 <Timeline>
-  <Timeline.Entry>
+  <TimelineEntry>
     Jason pushed 3 commits
     <time>2h ago</time>
-  </Timeline.Entry>
+  </TimelineEntry>
 </Timeline>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Timeline | Timeline container | — |
-| Timeline.Entry | Timeline event | `<li k="timeline-entry">` |
+### Timeline
+
+Renders an `<ol>`.
+
+### TimelineEntry
+
+Renders a `<li>`.
 
 ## Notes
 
@@ -30,4 +33,4 @@ import {Timeline} from 'kinu';
 
 ---
 
-_Source: `src/components/timeline/index.tsx`
+_Source: `src/components/timeline/index.tsx`_

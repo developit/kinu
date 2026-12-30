@@ -1,5 +1,5 @@
 import {Avatar, Button, Input} from 'kinu';
-import type {JSX} from 'preact';
+import type {TargetedKeyboardEvent} from 'preact';
 import {useState} from 'preact/hooks';
 import {Nav} from '../nav';
 
@@ -66,7 +66,7 @@ export default function Chat() {
   }
 
   function handleKeyPress(
-    event: JSX.TargetedKeyboardEvent<HTMLInputElement>,
+    event: TargetedKeyboardEvent<HTMLInputElement>,
   ) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();

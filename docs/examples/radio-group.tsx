@@ -4,7 +4,7 @@ import {useState} from 'preact/hooks';
 export function Demo() {
   const [radio, setRadio] = useState('option1');
   return (
-    <RadioGroup>
+    <RadioGroup role="radiogroup" aria-label="Options">
       <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
         <Radio
           id="option1"

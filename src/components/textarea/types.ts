@@ -8,6 +8,11 @@ export interface TextareaOwnProps extends BaseProps {
   rows?: number;
 
   /**
+   * Grow with the content, where `field-sizing` is supported.
+   */
+  autosize?: boolean;
+
+  /**
    * Placeholder text for the textarea.
    */
   placeholder?: string;
@@ -26,7 +31,6 @@ export interface TextareaOwnProps extends BaseProps {
    * Disables interactions and applies disabled styling.
    */
   disabled?: boolean;
-
 }
 
 export type TextareaProps = TextareaOwnProps &

@@ -1,4 +1,4 @@
-import {Button, Field, Input} from 'kinu';
+import {Button, Field, FieldDescription, FieldError, Input, Label} from 'kinu';
 
 export function Demo() {
   return (
@@ -7,25 +7,25 @@ export function Demo() {
       onSubmit={(e: Event) => e.preventDefault()}
     >
       <Field>
-        <Field.Label>
+        <Label>
           Email
           <Input type="email" required placeholder="you@example.com" />
-        </Field.Label>
-        <Field.Description>We'll never share your email.</Field.Description>
-        <Field.Error>Please enter a valid email address.</Field.Error>
+        </Label>
+        <FieldDescription>We'll never share your email.</FieldDescription>
+        <FieldError>Please enter a valid email address.</FieldError>
       </Field>
       <Field>
-        <Field.Label>
+        <Label>
           Username
           <Input type="text" required minLength={3} placeholder="at least 3 chars" />
-        </Field.Label>
-        <Field.Description>Visible to other users.</Field.Description>
+        </Label>
+        <FieldDescription>Visible to other users.</FieldDescription>
       </Field>
       <Button type="submit">Save</Button>
     </form>
   );
 }
 
-export const code = `<Field>\n  <Field.Label>\n    Email\n    <Input type="email" required />\n  </Field.Label>\n  <Field.Description>We'll never share it</Field.Description>\n  <Field.Error>Please enter a valid email</Field.Error>\n</Field>`;
+export const code = `<Field>\n  <Label>\n    Email\n    <Input type="email" required />\n  </Label>\n  <FieldDescription>We'll never share it</FieldDescription>\n  <FieldError>Please enter a valid email</FieldError>\n</Field>`;
 
 export default {Demo, code};

@@ -1,5 +1,5 @@
 import {useState} from 'preact/hooks';
-import {Button, Field, Input, TagsInput, toast} from 'kinu';
+import {Button, Input, TagsInput, TagsInputTag, toast} from 'kinu';
 
 export function Demo() {
   const [tags, setTags] = useState(['design', 'frontend']);
@@ -15,7 +15,7 @@ export function Demo() {
       >
         <TagsInput aria-label="Tags" style={{width: '100%'}}>
           {tags.map((t) => (
-            <TagsInput.Tag
+            <TagsInputTag
               key={t}
               name="tags"
               value={t}
@@ -26,7 +26,6 @@ export function Demo() {
             form=""
             aria-label="Add a tag"
             placeholder="Add a tag and press Enter…"
-            list="tag-ideas"
             onChange={(e) => {
               const v = e.currentTarget.value.trim();
               e.currentTarget.value = '';
@@ -34,21 +33,13 @@ export function Demo() {
             }}
           />
         </TagsInput>
-        <datalist id="tag-ideas">
-          <option value="accessibility" />
-          <option value="performance" />
-          <option value="testing" />
-        </datalist>
         <Button type="submit">Save</Button>
       </form>
-      <Field>
-        <Field.Label>Disabled</Field.Label>
-        <TagsInput aria-label="Disabled tags" disabled>
-          <TagsInput.Tag value="read" />
-          <TagsInput.Tag value="only" />
-          <Input form="" aria-label="Add a tag" />
-        </TagsInput>
-      </Field>
+      <TagsInput aria-label="Disabled tags" disabled>
+        <TagsInputTag value="read" />
+        <TagsInputTag value="only" />
+        <Input form="" aria-label="Add a tag" />
+      </TagsInput>
     </div>
   );
 }
@@ -57,7 +48,7 @@ export const code = `const [tags, setTags] = useState(['design', 'frontend']);
 
 <TagsInput aria-label="Tags">
   {tags.map((t) => (
-    <TagsInput.Tag
+    <TagsInputTag
       key={t}
       name="tags"
       value={t}

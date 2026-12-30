@@ -3,10 +3,9 @@ import type {BaseProps} from '../../types/component-props';
 
 export interface ToggleOwnProps extends BaseProps {
   /**
-   * Size preset for the toggle.
-   * @default 'md'
+   * Size preset for the toggle. Omit it for the default size.
    */
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'lg';
 
   /**
    * Controls the pressed state and maps to `aria-pressed` on the DOM element.

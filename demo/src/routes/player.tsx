@@ -12,10 +12,10 @@ import {
   ContextMenu,
   ContextMenuTrigger,
   ContextMenuContent,
-  ContextMenuItem,
+  Item,
   Separator,
 } from 'kinu';
-import type {JSX} from 'preact';
+import type {TargetedMouseEvent} from 'preact';
 import {useEffect, useState} from 'preact/hooks';
 import {Nav} from '../nav';
 
@@ -280,7 +280,7 @@ export default function Player() {
                               size="sm"
                               class={`heart-button ${track.liked ? 'liked' : ''}`}
                               onClick={(
-                                event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                                event: TargetedMouseEvent<HTMLButtonElement>,
                               ) => {
                                 event.stopPropagation();
                                 toggleLike(track.id);
@@ -293,7 +293,7 @@ export default function Player() {
                               size="sm"
                               class="context-menu-trigger"
                               onClick={(
-                                event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                                event: TargetedMouseEvent<HTMLButtonElement>,
                               ) => {
                                 event.stopPropagation();
                                 event.currentTarget.dispatchEvent(
@@ -307,15 +307,15 @@ export default function Player() {
                         </div>
                       </ContextMenuTrigger>
                       <ContextMenuContent>
-                        <ContextMenuItem onClick={() => addToQueue(track)}>
+                        <Item onClick={() => addToQueue(track)}>
                           <iconify-icon icon="lucide:plus" />
                           Add to Queue
-                        </ContextMenuItem>
-                        <ContextMenuItem onClick={() => toggleLike(track.id)}>
+                        </Item>
+                        <Item onClick={() => toggleLike(track.id)}>
                           <iconify-icon icon="lucide:heart" />
                           {track.liked ? 'Unlike' : 'Like'}
-                        </ContextMenuItem>
-                        <ContextMenuItem
+                        </Item>
+                        <Item
                           onClick={() => {
                             setCurrentTrack(track);
                             setProgress(0);
@@ -323,7 +323,7 @@ export default function Player() {
                         >
                           <iconify-icon icon="lucide:play" />
                           Play Now
-                        </ContextMenuItem>
+                        </Item>
                       </ContextMenuContent>
                     </ContextMenu>
                   ))}
@@ -378,7 +378,7 @@ export default function Player() {
               <TabPanel>
                 <div class="library-stats">
                   <div class="stat-item">
-                    <Badge variant="default">{tracks.length} Songs</Badge>
+                    <Badge>{tracks.length} Songs</Badge>
                   </div>
                   <div class="stat-item">
                     <Badge variant="secondary">6 Artists</Badge>

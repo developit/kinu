@@ -5,7 +5,8 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
+  Item,
+  Separator,
   Tooltip,
 } from 'kinu';
 import {ThemeCustomizer, THEME_CUSTOMIZER_DIALOG_ID} from './theme-customizer.tsx';
@@ -85,7 +86,7 @@ function SectionHeader({children}: {children: ComponentChildren}) {
  *  Stops click propagation so DropdownMenuContent's `command="close"`
  *  on the parent <dialog> doesn't auto-dismiss the dropdown — lets
  *  the user flip through theme/density options without re-opening
- *  the menu. (Same trick kinu's `Item.Field` uses.) */
+ *  the menu. (Same trick kinu's `ItemField` uses.) */
 function PickerItem({
   active,
   onClick,
@@ -103,7 +104,7 @@ function PickerItem({
     onClick();
   };
   return (
-    <DropdownMenuItem onClick={handle} aria-pressed={active} {...rest}>
+    <Item onClick={handle} aria-pressed={active} {...rest}>
       <span style="display:flex; align-items:center; gap:.5rem; flex:1;">
         <iconify-icon
           icon={active ? 'lucide:check' : 'lucide:dot'}
@@ -118,7 +119,7 @@ function PickerItem({
           )}
         </span>
       </span>
-    </DropdownMenuItem>
+    </Item>
   );
 }
 
@@ -187,7 +188,7 @@ export function ThemePicker() {
               primary={t.name}
             />
           ))}
-          <hr />
+          <Separator />
           <SectionHeader>Density</SectionHeader>
           {DENSITIES.map((d) => (
             <PickerItem
@@ -198,8 +199,8 @@ export function ThemePicker() {
               secondary={d.hint}
             />
           ))}
-          <hr />
-          <DropdownMenuItem
+          <Separator />
+          <Item
             commandfor={THEME_CUSTOMIZER_DIALOG_ID}
             command="show-modal"
           >
@@ -207,7 +208,7 @@ export function ThemePicker() {
               <iconify-icon icon="lucide:sliders-horizontal" style="opacity:.6;" />
               Customize…
             </span>
-          </DropdownMenuItem>
+          </Item>
         </DropdownMenuContent>
       </DropdownMenu>
       <ThemeCustomizer />

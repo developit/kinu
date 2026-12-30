@@ -5,7 +5,7 @@ export interface TagsInputOwnProps extends BaseProps {
    * Show the invalid (destructive) border. Also shown while the text control
    * inside is `:user-invalid`.
    */
-  invalid?: boolean | null;
+  invalid?: boolean;
 }
 
 export type TagsInputProps = SimpleComponentProps<'fieldset', TagsInputOwnProps>;

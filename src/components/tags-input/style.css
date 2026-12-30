@@ -10,20 +10,23 @@
   margin: 0;
   padding: calc((var(--k-control-h, 2.5rem) - 1.5rem) / 2 - 2px) var(--k-control-px, 0.75rem);
   border: 1px solid hsl(var(--k-input));
-  border-radius: var(--k-radius);
+  border-radius: var(--k-radius-3);
   background: hsl(var(--k-background));
   font: inherit;
   font-size: var(--k-control-font, 0.875rem);
 }
 
-[k="tags-input"]:focus-within {
+/* A focused Tag has its own ring. */
+[k="tags-input"]:has(> :not([k="chip"]):focus) {
+  /* Shown by forced colors, which drops the box-shadow. */
+  outline: 2px solid transparent;
   border-color: var(--k-focus-border);
   box-shadow: var(--k-focus-ring);
 }
 
 [k="tags-input"]:has(:user-invalid),
 [k="tags-input"][invalid] {
-  border-color: hsl(var(--k-destructive));
+  border-color: hsl(var(--k-destructive-text));
 }
 
 [k="tags-input"]:disabled {
@@ -38,11 +41,6 @@
 
 [k="tags-input"] > [k="chip"]::after {
   content: attr(value) " ×";
-}
-
-[k="tags-input"] > [k="chip"]:focus {
-  outline: 2px solid hsl(var(--k-ring));
-  outline-offset: 1px;
 }
 
 [k="tags-input"] > [k="chip"]:not(:checked) {
@@ -61,12 +59,4 @@
   background: none;
   font: inherit;
   color: inherit;
-}
-
-/* Forced colors drop the box-shadow focus ring. */
-@media (forced-colors: active) {
-  [k="tags-input"]:focus-within {
-    outline: 2px solid;
-    outline-offset: 2px;
-  }
 }

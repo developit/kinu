@@ -12,6 +12,7 @@ import {
 import {useState} from 'preact/hooks';
 import {CodeBlock} from '../code-block';
 import {Nav} from '../nav';
+import {componentGroups} from '../docs-data';
 
 export default function GettingStarted() {
   const [activeTab, setActiveTab] = useState<'install' | 'setup' | 'usage'>(
@@ -71,8 +72,8 @@ export default function GettingStarted() {
                 <CodeBlock code="yarn add kinu" />
 
                 <Alert>
-                  <strong>Prerequisites:</strong> kinu requires Preact 10.5.0 or
-                  higher.
+                  <strong>Prerequisites:</strong> kinu requires Preact ^10.26.8 or
+                  ^11.0.0.
                 </Alert>
               </Card>
             </TabPanel>
@@ -100,8 +101,8 @@ import 'kinu/style.css';`}
                   code={`import { Button, Card, Input } from 'kinu';`}
                 />
                 <p>
-                  Unused components will be tree-shaken, though frankly at 5kB
-                  who cares.
+                  Unused components are tree-shaken. Button alone adds 142 bytes
+                  of JS; the whole library is under 6 kB gzipped.
                 </p>
 
                 <h4>TypeScript Support</h4>
@@ -110,7 +111,7 @@ import 'kinu/style.css';`}
                   setup required!
                 </p>
 
-                <Alert variant="default">
+                <Alert>
                   <strong>CSS Variables:</strong> kinu uses CSS custom properties
                   for theming. You can customize the design tokens by overriding
                   these variables.
@@ -138,7 +139,7 @@ function MyApp() {
       <Input
         placeholder="Enter your name"
         value={name}
-        onInput={(e) => setName(e.target.value)}
+        onInput={(e) => setName(e.currentTarget.value)}
       />
       <Button onClick={() => alert(\`Hello, \${name}!\`)}>
         Greet Me
@@ -161,32 +162,21 @@ function MyApp() {
 
         <section class="features-overview">
           <h2>What's Included</h2>
-          <p>kinu provides a comprehensive set of accessible components:</p>
-
           <div class="features-grid">
-            <Card>
-              <h3>Form Components</h3>
-              <p>Input, Button, Checkbox, Radio, Select, Textarea, and more</p>
-              <Badge variant="secondary">15+ Components</Badge>
-            </Card>
-
-            <Card>
-              <h3>Layout & Navigation</h3>
-              <p>Tabs, Accordion, Sidebar, NavigationMenu, Breadcrumb</p>
-              <Badge variant="secondary">8+ Components</Badge>
-            </Card>
-
-            <Card>
-              <h3>Feedback & Overlays</h3>
-              <p>Toast, Dialog, AlertDialog, Popover, Tooltip</p>
-              <Badge variant="secondary">12+ Components</Badge>
-            </Card>
-
-            <Card>
-              <h3>Data Display</h3>
-              <p>Table, Card, Avatar, Badge, Progress, Skeleton</p>
-              <Badge variant="secondary">10+ Components</Badge>
-            </Card>
+            {componentGroups.map(({name, entries}) => (
+              <Card key={name}>
+                <h3>{name}</h3>
+                <p>
+                  {entries.map(({slug, title}, i) => (
+                    <span key={slug}>
+                      {i > 0 && ', '}
+                      <a href={`/docs/${slug}`}>{title}</a>
+                    </span>
+                  ))}
+                </p>
+                <Badge variant="secondary">{entries.length} guides</Badge>
+              </Card>
+            ))}
           </div>
         </section>
 
@@ -236,7 +226,7 @@ function MyApp() {
           <p>Now that you're set up, explore what kinu has to offer:</p>
 
           <div class="next-steps-actions">
-            <Button href="/components" variant="default">
+            <Button href="/docs">
               Browse All Components →
             </Button>
             <Button href="/linear" variant="secondary">
@@ -261,12 +251,13 @@ function MyApp() {
               <li>
                 <strong>Complete API Reference:</strong> View comprehensive
                 component documentation in our{' '}
-                <a href="/llms.txt">llms.txt reference</a> - perfect for LLMs
+                <a href="/llms.txt">Agent quick reference</a> and{' '}
+                <a href="/llms-full.txt">full offline reference</a>
                 and developers
               </li>
               <li>
                 <strong>GitHub Repository:</strong> Contribute and report issues
-                on <a href="https://github.com/">GitHub</a>
+                on <a href="https://github.com/developit/kinu">GitHub</a>
               </li>
             </ul>
           </div>

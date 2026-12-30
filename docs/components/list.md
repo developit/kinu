@@ -5,41 +5,30 @@ Interactive selectable list with shared item styling.
 ## Usage
 
 ```tsx
-import {List} from 'kinu';
+import {Item, List} from 'kinu';
 
 <List>
-  <List.Item selected>Inbox</List.Item>
-  <List.Item>Drafts</List.Item>
+  <Item selected>Inbox</Item>
+  <Item>Drafts</Item>
 </List>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| List | Component | — |
+### List
 
-## Props
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | `"nav"` | — | Visual variant for the list.
-- `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
-| virtual | `boolean` | — | Render rows on demand via CSS content-visibility — keeps very long lists
-fast without a virtualization library, while rows stay in the DOM for
-find-in-page and assistive tech. |
-
-### Static Shortcuts
-
-- `List.Item = Item`
+| `variant?` | `'nav'` | — | Visual variant for the list. - `nav`: Uses accent colors for hover/focus/selected (sidebar-style). |
 
 ## Notes
 
-- Items render as `<button>` by default, or `<a>` when href is provided.
+- The list is one Tab stop, and arrow keys move between items.
 - Use variant="nav" for sidebar-style navigation with softer accent colors.
-- Shares the same item styles as DropdownMenuItem and ComboboxOption.
-- Add `virtual` for very long lists: rows render on demand via CSS `content-visibility`, with no virtualization library. Unlike JS virtualization the rows stay in the DOM, so find-in-page and assistive tech still reach them.
+- Use Item for rows in lists, menus and comboboxes.
 
 ---
 
-_Source: `src/components/list/index.tsx`
+_Source: `src/components/list/index.tsx`_

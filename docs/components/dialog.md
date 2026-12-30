@@ -5,50 +5,52 @@ Composable modal built on the native `<dialog>` element.
 ## Usage
 
 ```tsx
-import {Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
+import {Button, Dialog, DialogClose, DialogContent, DialogTrigger} from 'kinu';
 
 <Dialog>
-  <DialogTrigger><Button>Open</Button></DialogTrigger>
-  <DialogContent>Modal body</DialogContent>
-  <DialogClose><Button>Close</Button></DialogClose>
+  <DialogTrigger><Button>Delete project</Button></DialogTrigger>
+  <DialogContent aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete this project?</h2>
+    <DialogClose><Button variant="outline">Cancel</Button></DialogClose>
+    <form method="dialog">
+      <Button type="submit" variant="destructive" value="delete">Delete</Button>
+    </form>
+  </DialogContent>
 </Dialog>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Dialog | Modal overlay | — |
-| DialogTrigger | Dialog trigger | — |
-| DialogContent | Dialog content | — |
-| DialogClose | Close button | — |
+### Dialog
 
-## Props
-
-### DialogProps
+Provides context without rendering an element.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the dialog. If not provided, one will be auto-generated. |
 
-### DialogContentProps
+### DialogTrigger
+
+Decorates its child. Pass a single element that accepts the forwarded props.
+
+### DialogContent
+
+Renders a `<dialog>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Override the auto-generated dialog ID. |
+| `id?` | `string` | — | Override the auto-generated dialog ID. |
 
-### Static Shortcuts
+### DialogClose
 
-- `Dialog.Trigger = DialogTrigger`
-- `Dialog.Content = DialogContent`
-- `Dialog.Close = DialogClose`
+Decorates its child. Pass a single element that accepts the forwarded props.
 
 ## Notes
 
-- Relies on command attributes instead of portal gymnastics.
-- Dialog.Content forwards all native `<dialog>` props.
-- For controlled state, pass `open` to `Dialog.Content` and wire `onClose` — the native `open` attribute is promoted to a modal by a small internal hook, and the browser's `close` event drives the state-sync callback.
+- Use DialogTrigger to open the modal. Dialog itself supplies the shared ID and renders no element.
+- Put native dialog props such as onClose on DialogContent. With method="dialog", inspect event.currentTarget.returnValue on close. A form submission closes the dialog without sending a network request.
+- For programmatic control on Preact 11, put a ref on DialogContent and call showModal() or close(). The native open attribute alone does not guarantee modality.
 
 ---
 
-_Source: `src/components/dialog/index.tsx`
+_Source: `src/components/dialog/index.tsx`_

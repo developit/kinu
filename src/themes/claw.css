@@ -34,6 +34,9 @@
  *  success-100          82 100% 27%               81 100% 30%
  *  warning-100          38 100% 33%               39 100% 36%
  *
+ *  A few are nudged from these to reach 4.5:1: muted text, the status and
+ *  danger fills.
+ *
  *  df-bg-page   60 14% 99%  (sidebar/main, slightly lighter than bg-100)
  *  df-shadow-card  inset 0 0 0 1px hsl(0 0% 4% / .06), 0 4px 24px hsl(0 0% 4% / .04)
  *  df-shadow-pop   0 0 0 .5px rgba(0 0 0 / .06), 0 4px 12px rgba(0 0 0 / .06), 0 16px 40px rgba(0 0 0 / .08)
@@ -69,7 +72,7 @@
   --k-secondary-hover: 45 12% 93%;
 
   --k-muted: 60 11% 95%;
-  --k-muted-foreground: 43 3% 47%;
+  --k-muted-foreground: 43 3% 42%;
 
   --k-accent: 60 11% 95%;
   --k-accent-foreground: 0 0% 7%;
@@ -78,11 +81,11 @@
   --k-destructive-foreground: 0 0% 100%;
   --k-destructive-hover: 0 64% 44%;
 
-  --k-success: 82 100% 27%;
+  --k-success: 82 100% 25%;
   --k-success-foreground: 0 0% 100%;
-  --k-warning: 38 100% 33%;
+  --k-warning: 38 100% 32%;
   --k-warning-foreground: 0 0% 100%;
-  --k-info: 213 68% 50%;
+  --k-info: 213 68% 48%;
   --k-info-foreground: 0 0% 100%;
 
   --k-border: 60 11% 90%;
@@ -107,8 +110,8 @@
      border-colour darken pairs with the soft halo for a polished
      active-control feel. Button, slider, tab, etc. keep their
      bespoke focus styles. */
-  --k-focus-ring: 0 0 0 3px hsl(var(--k-foreground) / 0.06);
-  --k-focus-border: hsl(var(--k-foreground) / 0.2);
+  --k-focus-ring: 0 0 0 3px hsl(var(--k-foreground) / 0.5);
+  --k-focus-border: hsl(var(--k-foreground) / 0.5);
 
   /* Elevation — Claude's df-shadow-card (resting) and df-shadow-pop.
      Claude uses df-shadow-pop for every transient surface, so claw keeps
@@ -175,12 +178,13 @@
     --k-accent: 60 2% 22%;
     --k-accent-foreground: 60 14% 97%;
 
-    --k-destructive: 0 73% 59%;
-    --k-destructive-hover: 0 67% 51%;
+    --k-destructive: 0 73% 53%;
+    --k-destructive-hover: 0 67% 47%;
+    --k-destructive-text: 0 73% 75%;
 
-    --k-success: 81 100% 30%;
-    --k-warning: 39 100% 36%;
-    --k-info: 213 77% 56%;
+    --k-success: 81 100% 25%;
+    --k-warning: 39 100% 32%;
+    --k-info: 213 77% 49%;
 
     --k-border: 60 3% 22%;
     --k-input: 60 3% 22%;
@@ -226,12 +230,13 @@
   --k-accent: 60 2% 22%;
   --k-accent-foreground: 60 14% 97%;
 
-  --k-destructive: 0 73% 59%;
-  --k-destructive-hover: 0 67% 51%;
+  --k-destructive: 0 73% 53%;
+  --k-destructive-hover: 0 67% 47%;
+  --k-destructive-text: 0 73% 75%;
 
-  --k-success: 81 100% 30%;
-  --k-warning: 39 100% 36%;
-  --k-info: 213 77% 56%;
+  --k-success: 81 100% 25%;
+  --k-warning: 39 100% 32%;
+  --k-info: 213 77% 49%;
 
   --k-border: 60 3% 22%;
   --k-input: 60 3% 22%;

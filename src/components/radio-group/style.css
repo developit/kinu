@@ -10,7 +10,8 @@
   width: 1rem;
   height: 1rem;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--k-input));
+  /* Not --k-input: the outline is all there is to see of an empty one. */
+  border: 1px solid hsl(var(--k-muted-foreground));
   background-color: hsl(var(--k-background));
   display: inline-grid;
   place-content: center;
@@ -30,12 +31,6 @@
 
 [k="radio"]:checked::before {
   transform: scale(1);
-}
-
-[k="radio"]:focus-visible {
-  outline: none;
-  border-color: var(--k-focus-border);
-  box-shadow: var(--k-focus-ring);
 }
 
 [k="radio"]:disabled {

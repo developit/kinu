@@ -16,20 +16,30 @@ import {NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuLi
 </NavigationMenu>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| NavigationMenu | Menu container | `<nav k="navigation-menu">` |
-| NavigationMenuList | Menu list | `<ul k="navigation-menu-list">` |
-| NavigationMenuItem | Menu item | `<li k="navigation-menu-item">` |
-| NavigationMenuLink | Menu link | `<a k="navigation-menu-link">` |
+### NavigationMenu
+
+Renders a `<nav>`.
+
+### NavigationMenuList
+
+Renders an `<ul>`.
+
+### NavigationMenuItem
+
+Renders a `<li>`.
+
+### NavigationMenuLink
+
+Renders an `<a>`.
 
 ## Notes
 
 - Zero runtime state; rely on CSS for active styling.
 - Ideal for top-level navigation bars.
+- Left and Right move between links, and every link is still a Tab stop.
 
 ---
 
-_Source: `src/components/navigation-menu/index.tsx`
+_Source: `src/components/navigation-menu/index.tsx`_

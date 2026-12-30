@@ -11,43 +11,48 @@ import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious}
   <CarouselContent>
     <CarouselItem>Slide</CarouselItem>
   </CarouselContent>
-  <CarouselPrevious />
-  <CarouselNext />
+  <CarouselPrevious>Previous</CarouselPrevious>
+  <CarouselNext>Next</CarouselNext>
 </Carousel>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Carousel | Image slider | — |
-| CarouselContent | Slider content | — |
-| CarouselItem | Slide item | `<div k="carousel-item">` |
-| CarouselPrevious | Previous button | — |
-| CarouselNext | Next button | — |
+### Carousel
 
-## Props
-
-### CarouselProps
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `string` | — | Optional ID for the carousel content. If not provided, one will be auto-generated. |
+| `id?` | `string` | — | Optional ID for the carousel content. If not provided, one will be auto-generated. |
 
-### CarouselContentProps
+### CarouselContent
+
+Renders a `<div>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| dots | `boolean` | — | Render native CSS pagination dots beneath the carousel. Progressive
-enhancement — the prev/next buttons remain the baseline control, and dots
-only appear where `::scroll-marker` is supported. |
+| `dots?` | `boolean` | — | Render native CSS pagination dots beneath the carousel. Progressive enhancement — the prev/next buttons remain the baseline control, and dots only appear where `::scroll-marker` is supported. |
+
+### CarouselItem
+
+Renders a `<div>`.
+
+### CarouselPrevious
+
+Renders a `<button>`.
+
+### CarouselNext
+
+Renders a `<button>`.
 
 ## Notes
 
 - Leverages CSS scroll snap for buttery momentum.
 - Content remains fully declarative.
+- Label the parts: `role="region"` and `aria-label` on CarouselContent, `aria-label` on the previous and next buttons.
 - Add `dots` to CarouselContent for native `::scroll-marker` pagination — CSS-only, and it degrades to no dots where the pseudo-element is unsupported.
 
 ---
 
-_Source: `src/components/carousel/index.tsx`
+_Source: `src/components/carousel/index.tsx`_

@@ -4,7 +4,7 @@ import type {BaseProps} from '../../types/component-props';
 /**
  * Star size presets.
  */
-export type RatingSize = 'sm' | 'md' | 'lg';
+export type RatingSize = 'sm' | 'lg';
 
 /**
  * Rating is a native `<input type="range">`, so every native input attribute
@@ -14,9 +14,8 @@ export type RatingSize = 'sm' | 'md' | 'lg';
 export interface RatingOwnProps extends BaseProps {
   /**
    * Star size.
-   * @default 'md'
    */
-  size?: RatingSize | null;
+  size?: RatingSize;
 
   /**
    * Display only. (HTML has no read-only range: `readOnly` does nothing.)

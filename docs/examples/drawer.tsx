@@ -30,7 +30,7 @@ export function Demo() {
         <DrawerTrigger>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
-        <DrawerContent>
+        <DrawerContent aria-label="Drawer">
           <p style={{margin: '0 0 1rem 0'}}>Drawer Content</p>
           <DrawerClose>
             <Button variant="outline">Close</Button>
@@ -45,7 +45,7 @@ export function Demo() {
         {/* --k-drawer-height gives the sheet a detent on touch: it opens half
             height, and a flick up expands it to the full list before the list
             itself starts scrolling. */}
-        <DrawerContent style={{'--k-drawer-height': '50dvh'}}>
+        <DrawerContent aria-label="Pick an animal" style={{'--k-drawer-height': '50dvh'}}>
           <h3 style={{margin: '0 0 0.75rem 0', fontSize: '1rem'}}>
             {ANIMALS.length} animals
           </h3>
@@ -68,18 +68,18 @@ export function Demo() {
 }
 
 export const code = `<Drawer>
-  <Drawer.Trigger><Button>Pick an animal</Button></Drawer.Trigger>
+  <DrawerTrigger><Button>Pick an animal</Button></DrawerTrigger>
   {/* opens half height on touch, flick up for the rest */}
-  <Drawer.Content style={{'--k-drawer-height': '50dvh'}}>
+  <DrawerContent style={{'--k-drawer-height': '50dvh'}}>
     <h3>50 animals</h3>
     <ScrollArea style={{maxHeight: '60vh'}}>
       {animals.map((animal) => (
-        <Drawer.Close key={animal}>
+        <DrawerClose key={animal}>
           <Item onClick={() => setPicked(animal)}>{animal}</Item>
-        </Drawer.Close>
+        </DrawerClose>
       ))}
     </ScrollArea>
-  </Drawer.Content>
+  </DrawerContent>
 </Drawer>`;
 
 export default {Demo, code};

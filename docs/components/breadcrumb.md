@@ -1,33 +1,30 @@
 # Breadcrumb
 
-Composable breadcrumb trail built from list primitives.
+Styles a plain list of links as a breadcrumb trail.
 
 ## Usage
 
 ```tsx
-import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList} from 'kinu';
+import {Breadcrumb} from 'kinu';
 
-<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
-  </BreadcrumbList>
+<Breadcrumb aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li aria-current="page">Settings</li>
+  </ol>
 </Breadcrumb>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Breadcrumb | Navigation trail | `<nav k="breadcrumb">` |
-| BreadcrumbList | Trail container | `<ol k="breadcrumb-list">` |
-| BreadcrumbItem | Trail item | `<li k="breadcrumb-item">` |
-| BreadcrumbLink | Trail link | `<a k="breadcrumb-link">` |
+### Breadcrumb
+
+Renders a `<nav>`.
 
 ## Notes
 
-- Ships structural wrappers so you can supply router-aware links.
-- Uses semantic list markup for accessibility.
+- Put an `<ol>` inside. Links can be plain or from your router.
 
 ---
 
-_Source: `src/components/breadcrumb/index.tsx`
+_Source: `src/components/breadcrumb/index.tsx`_

@@ -1,5 +1,6 @@
 import {
   Avatar,
+  AvatarGroup,
   Badge,
   Button,
   Card,
@@ -8,6 +9,7 @@ import {
   CarouselItem,
   Checkbox,
   Chip,
+  ChipButton,
   ColorInput,
   Combobox,
   ComboboxInput,
@@ -123,7 +125,7 @@ export default function Home() {
           <Prose class="kh-section-lede">
             <p>
               Eight real product surfaces, composed from the components in this
-              toolkit. The whole grid runs on the same ~11&nbsp;kB you'd ship.
+              toolkit. The whole grid runs on the same ~22&nbsp;kB you'd ship.
             </p>
           </Prose>
         </div>
@@ -180,8 +182,8 @@ export default function Home() {
             <Badge variant="outline" class="kh-code-label">
               You write
             </Badge>
-            <ScrollArea class="kh-code-scroll">
-              <pre class="kh-hljs">
+            <ScrollArea class="kh-code-scroll" role="region" aria-label="Code" tabIndex={0}>
+              <pre class="hljs">
                 <code
                   dangerouslySetInnerHTML={{
                     __html: hljs.highlight(EDIT_PROFILE_TSX, {language: 'tsx'}).value,
@@ -194,8 +196,8 @@ export default function Home() {
             <Badge variant="outline" class="kh-code-label">
               The browser sees
             </Badge>
-            <ScrollArea class="kh-code-scroll">
-              <pre class="kh-hljs">
+            <ScrollArea class="kh-code-scroll" role="region" aria-label="Code" tabIndex={0}>
+              <pre class="hljs">
                 <code
                   dangerouslySetInnerHTML={{
                     __html: hljs.highlight(EDIT_PROFILE_HTML, {language: 'xml'}).value,
@@ -210,7 +212,7 @@ export default function Home() {
       <section class="kh-ship">
         <h2 class="kh-ship-title">Ship less. Do more.</h2>
         <Prose class="kh-ship-lede">
-          <p>60+ components. ~5kB of JS, ~6kB of CSS. No dependencies, no surprises.</p>
+          <p>60+ components. ~6kB of JS, ~16kB of CSS. No dependencies, no surprises.</p>
         </Prose>
         <div class="kh-ship-actions">
           <Button class="kh-pill kh-ship-btn" size="lg" href="/getting-started">
@@ -278,7 +280,7 @@ function TasksPreview() {
         <Avatar size="sm">JD</Avatar>
         <div class="kh-tasks-meta">
           <p>Q4 launches</p>
-          <Badge variant={progress === 100 ? 'default' : 'secondary'}>
+          <Badge variant={progress === 100 ? undefined : 'secondary'}>
             {completed}/{tasks.length} done
           </Badge>
         </div>
@@ -483,9 +485,6 @@ function NowPlayingPreview() {
           min={0}
           max={total}
           value={position}
-          // Slider only updates its --progress CSS var on the input event;
-          // pin it from React so auto-progress repaints the green fill too.
-          style={`--progress: ${(position / total) * 100}%`}
           onInput={(e) =>
             setPosition(Number((e.target as HTMLInputElement).value))
           }
@@ -809,7 +808,7 @@ type ChatMsg = {id: number; role: 'user' | 'model'; text: string; pending?: bool
 const CANNED_REPLIES: Record<string, string> = {
   default:
     "Sure — kinu's <Popover mobile=\"drawer\"> renders an anchor-positioned popover on desktop and a bottom sheet on phones. Same JSX, no per-device branching.",
-  size: 'Around 5 kB of JS plus 6 kB of CSS, gzipped. The grid you see below ships with the page.',
+  size: 'Around 6 kB of JS plus 16 kB of CSS, gzipped. The grid you see below ships with the page.',
   hello:
     "Hey! Ask anything about kinu — components, theming, the commandFor pattern, the platform-native bits.",
 };
@@ -1066,7 +1065,6 @@ function ActivityPreview() {
       <Combobox class="kh-activity-search">
         <ComboboxInput
           placeholder="Search teammates…"
-          size="sm"
           value={query}
           onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
         />
@@ -1101,27 +1099,24 @@ function ActivityPreview() {
 
       <div class="kh-activity-filters">
         <ToggleGroup
-          type="single"
-          value={sort}
-          onValueChange={(v) => v && setSort(v as string)}
+          onClick={(e) => pick(e, setSort)}
           class="kh-activity-sort"
         >
           {ACTIVITY_SORT.map((s) => (
-            <Toggle key={s} value={s} type="button">{s}</Toggle>
+            <Toggle key={s} value={s} pressed={s === sort}>{s}</Toggle>
           ))}
         </ToggleGroup>
         {tags.map((t) => (
-          <Chip key={t} variant="primary" form="">
+          <Chip key={t} variant="primary">
             {t}
-            <Chip.Button onClick={() => removeTag(t)} aria-label={`Remove ${t}`}>
+            <ChipButton onClick={() => removeTag(t)} aria-label={`Remove ${t}`}>
               ×
-            </Chip.Button>
+            </ChipButton>
           </Chip>
         ))}
         <Combobox class="kh-activity-add">
           <ComboboxInput
             placeholder="+ filter"
-            size="sm"
             value={tagDraft}
             onInput={(e) =>
               setTagDraft((e.target as HTMLInputElement).value)
@@ -1150,12 +1145,12 @@ function ActivityPreview() {
       <Separator />
 
       <header class="kh-activity-head">
-        <Avatar.Group>
+        <AvatarGroup>
           <Avatar size="sm">JM</Avatar>
           <Avatar size="sm">AS</Avatar>
           <Avatar size="sm">KM</Avatar>
           <Avatar size="sm">+4</Avatar>
-        </Avatar.Group>
+        </AvatarGroup>
         <Status pulse variant="success" class="kh-activity-live">
           Live
         </Status>
@@ -1199,18 +1194,18 @@ import {Dialog, Field, Input, Button} from 'kinu';
 export function EditProfile() {
   return (
     <Dialog>
-      <Dialog.Trigger>
+      <DialogTrigger>
         <Button>Edit profile</Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
+      </DialogTrigger>
+      <DialogContent>
         <Field>
-          <Field.Label>Display name</Field.Label>
-          <Input defaultValue="Jason" required />
+          <Label htmlFor="display-name">Display name</Label>
+          <Input id="display-name" defaultValue="Jason" required />
         </Field>
-        <Dialog.Close>
+        <DialogClose>
           <Button>Save</Button>
-        </Dialog.Close>
-      </Dialog.Content>
+        </DialogClose>
+      </DialogContent>
     </Dialog>
   );
 }`;
@@ -1237,12 +1232,12 @@ export function NewPost() {
       toast.show('Post published', {icon: '✓'});
     }}>
       <Field>
-        <Field.Label>Title</Field.Label>
-        <Input name="title" placeholder="On silk and software" required />
+        <Label htmlFor="post-title">Title</Label>
+        <Input id="post-title" name="title" placeholder="On silk and software" required />
       </Field>
       <Field>
-        <Field.Label>Audience</Field.Label>
-        <Select name="audience" defaultValue="subscribers">
+        <Label htmlFor="post-audience">Audience</Label>
+        <Select id="post-audience" name="audience" defaultValue="subscribers">
           <option value="subscribers">Subscribers</option>
           <option value="team">Team only</option>
           <option value="public">Public</option>
@@ -1272,8 +1267,8 @@ function HeroPlayground() {
             {lineCount} lines
           </Badge>
         </header>
-        <ScrollArea class="kh-playground-code">
-          <pre class="kh-hljs">
+        <ScrollArea class="kh-playground-code" role="region" aria-label="Code" tabIndex={0}>
+          <pre class="hljs">
             <code
               dangerouslySetInnerHTML={{__html: highlighted}}
             />
@@ -1305,12 +1300,12 @@ function NewPost() {
       }}
     >
       <Field>
-        <Field.Label>Title</Field.Label>
-        <Input name="title" placeholder="On silk and software" required />
+        <Label htmlFor="post-title">Title</Label>
+        <Input id="post-title" name="title" placeholder="On silk and software" required />
       </Field>
       <Field>
-        <Field.Label>Audience</Field.Label>
-        <Select name="audience" defaultValue="subscribers">
+        <Label htmlFor="post-audience">Audience</Label>
+        <Select id="post-audience" name="audience" defaultValue="subscribers">
           <option value="subscribers">Subscribers</option>
           <option value="team">Team only</option>
           <option value="public">Public</option>
@@ -1330,7 +1325,6 @@ function NewPost() {
 type RaceStage = {
   label: ComponentChildren;
   note?: ComponentChildren;
-  cost?: string;
 };
 
 const TYPICAL_STAGES: RaceStage[] = [
@@ -1349,26 +1343,22 @@ const TYPICAL_STAGES: RaceStage[] = [
   {
     label: 'Floating UI',
     note: 'positioning, collisions, arrow',
-    cost: '+12 KB',
   },
   {
     label: 'Focus trap + scroll lock',
     note: (
       <>
-        <code>tabbable</code> + body bookkeeping
+        <code>FocusScope</code> + body bookkeeping
       </>
     ),
-    cost: '+11 KB',
   },
   {
     label: 'Click-outside · ESC',
     note: 'dismissable layer + ARIA',
-    cost: '+9 KB',
   },
   {
     label: 'Mount / exit animations',
     note: 'choreographed in JS (Presence)',
-    cost: '+8 KB',
   },
 ];
 
@@ -1414,9 +1404,6 @@ function RaceStageItem({
           <span class="kh-race-stage-note">{stage.note}</span>
         )}
       </span>
-      {stage.cost && (
-        <span class="kh-race-stage-cost">{stage.cost}</span>
-      )}
     </li>
   );
 }
@@ -1500,7 +1487,7 @@ function PipelineRace() {
       <div
         class="kh-race-diagram"
         role="img"
-        aria-label="The same JSX renders to pixels through two pipelines. A typical React popover library (such as Radix or Base UI) chains six layers of JavaScript — positioning, focus trap, scroll lock, dismiss, animation coordination, and wrappers — that together ship about forty kilobytes gzipped and spend roughly one hundred twenty milliseconds running JavaScript on the main thread each time the popover opens. Kinu's pipeline is two native steps — a native dialog element opened declaratively by the commandfor attribute, and CSS for anchor positioning and animation — adding zero kilobytes of dependencies to your bundle and spending effectively no time running JavaScript. The browser does the open, the positioning, and the animation — the work a browser is built to do."
+        aria-label="The same JSX renders to pixels through two pipelines. A typical React popover library (such as Radix or Base UI) chains six layers of JavaScript — positioning, focus trap, scroll lock, dismiss, animation coordination, and wrappers — that together ship about 27 kilobytes gzipped, with 28 dependencies. Kinu's pipeline is two native steps — a native dialog element opened declaratively by the commandfor attribute, and CSS for anchor positioning and animation — adding 1.7 kilobytes and no dependencies. The browser does the open, the positioning, and the animation — the work a browser is built to do."
       >
       <div class="kh-race-source">
         <span class="kh-race-source-tag">You write</span>
@@ -1555,8 +1542,8 @@ function PipelineRace() {
             <RacePixels />
             <RaceBudgets
               budgets={[
-                {num: '+40 KB', label: 'JS'},
-                {num: '~120 ms', label: 'JS per open'},
+                {num: '27 KB', label: 'JS'},
+                {num: '28', label: 'dependencies'},
               ]}
             />
           </footer>
@@ -1585,14 +1572,22 @@ function PipelineRace() {
             <RacePixels />
             <RaceBudgets
               budgets={[
-                {num: '0 KB', label: 'JS', tone: 'zero'},
-                {num: '~0 ms', label: 'JS per open', tone: 'zero'},
+                {num: '1.7 KB', label: 'JS', tone: 'zero'},
+                {num: '0', label: 'dependencies', tone: 'zero'},
               ]}
             />
           </footer>
         </article>
       </div>
       </div>
+
+      <p class="kh-race-method">
+        Radix Popover 1.4.1 against Kinu, minified and gzipped, without React or
+        Preact.{' '}
+        <a href="https://github.com/developit/kinu/blob/main/benchmarks/size/compare-popover.mjs">
+          Run it yourself
+        </a>
+      </p>
 
       <div class="kh-race-controls">
         <button
@@ -1725,20 +1720,18 @@ function DateRangePreview() {
       }}
     >
       <ToggleGroup
-        type="single"
-        value={propertyType}
-        onValueChange={(v) => v && setPropertyType(v as string)}
+        onClick={(e) => pick(e, setPropertyType)}
         class="kh-trip-types"
       >
         {PROPERTY_TYPES.map((p) => (
-          <Toggle key={p.id} value={p.id} type="button">{p.label}</Toggle>
+          <Toggle key={p.id} value={p.id} pressed={p.id === propertyType}>{p.label}</Toggle>
         ))}
       </ToggleGroup>
 
       <div class="kh-trip-dates">
         <Field>
-          <Field.Label>Check-in</Field.Label>
-          <DateInput
+          <Label htmlFor="check-in">Check-in</Label>
+          <DateInput id="check-in"
             value={checkIn}
             onInput={(e) =>
               setCheckIn((e.target as HTMLInputElement).value)
@@ -1746,8 +1739,8 @@ function DateRangePreview() {
           />
         </Field>
         <Field>
-          <Field.Label>Check-out</Field.Label>
-          <DateInput
+          <Label htmlFor="check-out">Check-out</Label>
+          <DateInput id="check-out"
             value={checkOut}
             onInput={(e) =>
               setCheckOut((e.target as HTMLInputElement).value)
@@ -1757,8 +1750,8 @@ function DateRangePreview() {
       </div>
 
       <Field>
-        <Field.Label>Guests</Field.Label>
-        <Input
+        <Label htmlFor="guests">Guests</Label>
+        <Input id="guests"
           type="number"
           min={1}
           max={12}
@@ -1772,23 +1765,22 @@ function DateRangePreview() {
       </Field>
 
       <Field>
-        <Field.Label>Property features</Field.Label>
+        <Label>Property features</Label>
         <div class="kh-trip-features">
           {features.map((f) => (
-            <Chip key={f} variant="primary" form="">
+            <Chip key={f} variant="primary">
               {f}
-              <Chip.Button
+              <ChipButton
                 onClick={() => removeFeature(f)}
                 aria-label={`Remove ${f}`}
               >
                 ×
-              </Chip.Button>
+              </ChipButton>
             </Chip>
           ))}
           <Combobox class="kh-trip-feature-add">
             <ComboboxInput
               placeholder="+ feature"
-              size="sm"
               value={tagDraft}
               onInput={(e) =>
                 setTagDraft((e.target as HTMLInputElement).value)
@@ -1847,10 +1839,10 @@ const INBOX: InboxMsg[] = [
   {
     id: 'jm', initials: 'JM', from: 'Jason Miller',  email: 'jason@kinu.sh',
     subject: 'Build is green',
-    preview: 'CI is green and the bundle is at 11.2 kB.',
+    preview: 'CI is green and the bundle is at 21.5 kB.',
     time: '2m', status: 'success', unread: true,
     body:
-      "Hey — CI is green and the bundle is at 11.2 kB. The changeset touched theme tokens, so I tagged you. Want to look at it before I cut a release? No rush.",
+      "Hey — CI is green and the bundle is at 21.5 kB. The changeset touched theme tokens, so I tagged you. Want to look at it before I cut a release? No rush.",
   },
   {
     id: 'as', initials: 'AS', from: 'Alex Stein',    email: 'alex@kinu.sh',
@@ -1912,7 +1904,7 @@ function InboxPreview() {
           <span class="kh-inbox-bar-title">
             Inbox
             {unreadCount > 0 && (
-              <Badge variant="primary" class="kh-inbox-bar-count">
+              <Badge class="kh-inbox-bar-count">
                 {unreadCount}
               </Badge>
             )}
@@ -1929,7 +1921,7 @@ function InboxPreview() {
         </span>
         <Popover>
           <PopoverTrigger>
-            <button class="kh-account-trigger" type="button" aria-label="Account">
+            <button class="kh-account-trigger" type="button">
               <Avatar size="sm">JM</Avatar>
               <span class="kh-account-name">Jason</span>
               <span class="kh-account-chev" aria-hidden>▾</span>
@@ -1960,7 +1952,7 @@ function InboxPreview() {
             </div>
             <Separator />
             <div class="kh-account-list">
-              <Item destructive onClick={() => toast.show('Signed out')}>
+              <Item variant="destructive" onClick={() => toast.show('Signed out')}>
                 Sign out
               </Item>
             </div>
@@ -2008,7 +2000,7 @@ function InboxPreview() {
                   <Item onClick={() => toast.show(`Starred · ${m.from}`)}>
                     Star
                   </Item>
-                  <Item destructive onClick={() => toast.show(`Deleted · ${m.from}`)}>
+                  <Item variant="destructive" onClick={() => toast.show(`Deleted · ${m.from}`)}>
                     Delete
                   </Item>
                 </ContextMenuContent>
@@ -2110,14 +2102,14 @@ function SettingsProfile() {
           <Avatar size="lg">JM</Avatar>
         )}
         <Field>
-          <Field.Label>Avatar</Field.Label>
-          <FileInput accept="image/*" onChange={onPickAvatar} />
+          <Label htmlFor="avatar">Avatar</Label>
+          <FileInput id="avatar" accept="image/*" onChange={onPickAvatar} />
         </Field>
       </div>
       <Field>
-        <Field.Label>Email</Field.Label>
+        <Label htmlFor="email">Email</Label>
         <InputGroup>
-          <Input value={email} disabled />
+          <Input id="email" value={email} disabled />
           <Button type="button" variant="outline">
             Verify
           </Button>
@@ -2204,24 +2196,22 @@ function SettingsTheme() {
   return (
     <TabPanel class="kh-settings-panel">
       <Field>
-        <Field.Label>Primary color</Field.Label>
-        <ColorInput
+        <Label htmlFor="primary-color">Primary color</Label>
+        <ColorInput id="primary-color"
           value={color}
           onInput={(e) => setColor((e.target as HTMLInputElement).value)}
         />
       </Field>
       <Field>
-        <Field.Label>Corner radius</Field.Label>
+        <Label>Corner radius</Label>
         <ToggleGroup
-          type="single"
-          value={radius}
-          onValueChange={(v) => v && setRadius(v as string)}
+          onClick={(e) => pick(e, setRadius)}
         >
-          <Toggle value="none">none</Toggle>
-          <Toggle value="sm">sm</Toggle>
-          <Toggle value="md">md</Toggle>
-          <Toggle value="lg">lg</Toggle>
-          <Toggle value="full">full</Toggle>
+          <Toggle value="none" pressed={radius === 'none'}>none</Toggle>
+          <Toggle value="sm" pressed={radius === 'sm'}>sm</Toggle>
+          <Toggle value="md" pressed={radius === 'md'}>md</Toggle>
+          <Toggle value="lg" pressed={radius === 'lg'}>lg</Toggle>
+          <Toggle value="full" pressed={radius === 'full'}>full</Toggle>
         </ToggleGroup>
       </Field>
       <Card padding="sm" class="kh-settings-stage" style={cssVars}>
@@ -2247,16 +2237,15 @@ function SettingsPlan() {
   return (
     <TabPanel class="kh-settings-panel">
       <ToggleGroup
-        type="single"
-        value={plan}
-        onValueChange={(v) => v && setPlan(v as string)}
+        onClick={(e) => pick(e, setPlan)}
       >
-        <Toggle value="solo">Solo</Toggle>
-        <Toggle value="team">Team</Toggle>
-        <Toggle value="org">Org</Toggle>
+        <Toggle value="solo" pressed={plan === 'solo'}>Solo</Toggle>
+        <Toggle value="team" pressed={plan === 'team'}>Team</Toggle>
+        <Toggle value="org" pressed={plan === 'org'}>Org</Toggle>
       </ToggleGroup>
       <Label class="kh-settings-annual">
         <Switch
+          aria-label="Annual billing"
           checked={annual}
           onInput={(e) =>
             setAnnual((e.target as HTMLInputElement).checked)
@@ -2266,10 +2255,11 @@ function SettingsPlan() {
         {annual && <Badge variant="outline">15% off</Badge>}
       </Label>
       <Field>
-        <Field.Label>
+        <Label htmlFor="seats">
           Seats: <strong>{seats}</strong>
-        </Field.Label>
+        </Label>
         <Slider
+          id="seats"
           min={1}
           max={50}
           value={seats}
@@ -2306,3 +2296,9 @@ function hexToHsl(hex: string): string {
   return `${Math.round(h * 360)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
 }
 
+
+/* A ToggleGroup is a plain div: read the picked value off the click. */
+function pick(e: Event, set: (value: string) => void) {
+  const toggle = (e.target as Element).closest('button');
+  if (toggle) set(toggle.value);
+}

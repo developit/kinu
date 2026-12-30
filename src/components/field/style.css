@@ -3,8 +3,8 @@
   gap: 0.375rem;
 }
 
-[k="field"]:has(:user-invalid) [k="label"] {
-  color: hsl(var(--k-destructive));
+[k="field"]:has(:user-invalid, [invalid]) [k="label"] {
+  color: hsl(var(--k-destructive-text));
 }
 
 [k="field-description"] {
@@ -14,5 +14,11 @@
 
 [k="field-error"] {
   font-size: 0.8125rem;
-  color: hsl(var(--k-destructive));
+  color: hsl(var(--k-destructive-text));
+}
+
+/* Hidden until a control in the field is invalid, so its role="alert" speaks when
+ * it appears. Engines without :user-invalid drop this rule and always show it. */
+[k="field"]:not(:has(:user-invalid, [invalid])) [k="field-error"] {
+  display: none;
 }

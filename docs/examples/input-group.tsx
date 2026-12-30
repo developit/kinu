@@ -4,13 +4,13 @@ export function Demo() {
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: '1rem'}}>
       <InputGroup>
-        <Input placeholder="Search docs" />
+        <Input aria-label="Search docs" placeholder="Search docs" />
         <Button variant="outline">Search</Button>
       </InputGroup>
 
       <InputGroup>
         <legend>@</legend>
-        <Input placeholder="username" />
+        <Input aria-label="Username" placeholder="username" />
       </InputGroup>
 
       <InputGroup>

@@ -18,15 +18,15 @@ export function Demo() {
         <Status pulse variant="info">Recording</Status>
       </div>
 
-      {/* Bare dot — aria-label is announced to screen readers AND
+      {/* Bare dot — role="img" lets its aria-label be announced to screen readers AND
           shown as a tooltip on hover/focus. */}
       <div style={{display: 'flex', alignItems: 'center', gap: '0.75rem'}}>
-        <Status variant="success" aria-label="Online" />
-        <Status variant="warning" aria-label="Away" />
-        <Status variant="info" aria-label="Syncing" />
-        <Status variant="destructive" aria-label="Error" />
-        <Status aria-label="Offline" />
-        <Status pulse variant="success" aria-label="Live" />
+        <Status variant="success" role="img" aria-label="Online" />
+        <Status variant="warning" role="img" aria-label="Away" />
+        <Status variant="info" role="img" aria-label="Syncing" />
+        <Status variant="destructive" role="img" aria-label="Error" />
+        <Status role="img" aria-label="Offline" />
+        <Status pulse variant="success" role="img" aria-label="Live" />
       </div>
 
       {/* Scales with surrounding font-size */}
@@ -43,7 +43,7 @@ export const code = `{/* With a label */}
 
 {/* Bare dot — aria-label drives both screen-reader text AND
     the on-hover tooltip, so sighted users see what SR users hear. */}
-<Status variant="success" aria-label="Online" />
+<Status variant="success" role="img" aria-label="Online" />
 
 {/* Dot and gap scale with surrounding font-size (em-based). */}
 <div style={{fontSize: '1.5rem'}}>

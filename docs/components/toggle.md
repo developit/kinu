@@ -7,23 +7,21 @@ ARIA-pressed aware button for on/off interactions.
 ```tsx
 import {Toggle} from 'kinu';
 
-<Toggle pressed={value}>Bold</Toggle>
+<Toggle pressed>Bold</Toggle>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Toggle | Toggle button | `<button k="toggle">` |
+### Toggle
 
-## Props
+Renders a `<button>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | `"sm" | "md" | "lg"` | 'md' | Size preset for the toggle. |
-| pressed | `boolean` | — | Controls the pressed state and maps to `aria-pressed` on the DOM element. |
-| onClick | `(event: MouseEvent) => void` | — | Click handler for toggling state. |
-| disabled | `boolean` | — | Disable the toggle. |
+| `size?` | `'sm' \| 'lg'` | — | Size preset for the toggle. Omit it for the default size. |
+| `pressed?` | `boolean` | — | Controls the pressed state and maps to `aria-pressed` on the DOM element. |
+| `onClick?` | `native button.onClick` | — | Click handler for toggling state. |
+| `disabled?` | `boolean` | — | Disable the toggle. |
 
 ## Notes
 
@@ -32,4 +30,4 @@ import {Toggle} from 'kinu';
 
 ---
 
-_Source: `src/components/toggle/index.tsx`
+_Source: `src/components/toggle/index.tsx`_

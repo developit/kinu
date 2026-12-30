@@ -1,7 +1,7 @@
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  Item,
   DropdownMenuTrigger,
   Menubar,
   MenubarItem,
@@ -23,37 +23,37 @@ export function Demo() {
         <DropdownMenuTrigger>
           <MenubarItem>File</MenubarItem>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem onClick={logText}>Open</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Save</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Save As...</DropdownMenuItem>
+        <DropdownMenuContent aria-label="File">
+          <Item onClick={logText}>Open</Item>
+          <Item onClick={logText}>Save</Item>
+          <Item onClick={logText}>Save As...</Item>
           <Separator />
-          <DropdownMenuItem onClick={logText}>Close</DropdownMenuItem>
+          <Item onClick={logText}>Close</Item>
         </DropdownMenuContent>
       </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger>
           <MenubarItem>Edit</MenubarItem>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem onClick={logText}>Cut</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Copy</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Paste</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>
+        <DropdownMenuContent aria-label="Edit">
+          <Item onClick={logText}>Cut</Item>
+          <Item onClick={logText}>Copy</Item>
+          <Item onClick={logText}>Paste</Item>
+          <Item onClick={logText}>
             Paste without formatting
-          </DropdownMenuItem>
+          </Item>
         </DropdownMenuContent>
       </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger>
           <MenubarItem>View</MenubarItem>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem onClick={logText}>Explorer</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Search</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Source Control</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Run</DropdownMenuItem>
-          <DropdownMenuItem onClick={logText}>Extensions</DropdownMenuItem>
+        <DropdownMenuContent aria-label="View">
+          <Item onClick={logText}>Explorer</Item>
+          <Item onClick={logText}>Search</Item>
+          <Item onClick={logText}>Source Control</Item>
+          <Item onClick={logText}>Run</Item>
+          <Item onClick={logText}>Extensions</Item>
         </DropdownMenuContent>
       </DropdownMenu>
     </Menubar>

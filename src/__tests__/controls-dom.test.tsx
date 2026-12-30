@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {render} from 'preact';
-import {Dialog} from '../components/dialog';
+import {Dialog, DialogContent} from '../components/dialog';
 import {Item} from '../components/item';
-import {Listbox} from '../components/listbox';
+import {Listbox, ListboxInput, ListboxList} from '../components/listbox';
 import {Rating} from '../components/rating';
-import {TagsInput} from '../components/tags-input';
+import {TagsInput, TagsInputTag} from '../components/tags-input';
 
 const root = () => document.body.appendChild(document.createElement('div'));
 afterEach(() => {
@@ -29,7 +29,7 @@ describe('attribute-driven controls (DOM)', () => {
       <form>
         <TagsInput disabled={disabled}>
           {['a', 'b', 'c'].map((t) => (
-            <TagsInput.Tag key={t} name="tags" value={t} onChange={() => removed.push(t)} />
+            <TagsInputTag key={t} name="tags" value={t} onChange={() => removed.push(t)} />
           ))}
           <input form="" />
         </TagsInput>
@@ -88,10 +88,10 @@ describe('attribute-driven controls (DOM)', () => {
     const items = ['One', 'Two', 'Three'];
     const list = (onClick: (t: string) => void) => (
       <Listbox>
-        <Listbox.Input />
-        <Listbox.List>
+        <ListboxInput />
+        <ListboxList>
           {items.map((t) => <Item key={t} onClick={() => onClick(t)}>{t}</Item>)}
-        </Listbox.List>
+        </ListboxList>
       </Listbox>
     );
     const press = (key: string) =>
@@ -123,21 +123,23 @@ describe('attribute-driven controls (DOM)', () => {
       expect(onClick.mock.calls).toEqual([['Three']]);
     });
 
-    it('in a Dialog, moves real focus, and Enter in the input runs the first match', () => {
+    it('in a Dialog, Enter runs the first match until an item is selected', () => {
       const el = root();
       const onClick = vi.fn();
-      render(<Dialog><Dialog.Content open>{list(onClick)}</Dialog.Content></Dialog>, el);
+      render(<Dialog><DialogContent open>{list(onClick)}</DialogContent></Dialog>, el);
       const input = el.querySelector('input')!;
       type(input, 't');
       press('Enter');
       expect(onClick.mock.calls).toEqual([['Two']]);
       press('ArrowDown');
-      expect(document.activeElement!.textContent).toBe('Two');
       press('ArrowDown');
-      expect(document.activeElement!.textContent).toBe('Three');
+      expect(document.activeElement).toBe(input);
+      expect(el.querySelector('[selected]')!.textContent).toBe('Three');
+      press('Enter');
+      expect(onClick.mock.lastCall).toEqual(['Three']);
       type(input, 'nothing');
       press('Enter');
-      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledTimes(2);
     });
   });
 });

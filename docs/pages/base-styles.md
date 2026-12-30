@@ -4,7 +4,7 @@
 
 - A modern reset that normalises box-sizing, typography smoothing, and dialog/backdrop defaults.
 - Design tokens for light and dark themes exposed as `--k-*` custom properties.
-- Every component selector keyed off its `p` attribute so variants render immediately on first paint.
+- Component styling keyed off its `k` attribute so variants render immediately on first paint.
 
 The file intentionally avoids opinionated typography or layout decisions. Layer your own fonts, spacing scale, and page chrome on top—kinu only ensures components start from a consistent baseline.
 

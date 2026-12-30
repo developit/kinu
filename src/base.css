@@ -25,6 +25,17 @@
   box-sizing: border-box;
 }
 
+/* Keyboard focus is a ring, never only a colour change. Overlays take focus when
+ * they open and are their own indicator. */
+:where(
+    [k],
+    [k="accordion"] > summary,
+    [k="sidebar"] nav :is(a, button)
+  ):where(:not(dialog):focus-visible) {
+  outline: 2px solid hsl(var(--k-ring));
+  outline-offset: 2px;
+}
+
 /* Remove tap highlight from interactive elements */
 :where([k], a, button, input, select, textarea, summary) {
   -webkit-tap-highlight-color: transparent;
@@ -50,9 +61,6 @@ button[k] {
   [k="avatar"],
   [k="badge"],
   [k="breadcrumb"],
-  [k="breadcrumb-list"],
-  [k="breadcrumb-item"],
-  [k="breadcrumb-link"],
   [k="dropdown-menu-item"],
   [k="menubar"],
   [k="navigation-menu"],
@@ -60,8 +68,6 @@ button[k] {
   [k="navigation-menu-item"],
   [k="navigation-menu-link"],
   [k="pagination"],
-  [k="pagination-list"],
-  [k="pagination-item"],
   [k="progress"],
   [k="separator"],
   [k="skeleton"],
@@ -134,13 +140,28 @@ label[k] {
 }
 
 /* Honor the user's "Reduce motion" OS preference, scoped to kinu elements
- * so consumer-app animations are untouched. */
+ * so consumer-app animations are untouched. Loading indicators keep turning:
+ * stopped, they read as a hang (or, for a ring, as 25%). */
 @media (prefers-reduced-motion: reduce) {
-  [k],
-  [k]::before,
-  [k]::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  [k]:not([k="spinner"], [k="progress-ring"]:indeterminate) {
+    &,
+    &::before,
+    &::after,
+    &::backdrop {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Apart from the list above, which an engine lacking one would drop. */
+    &::details-content {
+      transition-duration: 0.01ms !important;
+    }
+
+    &::picker(select) {
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -148,7 +169,7 @@ label[k] {
 :where(
   [k="table"] td,
   [k="table"] th,
-  [k="pagination-item"],
+  [k="pagination"],
   [k="otp"],
   [k="time-input"],
   [k="date-input"],
@@ -242,7 +263,7 @@ label[k] {
     [k="file-input"],
     [k="navigation-menu"],
     [k="skeleton"],
-    [k="pagination-item"]
+    [k="pagination"] :is(a, button)
   ) {
     corner-shape: var(--k-corner-shape);
   }
@@ -273,6 +294,12 @@ label[k] {
    * would never reach them. */
   :where(:root, [data-color-scheme="light"]) {
     --k-shadow-hsl: 0 0% 0%;
+  }
+
+  /* Hairlines that pass 3:1 on both the light and the dark background. */
+  :where(:root, [data-color-scheme]) {
+    --k-border: 215 16% 47%;
+    --k-input: 215 16% 47%;
   }
 }
 
@@ -307,5 +334,82 @@ label[k] {
     --k-scrim-filter: none;
     --k-scrim-alpha: 0.9;
     backdrop-filter: none;
+  }
+
+  /* Forced colors flattens every fill and drops gradients and shadows, so what a
+   * component says with those alone is said again here in system colours.
+   * !important because component styles come later. */
+  [k]:is(
+      [selected],
+      [aria-selected="true"],
+      [aria-pressed="true"]
+    ),
+  [k="pagination"] [aria-current],
+  [k="sidebar"] nav [aria-current] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  :is([k="checkbox"], [k="radio"], [k="switch"], [k="timeline-entry"])::before,
+  [k="timeline-entry"]::after,
+  [k="separator"] {
+    background: CanvasText !important;
+  }
+
+  [k="status"]::before {
+    forced-color-adjust: none;
+  }
+
+  :is([k="spinner"], [k="progress-ring"]) {
+    forced-color-adjust: none;
+    color: CanvasText;
+    --k-spinner-color: CanvasText !important;
+    --k-spinner-track: GrayText !important;
+    --k-progress-ring-color: CanvasText !important;
+    --k-progress-ring-track: Canvas !important;
+  }
+
+  [k="slider"] {
+    forced-color-adjust: none;
+    background: linear-gradient(to right, Highlight var(--progress), CanvasText var(--progress)) !important;
+
+    &::-webkit-slider-thumb {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+
+    &::-moz-range-thumb {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+
+  :is([k="progress"], [k="meter"]) {
+    &::-webkit-progress-value,
+    &::-webkit-meter-optimum-value,
+    &::-webkit-meter-suboptimum-value,
+    &::-webkit-meter-even-less-good-value {
+      background: Highlight !important;
+    }
+
+    &::-moz-progress-bar,
+    &::-moz-meter-bar {
+      background: Highlight !important;
+    }
+  }
+
+  :is(
+      [k="dialog-content"],
+      [k="drawer-content"],
+      [k="sheet-content"],
+      [k="carousel-previous"],
+      [k="carousel-next"],
+      [k="progress"],
+      [k="meter"],
+      [k="skeleton"]
+    ),
+  :is([k="tooltip"], [k="status"])::after {
+    border: 1px solid !important;
   }
 }

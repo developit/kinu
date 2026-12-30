@@ -69,7 +69,10 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+  /* On the button, since what is behind it can be any colour. */
+  outline-color: white;
+  outline-offset: -4px;
   color: white;
   border: none;
   padding: 0.5rem;
@@ -81,7 +84,7 @@
 
 [k="carousel-previous"]:hover,
 [k="carousel-next"]:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.8);
 }
 
 [k="carousel-previous"] {

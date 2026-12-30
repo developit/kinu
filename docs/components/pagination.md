@@ -1,39 +1,31 @@
 # Pagination
 
-Semantic pagination list with previous/next helpers.
+Styles a plain list of links or buttons as page navigation.
 
 ## Usage
 
 ```tsx
-import {Pagination, PaginationItem, PaginationLink, PaginationList} from 'kinu';
+import {Pagination} from 'kinu';
 
-<Pagination>
-  <PaginationList>
-    <PaginationItem><PaginationLink aria-current="page">1</PaginationLink></PaginationItem>
-  </PaginationList>
+<Pagination aria-label="Pages">
+  <ul>
+    <li><a href="?page=1" aria-current="page">1</a></li>
+    <li><a href="?page=2">2</a></li>
+  </ul>
 </Pagination>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Pagination | Page navigation | `<nav k="pagination">` |
-| PaginationList | Page list | `<ul k="pagination-list">` |
-| PaginationItem | Page item | `<li k="pagination-item">` |
-| PaginationLink | Page link | `<button k="pagination-link">` |
+### Pagination
 
-## Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| aria-current | `boolean | "page" | "true" | "false"` | — | Marks the current page for styling. |
+Renders a `<nav>`.
 
 ## Notes
 
-- Renders `<nav>` and list markup for accessibility.
-- Use aria-current on the active page link.
+- Use links, or `<button type="button">` when the page changes without a new URL.
+- Set `aria-current="page"` on the active one.
 
 ---
 
-_Source: `src/components/pagination/index.tsx`
+_Source: `src/components/pagination/index.tsx`_

@@ -30,11 +30,6 @@
   --k-rating-clip: inset(0 var(--k-rating-star) 0 0);
 }
 
-[k="rating"]:focus-visible {
-  outline: 2px solid hsl(var(--k-ring));
-  outline-offset: 2px;
-}
-
 [k="rating"]:disabled {
   pointer-events: none;
 }

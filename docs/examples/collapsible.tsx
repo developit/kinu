@@ -5,7 +5,7 @@ export function Demo() {
   const [collapsed, setCollapsed] = useState(false);
   return (
     <div>
-      <Button onClick={() => setCollapsed(!collapsed)} variant="outline">
+      <Button aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)} variant="outline">
         {collapsed ? 'Show' : 'Hide'} Details
       </Button>
       <Collapsible open={!collapsed}>

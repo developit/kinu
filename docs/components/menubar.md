@@ -12,17 +12,21 @@ import {Menubar, MenubarItem} from 'kinu';
 </Menubar>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Menubar | Horizontal menu | `<nav k="menubar">` |
-| MenubarItem | Menu item | `<button k="menubar-item">` |
+### Menubar
+
+Renders a `<nav>`.
+
+### MenubarItem
+
+Renders a `<button>`.
 
 ## Notes
 
-- Pairs nicely with dropdowns for nested menus.
+- Put a `DropdownMenu` around an item to give it a menu.
+- Left and Right move between items, and with a menu open they open the next one. Down opens an item’s menu, and Escape closes it. The bar is one Tab stop.
 
 ---
 
-_Source: `src/components/menubar/index.tsx`
+_Source: `src/components/menubar/index.tsx`_

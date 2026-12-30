@@ -6,7 +6,7 @@ export interface ScrollAreaOwnProps extends BaseProps {
    * Start at the bottom and stay there as content grows, until the user scrolls
    * up. For chats and logs. Wrap the content in a single element.
    */
-  stick?: boolean | null;
+  stick?: boolean;
 }
 
 export type ScrollAreaProps = ScrollAreaOwnProps &

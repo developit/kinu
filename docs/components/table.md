@@ -1,6 +1,6 @@
 # Table
 
-Table wrapper with zebra striping and compact density.
+Native table with bordered cells and shaded headers.
 
 ## Usage
 
@@ -8,22 +8,26 @@ Table wrapper with zebra striping and compact density.
 import {Table} from 'kinu';
 
 <Table>
-  <thead>...</thead>
-  <tbody>...</tbody>
+  <thead><tr><th scope="col">City</th></tr></thead>
+  <tbody><tr><td>Hamilton</td></tr></tbody>
 </Table>
 ```
 
-## Exports
+## API
 
-| Name | Description | Rendered HTML |
-| --- | --- | --- |
-| Table | Data table | `<table k="table">` |
+### Table
+
+Renders a `<table>`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sticky?` | `boolean` | — | Keep the header visible while the table's container scrolls. |
 
 ## Notes
 
 - Uses native `<table>` markup so semantics stay intact.
-- Pass `sticky` to make `<thead>` cells stick to the top of the nearest scroll container. Wrap the table in a scrollable element (e.g. `<div style={{maxHeight: '12rem', overflow: 'auto'}}>`) so the header has somewhere to stick relative to.
+- For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.
 
 ---
 
-_Source: `src/components/table/index.tsx`
+_Source: `src/components/table/index.tsx`_
