@@ -13,7 +13,8 @@ export default defineConfig({
     contextOptions: {reducedMotion: 'reduce'},
   },
   projects: [
-    {name: 'chromium', use: devices['Desktop Chrome']},
+    // Desktop Chrome gives sandboxed and cross-site iframes their own process, and such a frame can take a drag.
+    {name: 'chromium', use: {...devices['Desktop Chrome'], launchOptions: {args: ['--site-per-process']}}},
     {name: 'firefox', use: devices['Desktop Firefox']},
     {name: 'webkit', use: devices['Desktop Safari']},
   ],

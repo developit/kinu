@@ -1,21 +1,24 @@
+/* Not inherited, so a drag restyles the Split and nothing inside it. */
+@property --k-split {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 50;
+}
+
 /* The least room each pane keeps. Position 0 to 100 covers what's between. */
 [k="split"] {
   --k-split-start: 10rem;
   --k-split-end: 10rem;
-  --size: calc(
-    var(--k-split-start) +
-    max(0px, 100% - var(--k-split-start) - var(--k-split-end)) *
-    var(--k-split, 50) / 100
-  );
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-}
-
-/* With no handle there is nothing to divide, so a lone pane fills the space. */
-[k="split"]:has(> [k="split-handle"]) {
-  grid-template-columns: var(--size) minmax(0, 1fr);
+  /* The second pane's width. The first takes the rest, or all of it when alone. */
+  grid-auto-columns: calc(
+    100% - var(--k-split-start) -
+    max(0px, 100% - var(--k-split-start) - var(--k-split-end)) *
+    var(--k-split) / 100
+  );
 }
 
 [k="split"] > * {
@@ -23,14 +26,9 @@
   min-height: 0;
 }
 
-/* Keeps the cursor, and stops an iframe taking the pointer, during a drag. */
-[k="split"]:has(> [k="split-handle"]:active) {
-  cursor: col-resize;
-  user-select: none;
-
-  & > :not([k="split-handle"]) {
-    pointer-events: none;
-  }
+/* The second column only exists when there is a pane after a handle. */
+[k="split-handle"] + * {
+  grid-column: 2;
 }
 
 /* The thumb's center travels from half a thumb inside one end of the range to
@@ -45,6 +43,7 @@
   inset-inline: calc(var(--k-split-start) - var(--thumb) / 2) auto;
   width: calc(100% - var(--k-split-start) - var(--k-split-end) + var(--thumb));
   height: 100%;
+  box-sizing: content-box;
   margin: 0;
   padding: 0;
   appearance: none;
@@ -52,12 +51,26 @@
   outline: none;
   /* Only the thumb is in the way of what's below. */
   pointer-events: none;
+  touch-action: pan-y;
   z-index: 1;
 
   &:hover,
   &:active {
     --line: 3px;
     --line-color: var(--k-ring);
+  }
+
+  /* During a drag it covers the whole Split, which keeps the cursor and stops an
+   * iframe taking the pointer. The padding leaves the track where it was. Using
+   * :has() to put a scrim on the Split made Chrome rebuild the accessibility tree
+   * on each move, and inherited properties would restyle everything in the panes. */
+  &:active {
+    pointer-events: auto;
+    cursor: col-resize;
+    margin-inline-start: calc(var(--thumb) / 2 - var(--k-split-start));
+    padding-inline:
+      calc(var(--k-split-start) - var(--thumb) / 2)
+      calc(var(--k-split-end) - var(--thumb) / 2);
   }
 
   @media (pointer: coarse) {
@@ -83,7 +96,6 @@
     linear-gradient(hsl(var(--k-ring)) 0 0) center / var(--grip) no-repeat,
     linear-gradient(hsl(var(--line-color)) 0 0) center / var(--line) 100% no-repeat;
   pointer-events: auto;
-  touch-action: none;
   cursor: col-resize;
 }
 [k="split-handle"]:focus-visible::-webkit-slider-thumb {
@@ -103,7 +115,6 @@
     linear-gradient(hsl(var(--k-ring)) 0 0) center / var(--grip) no-repeat,
     linear-gradient(hsl(var(--line-color)) 0 0) center / var(--line) 100% no-repeat;
   pointer-events: auto;
-  touch-action: none;
   cursor: col-resize;
 }
 [k="split-handle"]:focus-visible::-moz-range-thumb {

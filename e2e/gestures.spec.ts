@@ -25,6 +25,8 @@ test.describe('split', () => {
       await edge(200);
       await drag(page, [at(200), root.y + 50], [at(400), root.y + 150]);
       await edge(400);
+      // Inheriting the position would restyle everything in the panes on each move.
+      expect(await first.evaluate((el) => getComputedStyle(el).getPropertyValue('--k-split'))).toBe('50');
       await page.mouse.move(at(639), root.y + 50, {steps: 3});
       await edge(560);
       await page.mouse.up();
@@ -34,6 +36,14 @@ test.describe('split', () => {
       await edge(200);
     });
   }
+
+  test('a pane with no handle after it fills the space', async ({page}) => {
+    await open(page, 'split-nested');
+    const first = page.locator('#first');
+    await expect.poll(async () => (await box(first)).width).toBe(200);
+    await first.evaluate((el) => el.parentElement!.replaceChildren(el, document.createElement('dialog')));
+    await expect.poll(async () => (await box(first)).width).toBe(640);
+  });
 
   test('arrow keys move it, and the panes beside it still take clicks', async ({page}) => {
     await open(page, 'split');
