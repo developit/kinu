@@ -37,6 +37,14 @@ test.describe('split', () => {
     });
   }
 
+  test('a pane with no handle after it fills the space', async ({page}) => {
+    await open(page, 'split-nested');
+    const first = page.locator('#first');
+    await expect.poll(async () => (await box(first)).width).toBe(200);
+    await first.evaluate((el) => el.parentElement!.replaceChildren(el, document.createElement('dialog')));
+    await expect.poll(async () => (await box(first)).width).toBe(640);
+  });
+
   test('arrow keys move it, and the panes beside it still take clicks', async ({page}) => {
     await open(page, 'split');
     const handle = page.getByRole('slider', {name: 'Resize files'});

@@ -13,22 +13,22 @@
   isolation: isolate;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-}
-
-/* With no handle there is nothing to divide, so a lone pane fills the space. */
-[k="split"]:has(> [k="split-handle"]) {
-  grid-template-columns:
-    calc(
-      var(--k-split-start) +
-      max(0px, 100% - var(--k-split-start) - var(--k-split-end)) *
-      var(--k-split) / 100
-    )
-    minmax(0, 1fr);
+  /* The second pane's width. The first takes the rest, or all of it when alone. */
+  grid-auto-columns: calc(
+    100% - var(--k-split-start) -
+    max(0px, 100% - var(--k-split-start) - var(--k-split-end)) *
+    var(--k-split) / 100
+  );
 }
 
 [k="split"] > * {
   min-width: 0;
   min-height: 0;
+}
+
+/* The second column only exists when there is a pane after a handle. */
+[k="split-handle"] + * {
+  grid-column: 2;
 }
 
 /* During a drag, keeps the cursor and stops an iframe taking the pointer. The
