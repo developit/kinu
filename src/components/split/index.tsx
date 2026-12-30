@@ -7,25 +7,11 @@ export const Split = createSimpleComponent<'div', SplitOwnProps>('split', 'div')
 
 const place = (el: HTMLInputElement) => el.parentElement!.style.setProperty('--k-split', el.value);
 
-const move = (el: HTMLInputElement, value: number | string, done: boolean) => {
-  el.value = value as string;
-  for (const type of done ? ['input', 'change'] : ['input']) el.dispatchEvent(new Event(type, {bubbles: true}));
-};
+/* Where a finger landed, until it has moved more across than up or down. */
+let start: Touch | null;
 
-/* Chromium ignores a whole touch drag if the finger first moves more up or down
- * than across, so a finger is followed here. A mouse is left to the browser. */
-const touch = (e: PointerEvent & {currentTarget: HTMLInputElement}) => {
-  const el = e.currentTarget;
-  if (e.pointerType !== 'touch' || el.disabled) return;
-  const {minWidth, direction} = getComputedStyle(el);
-  const {left, width} = el.getBoundingClientRect();
-  const thumb = parseFloat(minWidth);
-  const at = ((e.clientX - left - thumb / 2) / (width - thumb)) * 100;
-  move(el, direction === 'rtl' ? 100 - at : at, e.type === 'pointerup');
-};
-
-/* The divider is the thumb of a native range laid over the panes, so a mouse,
- * keys, right-to-left and screen readers are the browser's. All that's
+/* The divider is the thumb of a native range laid over the panes, so dragging,
+ * touch, keys, right-to-left and screen readers are the browser's. All that's
  * left is to tell CSS where the thumb is. */
 export function SplitHandle({ref, ...props}: SplitHandleProps) {
   const input = useRef<HTMLInputElement>(null);
@@ -38,9 +24,18 @@ export function SplitHandle({ref, ...props}: SplitHandleProps) {
       step="any"
       aria-label="Resize"
       onInputCapture={(e) => place(e.currentTarget)}
-      onPointerMoveCapture={touch}
-      onPointerUpCapture={touch}
-      onDblClickCapture={(e) => move(e.currentTarget, e.currentTarget.defaultValue, true)}
+      // Chromium ignores the rest of a drag that starts out vertical, so it only sees it once it isn't.
+      onTouchStartCapture={(e) => (start = e.touches[0])}
+      onTouchMoveCapture={(e) => {
+        const {clientX, clientY} = e.touches[0];
+        if (start && (clientX - start.clientX) ** 2 <= (clientY - start.clientY) ** 2) e.preventDefault();
+        else start = null;
+      }}
+      onDblClickCapture={(e) => {
+        const el = e.currentTarget;
+        el.value = el.defaultValue;
+        for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, {bubbles: true}));
+      }}
       {...(props as object)}
       ref={input}
       k="split-handle"

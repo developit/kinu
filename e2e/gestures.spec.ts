@@ -35,28 +35,38 @@ test.describe('split', () => {
     });
   }
 
-  for (const dir of ['ltr', 'rtl']) {
-    test(`follows a finger that first moves down, and says when it lifts (${dir})`, async ({page}) => {
-      await open(page, 'split-nested');
-      await page.evaluate((dir) => (document.dir = dir), dir);
-      const root = await box(page.locator('[k="split"]'));
-      const first = page.locator('#first');
-      const handle = page.locator('[k="split-handle"]');
-      await handle.evaluate((el) => el.addEventListener('change', () => (el.title = (el as HTMLInputElement).value)));
-      const touch = (type: string, px: number) =>
-        handle.dispatchEvent(type, {
-          pointerType: 'touch',
-          bubbles: true,
-          clientX: dir === 'ltr' ? root.x + px : root.x + root.width - px,
-        });
-      for (const px of [200, 320, 400]) await touch('pointermove', px);
-      await expect.poll(async () => Math.abs((await box(first)).width - 400)).toBeLessThan(3);
-      await expect(handle).not.toHaveAttribute('title', /./);
-      await touch('pointerup', 320);
-      await expect.poll(async () => Math.abs((await box(first)).width - 320)).toBeLessThan(3);
-      await expect(handle).toHaveAttribute('title', /^50/);
-    });
-  }
+  test.describe('by touch', () => {
+    test.use({hasTouch: true});
+    for (const dir of ['ltr', 'rtl']) {
+      test(`the divider follows a finger that first moves down (${dir})`, async ({page, browserName}) => {
+        test.skip(browserName !== 'chromium', 'only Chromium can send a real touch drag');
+        await open(page, 'split-nested');
+        await page.evaluate((dir) => (document.dir = dir), dir);
+        const root = await box(page.locator('[k="split"]'));
+        const first = page.locator('#first');
+        const edge = async (px: number) => expect.poll(async () => Math.abs((await box(first)).width - px)).toBeLessThan(3);
+        await edge(200);
+        const handle = page.locator('[k="split-handle"]');
+        await handle.evaluate((el) => el.addEventListener('change', () => (el.title += '!')));
+        const cdp = await page.context().newCDPSession(page);
+        const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', px = 0, y = 0) =>
+          cdp.send('Input.dispatchTouchEvent', {
+            type,
+            touchPoints:
+              type === 'touchEnd' ? [] : [{x: dir === 'ltr' ? root.x + px : root.x + root.width - px, y: root.y + y}],
+          });
+        await touch('touchStart', 200, 50);
+        for (const y of [60, 70, 90]) await touch('touchMove', 202, y);
+        for (const px of [260, 330, 400]) await touch('touchMove', px, 90);
+        await edge(400);
+        // Back past where it started, still lower than it landed.
+        for (const px of [300, 210]) await touch('touchMove', px, 90);
+        await edge(210);
+        await touch('touchEnd');
+        await expect(handle).toHaveAttribute('title', '!');
+      });
+    }
+  });
 
   test('arrow keys move it, and the panes beside it still take clicks', async ({page}) => {
     await open(page, 'split');
