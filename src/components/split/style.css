@@ -1,12 +1,14 @@
+/* Not inherited, so a drag restyles the Split and nothing inside it. */
+@property --k-split {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 50;
+}
+
 /* The least room each pane keeps. Position 0 to 100 covers what's between. */
 [k="split"] {
   --k-split-start: 10rem;
   --k-split-end: 10rem;
-  --size: calc(
-    var(--k-split-start) +
-    max(0px, 100% - var(--k-split-start) - var(--k-split-end)) *
-    var(--k-split, 50) / 100
-  );
   position: relative;
   isolation: isolate;
   display: grid;
@@ -15,7 +17,13 @@
 
 /* With no handle there is nothing to divide, so a lone pane fills the space. */
 [k="split"]:has(> [k="split-handle"]) {
-  grid-template-columns: var(--size) minmax(0, 1fr);
+  grid-template-columns:
+    calc(
+      var(--k-split-start) +
+      max(0px, 100% - var(--k-split-start) - var(--k-split-end)) *
+      var(--k-split) / 100
+    )
+    minmax(0, 1fr);
 }
 
 [k="split"] > * {

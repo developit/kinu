@@ -7,9 +7,6 @@ export const Split = createSimpleComponent<'div', SplitOwnProps>('split', 'div')
 
 const place = (el: HTMLInputElement) => el.parentElement!.style.setProperty('--k-split', el.value);
 
-/* Where a finger landed, until it has moved more across than up or down. */
-let start: Touch | null;
-
 /* The divider is the thumb of a native range laid over the panes, so dragging,
  * touch, keys, right-to-left and screen readers are the browser's. All that's
  * left is to tell CSS where the thumb is. */
@@ -24,13 +21,6 @@ export function SplitHandle({ref, ...props}: SplitHandleProps) {
       step="any"
       aria-label="Resize"
       onInputCapture={(e) => place(e.currentTarget)}
-      // Chromium ignores the rest of a drag that starts out vertical, so it only sees it once it isn't.
-      onTouchStartCapture={(e) => (start = e.touches[0])}
-      onTouchMoveCapture={(e) => {
-        const {clientX, clientY} = e.touches[0];
-        if (start && (clientX - start.clientX) ** 2 <= (clientY - start.clientY) ** 2) e.preventDefault();
-        else start = null;
-      }}
       onDblClickCapture={(e) => {
         const el = e.currentTarget;
         el.value = el.defaultValue;
