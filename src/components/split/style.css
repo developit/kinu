@@ -31,23 +31,15 @@
   grid-column: 2;
 }
 
-/* During a drag, keeps the cursor and stops an iframe taking the pointer. The
- * scrim is for content that sets its own pointer-events. It sits just under the
- * handle: raising the handle instead makes WebKit send clicks to the scrim. */
-[k="split"]:has(> [k="split-handle"]:active) {
+/* During a drag, a scrim just under the handle keeps the cursor and stops an
+ * iframe taking the pointer. Setting cursor, user-select or pointer-events on the
+ * panes would do that too, but they inherit, so it would restyle all of both. */
+[k="split"]:has(> [k="split-handle"]:active)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   cursor: col-resize;
-  user-select: none;
-
-  &::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-  }
-
-  & > :not([k="split-handle"]) {
-    pointer-events: none;
-  }
 }
 
 /* The thumb's center travels from half a thumb inside one end of the range to
