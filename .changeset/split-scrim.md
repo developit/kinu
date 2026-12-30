@@ -2,4 +2,4 @@
 "kinu": patch
 ---
 
-`Split` keeps following the pointer when a pane holds an iframe with its own `pointer-events`. A scrim now covers the page during a drag.
+`Split` no longer loses a drag. On touch screens it follows a finger that first moves up or down, and a scrim keeps an iframe in a pane from taking the pointer.

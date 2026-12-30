@@ -35,6 +35,29 @@ test.describe('split', () => {
     });
   }
 
+  for (const dir of ['ltr', 'rtl']) {
+    test(`follows a finger that first moves down, and says when it lifts (${dir})`, async ({page}) => {
+      await open(page, 'split-nested');
+      await page.evaluate((dir) => (document.dir = dir), dir);
+      const root = await box(page.locator('[k="split"]'));
+      const first = page.locator('#first');
+      const handle = page.locator('[k="split-handle"]');
+      await handle.evaluate((el) => el.addEventListener('change', () => (el.title = (el as HTMLInputElement).value)));
+      const touch = (type: string, px: number) =>
+        handle.dispatchEvent(type, {
+          pointerType: 'touch',
+          bubbles: true,
+          clientX: dir === 'ltr' ? root.x + px : root.x + root.width - px,
+        });
+      for (const px of [200, 320, 400]) await touch('pointermove', px);
+      await expect.poll(async () => Math.abs((await box(first)).width - 400)).toBeLessThan(3);
+      await expect(handle).not.toHaveAttribute('title', /./);
+      await touch('pointerup', 320);
+      await expect.poll(async () => Math.abs((await box(first)).width - 320)).toBeLessThan(3);
+      await expect(handle).toHaveAttribute('title', /^50/);
+    });
+  }
+
   test('arrow keys move it, and the panes beside it still take clicks', async ({page}) => {
     await open(page, 'split');
     const handle = page.getByRole('slider', {name: 'Resize files'});

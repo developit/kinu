@@ -53,6 +53,8 @@
   inset-block: 0;
   inset-inline: calc(var(--k-split-start) - var(--thumb) / 2) auto;
   width: calc(100% - var(--k-split-start) - var(--k-split-end) + var(--thumb));
+  /* Also how the touch handler reads the thumb's size. */
+  min-width: var(--thumb);
   height: 100%;
   margin: 0;
   padding: 0;
