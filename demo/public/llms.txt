@@ -1,4 +1,4 @@
-# Kinu 0.5.0
+# Kinu 0.5.1
 
 > Preact UI toolkit for `preact@^10.26.8 || ^11.0.0`.
 
