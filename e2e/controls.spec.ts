@@ -8,7 +8,7 @@ const open = async (page: Page, example: string) => {
 test.describe('combobox', () => {
   test('filters, takes arrow keys, and Enter picks', async ({page}) => {
     await open(page, 'combobox');
-    const input = page.locator('[k="combobox-input"]');
+    const input = page.locator('[k="combobox"] input');
     const list = page.locator('[k="combobox-list"]');
     await input.focus();
     await expect(list).toBeVisible();
@@ -26,7 +26,7 @@ test.describe('combobox', () => {
 
   test('picks with a click, and closes on blur or Escape', async ({page}) => {
     await open(page, 'combobox');
-    const input = page.locator('[k="combobox-input"]');
+    const input = page.locator('[k="combobox"] input');
     const list = page.locator('[k="combobox-list"]');
     await input.click();
     await list.getByText('Banana').click();
@@ -46,7 +46,7 @@ test.describe('combobox', () => {
 test('combobox in a dialog: takes the same keys, and Escape closes only the list', async ({page}) => {
   await open(page, 'combobox-in-dialog');
   await page.getByRole('button', {name: 'Open'}).click();
-  const input = page.locator('[k="combobox-input"]');
+  const input = page.locator('[k="combobox"] input');
   const list = page.locator('[k="combobox-list"]');
   await input.click();
   await expect(list).toBeVisible();
@@ -199,4 +199,16 @@ test('buttons inside a form do not submit it', async ({page}) => {
   await open(page, 'buttons-in-form');
   for (const button of await page.getByRole('button').all()) await button.click();
   await expect(page.locator('form')).toHaveAttribute('data-submits', '0');
+});
+
+test('every single-line field has the look of Input', async ({page}) => {
+  await open(page, 'inputs');
+  const looks = await page.locator('input, select').evaluateAll((fields: HTMLElement[]) =>
+    fields.map((field) => {
+      const s = getComputedStyle(field);
+      return [field.offsetHeight, s.fontFamily, s.fontSize, s.border, s.borderRadius, s.backgroundColor].join();
+    }),
+  );
+  expect(looks).toHaveLength(7);
+  expect(new Set(looks).size, looks.join('\n')).toBe(1);
 });

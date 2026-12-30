@@ -171,8 +171,7 @@ label[k] {
   [k="table"] th,
   [k="pagination"],
   [k="otp"],
-  [k="time-input"],
-  [k="date-input"],
+  [k="input"]:is([type="date"], [type="time"]),
   [k="meter"],
   [k="kbd"]
 ) {
@@ -258,9 +257,6 @@ label[k] {
     [k="checkbox"],
     [k="toggle"],
     [k="item"],
-    [k="date-input"],
-    [k="time-input"],
-    [k="file-input"],
     [k="navigation-menu"],
     [k="skeleton"],
     [k="pagination"] :is(a, button)

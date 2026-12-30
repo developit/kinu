@@ -6,7 +6,7 @@
   margin: 0;
 }
 
-[k="input-group"] > :is([k="input"], [k="textarea"], [k="select"], input, textarea, select) {
+[k="input-group"] > :is([k="input"], [k="textarea"], [k="select"], input, textarea, select):not([type="color"]) {
   flex: 1;
 }
 

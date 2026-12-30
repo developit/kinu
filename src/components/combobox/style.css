@@ -6,23 +6,6 @@
   display: inline-block;
 }
 
-[k="combobox-input"] {
-  display: block;
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid hsl(var(--k-input));
-  border-radius: var(--k-radius-3);
-  background-color: hsl(var(--k-background));
-  font: inherit;
-  font-size: 0.875rem;
-}
-
-[k="combobox-input"]:focus-visible {
-  outline-color: transparent;
-  border-color: var(--k-focus-border);
-  box-shadow: var(--k-focus-ring);
-}
-
 [k="combobox-list"] {
   width: 100%;
 }

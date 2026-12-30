@@ -1,6 +1,9 @@
 [k="input"] {
-  display: flex;
+  /* Grid centers the text of a date or time field and puts its icon at the end. */
+  display: grid;
+  align-items: center;
   width: 100%;
+  min-width: 0;
   border-radius: var(--k-radius-3);
   border: 1px solid hsl(var(--k-input));
   background-color: hsl(var(--k-background));
@@ -30,6 +33,11 @@
 
 [k="input"]::placeholder {
   color: hsl(var(--k-muted-foreground));
+}
+
+/* iOS centers dates and times. */
+[k="input"]::-webkit-date-and-time-value {
+  text-align: start;
 }
 
 /* Invalid state - post-interaction (blur/submit) via :user-invalid, or explicit invalid attribute */

@@ -1,4 +1,5 @@
 import type {JSX} from 'preact';
+import type {InputSize} from '../input/types';
 
 export interface FileInputOwnProps {
   /**
@@ -25,6 +26,17 @@ export interface FileInputOwnProps {
    * Input name used for form submissions.
    */
   name?: string;
+
+  /**
+   * Size preset, as on Input.
+   * @default 'md'
+   */
+  size?: InputSize;
+
+  /**
+   * Marks the input as invalid for styling purposes.
+   */
+  invalid?: boolean;
 }
 
 export type FileInputProps = FileInputOwnProps &

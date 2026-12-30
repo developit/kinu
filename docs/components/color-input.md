@@ -22,6 +22,8 @@ Renders an `<input>`.
 | `onChange?` | `native input.onChange` | — | Change handler for the color input. |
 | `disabled?` | `boolean` | — | Disable the input. |
 | `name?` | `string` | — | Input name used for form submissions. |
+| `size?` | `InputSize` | 'md' | Size preset, as on Input. |
+| `invalid?` | `boolean` | — | Marks the input as invalid for styling purposes. |
 
 ## Notes
 

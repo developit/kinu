@@ -1,4 +1,5 @@
 import type {JSX} from 'preact';
+import type {InputSize} from '../input/types';
 
 export interface TimeInputOwnProps {
   /**
@@ -27,6 +28,17 @@ export interface TimeInputOwnProps {
    * @default 60
    */
   step?: number;
+
+  /**
+   * Size preset, as on Input.
+   * @default 'md'
+   */
+  size?: InputSize;
+
+  /**
+   * Marks the input as invalid for styling purposes.
+   */
+  invalid?: boolean;
 }
 
 export type TimeInputProps = TimeInputOwnProps &

@@ -2351,10 +2351,9 @@ body .home-nav--marketing + * {
 }
 .kh-trip-dates {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-.kh-trip [k="date-input"],
 .kh-trip [k="select"] {
   width: 100%;
 }
@@ -2763,9 +2762,6 @@ body .home-nav--marketing + * {
   flex-direction: column;
   gap: 12px;
 }
-.kinu-home [k="file-input"].kh-upload-zone {
-  width: 100%;
-}
 .kh-upload-list {
   margin: 0;
   padding: 0;
@@ -2872,10 +2868,6 @@ body .home-nav--marketing + * {
   align-items: center;
   gap: 8px;
 }
-.kinu-home [k="color-input"] {
-  width: 2.5rem;
-  height: 2.5rem;
-}
 
 /* ── 13. Editor Tabs ───────────────────────────────────────────────────── */
 .kh-editor {
@@ -2961,18 +2953,6 @@ body .home-nav--marketing + * {
   grid-template-columns: auto minmax(0, 1fr);
   gap: 12px;
   align-items: center;
-}
-/* Native <input type="file"> reports a wide intrinsic min-width based on
- * the "No file chosen" + file-selector-button content (especially after
- * a long filename is picked on iOS Safari), which overflows narrow
- * grid/flex parents. Force it to live within its column. */
-.kh-settings-avatar [k="file-input"] {
-  min-width: 0;
-  max-width: 100%;
-  width: 100%;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
 }
 .kh-settings-annual {
   display: inline-flex;

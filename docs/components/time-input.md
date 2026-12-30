@@ -23,6 +23,8 @@ Renders an `<input>`.
 | `disabled?` | `boolean` | — | Disable the input. |
 | `name?` | `string` | — | Input name used for form submissions. |
 | `step?` | `number` | 60 | Granularity of the time value in seconds. Common values: 60 (1 min), 900 (15 min), 1800 (30 min). |
+| `size?` | `InputSize` | 'md' | Size preset, as on Input. |
+| `invalid?` | `boolean` | — | Marks the input as invalid for styling purposes. |
 
 ## Notes
 

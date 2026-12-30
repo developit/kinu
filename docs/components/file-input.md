@@ -23,6 +23,8 @@ Renders an `<input>`.
 | `multiple?` | `boolean` | — | Allow selecting multiple files. |
 | `disabled?` | `boolean` | — | Disable the input. |
 | `name?` | `string` | — | Input name used for form submissions. |
+| `size?` | `InputSize` | 'md' | Size preset, as on Input. |
+| `invalid?` | `boolean` | — | Marks the input as invalid for styling purposes. |
 
 ## Notes
 
