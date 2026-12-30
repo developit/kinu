@@ -31,19 +31,10 @@
   min-height: 0;
 }
 
-/* During a drag, keeps the cursor and stops an iframe taking the pointer. The
- * scrim is for content that sets its own pointer-events. It sits just under the
- * handle: raising the handle instead makes WebKit send clicks to the scrim. */
+/* Keeps the cursor, and stops an iframe taking the pointer, during a drag. */
 [k="split"]:has(> [k="split-handle"]:active) {
   cursor: col-resize;
   user-select: none;
-
-  &::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-  }
 
   & > :not([k="split-handle"]) {
     pointer-events: none;
@@ -69,6 +60,7 @@
   outline: none;
   /* Only the thumb is in the way of what's below. */
   pointer-events: none;
+  touch-action: pan-y;
   z-index: 1;
 
   &:hover,
@@ -100,7 +92,6 @@
     linear-gradient(hsl(var(--k-ring)) 0 0) center / var(--grip) no-repeat,
     linear-gradient(hsl(var(--line-color)) 0 0) center / var(--line) 100% no-repeat;
   pointer-events: auto;
-  touch-action: none;
   cursor: col-resize;
 }
 [k="split-handle"]:focus-visible::-webkit-slider-thumb {
@@ -120,7 +111,6 @@
     linear-gradient(hsl(var(--k-ring)) 0 0) center / var(--grip) no-repeat,
     linear-gradient(hsl(var(--line-color)) 0 0) center / var(--line) 100% no-repeat;
   pointer-events: auto;
-  touch-action: none;
   cursor: col-resize;
 }
 [k="split-handle"]:focus-visible::-moz-range-thumb {
