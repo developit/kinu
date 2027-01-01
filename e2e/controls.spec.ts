@@ -72,6 +72,22 @@ test('listbox: filters, and arrow keys and Enter pick from the input', async ({p
   await expect(page.locator('[k="item"][selected]')).toHaveText('Cherry');
 });
 
+test('listbox in a dialog: Enter runs the first match, or the one the arrow keys reached', async ({page}) => {
+  await open(page, 'command-palette');
+  await page.getByRole('button', {name: 'Open'}).click();
+  const input = page.locator('[k="listbox-input"]');
+  const ran = page.locator('output');
+  await expect(input).toBeFocused();
+  await page.keyboard.type('t');
+  await page.keyboard.press('Enter');
+  await expect(ran).toHaveText('Two');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await expect(input).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(ran).toHaveText('Three');
+});
+
 test('list: arrow keys move between items', async ({page}) => {
   await open(page, 'list');
   const items = page.locator('[k="list"]').first().locator('[k="item"]');
@@ -199,4 +215,58 @@ test('buttons inside a form do not submit it', async ({page}) => {
   await open(page, 'buttons-in-form');
   for (const button of await page.getByRole('button').all()) await button.click();
   await expect(page.locator('form')).toHaveAttribute('data-submits', '0');
+});
+
+for (const dir of ['ltr', 'rtl'])
+  test(`rating: a click picks the star under it, ${dir}`, async ({page}) => {
+    await open(page, 'rating');
+    await page.evaluate((dir) => { document.dir = dir; }, dir);
+    const rating = page.locator('[k="rating"]').first();
+    const {x, y, width, height} = (await rating.boundingBox())!;
+    // Firefox's box is wider than its stars: half a star early, half late.
+    const star = height;
+    const first = x + (width - 5 * star) / 2;
+    for (const n of [1, 5, 2, 4, 3])
+      for (const at of [0.15, 0.85]) {
+        const slot = dir === 'ltr' ? n - 1 : 5 - n;
+        await page.mouse.click(first + (slot + at) * star, y + height / 2);
+        await expect(rating, `star ${n} at ${at}`).toHaveValue(`${n}`);
+      }
+    await page.keyboard.press('ArrowUp');
+    await expect(rating).toHaveValue('4');
+  });
+
+test('tags input: adds with Enter, and removes with a click or from the keyboard', async ({page}) => {
+  await open(page, 'tags-input');
+  const tags = page.getByRole('group', {name: 'Tags', exact: true}).getByRole('checkbox');
+  const input = page.getByRole('textbox', {name: 'Add a tag'}).first();
+  await input.fill('css');
+  await page.keyboard.press('Enter');
+  await expect(tags).toHaveCount(3);
+  await expect(input).toHaveValue('');
+  await tags.first().click();
+  await expect(tags).toHaveCount(2);
+  await input.focus();
+  await page.keyboard.press('Backspace');
+  await expect(tags.last()).toBeFocused();
+  await page.keyboard.press('Backspace');
+  await expect(tags).toHaveCount(1);
+  await expect(tags).toBeFocused();
+  await expect(tags).toHaveAttribute('value', 'frontend');
+});
+
+test('scroll area: stick follows new content until the user scrolls up', async ({page}) => {
+  await open(page, 'scroll-area');
+  const log = page.getByRole('log', {name: 'Example log'});
+  const fromEnd = () =>
+    log.evaluate((el) => Math.round(el.getBoundingClientRect().bottom - el.firstElementChild!.getBoundingClientRect().bottom));
+  const before = await fromEnd();
+  await page.getByRole('button', {name: 'Add a line'}).click();
+  await expect(log).toContainText('Log line 6');
+  expect(await fromEnd()).toBe(before);
+  await log.evaluate((el) => el.scrollBy(0, -40));
+  const top = await log.evaluate((el) => el.firstElementChild!.getBoundingClientRect().top);
+  await page.getByRole('button', {name: 'Add a line'}).click();
+  await expect(log).toContainText('Log line 7');
+  expect(await log.evaluate((el) => el.firstElementChild!.getBoundingClientRect().top)).toBeCloseTo(top, 0);
 });

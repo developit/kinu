@@ -105,6 +105,19 @@ export {ToggleGroup} from './components/toggle-group';
 export type {ToggleGroupProps, ToggleGroupOwnProps} from './components/toggle-group/types';
 export {ScrollArea} from './components/scroll-area';
 export type {ScrollAreaProps, ScrollAreaOwnProps} from './components/scroll-area/types';
+export {Rating} from './components/rating';
+export type {
+  RatingProps,
+  RatingOwnProps,
+  RatingSize,
+} from './components/rating/types';
+export {TagsInput, TagsInputTag} from './components/tags-input';
+export type {
+  TagsInputProps,
+  TagsInputOwnProps,
+  TagsInputTagProps,
+  TagsInputTagOwnProps,
+} from './components/tags-input/types';
 export {Popover, PopoverTrigger, PopoverContent, PopoverClose} from './components/popover';
 export type {
   PopoverProps,

@@ -80,7 +80,7 @@ test('combobox: announces its list and the highlighted option', async ({page}) =
 
 test('listbox: announces the highlighted and the chosen item', async ({page}) => {
   await open(page, 'listbox');
-  const input = page.locator('[k="listbox-input"]');
+  const input = page.locator('[k="listbox-input"]').first();
   await input.focus();
   await page.keyboard.press('ArrowDown');
   expect(await announced(input)).toBe('Apple');
@@ -88,7 +88,7 @@ test('listbox: announces the highlighted and the chosen item', async ({page}) =>
   await expect(page.locator('[k="item"]').first()).toHaveAttribute('aria-current', 'true');
 });
 
-for (const example of ['button', 'checkbox', 'chip', 'item', 'list', 'radio-group', 'scroll-area', 'select', 'switch', 'tabs', 'toggle', 'tree'])
+for (const example of ['button', 'checkbox', 'chip', 'item', 'list', 'radio-group', 'rating', 'scroll-area', 'select', 'switch', 'tabs', 'tags-input', 'toggle', 'tree'])
   test(`${example}: is reached by Tab, and shows a focus ring`, async ({page}) => {
     await open(page, example);
     await page.keyboard.press('Tab');

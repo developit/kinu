@@ -898,9 +898,12 @@ import {ScrollArea} from 'kinu';
 
 Renders a `<div>`.
 
+- `stick?: boolean` — Start at the bottom and stay there as content grows, until the user scrolls up. For chats and logs. Wrap the content in a single element.
+
 - Set a height or max-height to constrain the scroll area.
 - If nothing inside can take focus, add `tabIndex={0}`, `role="region"` and an `aria-label` so it scrolls from the keyboard in Safari, which other browsers do by themselves.
 - Use CSS to customize overflow.
+- `stick` starts at the bottom and stays there as content grows, until the user scrolls up. It is CSS only. Wrap the content in a single element, since the scroll box is a reversed flex column.
 
 ## Navigation Menu
 
@@ -1583,7 +1586,8 @@ Renders a `<div>`.
 - Selection is developer-controlled via the selected attribute on options.
 - Shares filtering logic with Combobox via the filterItems utility.
 - Unlike Combobox, the list is always visible with no dialog or popover.
-- Compose with Dialog to build a command palette.
+- Enter in the input runs the first match, and the arrow keys move through the rest.
+- Put it directly inside `DialogContent` for a command palette.
 
 ## Date Input
 
@@ -1777,3 +1781,56 @@ Renders a `<div>`.
 
 - Each Toggle toggles aria-pressed and clears other toggles in the same group.
 - Pass props like disabled or value straight to the underlying `<button>`.
+
+## Rating
+
+Star rating built on a native range input.
+
+```tsx
+import {Rating} from 'kinu';
+
+<Rating name="score" defaultValue={3} />
+```
+
+### Rating
+
+Renders an `<input>`.
+
+- `size?: 'sm' | 'lg'` — Star size.
+- `disabled?: boolean` — Display only. (HTML has no read-only range: `readOnly` does nothing.)
+
+- Zero JavaScript: a styled native `<input type="range">`. The fill follows the live value entirely in CSS: the thumb’s `box-shadow` paints the filled stars, masked into a star row.
+- Keyboard-accessible and form-submittable natively: set `name` and a `defaultValue`, arrow keys adjust, and the value submits with the form. Label it like any input, with `Label` or `aria-label`.
+- Always five stars. Otherwise its API is the native range: `defaultValue` / `value` the rating, `disabled` a non-interactive display (HTML has no read-only range). Use `step="any"` to show a fractional average. `size` (`sm` or `lg`) scales the stars.
+
+## Tags Input
+
+Tags and a text input that look and act like one field. Bring your own input; tags submit natively.
+
+```tsx
+import {Input, TagsInput, TagsInputTag} from 'kinu';
+
+<TagsInput aria-label="Tags">
+  <TagsInputTag name="tags" value="design" onChange={() => alert('Remove design')} />
+  <Input form="" aria-label="Add a tag" onChange={(e) => alert('Add ' + e.currentTarget.value)} />
+</TagsInput>
+```
+
+### TagsInput
+
+Renders a `<fieldset>`.
+
+- `invalid?: boolean` — Show the invalid (destructive) border. Also shown while the text control inside is `:user-invalid`.
+
+### TagsInputTag
+
+Renders an `<input>`.
+
+- `name?: string` — Form field name; give every tag the same one and read them with `formData.getAll(name)`.
+- `value: string` — The tag's text, also its submitted value.
+
+- State-free: you own the tag array. The root is a `<fieldset>`, so `disabled` natively disables the tags and the input together.
+- `TagsInputTag` is a checked `<input type="checkbox" name value>` drawn as a Chip. Give every tag the same `name` and read `formData.getAll(name)`. Removing a tag unchecks it and fires a native `change`, so a Tag’s `onChange` means "remove me".
+- Click or tap a tag to remove it, or focus it and press Backspace, Delete or Space. ←/→ move between tags, and Backspace or ← in the empty input focuses the last one. The keys are a default `onKeyDown`; passing your own replaces it.
+- The text control is yours: `pattern`, `type` and so on work as usual, and `:user-invalid` turns the border red. Its native `change` (Enter or blur) is "add a tag".
+- Set `form=""` on the input. It detaches the input from the surrounding form, so Enter adds a tag instead of submitting. It also leaves the input out of that form’s validation, so check "at least one tag" in app code.

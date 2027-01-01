@@ -41,10 +41,12 @@ export function listKeys(e: TargetedKeyboardEvent<HTMLElement>) {
   if (closes) return list.hidePopover();
   const items = itemsIn(list);
   const index = items.findIndex((item) => item.matches('[selected]'));
-  if (!dir) return items[index]?.click();
+  // With nothing selected, Enter runs the first match.
+  if (!dir) return items[index < 0 ? 0 : index]?.click();
   const next = items[index < 0 ? (dir > 0 ? 0 : items.length - 1) : index + dir];
   if (!next) return;
-  items[index]?.removeAttribute('selected');
+  // Not items[index]: a filtered-out item may still have the attribute.
+  list.querySelector('[selected]')?.removeAttribute('selected');
   next.toggleAttribute('selected', true);
   // What a screen reader announces.
   (e.target as Element).ariaActiveDescendantElement = next;

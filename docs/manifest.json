@@ -592,5 +592,23 @@
     "order": 12,
     "file": "components/toggle-group.md",
     "description": "Container that lets Toggle buttons coordinate pressed state."
+  },
+  {
+    "slug": "rating",
+    "title": "Rating",
+    "section": "Components",
+    "category": "Data Input",
+    "order": 13,
+    "file": "components/rating.md",
+    "description": "Star rating built on a native range input."
+  },
+  {
+    "slug": "tags-input",
+    "title": "Tags Input",
+    "section": "Components",
+    "category": "Data Input",
+    "order": 16,
+    "file": "components/tags-input.md",
+    "description": "Tags and a text input that look and act like one field. Bring your own input; tags submit natively."
   }
 ]
