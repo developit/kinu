@@ -1,6 +1,5 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {installMenuShortcuts} from '../../lib/commands';
-import {filterItems} from '../../lib/filter';
+import {filterItems, listKeys} from '../../lib/filter';
 import type {
   ListboxOwnProps,
   ListboxInputOwnProps,
@@ -11,8 +10,8 @@ import './style.css';
 export const Listbox = createSimpleComponent<'div', ListboxOwnProps>(
   'listbox',
   'div',
-  {},
-  installMenuShortcuts,
+  // Capture phase, so a consumer's own onKeyDown doesn't replace it.
+  {onKeyDownCapture: listKeys},
 );
 
 export const ListboxInput = createSimpleComponent<'input', ListboxInputOwnProps>('listbox-input', 'input', {

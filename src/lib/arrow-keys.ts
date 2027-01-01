@@ -1,21 +1,67 @@
-import type {TargetedKeyboardEvent} from 'preact';
+import {once} from './commands';
 
-/** 1 for the key that points to the next item, -1 for the one that points back. Right and Left swap in RTL. */
-export const arrowDirection = ({key, currentTarget}: TargetedKeyboardEvent<HTMLElement>) =>
-  (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0) * (currentTarget.matches(':dir(rtl)') ? -1 : 1);
+/* What owns a set of items. Arrows move between the ones it holds directly. */
+const SCOPE = 'dialog,nav[k],[k=list],[k=listbox-list],[k=tree],[k=tablist]';
+const ITEM =
+  ':is([k=item],[k=tab],[k=menubar-item],[k=navigation-menu-link],[k^=tree-l]):not([disabled],details:not([open]) > :not(summary) *)';
+/* The first child of a <details> or a menu is what opens it. */
+const GROUP = ':is(details,[k=dropdown])';
+const OPENER = `${GROUP} > :first-child`;
 
-/**
- * The item `dir` steps from `from` in the element handling `e`, wrapping at the
- * ends. `focusgroup` can replace this once Safari and Firefox have it.
+/** The items a scope can reach: not those of a scope inside it, or filtered out. */
+export const itemsIn = (scope: Element) =>
+  [...scope.querySelectorAll<HTMLElement>(ITEM)].filter(
+    (item) => item.closest(SCOPE) === scope && item.style.display !== 'none',
+  );
+
+/** What opens the innermost open group around an element. That can be the element itself. */
+const openerOf = (el: Element) =>
+  el.closest(`${GROUP}:is([open],:has(> :is([open],:popover-open)))`)?.firstElementChild as HTMLElement | undefined;
+
+export const installArrowKeys = /*#__PURE__*/ once(() => addEventListener('keydown', handleKeydown));
+
+/*
+ * Along the axis its items are laid out on, a scope's arrows move between them.
+ * Across it, forward opens the item's group and back goes out to what opened
+ * this one. Left and Right that a menu has no use for go to the bar it's in.
  */
-export function arrowTarget(
-  e: TargetedKeyboardEvent<HTMLElement>,
-  selector: string,
-  from: unknown = e.target,
-  dir = arrowDirection(e),
-) {
-  const items = [...e.currentTarget.querySelectorAll<HTMLElement>(selector)];
-  const index = items.indexOf(from as HTMLElement);
-  // Anything else in there, such as a search field, keeps its own keys.
-  if (dir && index >= 0) return items.at((index + dir) % items.length);
+function handleKeydown(e: KeyboardEvent) {
+  const start = e.target as HTMLElement;
+  const sideways = /t$/.test(e.key);
+  let dir = /^Arrow[DR]/.test(e.key) ? 1 : /^Arrow/.test(e.key) ? -1 : 0;
+  // A combobox or listbox has its own.
+  if (!dir || e.defaultPrevented) return;
+  if (sideways && start.matches(':dir(rtl)')) dir = -dir;
+
+  for (let from: HTMLElement | undefined = start; from; ) {
+    const scope: HTMLElement | null = from.closest<HTMLElement>(SCOPE);
+    const items = scope ? itemsIn(scope) : [];
+    const index = items.indexOf(from);
+    // Anything else in there, such as a text field, keeps its own keys. But Up
+    // and Down go from a menu's search field to its items.
+    if (!items[0] || (index < 0 && from !== scope && (sideways || !scope!.matches('[command]')))) return;
+    const along = sideways === scope!.matches('nav,[k=tablist]');
+    const out = from !== start;
+    const opener = openerOf(from);
+    let next: HTMLElement | undefined;
+    // Bars wrap, and menus stop at their ends.
+    if (along) next = items[index < 0 ? (dir > 0 ? 0 : items.length - 1) : sideways ? (index + dir + items.length) % items.length : index + dir] || from;
+    else if (out ? dir < 0 : from.matches(OPENER) && (opener === from) === dir < 0) next = from;
+    if (next) {
+      e.preventDefault();
+      const menu = from.nextElementSibling as HTMLElement | null;
+      if (out && menu?.popover) menu.hidePopover();
+      next.focus();
+      // Across, that's this group. Along a bar, it's the next menu, to replace
+      // the one that was open.
+      if (along === out && next.matches(OPENER)) {
+        next.click();
+        // A menu takes focus as it opens, and a <details> doesn't.
+        const opened = document.activeElement!;
+        if (opened !== next) itemsIn(opened)[0]?.focus();
+      }
+      return;
+    }
+    from = dir > 0 ? openerOf(scope!) : opener;
+  }
 }

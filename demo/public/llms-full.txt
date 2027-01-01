@@ -936,7 +936,7 @@ Renders an `<a>`.
 
 - Zero runtime state; rely on CSS for active styling.
 - Ideal for top-level navigation bars.
-- Left and Right move between links, and every link is still a Tab stop.
+- Left and Right move between links, and with a menu open they go on to the next one. Down opens a link’s menu. Every link is still a Tab stop.
 
 ## Alert Dialog
 

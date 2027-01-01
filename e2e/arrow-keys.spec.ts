@@ -126,6 +126,23 @@ test('navigation menu: arrows move between links, and Tab still works', async ({
   await expect(link('Demos')).toBeFocused();
 });
 
+test('navigation menu: Down opens a menu, and Left and Right go on to the next link', async ({page}) => {
+  await open(page);
+  const nav = page.getByRole('navigation', {name: 'Main'});
+  const link = (name: string) => nav.locator('[k="navigation-menu-link"]', {hasText: name});
+  const chat = nav.locator('[k="item"]', {hasText: 'Chat'});
+  await link('Demos').focus();
+  await press(page, 'ArrowDown');
+  await expect(chat).toBeFocused();
+  await press(page, 'ArrowRight');
+  await expect(link('Home')).toBeFocused();
+  await expect(nav.locator(':popover-open')).toHaveCount(0);
+  // Home has no menu, and isn't followed.
+  await press(page, 'ArrowDown');
+  await expect(link('Home')).toBeFocused();
+  expect(new URL(page.url()).hash).toBe('#menubar-keys');
+});
+
 for (const dir of ['ltr', 'rtl'])
   test(`tree ${dir}: arrows move between the rows on show, and open and close groups`, async ({page}) => {
     await page.goto('#tree-keys');
@@ -135,9 +152,7 @@ for (const dir of ['ltr', 'rtl'])
     const lib = tree.locator('details details');
     const [into, out] = dir === 'ltr' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
     await row('src').focus();
-    await press(page, 'ArrowUp');
-    await expect(row('types')).toBeFocused();
-    await press(page, 'ArrowDown', into);
+    await press(page, 'ArrowUp', into);
     await expect(row('src')).toBeFocused();
     await press(page, 'ArrowDown', into);
     await expect(row('index')).toBeFocused();

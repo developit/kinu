@@ -1,7 +1,8 @@
 import {type JSX, createContext} from 'preact';
 import {useContext} from 'preact/hooks';
+import {installArrowKeys} from '../../lib/arrow-keys';
 import {applyPropsToChildren} from '../../lib/children';
-import {installMenuShortcuts, installPopovers, placeAt} from '../../lib/commands';
+import {installPopovers, placeAt} from '../../lib/commands';
 import {overlayContent, overlayRoot} from '../../lib/overlay';
 import type {
   ContextMenuOwnProps,
@@ -21,7 +22,7 @@ function handleContextMenu(e: MouseEvent) {
   // The pointer is a box with no size. Opposite-edge offsets for the
   // @position-try flips are derived in CSS.
   placeAt(target, new DOMRect(e.clientX, e.clientY));
-  installMenuShortcuts();
+  installArrowKeys();
   target.showModal();
 }
 
