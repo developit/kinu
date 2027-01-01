@@ -1,6 +1,6 @@
 # Kinu 1.0
 
-**Updated 2026-12-30, at 0.5.1.** Targets are drafts until Jason agrees to them. This file covers what has to be true to
+**Updated 2027-01-01, after 0.5.1.** Targets are drafts until Jason agrees to them. This file covers what has to be true to
 call Kinu 1.0. The live numbers are on the project dashboard.
 
 ## What Kinu optimizes for
@@ -44,6 +44,8 @@ If the bytes can't be defended, Claude reworks or drops the change instead of as
 | Browser engines tested in CI | 0 of 3 | 3 of 3 | 3 of 3 |
 | Open pull requests, not counting releases | 50 | 3 | 5 or fewer |
 
+`main` is at 6,375 B of JS since #171 finished the keyboard support.
+
 axe finds only some accessibility problems, so 0 is necessary and not sufficient. Not measured: interaction latency, a real
 screen reader, and how often a model writes correct Kinu code from `llms.txt`.
 
@@ -54,16 +56,13 @@ In order.
 1. **Settle the open pull requests.** #169 (consistent inputs), #131 (Rating, TagsInput) and #145 (ViewStack) each get merged or closed.
 2. **Say what 1.0 promises.** Draft: a frozen API, tested accessibility, and current Chrome, Safari and Firefox. The oldest
    supported version of each is not written down yet.
-3. **Close the API gaps.** Each one costs JS, so each is built and measured before it is kept:
-   - Arrow keys in `Tree`.
-   - `FieldDescription` announced with its input.
-   - One tab stop for `Tabs`.
-4. **Read every export and prop once more**, then stop adding components until 1.0. The component cuts are done (#156, #160).
-5. **Try it on real devices.** CI runs Playwright's engines on Linux, which can't show these:
+3. **Settle the API.** The component cuts (#156, #160) and the keyboard gaps in `Tree`, `Tabs` and `Field` (#171) are done.
+   Every export and prop has been reviewed, and the proposed changes wait on Jason. After those, no new components until 1.0.
+4. **Try it on real devices.** CI runs Playwright's engines on Linux, which can't show these:
    - Chrome on Android: `SwipeItem`, `Split`, and `Combobox` with the on-screen keyboard.
    - Safari on a Mac and an iPhone: overlays, swipes and date fields.
    - A screen reader, and Windows high contrast.
-6. **Release candidate.** Draft: two weeks with no breaking change, then 1.0.
+5. **Release candidate.** Draft: two weeks with no breaking change, then 1.0.
 
 ## Ideas for after 1.0
 
