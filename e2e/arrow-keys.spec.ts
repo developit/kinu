@@ -179,3 +179,47 @@ test('tree: Left stays inside it', async ({page}) => {
   await press(page, 'ArrowLeft');
   await expect(alone).toBeFocused();
 });
+
+for (const name of ['Fields', 'Fields and list'])
+  test(`dialog: its fields keep their arrow keys (${name})`, async ({page}) => {
+    await page.goto('#dialog-fields');
+    await page.reload();
+    await page.getByRole('button', {name, exact: true}).click();
+    const dialog = page.getByRole('dialog', {name, exact: true});
+    const notes = dialog.getByLabel('Notes');
+    await notes.evaluate((el: HTMLTextAreaElement) => {
+      el.focus();
+      el.setSelectionRange(0, 0);
+    });
+    await press(page, 'ArrowDown');
+    expect(await notes.evaluate((el: HTMLTextAreaElement) => el.selectionStart)).toBe(2);
+    await dialog.getByLabel('Count').focus();
+    await press(page, 'ArrowUp');
+    await expect(dialog.getByLabel('Count')).toHaveValue('6');
+    await dialog.getByLabel('Small').focus();
+    await press(page, 'ArrowDown');
+    await expect(dialog.getByLabel('Large')).toBeChecked();
+    // What Down does to a select differs by platform, so ask whether the browser got the key.
+    await page.evaluate(() => addEventListener('keydown', (e) => Object.assign(window, {kept: !e.defaultPrevented})));
+    await dialog.getByLabel('Color').focus();
+    await press(page, 'ArrowDown');
+    expect(await page.evaluate('kept')).toBe(true);
+  });
+
+test('list: in a dialog with fields, arrows still move between its items', async ({page}) => {
+  await page.goto('#dialog-fields');
+  await page.reload();
+  await page.getByRole('button', {name: 'Fields and list'}).click();
+  await page.locator('[k="list"]').focus();
+  await press(page, 'ArrowDown', 'ArrowDown');
+  await expect(page.locator('[k="item"]', {hasText: 'Two'})).toBeFocused();
+});
+
+test('menu: Down goes from a search field to the items', async ({page}) => {
+  await page.goto('#dialog-fields');
+  await page.reload();
+  await page.getByRole('button', {name: 'Menu'}).click();
+  await page.getByLabel('Search').focus();
+  await press(page, 'ArrowDown');
+  await expect(page.locator('[k="item"]', {hasText: 'Apple'})).toBeFocused();
+});

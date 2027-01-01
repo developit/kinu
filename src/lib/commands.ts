@@ -213,7 +213,9 @@ function handleMenuShortcutsKeydown(e: KeyboardEvent) {
     selected.click();
     menuItems(document.activeElement!)[0]?.focus();
   }
-  if (!dir) return;
+  // Up and Down are the item's, the container's, or anything's in a menu, such as
+  // a search field. Any other field in a dialog keeps its own.
+  if (!dir || !items[0] || !(box || selected || el === container || container.matches('[command]'))) return;
   e.preventDefault();
   const next = items[selected ? items.indexOf(selected) + dir : dir > 0 ? 0 : items.length - 1];
   if (!next) return;
