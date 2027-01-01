@@ -102,7 +102,7 @@ import 'kinu/style.css';`}
                 />
                 <p>
                   Unused components are tree-shaken. Button alone adds 142 bytes
-                  of JS; the whole library is under 6 kB gzipped.
+                  of JS; the whole library is about 6 kB gzipped.
                 </p>
 
                 <h4>TypeScript Support</h4>
