@@ -318,6 +318,10 @@ test.describe('date picker', () => {
     await open(page, 'date-picker-edges');
     const before = page.getByRole('button', {name: 'Before'});
     const after = page.getByRole('button', {name: 'Clear'});
+    // As a click on a month's name does.
+    await page.getByRole('group', {name: 'Range'}).focus();
+    await page.keyboard.press('Tab');
+    await expect(day(page, 'Range', '2027-02-02')).toBeFocused();
     await before.focus();
     await page.keyboard.press('Tab');
     for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');

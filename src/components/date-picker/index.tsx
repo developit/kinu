@@ -3,10 +3,11 @@ import type {DatePickerProps} from './types';
 import './style.css';
 
 /* A radio group is one Tab stop by itself, and checkboxes aren't. So while focus
- * is on a day, Tab skips the others. Tabbing in goes to the first picked one. */
+ * is on a day, Tab skips the others. Tabbing in goes to the first picked one.
+ * Firefox puts Tab on anything that scrolls, hence the tabIndex on the picker. */
 const rove = ({type, currentTarget: picker, target, relatedTarget}: any) => {
   for (const day of picker.querySelectorAll('input')) {
-    day.tabIndex = -(type === 'focusin' && day !== target);
+    day.tabIndex = -(type === 'focusin' && target !== picker && day !== target);
     if (day.checked && !picker.contains(relatedTarget) && target.matches(':focus-visible')) return day.focus();
   }
 };
@@ -41,6 +42,7 @@ export function DatePicker({value, min, max, name, disabled, onChange, ...props}
   }
   return (
     <div
+      tabIndex={-1}
       {...props}
       k="date-picker"
       onFocusIn={rove}
