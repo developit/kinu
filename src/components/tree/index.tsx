@@ -25,7 +25,7 @@ export const Tree = createSimpleComponent<'div', TreeOwnProps>('tree', 'div', {
     // Anything else in the tree, such as a text field, keeps its own keys.
     if (index < 0) return;
     const down = rows[index + 1];
-    const out = row.closest('details[open]')?.firstElementChild as HTMLElement | undefined;
+    const out = row.closest('[k="tree-item"][open]')?.firstElementChild as HTMLElement | undefined;
     const into = out === row ? down : row.matches('summary') && row;
     const rtl = row.matches(':dir(rtl)');
     const next = {

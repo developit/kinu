@@ -172,3 +172,12 @@ test('tree: a text field in it keeps its arrow keys', async ({page}) => {
   await expect(input).toBeFocused();
   expect(await input.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(1);
 });
+
+test('tree: Left stays inside it', async ({page}) => {
+  await page.goto('#tree-keys');
+  await page.reload();
+  const alone = page.getByRole('button', {name: 'alone'});
+  await alone.focus();
+  await press(page, 'ArrowLeft');
+  await expect(alone).toBeFocused();
+});

@@ -22,6 +22,12 @@ export function Demo() {
           </TreeGroup>
         </Tree>
       ))}
+      <details open>
+        <summary>Around the tree</summary>
+        <Tree>
+          <TreeItem>alone</TreeItem>
+        </Tree>
+      </details>
     </>
   );
 }
