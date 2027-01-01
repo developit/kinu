@@ -12,6 +12,7 @@ export type Answer = {
 let model: Promise<Model>;
 type Memory = ReturnType<Model['memory']>;
 const memories = new Map<string, Memory>();
+const busy = new Set<Memory>();
 const stopped = new Set<number>();
 const turn = new MessageChannel();
 /** Lets messages, and other chats, go in between. */
@@ -22,13 +23,25 @@ const breathe = () =>
   });
 turn.port1.start();
 
-async function answer({id, key, ids, heat}: Ask) {
-  const m = await model;
-  const memory = memories.get(key) || m.memory();
-  memories.delete(key);
+/** Finds what a chat left behind, or takes the place of the chat that's been quiet longest. */
+function recall(m: Model, key: string) {
+  const idle = [...memories].find(([, memory]) => !busy.has(memory));
+  const from = memories.has(key) || memories.size < 6 || !idle ? key : idle[0];
+  const memory = memories.get(from) || m.memory();
+  memories.delete(from);
   memories.set(key, memory);
-  if (memories.size > 6) memories.delete(memories.keys().next().value!);
+  return memory;
+}
 
+async function answer(ask: Ask) {
+  const m = await model;
+  const memory = recall(m, ask.key);
+  busy.add(memory);
+  await write(m, memory, ask);
+  busy.delete(memory);
+}
+
+async function write(m: Model, memory: Memory, {id, ids, heat}: Ask) {
   let read = 0;
   let wrote = 0;
   let ms = 0;
@@ -43,7 +56,7 @@ async function answer({id, key, ids, heat}: Ask) {
   const text = [...ids];
   while (text.length < LIMIT) {
     for (const _ of m.read(memory, text))
-      if (++read % 4 === 0 && memory.ids.length < text.length) {
+      if (++read % 16 === 0 && memory.ids.length < text.length) {
         await rest();
         if (stopped.delete(id)) return;
       }
@@ -63,11 +76,11 @@ async function answer({id, key, ids, heat}: Ask) {
 
 addEventListener(
   'message',
-  ({data}: MessageEvent<{file?: string; ask?: Ask; stop?: number}>) => {
-    if (data.file)
-      model = fetch(data.file)
-        .then((r) => r.arrayBuffer())
-        .then(load);
+  ({data}: MessageEvent<{files?: string[]; ask?: Ask; stop?: number}>) => {
+    if (data.files)
+      model = Promise.all(
+        data.files.map(async (file) => (await fetch(file)).arrayBuffer()),
+      ).then(([weights, code]) => load(weights, code));
     if (data.stop) stopped.add(data.stop);
     if (data.ask) answer(data.ask);
   },

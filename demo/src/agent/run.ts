@@ -15,6 +15,7 @@ import {fileTools, starter, type Files} from './project';
 import {inspect, mainColor} from './sandbox';
 import {think as askChrome} from './chrome';
 import weights from './leaf.bin?url';
+import code from './model.wasm?url';
 import words from './vocab.json';
 
 export type Step = {
@@ -117,7 +118,9 @@ export function start() {
   });
   worker.onmessage = ({data}: MessageEvent<Answer>) =>
     hearing.get(data.id)?.(data);
-  worker.postMessage({file: new URL(weights, location.href).href});
+  worker.postMessage({
+    files: [weights, code].map((file) => new URL(file, location.href).href),
+  });
   ready.value = true;
 }
 
@@ -197,7 +200,7 @@ async function* generate(
         return;
       }
       yield token!;
-      // It writes hundreds of tokens a second, which nobody can read.
+      // It writes thousands of tokens a second, which nobody can read.
       if (readable.value && ++count % 2) await wait(24, signal);
     }
   } finally {

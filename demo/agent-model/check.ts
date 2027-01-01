@@ -7,10 +7,12 @@ import {decode, encodePart, mark, setVocab} from '../src/agent/tokens.ts';
 setVocab(
   JSON.parse(readFileSync(new URL('./vocab.json', import.meta.url), 'utf8')),
 );
-const bytes = readFileSync(process.argv[2]);
-const model = load(
-  bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length),
+const file = (path: string | URL) => new Uint8Array(readFileSync(path)).buffer;
+const model = await load(
+  file(process.argv[2]),
+  file(new URL('../src/agent/model.wasm', import.meta.url)),
 );
+const memory = model.memory();
 reseed(+(process.argv[4] || 424242));
 const tally: Record<string, [right: number, all: number]> = {};
 let shown = 0;
@@ -18,7 +20,6 @@ let tokens = 0;
 const since = performance.now();
 for (let n = +(process.argv[3] || 60); n--; ) {
   const {parts, kind} = sample();
-  const memory = model.memory();
   const ids: number[] = [];
   let right = true;
   for (const part of parts) {

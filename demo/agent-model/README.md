@@ -32,6 +32,9 @@ python export.py /tmp/b.pt ../src/agent/leaf.bin
 node check.ts ../src/agent/leaf.bin 200
 ```
 
+The page runs it with `src/agent/model.c`, compiled to WASM SIMD. The command to build
+that is at the top of the file, and needs nothing but clang and lld.
+
 Changing the starter project or a tool's output in `src/agent/project.ts` means
 training again, since the model only copes with what it has seen.
 
