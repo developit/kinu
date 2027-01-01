@@ -3,6 +3,7 @@ declare global {
     // Not in TypeScript's DOM library yet.
     ariaActiveDescendantElement?: Element | null;
     ariaControlsElements?: Element[] | null;
+    ariaDescribedByElements?: Element[] | null;
   }
 }
 

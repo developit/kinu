@@ -125,3 +125,50 @@ test('navigation menu: arrows move between links, and Tab still works', async ({
   await press(page, 'Tab');
   await expect(link('Demos')).toBeFocused();
 });
+
+for (const dir of ['ltr', 'rtl'])
+  test(`tree ${dir}: arrows move between the rows on show, and open and close groups`, async ({page}) => {
+    await page.goto('#tree-keys');
+    await page.reload();
+    const tree = page.locator(`[k="tree"][dir="${dir}"]`);
+    const row = (name: string) => tree.locator('[k="tree-label"],[k="tree-leaf"]', {hasText: name});
+    const lib = tree.locator('details details');
+    const [into, out] = dir === 'ltr' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
+    await row('src').focus();
+    await press(page, 'ArrowUp');
+    await expect(row('src')).toBeFocused();
+    await press(page, into);
+    await expect(row('index')).toBeFocused();
+    await press(page, into);
+    await expect(row('index')).toBeFocused();
+    await press(page, 'ArrowDown', 'ArrowDown');
+    // Past the closed group's row, the disabled one and the text field.
+    await expect(row('types')).toBeFocused();
+    await press(page, 'ArrowDown');
+    await expect(row('types')).toBeFocused();
+    await press(page, 'ArrowUp', into);
+    await expect(lib).toHaveAttribute('open');
+    await expect(row('lib')).toBeFocused();
+    // Its rows can take focus a frame after it opens.
+    await expect(row('commands')).toBeVisible();
+    await press(page, into);
+    await expect(row('commands')).toBeFocused();
+    await press(page, out);
+    await expect(row('lib')).toBeFocused();
+    await press(page, out, 'ArrowDown');
+    // Straight away, while the group is still closing.
+    await expect(lib).not.toHaveAttribute('open');
+    await expect(row('types')).toBeFocused();
+    await press(page, out);
+    await expect(row('src')).toBeFocused();
+  });
+
+test('tree: a text field in it keeps its arrow keys', async ({page}) => {
+  await page.goto('#tree-keys');
+  await page.reload();
+  const input = page.locator('[k="tree"][dir="ltr"]').getByRole('textbox');
+  await input.focus();
+  await press(page, 'End', 'ArrowLeft');
+  await expect(input).toBeFocused();
+  expect(await input.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(1);
+});

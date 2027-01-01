@@ -23,6 +23,47 @@ for (const dir of ['ltr', 'rtl'])
     await expect(tab('Three')).toBeFocused();
   });
 
+test('tabs: Tab stops once, on the selected tab, in both directions', async ({page}) => {
+  await open(page, 'tabs-keys');
+  const button = (name: string) => page.getByRole('button', {name});
+  const two = page.getByRole('tablist', {name: 'second selected'}).getByRole('tab', {name: 'Two'});
+  await button('After rtl').focus();
+  await page.keyboard.press('Tab');
+  await expect(two).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Tab');
+  await expect(button('End')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(two).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(button('After rtl')).toBeFocused();
+});
+
+test('field: the focused control is described by its FieldDescription', async ({page, browserName}) => {
+  await open(page, 'field-description');
+  const described = (input: Locator) => input.evaluate((el) => el.ariaDescribedByElements?.map((d) => d.textContent));
+  const email = page.getByRole('textbox', {name: 'Email'});
+  const name = page.getByRole('textbox', {name: 'Name'});
+  await email.focus();
+  expect(await described(email)).toEqual(['Never shared.']);
+  if (browserName === 'chromium') {
+    // What the browser hands to a screen reader.
+    const cdp = await page.context().newCDPSession(page);
+    const {nodes} = await cdp.send('Accessibility.getFullAXTree');
+    expect(nodes.find((node) => node.name?.value === 'Email' && node.role?.value === 'textbox')?.description?.value).toBe(
+      'Never shared.',
+    );
+  }
+  // One that goes and comes back is picked up again.
+  await email.fill('a');
+  await expect(page.getByText('Never shared.')).toHaveCount(0);
+  await email.fill('b');
+  await name.focus();
+  expect(await described(name)).toEqual(['My own.']);
+  await email.focus();
+  expect(await described(email)).toEqual(['Never shared.']);
+});
+
 test('combobox: announces its list and the highlighted option', async ({page}) => {
   await open(page, 'combobox');
   const input = page.getByRole('combobox', {name: 'Fruit'});
