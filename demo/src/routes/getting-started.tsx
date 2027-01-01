@@ -233,7 +233,7 @@ function MyApp() {
               View Linear Demo →
             </Button>
             <Button href="/chat" variant="secondary">
-              View Chat Demo →
+              View Agent Demo →
             </Button>
           </div>
 
@@ -246,7 +246,7 @@ function MyApp() {
               </li>
               <li>
                 <strong>Real-world Demos:</strong> Check out our{' '}
-                <a href="/linear">Linear</a> and <a href="/chat">Chat</a> demos
+                <a href="/linear">Linear</a> and <a href="/chat">Agent</a> demos
               </li>
               <li>
                 <strong>Complete API Reference:</strong> View comprehensive
