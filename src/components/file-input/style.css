@@ -1,14 +1,19 @@
+/* The button fills the start of the field, like an InputGroup's legend. */
 [k="file-input"] {
-  font: inherit;
-  font-size: 0.875rem;
+  padding-inline-start: 0;
+  overflow: clip;
 }
 
 [k="file-input"]::file-selector-button {
-  margin-right: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid hsl(var(--k-input));
-  border-radius: var(--k-radius-3);
-  background-color: hsl(var(--k-background));
+  height: 100%;
+  margin-inline-end: 0.75rem;
+  padding: 0 var(--k-control-px, 0.75rem);
+  border: solid hsl(var(--k-input));
+  border-width: 0;
+  border-inline-end-width: 1px;
+  border-radius: 0;
+  background-color: hsl(var(--k-muted));
+  color: inherit;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -16,9 +21,4 @@
 
 [k="file-input"]::file-selector-button:hover {
   background-color: hsl(var(--k-accent));
-}
-
-[k="file-input"]:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }

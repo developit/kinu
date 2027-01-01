@@ -171,8 +171,8 @@ label[k] {
   [k="table"] th,
   [k="pagination"],
   [k="otp"],
-  [k="time-input"],
   [k="date-input"],
+  [k="time-input"],
   [k="meter"],
   [k="kbd"]
 ) {
@@ -241,6 +241,11 @@ label[k] {
     [k="button"],
     [k="card"],
     [k="input"],
+    [k="date-input"],
+    [k="time-input"],
+    [k="file-input"],
+    [k="color-input"],
+    [k="combobox-input"],
     [k="textarea"],
     [k="select"],
     [k="badge"],
@@ -258,9 +263,6 @@ label[k] {
     [k="checkbox"],
     [k="toggle"],
     [k="item"],
-    [k="date-input"],
-    [k="time-input"],
-    [k="file-input"],
     [k="navigation-menu"],
     [k="skeleton"],
     [k="pagination"] :is(a, button)

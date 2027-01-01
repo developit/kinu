@@ -1509,6 +1509,8 @@ Renders an `<input>`.
 - `onChange?: native input.onChange` — Change handler for the color input.
 - `disabled?: boolean` — Disable the input.
 - `name?: string` — Input name used for form submissions.
+- `size?: InputSize` (default 'md') — Size preset, as on Input.
+- `invalid?: boolean` — Marks the input as invalid for styling purposes.
 
 - Sets type="color" for you and forwards all native input props.
 - Pairs naturally with `Input` inside an `InputGroup` to show an editable hex value alongside the swatch.
@@ -1603,6 +1605,8 @@ Renders an `<input>`.
 - `onChange?: native input.onChange` — Change handler for date input.
 - `disabled?: boolean` — Disable the input.
 - `name?: string` — Input name used for form submissions.
+- `size?: InputSize` (default 'md') — Size preset, as on Input.
+- `invalid?: boolean` — Marks the input as invalid for styling purposes.
 
 - Sets type="date" for you and forwards all native input props.
 
@@ -1625,6 +1629,8 @@ Renders an `<input>`.
 - `multiple?: boolean` — Allow selecting multiple files.
 - `disabled?: boolean` — Disable the input.
 - `name?: string` — Input name used for form submissions.
+- `size?: InputSize` (default 'md') — Size preset, as on Input.
+- `invalid?: boolean` — Marks the input as invalid for styling purposes.
 
 - Sets type="file" for you and forwards all native input props.
 - Use the accept prop to restrict selectable file types.
@@ -1709,6 +1715,8 @@ Renders an `<input>`.
 - `disabled?: boolean` — Disable the input.
 - `name?: string` — Input name used for form submissions.
 - `step?: number` (default 60) — Granularity of the time value in seconds. Common values: 60 (1 min), 900 (15 min), 1800 (30 min).
+- `size?: InputSize` (default 'md') — Size preset, as on Input.
+- `invalid?: boolean` — Marks the input as invalid for styling purposes.
 
 - Sets type="time" for you and forwards all native input props.
 - Use the step prop to constrain selectable intervals, e.g. step={1800} for 30-minute increments.

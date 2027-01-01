@@ -106,7 +106,7 @@
   --k-shadow-color: hsl(0 0% 4% / 0.08); /* used by kinu tab indicator */
   /* Soft monochromatic focus appearance — replaces kinu's solid 2px
      ring across every input-like component (input, textarea, select,
-     switch, radio, otp, toggle, color-input, input-group). The
+     switch, radio, otp, toggle, input-group). The
      border-colour darken pairs with the soft halo for a polished
      active-control feel. Button, slider, tab, etc. keep their
      bespoke focus styles. */
@@ -339,7 +339,7 @@
    appearance (both the box-shadow halo and the border-colour darken)
    is handled centrally via --k-focus-ring + --k-focus-border tokens
    declared at the top of this theme. */
-[data-theme="claw"] [k="input"],
+[data-theme="claw"] :is([k="input"], [k="date-input"], [k="time-input"], [k="file-input"], [k="color-input"], [k="combobox-input"]),
 [data-theme="claw"] [k="textarea"],
 [data-theme="claw"] [k="select"] {
   border-color: hsl(var(--k-border));

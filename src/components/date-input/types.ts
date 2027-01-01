@@ -1,4 +1,5 @@
 import type {JSX} from 'preact';
+import type {InputSize} from '../input/types';
 
 export interface DateInputOwnProps {
   /**
@@ -21,6 +22,16 @@ export interface DateInputOwnProps {
    */
   name?: string;
 
+  /**
+   * Size preset, as on Input.
+   * @default 'md'
+   */
+  size?: InputSize;
+
+  /**
+   * Marks the input as invalid for styling purposes.
+   */
+  invalid?: boolean;
 }
 
 export type DateInputProps = DateInputOwnProps &

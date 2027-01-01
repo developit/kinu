@@ -116,7 +116,7 @@
   --k-radius-4: calc(var(--k-corner-radius) + 4px);
 
   /* Focus appearance. Text fields (input, textarea, select, combobox, otp,
-     color-input and the input-group wrapper) hug their border with:
+     and the input-group wrapper) hug their border with:
        --k-focus-ring     box-shadow on :focus-visible
        --k-focus-border   border-color on :focus-visible
      Everything else gets the offset --k-ring outline in base.css, whose gap

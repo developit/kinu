@@ -6,6 +6,7 @@ import type {
   ComboboxInputOwnProps,
   ComboboxListOwnProps,
 } from './types';
+import '../input/style.css';
 import './style.css';
 
 export const Combobox = createSimpleComponent<'span', ComboboxOwnProps>(

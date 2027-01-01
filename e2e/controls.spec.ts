@@ -200,3 +200,15 @@ test('buttons inside a form do not submit it', async ({page}) => {
   for (const button of await page.getByRole('button').all()) await button.click();
   await expect(page.locator('form')).toHaveAttribute('data-submits', '0');
 });
+
+test('every single-line field has the look of Input', async ({page}) => {
+  await open(page, 'inputs');
+  const looks = await page.locator('input, select').evaluateAll((fields: HTMLElement[]) =>
+    fields.map((field) => {
+      const s = getComputedStyle(field);
+      return [field.offsetHeight, s.fontFamily, s.fontSize, s.border, s.borderRadius, s.backgroundColor].join();
+    }),
+  );
+  expect(looks).toHaveLength(7);
+  expect(new Set(looks).size, looks.join('\n')).toBe(1);
+});
