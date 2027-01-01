@@ -1,3 +1,4 @@
+import {installArrowKeys} from '../../lib/arrow-keys';
 import {createSimpleComponent} from '../../lib/create-simple-component';
 import type {
   TreeOwnProps,
@@ -8,7 +9,7 @@ import type {
 } from './types';
 import './style.css';
 
-export const Tree = createSimpleComponent<'div', TreeOwnProps>('tree', 'div');
+export const Tree = createSimpleComponent<'div', TreeOwnProps>('tree', 'div', {}, installArrowKeys);
 export const TreeGroup = createSimpleComponent<'details', TreeGroupOwnProps>(
   'tree-item',
   'details',

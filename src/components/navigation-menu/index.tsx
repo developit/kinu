@@ -1,4 +1,4 @@
-import {arrowTarget} from '../../lib/arrow-keys';
+import {installArrowKeys} from '../../lib/arrow-keys';
 import {createSimpleComponent} from '../../lib/create-simple-component';
 import type {
   NavigationMenuOwnProps,
@@ -11,12 +11,7 @@ import './style.css';
 export const NavigationMenu = createSimpleComponent<
   'nav',
   NavigationMenuOwnProps
->('navigation-menu', 'nav', {
-  // Capture phase, so a consumer's own onKeyDown doesn't replace it.
-  onKeyDownCapture(e) {
-    arrowTarget(e, '[k="navigation-menu-link"]:not(dialog *)')?.focus();
-  },
-});
+>('navigation-menu', 'nav', {}, installArrowKeys);
 export const NavigationMenuList = createSimpleComponent<
   'ul',
   NavigationMenuListOwnProps

@@ -479,7 +479,7 @@ export default [
     notes: [
       'Zero runtime state; rely on CSS for active styling.',
       'Ideal for top-level navigation bars.',
-      'Left and Right move between links, and every link is still a Tab stop.'
+      'Left and Right move between links, and with a menu open they go on to the next one. Down opens a link’s menu. Every link is still a Tab stop.'
     ]
   },
   {
@@ -776,6 +776,7 @@ export default [
 </>`,
     notes: [
       'Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.',
+      'Tab stops once, on the selected tab, so keep one tab selected. Tabs without `aria-selected` are all Tab stops.',
       'Selection is yours: on click, update aria-selected and the hidden state of the matching panel.'
     ]
   },
@@ -904,11 +905,12 @@ export default [
     folder: 'field',
     description: 'Layout wrapper that groups a label, control, description, and error message.',
     usage: `<Field>
-  <Label>Email <Input type="email" name="email" aria-describedby="hint" required /></Label>
-  <FieldDescription id="hint">Use your work email.</FieldDescription>
+  <Label>Email <Input type="email" name="email" required /></Label>
+  <FieldDescription>Use your work email.</FieldDescription>
 </Field>`,
     notes: [
       'Nests the control inside `Label` so native `<label>` implicit association handles pairing — no `id`/`htmlFor` plumbing needed.',
+      'Screen readers read `FieldDescription` with the control when it takes focus. To use something else, set `aria-describedby` on the control.',
       'The label turns destructive once a control in the field is `:user-invalid`, or has the `invalid` attribute (for server-side errors).',
       '`FieldError` stays hidden until then, and has `role="alert"` so assistive tech announces it when it appears. To show an error from your server, set `invalid` on the control.'
     ]
@@ -954,7 +956,8 @@ export default [
     usage: `<Tree>\n  <TreeGroup open>\n    <TreeGroupLabel>src</TreeGroupLabel>\n    <TreeGroupItems>\n      <TreeItem>index.ts</TreeItem>\n    </TreeGroupItems>\n  </TreeGroup>\n</Tree>`,
     notes: [
       'State is native via the `open` attribute on `TreeGroup`.',
-      'Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.'
+      'Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.',
+      'Up and Down move between the rows on show. Right opens a group, and Left closes it or goes out to the one around it.'
     ]
   },
   {
