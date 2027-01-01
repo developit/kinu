@@ -171,7 +171,8 @@ label[k] {
   [k="table"] th,
   [k="pagination"],
   [k="otp"],
-  [k="input"]:is([type="date"], [type="time"]),
+  [k="date-input"],
+  [k="time-input"],
   [k="meter"],
   [k="kbd"]
 ) {
@@ -240,6 +241,11 @@ label[k] {
     [k="button"],
     [k="card"],
     [k="input"],
+    [k="date-input"],
+    [k="time-input"],
+    [k="file-input"],
+    [k="color-input"],
+    [k="combobox-input"],
     [k="textarea"],
     [k="select"],
     [k="badge"],

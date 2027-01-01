@@ -1,4 +1,11 @@
-[k="input"] {
+:is(
+  [k="input"],
+  [k="date-input"],
+  [k="time-input"],
+  [k="file-input"],
+  [k="color-input"],
+  [k="combobox-input"]
+) {
   /* Grid centers the text of a date or time field and puts its icon at the end. */
   display: grid;
   align-items: center;
@@ -17,52 +24,52 @@
   height: var(--k-control-h, 2.5rem);
   padding-left: var(--k-control-px, 0.75rem);
   padding-right: var(--k-control-px, 0.75rem);
-}
 
-[k="input"]:focus-visible {
-  /* Shown by forced colors, which drops the box-shadow. */
-  outline-color: transparent;
-  border-color: var(--k-focus-border);
-  box-shadow: var(--k-focus-ring);
-}
+  &:focus-visible {
+    /* Shown by forced colors, which drops the box-shadow. */
+    outline-color: transparent;
+    border-color: var(--k-focus-border);
+    box-shadow: var(--k-focus-ring);
+  }
 
-[k="input"]:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 
-[k="input"]::placeholder {
-  color: hsl(var(--k-muted-foreground));
-}
+  &::placeholder {
+    color: hsl(var(--k-muted-foreground));
+  }
 
-/* iOS centers dates and times. */
-[k="input"]::-webkit-date-and-time-value {
-  text-align: start;
-}
+  /* iOS centers dates and times. */
+  &::-webkit-date-and-time-value {
+    text-align: start;
+  }
 
-/* Invalid state - post-interaction (blur/submit) via :user-invalid, or explicit invalid attribute */
-[k="input"]:user-invalid,
-[k="input"][invalid] {
-  border-color: hsl(var(--k-destructive-text));
-}
+  /* Invalid state - post-interaction (blur/submit) via :user-invalid, or explicit invalid attribute */
+  &:user-invalid,
+  &[invalid] {
+    border-color: hsl(var(--k-destructive-text));
+  }
 
-[k="input"]:user-invalid:focus-visible,
-[k="input"][invalid]:focus-visible {
-  box-shadow: 0 0 0 2px hsl(var(--k-destructive-text));
-}
+  &:user-invalid:focus-visible,
+  &[invalid]:focus-visible {
+    box-shadow: 0 0 0 2px hsl(var(--k-destructive-text));
+  }
 
-/* Size: sm */
-[k="input"][size="sm"] {
-  height: var(--k-control-h-sm, 2.25rem);
-  border-radius: var(--k-radius-2);
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  font-size: 0.8125rem;
-}
+  /* Size: sm */
+  &[size="sm"] {
+    height: var(--k-control-h-sm, 2.25rem);
+    border-radius: var(--k-radius-2);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.8125rem;
+  }
 
-/* Size: lg */
-[k="input"][size="lg"] {
-  height: var(--k-control-h-lg, 2.75rem);
-  padding-left: 1rem;
-  padding-right: 1rem;
+  /* Size: lg */
+  &[size="lg"] {
+    height: var(--k-control-h-lg, 2.75rem);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }

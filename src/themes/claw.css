@@ -339,7 +339,7 @@
    appearance (both the box-shadow halo and the border-colour darken)
    is handled centrally via --k-focus-ring + --k-focus-border tokens
    declared at the top of this theme. */
-[data-theme="claw"] [k="input"],
+[data-theme="claw"] :is([k="input"], [k="date-input"], [k="time-input"], [k="file-input"], [k="color-input"], [k="combobox-input"]),
 [data-theme="claw"] [k="textarea"],
 [data-theme="claw"] [k="select"] {
   border-color: hsl(var(--k-border));

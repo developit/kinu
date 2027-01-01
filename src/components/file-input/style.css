@@ -1,10 +1,10 @@
 /* The button fills the start of the field, like an InputGroup's legend. */
-[k="input"][type="file"] {
+[k="file-input"] {
   padding-inline-start: 0;
   overflow: clip;
 }
 
-[k="input"][type="file"]::file-selector-button {
+[k="file-input"]::file-selector-button {
   height: 100%;
   margin-inline-end: 0.75rem;
   padding: 0 var(--k-control-px, 0.75rem);
@@ -19,6 +19,6 @@
   cursor: pointer;
 }
 
-[k="input"][type="file"]::file-selector-button:hover {
+[k="file-input"]::file-selector-button:hover {
   background-color: hsl(var(--k-accent));
 }

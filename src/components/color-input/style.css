@@ -1,4 +1,4 @@
-[k="input"][type="color"] {
+[k="color-input"] {
   appearance: none;
   width: auto;
   aspect-ratio: 1;
@@ -6,16 +6,16 @@
   cursor: pointer;
 }
 
-[k="input"][type="color"]::-webkit-color-swatch-wrapper {
+[k="color-input"]::-webkit-color-swatch-wrapper {
   padding: 0;
 }
 
-[k="input"][type="color"]::-webkit-color-swatch {
+[k="color-input"]::-webkit-color-swatch {
   border: none;
   border-radius: var(--k-radius-1);
 }
 
-[k="input"][type="color"]::-moz-color-swatch {
+[k="color-input"]::-moz-color-swatch {
   border: none;
   border-radius: var(--k-radius-1);
 }

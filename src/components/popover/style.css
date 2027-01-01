@@ -7,7 +7,7 @@
 
 [k="popover"] > :is([commandfor], [interestfor]),
 [k="dropdown"] > [commandfor],
-[k="combobox"] > [k="input"] {
+[k="combobox"] > [k="combobox-input"] {
   anchor-name: --k-trigger;
 }
 

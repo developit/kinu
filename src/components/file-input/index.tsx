@@ -5,7 +5,7 @@ import '../input/style.css';
 import './style.css';
 
 export const FileInput = createSimpleComponent<'input', FileInputOwnProps>(
-  'input',
+  'file-input',
   'input',
   {type: 'file'} as Partial<JSX.IntrinsicElements['input']>,
 );

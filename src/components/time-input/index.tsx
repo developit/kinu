@@ -4,7 +4,7 @@ import type {TimeInputOwnProps} from './types';
 import '../input/style.css';
 
 export const TimeInput = createSimpleComponent<'input', TimeInputOwnProps>(
-  'input',
+  'time-input',
   'input',
   {type: 'time'} as Partial<JSX.IntrinsicElements['input']>,
 );

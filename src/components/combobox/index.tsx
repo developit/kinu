@@ -18,7 +18,7 @@ export const Combobox = createSimpleComponent<'span', ComboboxOwnProps>(
 
 /** A combobox's input or list, from anywhere inside it. */
 const part = <T extends HTMLElement>(e: Event, name: 'input' | 'list') =>
-  (e.currentTarget as Element).closest('[k="combobox"]')!.querySelector<T>(`[k$="${name}"]`)!;
+  (e.currentTarget as Element).closest('[k="combobox"]')!.querySelector<T>(`[k="combobox-${name}"]`)!;
 
 /* The list opens in the top layer; popover="manual" because dismissal is driven
  * by input blur. */
@@ -35,7 +35,7 @@ function openList(e: Event) {
 /* Capture-phase handlers, so a consumer's own onInput/onClick/onFocus/onBlur
  * don't replace them. */
 export const ComboboxInput = createSimpleComponent<'input', ComboboxInputOwnProps>(
-  'input',
+  'combobox-input',
   'input',
   {
     role: 'combobox',

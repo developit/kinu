@@ -4,7 +4,7 @@ import type {DateInputOwnProps} from './types';
 import '../input/style.css';
 
 export const DateInput = createSimpleComponent<'input', DateInputOwnProps>(
-  'input',
+  'date-input',
   'input',
   {type: 'date'} as Partial<JSX.IntrinsicElements['input']>,
 );

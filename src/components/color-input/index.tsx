@@ -5,7 +5,7 @@ import '../input/style.css';
 import './style.css';
 
 export const ColorInput = createSimpleComponent<'input', ColorInputOwnProps>(
-  'input',
+  'color-input',
   'input',
   {type: 'color'} as Partial<JSX.IntrinsicElements['input']>,
 );
