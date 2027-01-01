@@ -3,7 +3,9 @@ declare global {
     // Not in TypeScript's DOM library yet.
     ariaActiveDescendantElement?: Element | null;
     ariaControlsElements?: Element[] | null;
-    ariaDescribedByElements?: Element[] | null;
+    // Reads as an array, and takes any iterable.
+    get ariaDescribedByElements(): Element[] | null | undefined;
+    set ariaDescribedByElements(elements: Iterable<Element> | null);
   }
 }
 

@@ -136,22 +136,20 @@ for (const dir of ['ltr', 'rtl'])
     const [into, out] = dir === 'ltr' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
     await row('src').focus();
     await press(page, 'ArrowUp');
+    await expect(row('types')).toBeFocused();
+    await press(page, 'ArrowDown', into);
     await expect(row('src')).toBeFocused();
-    await press(page, into);
-    await expect(row('index')).toBeFocused();
-    await press(page, into);
+    await press(page, 'ArrowDown', into);
     await expect(row('index')).toBeFocused();
     await press(page, 'ArrowDown', 'ArrowDown');
     // Past the closed group's row, the disabled one and the text field.
-    await expect(row('types')).toBeFocused();
-    await press(page, 'ArrowDown');
     await expect(row('types')).toBeFocused();
     await press(page, 'ArrowUp', into);
     await expect(lib).toHaveAttribute('open');
     await expect(row('lib')).toBeFocused();
     // Its rows can take focus a frame after it opens.
     await expect(row('commands')).toBeVisible();
-    await press(page, into);
+    await press(page, 'ArrowDown');
     await expect(row('commands')).toBeFocused();
     await press(page, out);
     await expect(row('lib')).toBeFocused();

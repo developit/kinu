@@ -51,7 +51,7 @@ Renders a `<button>`.
 
 - State is native via the `open` attribute on `TreeGroup`.
 - Nest `TreeGroup` inside `TreeGroupItems` for deeper hierarchies.
-- Up and Down move between the rows on show. Right opens a group or goes into it, and Left closes it or goes out to the one around it.
+- Up and Down move between the rows on show. Right opens a group, and Left closes it or goes out to the one around it.
 
 ---
 
