@@ -1,6 +1,6 @@
 import {createSimpleComponent} from '../../lib/create-simple-component';
-import {installMenuShortcuts, placeAt} from '../../lib/commands';
-import {filterItems} from '../../lib/filter';
+import {placeAt} from '../../lib/commands';
+import {filterItems, listKeys} from '../../lib/filter';
 import type {
   ComboboxOwnProps,
   ComboboxInputOwnProps,
@@ -11,8 +11,8 @@ import './style.css';
 export const Combobox = createSimpleComponent<'span', ComboboxOwnProps>(
   'combobox',
   'span',
-  {},
-  installMenuShortcuts,
+  // Capture phase, so a consumer's own onKeyDown doesn't replace it.
+  {onKeyDownCapture: listKeys},
 );
 
 /** A combobox's input or list, from anywhere inside it. */

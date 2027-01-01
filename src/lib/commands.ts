@@ -3,6 +3,9 @@ declare global {
     // Not in TypeScript's DOM library yet.
     ariaActiveDescendantElement?: Element | null;
     ariaControlsElements?: Element[] | null;
+    // Reads as an array, and takes any iterable.
+    get ariaDescribedByElements(): Element[] | null | undefined;
+    set ariaDescribedByElements(elements: Iterable<Element> | null);
   }
 }
 
@@ -164,64 +167,9 @@ function railClickHandler(e: MouseEvent) {
   }
 }
 
-export const installMenuShortcuts = /*#__PURE__*/ once(() =>
-  addEventListener('keydown', handleMenuShortcutsKeydown),
-);
-
 /** What opens the dropdown menu an element belongs to: for a submenu, an item. */
 const menuTrigger = (el: Element) =>
   el.closest('[k="dropdown"]')?.querySelector<HTMLElement>('[commandfor]');
-
-/** The items a menu or list can reach: not a submenu's, disabled or filtered out. */
-const menuItems = (menu: Element) =>
-  [...menu.querySelectorAll<HTMLElement>('[k="item"]:not([disabled])')].filter(
-    (item) => item.closest('dialog[k]') === menu.closest('dialog[k]') && item.style.display !== 'none',
-  );
-
-function handleMenuShortcutsKeydown(e: KeyboardEvent) {
-  const el = e.target as Element;
-  // A menu or list's items take real focus. A combobox or listbox keeps it in
-  // the input, and its [selected] item is a pseudo-focus.
-  const box = el.closest('[k="combobox"],[k="listbox"]');
-  const useFocus = !box;
-  const container = box
-    ? box.querySelector<HTMLElement>(':popover-open,[k="listbox-list"]')
-    : el.closest<HTMLElement>('dialog[k],[k="list"]');
-  if (!container) return;
-  // A combobox's list is a manual popover, which Escape doesn't close by itself.
-  // Claim the key, so a dialog around it stays open.
-  if (e.key === 'Escape' && box && container.popover) {
-    e.preventDefault();
-    container.hidePopover();
-  }
-  const items = menuItems(container);
-  const selected = items.find((item) => item.matches(useFocus ? ':focus' : '[selected]'));
-  // emulate button enter key behavior for pseudo-focused selection
-  if (e.key === 'Enter' && !useFocus) {
-    e.preventDefault();
-    selected?.click();
-  }
-  const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-  // Left closes a submenu. Right opens the focused item's, on its first item.
-  if (e.key === 'ArrowLeft' && (selected || el === container) && menuTrigger(container)?.matches('[k="item"]')) {
-    container.hidePopover();
-  }
-  if (e.key === 'ArrowRight' && selected && menuTrigger(selected) === selected) {
-    selected.click();
-    menuItems(document.activeElement!)[0]?.focus();
-  }
-  if (!dir) return;
-  e.preventDefault();
-  const next = items[selected ? items.indexOf(selected) + dir : dir > 0 ? 0 : items.length - 1];
-  if (!next) return;
-  if (useFocus) next.focus();
-  else {
-    selected?.toggleAttribute('selected', false);
-    next.toggleAttribute('selected', true);
-    // What a screen reader announces, as focus stays in the input.
-    el.ariaActiveDescendantElement = next;
-  }
-}
 
 // Swipe-to-dismiss for overlay panels.
 //
