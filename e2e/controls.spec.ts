@@ -286,3 +286,79 @@ test('radio group cards: the whole card picks, and shows what belongs to it', as
   await expect(page.getByLabel('Current branch')).toBeChecked();
   await expect(field).toBeHidden();
 });
+
+test.describe('date picker', () => {
+  const day = (page: Page, name: string, date: string) =>
+    page.getByRole('group', {name}).locator(`[value="${date}"]`);
+
+  test('arrow keys move by day and week, and skip disabled days', async ({page}) => {
+    await open(page, 'date-picker-edges');
+    const at = (date: string) => expect(day(page, 'Range', date)).toBeFocused();
+    await page.getByRole('button', {name: 'Before'}).focus();
+    // The 1st is a Monday, and those are off.
+    await page.keyboard.press('Tab');
+    await at('2027-02-02');
+    await page.keyboard.press('ArrowLeft');
+    await at('2027-02-02');
+    await page.keyboard.press('ArrowDown');
+    await at('2027-02-09');
+    for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
+    await at('2027-02-16');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await at('2027-02-02');
+    // Into the next month, in the same column.
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+    await at('2027-03-02');
+    await expect(day(page, 'Range', '2027-03-02')).toBeInViewport({ratio: 1});
+  });
+
+  test('Tab stops once, on the picked day when there is one', async ({page}) => {
+    await open(page, 'date-picker-edges');
+    const before = page.getByRole('button', {name: 'Before'});
+    const after = page.getByRole('button', {name: 'Clear'});
+    await before.focus();
+    await page.keyboard.press('Tab');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Shift+Tab');
+    await expect(before).toBeFocused();
+    await page.keyboard.press('Tab');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Space');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Tab');
+    await expect(after).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(day(page, 'Range', '2027-02-23')).toBeFocused();
+  });
+
+  test('picks a range in either order, and a third day starts again', async ({page}) => {
+    await open(page, 'date-picker-edges');
+    const output = page.locator('output');
+    await page.getByRole('button', {name: 'Clear'}).click();
+    await day(page, 'Range', '2027-03-10').click();
+    await expect(output).toHaveText('2027-03-10');
+    await day(page, 'Range', '2027-02-25').click();
+    await expect(output).toHaveText('2027-02-25 2027-03-10');
+    const color = (date: string) =>
+      day(page, 'Range', date).evaluate((el) => getComputedStyle(el).backgroundColor);
+    const between = await color('2027-02-27');
+    expect(await color('2027-03-03')).toBe(between);
+    expect(await color('2027-02-24')).not.toBe(between);
+    expect(await color('2027-03-11')).not.toBe(between);
+    await day(page, 'Range', '2027-03-05').click();
+    await expect(output).toHaveText('2027-03-05');
+    await expect(page.getByRole('group', {name: 'Range'}).locator(':checked')).toHaveCount(1);
+  });
+
+  test('puts days under their weekday, and submits with a form', async ({page}) => {
+    await open(page, 'date-picker-edges');
+    const column = (el: Element) => Math.round((el as HTMLElement).offsetLeft / ((el as HTMLElement).offsetWidth || 1));
+    // February 2 is a Tuesday: second when weeks start on Monday, third on Sunday.
+    expect(await day(page, 'Range', '2027-02-02').evaluate(column)).toBe(1);
+    expect(await day(page, 'Form', '2027-03-02').evaluate(column)).toBe(2);
+    await day(page, 'Form', '2027-03-02').click();
+    expect(await page.locator('form').evaluate((form: HTMLFormElement) => new FormData(form).get('day'))).toBe('2027-03-02');
+  });
+});
