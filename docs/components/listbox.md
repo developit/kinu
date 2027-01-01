@@ -39,7 +39,8 @@ Renders a `<div>`.
 - Selection is developer-controlled via the selected attribute on options.
 - Shares filtering logic with Combobox via the filterItems utility.
 - Unlike Combobox, the list is always visible with no dialog or popover.
-- Put it directly inside `DialogContent` for a command palette: the input gets focus, Enter runs the first match, and the arrow keys move through the rest.
+- Enter in the input runs the first match, and the arrow keys move through the rest.
+- Put it directly inside `DialogContent` for a command palette.
 
 ---
 

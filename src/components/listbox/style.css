@@ -30,6 +30,13 @@
   display: none;
 }
 
+/* With nothing selected, Enter runs the first match, so show which one that is. */
+[k="listbox-input"]:focus
+  ~ [k="listbox-list"]:not(:has(> [selected]:not([style*="display: none"])))
+  > :nth-child(1 of [k="item"]:not([disabled], [style*="display: none"])) {
+  background-color: hsl(var(--k-primary-soft));
+}
+
 /* Command palette: a Listbox directly inside DialogContent. */
 [k="dialog-content"]:has(> [k="listbox"]) {
   width: min(92vw, 34rem);
@@ -54,13 +61,5 @@
 
   & > [k="listbox-list"] {
     max-height: 18rem;
-  }
-
-  /* With nothing selected, Enter runs the first match, so show which one that is. */
-  &
-    > [k="listbox-input"]:focus
-    ~ [k="listbox-list"]:not(:has(> [selected]:not([style*="display: none"])))
-    > :nth-child(1 of [k="item"]:not([disabled], [style*="display: none"])) {
-    background-color: hsl(var(--k-primary-soft));
   }
 }

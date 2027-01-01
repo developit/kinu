@@ -4,6 +4,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {ContextMenu, ContextMenuContent} from '../components/context-menu';
 import {DropdownMenu, DropdownMenuContent, DropdownMenuTrigger} from '../components/dropdown-menu';
 import {Item} from '../components/item';
+import {Listbox, ListboxInput, ListboxList} from '../components/listbox';
 
 const $ = (id: string) => document.getElementById(id)!;
 const key = (name: string) =>
@@ -80,7 +81,11 @@ describe('arrow keys', () => {
 
   it('open a submenu with Right and close it with Left', () => {
     const sub = Object.assign($('sub'), {
-      togglePopover: () => sub.focus(),
+      togglePopover: () => {
+        sub.setAttribute('open', '');
+        sub.focus();
+      },
+      popover: 'auto',
       hidePopover: vi.fn(),
     });
     $('one').focus();
@@ -97,13 +102,13 @@ describe('arrow keys', () => {
 describe('keys from outside the list', () => {
   const setup = () => {
     render(
-      <div k="listbox">
-        <input id="input" />
-        <div k="listbox-list">
+      <Listbox>
+        <ListboxInput id="input" />
+        <ListboxList>
           <Item id="gone" selected style={{display: 'none'}}>Gone</Item>
           <Item id="shown">Shown</Item>
-        </div>
-      </div>,
+        </ListboxList>
+      </Listbox>,
       document.body,
     );
     $('gone').setAttribute('selected', '');

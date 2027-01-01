@@ -1,6 +1,7 @@
 import {createContext} from 'preact';
 import {useContext} from 'preact/hooks';
-import {installMenuShortcuts, installPopovers} from '../../lib/commands';
+import {installArrowKeys} from '../../lib/arrow-keys';
+import {installPopovers} from '../../lib/commands';
 import {commandChild, overlayRoot} from '../../lib/overlay';
 import type {
   DropdownMenuOwnProps,
@@ -23,7 +24,7 @@ export function DropdownMenuContent({
   children,
   ...props
 }: DropdownMenuContentProps) {
-  installMenuShortcuts();
+  installArrowKeys();
   const ctx = useContext(IdCtx);
   const label = props['aria-label'];
   id = id || ctx;

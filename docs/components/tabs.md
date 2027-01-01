@@ -43,6 +43,7 @@ Renders a `<div>`.
 ## Notes
 
 - Sets the tab roles for you. Arrow keys move focus between tabs, and Enter or Space chooses one.
+- Tab stops once, on the selected tab, so keep one tab selected. Tabs without `aria-selected` are all Tab stops.
 - Selection is yours: on click, update aria-selected and the hidden state of the matching panel.
 
 ---

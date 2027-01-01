@@ -111,19 +111,19 @@ describe('attribute-driven controls (DOM)', () => {
       input.focus();
       press('ArrowDown');
       expect(selected()).toBe('One');
-      // "One" is still [selected], but hidden: Enter must not run it.
+      // "One" is still [selected], but hidden: Enter runs the first match instead.
       type(input, 't');
       press('Enter');
-      expect(onClick).not.toHaveBeenCalled();
+      expect(onClick.mock.calls).toEqual([['Two']]);
       press('ArrowDown');
       expect(selected()).toBe('Two');
       press('ArrowDown');
       expect(selected()).toBe('Three');
       press('Enter');
-      expect(onClick.mock.calls).toEqual([['Three']]);
+      expect(onClick.mock.lastCall).toEqual(['Three']);
     });
 
-    it('in a Dialog, Enter runs the first match until an item is selected', () => {
+    it('works in a Dialog, and runs nothing when nothing matches', () => {
       const el = root();
       const onClick = vi.fn();
       render(<Dialog><DialogContent open>{list(onClick)}</DialogContent></Dialog>, el);
