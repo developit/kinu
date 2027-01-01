@@ -25,6 +25,11 @@ export interface FileInputOwnProps {
    * Input name used for form submissions.
    */
   name?: string;
+
+  /**
+   * A large area to drop files on.
+   */
+  dropzone?: boolean;
 }
 
 export type FileInputProps = FileInputOwnProps &

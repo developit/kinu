@@ -200,3 +200,89 @@ test('buttons inside a form do not submit it', async ({page}) => {
   for (const button of await page.getByRole('button').all()) await button.click();
   await expect(page.locator('form')).toHaveAttribute('data-submits', '0');
 });
+
+test('accordion peek: keeps the latest steps in view, then folds them away', async ({page}) => {
+  await open(page, 'peek');
+  const steps = page.locator('#steps');
+  const step = (n: number) => steps.getByText(`Step ${n}`, {exact: true});
+  const summary = steps.locator('summary');
+  const height = () => steps.evaluate((el) => el.getBoundingClientRect().height);
+  await expect.poll(height).toBe(56);
+  for (let i = 0; i < 5; i++) await page.getByRole('button', {name: 'Add'}).click();
+  // The label and four steps, however many there are.
+  await expect.poll(height).toBe(140);
+  await expect(step(6)).toBeInViewport();
+  const below = (await step(3).boundingBox())?.y as number;
+  expect(below - ((await summary.boundingBox())?.y as number)).toBeCloseTo(28, -1);
+
+  // Opening shows them all, and it stays open when the job ends.
+  await summary.click();
+  await expect.poll(height).toBe(196);
+  await page.getByRole('button', {name: 'Finish'}).click();
+  await expect.poll(height).toBe(196);
+  await expect(step(1)).toBeVisible();
+  await summary.click();
+  await expect.poll(height).toBe(28);
+  await expect(step(6)).toBeHidden();
+});
+
+test('accordion peek: focus that moves in to a cut off step shows it', async ({page}) => {
+  await open(page, 'peek');
+  const nested = page.locator('#nested');
+  const first = nested.getByText('Helper one');
+  await expect(first).not.toBeInViewport();
+  await nested.locator('summary').first().focus();
+  await page.keyboard.press('Tab');
+  await expect(nested.locator('summary').nth(1)).toBeFocused();
+  await expect(first).toBeInViewport({ratio: 1});
+  await page.keyboard.press('Enter');
+  await expect(nested.getByText('Ran').first()).toBeVisible();
+});
+
+test('timeline: a state is read out', async ({page, browserName}) => {
+  test.skip(browserName !== 'chromium', 'reads the accessibility tree through CDP');
+  await open(page, 'timeline');
+  const cdp = await page.context().newCDPSession(page);
+  const {nodes} = await cdp.send('Accessibility.getFullAXTree');
+  expect(nodes.map((node) => node.name?.value)).toContain('Failed');
+});
+
+test('table: a ticked row is highlighted, and the first column stays put', async ({page}) => {
+  await open(page, 'table');
+  const region = page.getByRole('region', {name: 'Photos'});
+  const cell = (name: string) => region.getByRole('cell', {name}).first();
+  const color = (name: string) => cell(name).evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await color('tram.jpg')).not.toBe(await color('picnic.jpg'));
+  await region.getByLabel('tram.jpg').check();
+  expect(await color('tram.jpg')).toBe(await color('picnic.jpg'));
+  const before = (await cell('tram.jpg').boundingBox())?.x;
+  await region.evaluate((el) => el.scrollTo(100, 0));
+  expect((await cell('tram.jpg').boundingBox())?.x).toBe(before);
+  const views = region.getByRole('columnheader', {name: 'Views'});
+  await views.getByRole('button').press('Enter');
+  await expect(views).toHaveAttribute('aria-sort', 'ascending');
+  await expect(region.getByRole('cell').first()).toHaveText('roof.jpg');
+});
+
+test('file input: a dropzone takes files across its whole area', async ({page}) => {
+  await open(page, 'file-input');
+  const input = page.getByLabel('Photos');
+  const {width = 0, height = 0} = (await input.boundingBox()) || {};
+  expect(height).toBe(112);
+  for (const position of [{x: 8, y: 8}, {x: width - 8, y: height - 8}]) {
+    const chooser = page.waitForEvent('filechooser');
+    await input.click({position});
+    expect((await chooser).isMultiple()).toBe(true);
+  }
+});
+
+test('radio group cards: the whole card picks, and shows what belongs to it', async ({page}) => {
+  await open(page, 'radio-group');
+  const field = page.getByLabel('Branch name');
+  await expect(field).toBeHidden();
+  await page.getByText('Somewhere else').click();
+  await expect(field).toBeVisible();
+  await page.keyboard.press('ArrowUp');
+  await expect(page.getByLabel('Current branch')).toBeChecked();
+  await expect(field).toBeHidden();
+});

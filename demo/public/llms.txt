@@ -112,7 +112,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Tree, TreeGroup, TreeGroupLabel, TreeGroupItems, TreeItem](https://kinu.sh/docs/tree) Composable tree view built from native `<details>` and `<summary>` primitives.
 - [Skeleton](https://kinu.sh/docs/skeleton) Animated shimmer placeholder for loading states.
 - [Status](https://kinu.sh/docs/status) Inline status indicator with a colored dot prefix, usable with or without a label. `variant?: 'success' | 'warning' | 'info' | 'destructive'`
-- [Timeline, TimelineEntry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers.
+- [Timeline, TimelineEntry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers. `TimelineEntry.state?: 'next' | 'busy' | 'done' | 'failed' | 'stopped'`
 - [Prose](https://kinu.sh/docs/prose) Typography wrapper that styles nested HTML (markdown output, CMS content, article bodies).
 - [Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext](https://kinu.sh/docs/carousel) Scroll snapping carousel with previous/next helpers.
 

@@ -448,6 +448,10 @@
   font-weight: 500;
   letter-spacing: 0;
 }
+/* Cells scroll under this one. */
+[data-theme="claw"] [k="table"][pinned] th {
+  background: hsl(var(--k-background));
+}
 
 /* Card content padding — Claude's card padding is tighter than
    kinu's default. */

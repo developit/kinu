@@ -2,6 +2,10 @@ import type {JSX} from 'preact';
 import type {BaseProps} from '../../types/component-props';
 
 export interface RadioGroupOwnProps extends BaseProps {
+  /**
+   * Show each `<label>` as a card.
+   */
+  cards?: boolean;
 }
 
 export interface RadioOwnProps {

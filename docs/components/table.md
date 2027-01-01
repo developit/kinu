@@ -22,11 +22,15 @@ Renders a `<table>`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `sticky?` | `boolean` | — | Keep the header visible while the table's container scrolls. |
+| `pinned?` | `boolean` | — | Keep the first column visible while the table's container scrolls sideways. |
+| `selectable?` | `boolean` | — | Highlight rows that have a checked `Checkbox` or `Radio`. |
 
 ## Notes
 
 - Uses native `<table>` markup so semantics stay intact.
-- For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.
+- `sticky` keeps the header in view and `pinned` the first column. Both stick to the nearest scrolling element, so wrap the table in one with `overflow: auto`.
+- `selectable` highlights each row that has a checked `Checkbox` or `Radio`.
+- Put a plain `<button>` in a `<th>` for sorting, and set `aria-sort` on the `<th>` to show the arrow. Sorting the rows is up to you.
 
 ---
 

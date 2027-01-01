@@ -276,10 +276,14 @@ import {Accordion} from 'kinu';
 Renders a `<details>`.
 
 - `open?: boolean` — Controls the open state of the details element.
+- `peek?: boolean` — A single quiet line, for the steps of a job. While `busy` and closed, the latest of them stay in view. Put them in one element, such as a `Timeline`.
+- `busy?: boolean` — With `peek`, whether the job is still running.
 
 - Forwards every native `<details>` attribute so you can control open state.
 - Provide your own `<summary>` element to define the trigger.
 - Pass the same `name` to multiple accordions to make them mutually exclusive — only one can be open at a time in a group (HTML 2024 `<details name>`).
+- For the steps of an agent or a job, put a `Timeline` of `TimelineEntry state` in `<Accordion peek busy>`. The latest four rows stay in view while it runs and fold away after. In each step, `<b>` is the verb, `<span>` is cut to fit, `<time>` goes at the end, and a `<pre>` or another `<Accordion peek>` goes underneath.
+- With `peek`, put the label in a `<span key={label}>` to fade in each new one, and say when the job ends in a `role="status"` of your own.
 
 ## Avatar
 
@@ -493,9 +497,13 @@ import {Table} from 'kinu';
 Renders a `<table>`.
 
 - `sticky?: boolean` — Keep the header visible while the table's container scrolls.
+- `pinned?: boolean` — Keep the first column visible while the table's container scrolls sideways.
+- `selectable?: boolean` — Highlight rows that have a checked `Checkbox` or `Radio`.
 
 - Uses native `<table>` markup so semantics stay intact.
-- For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.
+- `sticky` keeps the header in view and `pinned` the first column. Both stick to the nearest scrolling element, so wrap the table in one with `overflow: auto`.
+- `selectable` highlights each row that has a checked `Checkbox` or `Radio`.
+- Put a plain `<button>` in a `<th>` for sorting, and set `aria-sort` on the `<th>` to show the arrow. Sorting the rows is up to you.
 
 ## Checkbox
 
@@ -811,6 +819,8 @@ import {Radio, RadioGroup} from 'kinu';
 
 Renders a `<div>`.
 
+- `cards?: boolean` — Show each `<label>` as a card.
+
 ### Radio
 
 Renders an `<input>`.
@@ -823,6 +833,7 @@ Renders an `<input>`.
 
 - Radio renders an `<input type="radio">` so browser form behavior stays intact.
 - Use the native name/value model or controlled props to manage selection.
+- `cards` turns each `<label>` into a card. An element right after a label shows only while that choice is made. Checkboxes work too, in a `role="group"`.
 
 ## Meter
 
@@ -1028,9 +1039,12 @@ Renders an `<ol>`.
 
 Renders a `<li>`.
 
+- `state?: 'next' | 'busy' | 'done' | 'failed' | 'stopped'` — Shows how far along a step is, as an icon in place of the dot.
+
 - Renders as `<ol>` + `<li>` so activity feeds and audit logs stay semantic.
 - Dot and connector line are both drawn on each entry from one `--k-timeline-x` variable (the dot radius), so they can't drift out of alignment.
 - Drop a native `<time>` element inside an entry for the trailing timestamp — add `dateTime="..."` for machine-readable semantics.
+- Set `state` on an entry to draw an icon in place of its dot. Screen readers say it too, as "Failed" for example. Set `--k-timeline-label` to change or translate that.
 
 ## Select
 
@@ -1625,10 +1639,12 @@ Renders an `<input>`.
 - `multiple?: boolean` — Allow selecting multiple files.
 - `disabled?: boolean` — Disable the input.
 - `name?: string` — Input name used for form submissions.
+- `dropzone?: boolean` — A large area to drop files on.
 
 - Sets type="file" for you and forwards all native input props.
 - Use the accept prop to restrict selectable file types.
 - Use capture="user" or capture="environment" to invoke the camera on mobile.
+- `dropzone` makes it a large area to drop files on. Chrome does not apply `accept` to dropped files, so check their types.
 
 ## Sheet
 

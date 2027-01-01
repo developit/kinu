@@ -44,7 +44,9 @@ export default [
     notes: [
       'Forwards every native `<details>` attribute so you can control open state.',
       'Provide your own `<summary>` element to define the trigger.',
-      'Pass the same `name` to multiple accordions to make them mutually exclusive — only one can be open at a time in a group (HTML 2024 `<details name>`).'
+      'Pass the same `name` to multiple accordions to make them mutually exclusive — only one can be open at a time in a group (HTML 2024 `<details name>`).',
+      'For the steps of an agent or a job, put a `Timeline` of `TimelineEntry state` in `<Accordion peek busy>`. The latest four rows stay in view while it runs and fold away after. In each step, `<b>` is the verb, `<span>` is cut to fit, `<time>` goes at the end, and a `<pre>` or another `<Accordion peek>` goes underneath.',
+      'With `peek`, put the label in a `<span key={label}>` to fade in each new one, and say when the job ends in a `role="status"` of your own.'
     ]
   },
   {
@@ -293,7 +295,8 @@ export default [
     notes: [
       'Sets type="file" for you and forwards all native input props.',
       'Use the accept prop to restrict selectable file types.',
-      'Use capture="user" or capture="environment" to invoke the camera on mobile.'
+      'Use capture="user" or capture="environment" to invoke the camera on mobile.',
+      '`dropzone` makes it a large area to drop files on. Chrome does not apply `accept` to dropped files, so check their types.'
     ]
   },
   {
@@ -557,7 +560,8 @@ export default [
     usage: `<RadioGroup>\n  <label><Radio name="plan" value="basic" /> Basic</label>\n  <label><Radio name="plan" value="pro" /> Pro</label>\n</RadioGroup>`,
     notes: [
       'Radio renders an `<input type="radio">` so browser form behavior stays intact.',
-      'Use the native name/value model or controlled props to manage selection.'
+      'Use the native name/value model or controlled props to manage selection.',
+      '`cards` turns each `<label>` into a card. An element right after a label shows only while that choice is made. Checkboxes work too, in a `role="group"`.'
     ]
   },
   {
@@ -755,7 +759,9 @@ export default [
 </Table>`,
     notes: [
       'Uses native `<table>` markup so semantics stay intact.',
-      'For a sticky header, give the scroll container a max-height and overflow: auto, then style the header cells with position: sticky and top: 0. The stylesheet has a [sticky] selector but Table has no typed sticky prop.'
+      '`sticky` keeps the header in view and `pinned` the first column. Both stick to the nearest scrolling element, so wrap the table in one with `overflow: auto`.',
+      '`selectable` highlights each row that has a checked `Checkbox` or `Radio`.',
+      'Put a plain `<button>` in a `<th>` for sorting, and set `aria-sort` on the `<th>` to show the arrow. Sorting the rows is up to you.'
     ]
   },
   {
@@ -942,7 +948,8 @@ export default [
     notes: [
       'Renders as `<ol>` + `<li>` so activity feeds and audit logs stay semantic.',
       'Dot and connector line are both drawn on each entry from one `--k-timeline-x` variable (the dot radius), so they can\'t drift out of alignment.',
-      'Drop a native `<time>` element inside an entry for the trailing timestamp — add `dateTime="..."` for machine-readable semantics.'
+      'Drop a native `<time>` element inside an entry for the trailing timestamp — add `dateTime="..."` for machine-readable semantics.',
+      'Set `state` on an entry to draw an icon in place of its dot. Screen readers say it too, as "Failed" for example. Set `--k-timeline-label` to change or translate that.'
     ]
   },
   {

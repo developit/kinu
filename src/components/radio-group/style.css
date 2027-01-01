@@ -37,3 +37,59 @@
   opacity: 0.5;
   pointer-events: none;
 }
+
+/* Each label is a card. What follows a label belongs to that choice, and shows
+ * once it's made. */
+[k="radio-group"][cards] {
+  display: grid;
+  align-items: stretch;
+}
+
+[k="radio-group"][cards] > label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid hsl(var(--k-border));
+  border-radius: var(--k-radius-3);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  & > input {
+    flex-shrink: 0;
+    outline: none;
+  }
+
+  & small {
+    display: block;
+    color: hsl(var(--k-muted-foreground));
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  &:hover {
+    background-color: hsl(var(--k-accent) / 0.5);
+  }
+
+  &:has(:checked) {
+    border-color: hsl(var(--k-primary));
+    background-color: hsl(var(--k-accent));
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid hsl(var(--k-ring));
+    outline-offset: 2px;
+  }
+
+  &:has(:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:not(:has(:checked)) + :not(label) {
+    display: none;
+  }
+}
