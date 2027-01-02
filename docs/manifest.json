@@ -531,15 +531,6 @@
     "description": "Styled date field that opens the native date picker."
   },
   {
-    "slug": "date-picker",
-    "title": "Date Picker",
-    "section": "Components",
-    "category": "Data Input",
-    "order": 8,
-    "file": "components/date-picker.md",
-    "description": "A calendar on the page for picking one date or a range. For a form field, use Date Input."
-  },
-  {
     "slug": "file-input",
     "title": "File Input",
     "section": "Components",

@@ -232,8 +232,6 @@ export {ColorInput} from './components/color-input';
 export type {ColorInputProps, ColorInputOwnProps} from './components/color-input/types';
 export {DateInput} from './components/date-input';
 export type {DateInputProps, DateInputOwnProps} from './components/date-input/types';
-export {DatePicker} from './components/date-picker';
-export type {DatePickerProps, DatePickerOwnProps} from './components/date-picker/types';
 export {FileInput} from './components/file-input';
 export type {FileInputProps, FileInputOwnProps} from './components/file-input/types';
 export {TimeInput} from './components/time-input';
