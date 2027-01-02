@@ -1,5 +1,17 @@
 # kinu
 
+## 0.6.0
+
+### Minor Changes
+
+- f546ab7: `<Accordion peek busy>` with a `Timeline` shows the steps of an agent or a job as they roll by, then folds them away. `TimelineEntry` takes a `state`: `next`, `busy`, `done`, `failed` or `stopped`. `Table` can be `pinned` and `selectable`, and draws sort arrows from `aria-sort`. `FileInput` has a `dropzone`, and `RadioGroup` has `cards`. No JavaScript added.
+- 3ae7a98: Arrow keys work in `Tree`: Up and Down move between rows, Right opens a group, and Left closes it or goes out. `TabList` is one Tab stop, on the selected tab. A control in a `Field` is described by its `FieldDescription`, with no ids to wire up.
+- 80e3b7a: Menus, lists, trees, tabs and bars now share one arrow key handler. In `NavigationMenu`, Down opens a link's menu, and Left and Right go from an open menu to the next link, as in `Menubar`. Arrow keys respect `preventDefault()` in your own `keydown` handlers.
+
+### Patch Changes
+
+- 3ef1690: Fix Up and Down doing nothing in a text area, number field, radio or select inside a dialog on pages that also have a menu, list or combobox.
+
 ## 0.5.1
 
 ### Patch Changes
