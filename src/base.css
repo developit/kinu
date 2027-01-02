@@ -143,7 +143,7 @@ label[k] {
  * so consumer-app animations are untouched. Loading indicators keep turning:
  * stopped, they read as a hang (or, for a ring, as 25%). */
 @media (prefers-reduced-motion: reduce) {
-  [k]:not([k="spinner"], [k="progress-ring"]:indeterminate) {
+  [k]:not([k="spinner"], [k="progress-ring"]:indeterminate, [k="timeline-entry"][state="busy"]) {
     &,
     &::before,
     &::after,
@@ -261,6 +261,7 @@ label[k] {
     [k="date-input"],
     [k="time-input"],
     [k="file-input"],
+    [k="radio-group"][cards] > label,
     [k="navigation-menu"],
     [k="skeleton"],
     [k="pagination"] :is(a, button)

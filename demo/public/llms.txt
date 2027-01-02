@@ -112,7 +112,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Tree, TreeGroup, TreeGroupLabel, TreeGroupItems, TreeItem](https://kinu.sh/docs/tree) Composable tree view built from native `<details>` and `<summary>` primitives.
 - [Skeleton](https://kinu.sh/docs/skeleton) Animated shimmer placeholder for loading states.
 - [Status](https://kinu.sh/docs/status) Inline status indicator with a colored dot prefix, usable with or without a label. `variant?: 'success' | 'warning' | 'info' | 'destructive'`
-- [Timeline, TimelineEntry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers.
+- [Timeline, TimelineEntry](https://kinu.sh/docs/timeline) Vertical sequence of events with connecting line + dot markers. `TimelineEntry.state?: 'next' | 'busy' | 'done' | 'failed' | 'stopped'`
 - [Prose](https://kinu.sh/docs/prose) Typography wrapper that styles nested HTML (markdown output, CMS content, article bodies).
 - [Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext](https://kinu.sh/docs/carousel) Scroll snapping carousel with previous/next helpers.
 
@@ -131,6 +131,7 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Combobox, ComboboxInput, ComboboxList](https://kinu.sh/docs/combobox) Text suggestions filtered as you type. Read ComboboxInput onInput.
 - [Listbox, ListboxInput, ListboxList](https://kinu.sh/docs/listbox) Non-modal filterable list for inline search and selection.
 - [DateInput](https://kinu.sh/docs/date-input) Styled date field that opens the native date picker.
+- [DatePicker](https://kinu.sh/docs/date-picker) A calendar on the page for picking one date or a range. For a form field, use Date Input.
 - [FileInput](https://kinu.sh/docs/file-input) Native file input with a styled button for selecting local files.
 - [Label](https://kinu.sh/docs/label) Typography-aligned label component for form controls.
 - [TimeInput](https://kinu.sh/docs/time-input) Styled time input that shares the same foundation as Date Input.

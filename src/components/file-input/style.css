@@ -22,3 +22,34 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Files can already be dropped on a file input, and the browser presses its
+ * button while they're held over it. So the button's shadow lights the area. */
+[k="file-input"][dropzone] {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  padding: 2.5rem 1rem;
+  /* Browsers won't all center the button and file name, but they all indent them. */
+  text-indent: max(0px, 50% - 7.5rem);
+  overflow: clip;
+  border: 2px dashed hsl(var(--k-input));
+  border-radius: var(--k-radius-3);
+  color: hsl(var(--k-muted-foreground));
+  cursor: pointer;
+}
+
+[k="file-input"][dropzone]::file-selector-button {
+  color: hsl(var(--k-foreground));
+  text-indent: 0;
+  transition: box-shadow 0.15s;
+}
+
+[k="file-input"][dropzone]::file-selector-button:active {
+  box-shadow: 0 0 0 100vmax hsl(var(--k-primary) / 0.1);
+}
+
+/* Firefox has this instead. Apart, because others drop rules they can't read. */
+[k="file-input"][dropzone]:-moz-drag-over {
+  background-color: hsl(var(--k-primary) / 0.1);
+}

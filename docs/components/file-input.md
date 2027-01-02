@@ -23,12 +23,14 @@ Renders an `<input>`.
 | `multiple?` | `boolean` | — | Allow selecting multiple files. |
 | `disabled?` | `boolean` | — | Disable the input. |
 | `name?` | `string` | — | Input name used for form submissions. |
+| `dropzone?` | `boolean` | — | A large area to drop files on. |
 
 ## Notes
 
 - Sets type="file" for you and forwards all native input props.
 - Use the accept prop to restrict selectable file types.
 - Use capture="user" or capture="environment" to invoke the camera on mobile.
+- `dropzone` makes it a large area to drop files on. Chrome does not apply `accept` to dropped files, so check their types.
 
 ---
 

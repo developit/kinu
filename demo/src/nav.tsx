@@ -51,7 +51,7 @@ export function Nav({
                 Linear Demo
               </Item>
               <Item href="/chat">
-                Chat Demo
+                Agent Demo
               </Item>
               <Item href="/player">
                 Music Demo

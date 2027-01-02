@@ -19,6 +19,10 @@ import {Radio, RadioGroup} from 'kinu';
 
 Renders a `<div>`.
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `cards?` | `boolean` | — | Show each `<label>` as a card. |
+
 ### Radio
 
 Renders an `<input>`.
@@ -35,6 +39,7 @@ Renders an `<input>`.
 
 - Radio renders an `<input type="radio">` so browser form behavior stays intact.
 - Use the native name/value model or controlled props to manage selection.
+- `cards` turns each `<label>` into a card. An element right after a label shows only while that choice is made. Checkboxes work too, in a `role="group"`.
 
 ---
 

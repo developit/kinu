@@ -1,0 +1,106 @@
+[k="date-picker"] {
+  --k-week-start: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-content: start;
+  height: 20rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Clear of the weekdays and the month, which stick to the top. */
+  scroll-padding-block: 4.5rem 0.5rem;
+  padding: 0 0.5rem 0.5rem;
+  border: 1px solid hsl(var(--k-border));
+  border-radius: var(--k-radius-3);
+  background-color: hsl(var(--k-background));
+  color: hsl(var(--k-foreground));
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[k="date-picker"] > :is(abbr, b) {
+  position: sticky;
+  z-index: 1;
+  background-color: inherit;
+}
+
+[k="date-picker"] > abbr {
+  grid-row: 1;
+  top: 0;
+  line-height: 2rem;
+  text-align: center;
+  color: hsl(var(--k-muted-foreground));
+  font-size: 0.75rem;
+}
+
+[k="date-picker"] > b {
+  grid-column: 1 / -1;
+  top: 2rem;
+  padding-inline: 0.625rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+}
+
+/* --k-day counts from 1970, which began on a Thursday. */
+[k="date-picker"] > :is(abbr, b + input) {
+  grid-column-start: calc(mod(var(--k-day) + 4 - var(--k-week-start), 7) + 1);
+}
+
+[k="date-picker"] > input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.5rem;
+  margin: 0;
+  /* The gap between days, which still takes a click. */
+  border: 2px solid transparent;
+  border-radius: var(--k-radius-3);
+  background-clip: padding-box;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &::before {
+    content: attr(data-day);
+  }
+
+  &:hover {
+    background-color: hsl(var(--k-accent));
+  }
+
+  &:disabled {
+    background: none;
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid hsl(var(--k-ring));
+    outline-offset: -1px;
+  }
+}
+
+/* The days between two picked ones. */
+[k="date-picker"] > :checked ~ [type="checkbox"]:has(~ :checked) {
+  border-inline-width: 0;
+  border-radius: 0;
+  background-color: hsl(var(--k-accent));
+  opacity: 1;
+}
+
+[k="date-picker"] > input:checked {
+  background-color: hsl(var(--k-primary));
+  color: hsl(var(--k-primary-foreground));
+  /* Opens on the picked day, where browsers can. */
+  scroll-initial-target: nearest;
+}
+
+@media (forced-colors: active) {
+  [k="date-picker"] > input:checked {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

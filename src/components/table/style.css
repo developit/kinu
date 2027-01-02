@@ -12,7 +12,7 @@
 
 [k="table"] th {
   background-color: hsl(var(--k-muted));
-  text-align: left;
+  text-align: start;
 }
 
 [k="table"][sticky] thead th {
@@ -40,4 +40,97 @@
       clip-path: inset(0 0 -12px 0);
     }
   }
+}
+
+/* A row is selected by its checkbox or radio. */
+[k="table"][selectable] tbody tr:has(:is([k="checkbox"], [k="radio"]):checked) > * {
+  background-color: hsl(var(--k-accent));
+}
+
+/* Collapsed borders scroll away from under a sticky cell, so draw separate ones. */
+[k="table"][pinned] {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+[k="table"][pinned] :is(th, td) {
+  border-width: 0 0 1px;
+}
+
+[k="table"][pinned] tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+/* What scrolls goes under the first column, and matches it. */
+[k="table"][pinned] tbody tr > * {
+  background-color: hsl(var(--k-background));
+}
+
+[k="table"][pinned] thead tr > :first-child {
+  z-index: 2;
+}
+
+/* Shown by the scroll position itself: only once something is under the column. */
+@supports (animation-timeline: scroll()) {
+  [k="table"][pinned] tr > :first-child::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: 0.625rem;
+    background: linear-gradient(to right, hsl(var(--k-shadow-hsl) / 0.16), transparent);
+    pointer-events: none;
+    animation: k-table-pinned linear both;
+    animation-timeline: scroll(inline);
+    animation-range: 0 1.5rem;
+  }
+
+  [k="table"][pinned] tr > :first-child:dir(rtl)::before {
+    scale: -1 1;
+  }
+}
+
+@keyframes k-table-pinned {
+  from { opacity: 0; }
+}
+
+/* A button in a header is the header: aria-sort gives it its arrow. */
+[k="table"] th > button:not([k]) {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--k-radius-1);
+
+  &:focus-visible {
+    outline: 2px solid hsl(var(--k-ring));
+    outline-offset: 2px;
+  }
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    margin-inline-start: 0.5rem;
+    border: solid;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    translate: 0 -0.125rem;
+    opacity: 0;
+    transition: opacity 0.2s, rotate 0.2s, translate 0.2s;
+  }
+
+  &:hover::after {
+    opacity: 0.5;
+  }
+}
+
+[k="table"] th[aria-sort$="ending"] > button::after {
+  opacity: 1;
+}
+
+[k="table"] th[aria-sort="ascending"] > button::after {
+  rotate: 225deg;
+  translate: 0 0.0625rem;
 }

@@ -75,3 +75,167 @@
     height: auto;
   }
 }
+
+/* peek: a line of text that the latest steps of a job roll by under. While `busy`
+ * and closed, the end of the content stays in view, and it folds away after.
+ * Don't use :has() for any of it: each new step would restyle all of them.
+ *
+ * A reversed column starts out scrolled to its end and stays there, and like any
+ * scroller it brings what you focus into view. Nothing has to follow the steps.
+ *
+ * Only max-height ever changes, so content that grows is never measured. It
+ * opens to max-content, which browsers that can't animate to that snap to. */
+[k="accordion"][peek] {
+  --k-peek-row: 1.75rem;
+  border: 0;
+  color: hsl(var(--k-muted-foreground));
+}
+
+[k="accordion"][peek] > summary {
+  justify-content: start;
+  gap: 0.5rem;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+  line-height: var(--k-peek-row);
+  border-radius: var(--k-radius-1);
+}
+
+[k="accordion"][peek] > summary:hover {
+  color: hsl(var(--k-foreground));
+  text-decoration: none;
+}
+
+[k="accordion"][peek] > summary::after {
+  width: 0.375rem;
+  height: 0.375rem;
+  margin: 0 0.1875rem;
+  border-width: 0 1.5px 1.5px 0;
+  border-color: hsl(var(--k-muted-foreground));
+  transform: rotate(-45deg);
+}
+
+[k="accordion"][peek]:not([open]) > summary:dir(rtl)::after {
+  transform: rotate(135deg);
+}
+
+[k="accordion"][peek][open] > summary::after {
+  transform: rotate(45deg);
+}
+
+[k="accordion"][peek] > :not(summary) {
+  flex-shrink: 0;
+  padding: 0;
+}
+
+[k="accordion"][peek]::details-content {
+  display: flex;
+  flex-direction: column-reverse;
+  height: auto;
+  max-height: 0;
+  transition: max-height 0.3s var(--k-ease), content-visibility 0.3s allow-discrete;
+}
+
+[k="accordion"][peek][busy]::details-content {
+  content-visibility: visible;
+  max-height: calc(4 * var(--k-peek-row));
+}
+
+/* Softens a row that's cut off, and is only as tall as the space above text. */
+[k="accordion"][peek][busy]:not([open])::details-content {
+  mask: linear-gradient(transparent, #000 0.5rem);
+}
+
+/* Steps with steps of their own show one at a time. */
+[k="accordion"][peek] [peek][busy]:not([open])::details-content {
+  max-height: var(--k-peek-row);
+}
+
+[k="accordion"][peek][open]::details-content {
+  max-height: max-content;
+}
+
+[k="accordion"][peek] b {
+  font-weight: 500;
+  color: hsl(var(--k-foreground));
+}
+
+/* Steps are single lines, and anything that isn't text goes underneath. */
+[k="accordion"][peek] > [k="timeline"] {
+  gap: 0;
+}
+
+[k="accordion"][peek] > [k="timeline"] > [k="timeline-entry"] {
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  min-height: var(--k-peek-row);
+  line-height: var(--k-peek-row);
+  color: inherit;
+
+  &::after {
+    bottom: calc(var(--k-timeline-x) + 0.1875rem - var(--k-timeline-y));
+  }
+
+  & > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & > :is(details, pre, div) {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  & > pre {
+    margin: 0 0 0.5rem;
+    padding: 0.375rem 0.75rem;
+    overflow: auto;
+    border-radius: var(--k-radius-2);
+    background-color: hsl(var(--k-muted));
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+
+/* A light runs along the label while busy, except in steps, which have a spinner. */
+@media (prefers-reduced-motion: no-preference) {
+  [k="accordion"][peek][busy]:not([peek] *) > summary {
+    background: linear-gradient(
+        100deg,
+        hsl(var(--k-muted-foreground)) 42%,
+        hsl(var(--k-foreground)) 50%,
+        hsl(var(--k-muted-foreground)) 58%
+      ) 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: k-accordion-busy 1.6s linear infinite;
+  }
+
+  [k="accordion"][peek] > [k="timeline"] > [k="timeline-entry"] {
+    transition: height 0.3s var(--k-ease), min-height 0.3s var(--k-ease), opacity 0.3s;
+
+    @starting-style {
+      height: 0;
+      min-height: 0;
+      opacity: 0;
+    }
+  }
+
+  /* A label with its own `key` fades in when it changes. */
+  [k="accordion"][peek] > summary > span {
+    transition: opacity 0.35s, translate 0.35s var(--k-ease);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.375rem;
+    }
+  }
+}
+
+@keyframes k-accordion-busy {
+  from { background-position: 120% 0; }
+  to { background-position: -30% 0; }
+}
