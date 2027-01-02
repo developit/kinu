@@ -1,6 +1,6 @@
 {
   "name": "kinu",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Preact UI toolkit. 10x smaller than you think. Intuitive for humans+LLMs.",
   "repository": {
     "type": "git",
