@@ -131,7 +131,6 @@ import {Button, Checkbox, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger
 - [Combobox, ComboboxInput, ComboboxList](https://kinu.sh/docs/combobox) Text suggestions filtered as you type. Read ComboboxInput onInput.
 - [Listbox, ListboxInput, ListboxList](https://kinu.sh/docs/listbox) Non-modal filterable list for inline search and selection.
 - [DateInput](https://kinu.sh/docs/date-input) Styled date field that opens the native date picker.
-- [DatePicker](https://kinu.sh/docs/date-picker) A calendar on the page for picking one date or a range. For a form field, use Date Input.
 - [FileInput](https://kinu.sh/docs/file-input) Native file input with a styled button for selecting local files.
 - [Label](https://kinu.sh/docs/label) Typography-aligned label component for form controls.
 - [TimeInput](https://kinu.sh/docs/time-input) Styled time input that shares the same foundation as Date Input.

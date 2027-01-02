@@ -1,9 +1,9 @@
 import {once} from './commands';
 
 /* What owns a set of items. Arrows move between the ones it holds directly. */
-const SCOPE = 'dialog,nav[k],[k=list],[k=listbox-list],[k=tree],[k=tablist],[k=date-picker]';
+const SCOPE = 'dialog,nav[k],[k=list],[k=listbox-list],[k=tree],[k=tablist]';
 const ITEM =
-  ':is([k=item],[k=tab],[k=menubar-item],[k=navigation-menu-link],[k^=tree-l],[k=date-picker] > input):not([disabled],details:not([open]) > :not(summary) *)';
+  ':is([k=item],[k=tab],[k=menubar-item],[k=navigation-menu-link],[k^=tree-l]):not([disabled],details:not([open]) > :not(summary) *)';
 /* The first child of a <details> or a menu is what opens it. */
 const GROUP = ':is(details,[k=dropdown])';
 const OPENER = `${GROUP} > :first-child`;
@@ -40,20 +40,12 @@ function handleKeydown(e: KeyboardEvent) {
     // Anything else in there, such as a text field, keeps its own keys. But Up
     // and Down go from a menu's search field to its items.
     if (!items[0] || (index < 0 && from !== scope && (sideways || !scope!.matches('[command]')))) return;
-    const grid = scope!.matches('[k=date-picker]');
-    const along = grid || sideways === scope!.matches('nav,[k=tablist]');
+    const along = sideways === scope!.matches('nav,[k=tablist]');
     const out = from !== start;
     const opener = openerOf(from);
     let next: HTMLElement | undefined;
-    // In a grid, Up and Down go to the next item in the same column.
-    if (grid) {
-      let i = index;
-      do next = items[(i += dir)];
-      while (next && !sideways && next.offsetLeft !== from.offsetLeft);
-      next ||= from;
-    }
     // Bars wrap, and menus stop at their ends.
-    else if (along) next = items[index < 0 ? (dir > 0 ? 0 : items.length - 1) : sideways ? (index + dir + items.length) % items.length : index + dir] || from;
+    if (along) next = items[index < 0 ? (dir > 0 ? 0 : items.length - 1) : sideways ? (index + dir + items.length) % items.length : index + dir] || from;
     else if (out ? dir < 0 : from.matches(OPENER) && (opener === from) === dir < 0) next = from;
     if (next) {
       e.preventDefault();
