@@ -327,6 +327,22 @@ export default [
     ]
   },
   {
+    slug: 'date-picker',
+    title: 'Date Picker',
+    section: 'Components',
+    category: 'Data Input',
+    order: 8,
+    folder: 'date-picker',
+    description: 'A calendar on the page for picking one date or a range. For a form field, use Date Input.',
+    usage: `<DatePicker role="group" aria-label="Delivery" min="2027-01-04" max="2027-06-30" name="delivery" />`,
+    notes: [
+      'Every day is a native radio, or a checkbox when `value` is an array, so forms and validation see them. All the months sit in one scroller, which is why `min` and `max` are required.',
+      'Arrow keys move by day and by week and skip disabled days. Space picks. Tab stops once.',
+      'Opens scrolled to the picked day in Chrome. Other browsers open at `min`.',
+      'Set `--k-week-start: 1` in CSS to start weeks on Monday. Month and day names follow the browser language.'
+    ]
+  },
+  {
     slug: 'time-input',
     title: 'Time Input',
     section: 'Components',
